@@ -1,0 +1,126 @@
+.spr-root.spr-drawer-open { overflow:hidden; overscroll-behavior:none }
+.spr-root .spr-head button.spr-consult:hover { color:#111 }
+.spr-root .spr-product__choices {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:.5rem 1.25rem;
+    margin-top:auto;
+}
+.spr-root .spr-product [data-spr-consult] {
+    padding:.65rem 1rem;
+    border:1px solid #b99b54;
+    border-radius:1.75rem;
+    font-size:.875rem;
+    justify-content:center;
+}
+.spr-root .spr-product [data-spr-consult]:hover { background:#322a19 }
+.spr-root .spr-project__actions button { font-size:.875rem }
+.spr-root .spr-project__actions button::after { content:'+'; font-size:1.2rem }
+.spr-root .spr-drawer, .spr-root .spr-policy {
+    position:fixed;
+    padding:0;
+    border:0;
+    font:inherit;
+    overscroll-behavior:contain;
+    max-width:100%;
+    box-shadow:0 12px 70px #0004;
+}
+.spr-root .spr-drawer::backdrop, .spr-root .spr-policy::backdrop { background:rgb(8 8 8 / 65%) }
+.spr-root .spr-drawer {
+    --spr-pad:clamp(1.25rem,4vw,2.25rem);
+    margin:0 0 0 auto;
+    inset:0 0 auto auto;
+    width:min(100%,31rem);
+    height:100dvh;
+    max-height:none;
+    overflow:hidden;
+}
+.spr-root .spr-drawer[open] { display:flex; flex-direction:column }
+.spr-root .spr-drawer header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:.75rem;
+    padding:calc(1.4rem + env(safe-area-inset-top)) var(--spr-pad) 1.4rem;
+    background:#151411;
+    color:white;
+    border-bottom:3px solid var(--spr-gold);
+}
+.spr-root .spr-drawer h2, .spr-root .spr-policy h2 {
+    font-size:clamp(1.35rem,4vw,1.65rem);
+    line-height:1.3;
+    letter-spacing:-.035em;
+    margin:0;
+}
+.spr-root .spr-drawer p { margin:0 }
+.spr-root .spr-drawer header p { font-size:.875rem; margin-top:.4rem; color:#ffda79 }
+.spr-root .spr-drawer [data-spr-close] {
+    width:44px;
+    height:44px;
+    flex:none;
+    border:1px solid #766f61;
+    border-radius:50%;
+    font:400 1.75rem/1 Arial;
+    outline-color:#ffda79;
+}
+.spr-root .spr-drawer [data-spr-close]:hover { background:#39352e }
+.spr-root .spr-drawer form {
+    padding:1.4rem var(--spr-pad) calc(1.5rem + env(safe-area-inset-bottom));
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    scroll-padding:1rem;
+    font-size:.9375rem;
+}
+.spr-root .spr-drawer form :is([id],button) { scroll-margin-top:0 }
+.spr-root .spr-drawer .spr-drawer__project {
+    margin-bottom:1rem;
+    padding:.7rem .875rem;
+    border-left:3px solid #ae7921;
+    background:#f5e9ce;
+}
+.spr-root .spr-drawer__field { margin-bottom:1rem }
+.spr-root :is(.spr-drawer,.spr-inline) label { display:block; font-weight:600; margin-bottom:.35rem }
+.spr-root :is(.spr-drawer,.spr-inline) :is(input:not([type="hidden"]),textarea,select) {
+    font:400 1rem/1.5 "Be Vietnam Pro",sans-serif;
+    display:block;
+    width:100%;
+    min-height:48px;
+    padding:.65rem .85rem;
+    border:1px solid #89847b;
+    border-radius:.65rem;
+    background:white;
+    color:#171614;
+    resize:vertical;
+}
+.spr-root .spr-drawer__field :is(input,select,textarea):focus {
+    border-color:#906517;
+    outline:2px solid #906517;
+    outline-offset:-2px;
+}
+.spr-root :is(.spr-drawer,.spr-inline) [aria-invalid="true"]:is(input,select) {
+    border-color:#a42620;
+    outline-color:#a42620;
+}
+@media (forced-colors:active) {
+    .spr-root .spr-drawer__field :is(input,select,textarea):focus { outline-color:Highlight }
+}
+.spr-root :is(.spr-drawer,.spr-inline) .spr-drawer__error { color:#a42620; font-size:.875rem; margin-top:.35rem }
+.spr-root .spr-drawer__hint { color:#4a463d; font-size:.875rem; margin-bottom:.65rem }
+.spr-root .spr-drawer__hint button { min-height:44px; color:#744b00; text-decoration:underline; text-underline-offset:3px }
+.spr-root :is(.spr-drawer,.spr-inline) [type="submit"] { width:100%; font-size:1rem }
+.spr-root :is(.spr-drawer,.spr-inline) [aria-disabled="true"] { background:#ded8cb; cursor:default }
+.spr-root :is(.spr-drawer,.spr-inline) [role="status"]:not(:empty) { margin-top:1rem; font-weight:600 }
+.spr-root .spr-policy { padding:1.6rem; width:min(26rem,100% - 2rem); border-radius:1rem }
+@media (max-height:520px) {
+    .spr-root .spr-drawer header { padding-block:.65rem }
+}
+@media (max-width:520px) {
+    .spr-root .spr-product__choices { width:100%; flex-direction:column; align-items:stretch }
+    .spr-root .spr-product__choices a { justify-content:center }
+    .spr-root .spr-product button[data-spr-consult] { width:100% }
+}
+@media (prefers-reduced-motion:no-preference) {
+    .spr-root .spr-drawer[open] { animation:spr-advice-in .2s ease-out }
+    @keyframes spr-advice-in { from { transform:translateX(100%) } }
+}

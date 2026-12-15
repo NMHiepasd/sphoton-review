@@ -1,0 +1,139 @@
+.spr-root .spr-pillars {
+    border-radius:clamp(1.25rem,3vw,2.75rem) clamp(1.25rem,3vw,2.75rem) 0 0;
+    padding-block:clamp(3rem,5vw,5rem);
+    background-image:linear-gradient(52deg,transparent 83%,#e7e3d844 83%,transparent 95%);
+}
+.spr-root .spr-pillars :is(h2,h3,p) { margin:0 }
+.spr-root .spr-pillars__intro {
+    display:grid;
+    grid-template-columns:7fr 5fr;
+    align-items:end;
+    gap:2rem;
+    margin-bottom:clamp(1.75rem,3vw,3rem);
+}
+.spr-root .spr-pillars h2 {
+    margin-top:.65rem;
+    font-size:clamp(1.75rem,2.65vw,2.5rem);
+    line-height:1.27;
+    letter-spacing:-.03em;
+    text-transform:uppercase;
+    text-wrap:balance;
+    max-width:24ch;
+}
+.spr-root .spr-pillars__intro > p,
+.spr-root .spr-pillar p { color:var(--spr-muted); text-wrap:pretty }
+.spr-root .spr-pillars__grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:clamp(1.25rem,2.4vw,2rem);
+}
+.spr-root .spr-pillar--feature {
+    display:flex;
+    flex-direction:column;
+    background:#fff;
+    border:1px solid #e3dfd5;
+    border-top-color:#dfc286;
+    border-radius:1rem;
+    box-shadow:0 8px 24px #37260909;
+}
+.spr-root .spr-pillar__body {
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    flex:1;
+    padding:clamp(1.25rem,2.2vw,2rem);
+    padding-bottom:1rem;
+}
+.spr-root .spr-pillar__meta {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    width:100%;
+    font-size:.875rem;
+    color:var(--spr-muted);
+    margin-bottom:1rem;
+}
+.spr-root .spr-pillar__meta b { color:var(--spr-accent); letter-spacing:.09em }
+.spr-root .spr-pillar h3 {
+    font-size:clamp(1.3rem,2.1vw,1.875rem);
+    line-height:1.3;
+    letter-spacing:-.025em;
+    text-wrap:balance;
+}
+.spr-root .spr-pillar p { margin:.65rem 0 .5rem; font-size:.95rem }
+.spr-root .spr-pillar--feature img {
+    display:block;
+    width:100%;
+    height:auto;
+    aspect-ratio:2.35;
+    object-fit:cover;
+    border-radius:0 0 1rem 1rem;
+}
+.spr-root .spr-pillar--brief {
+    display:grid;
+    grid-template-columns:2rem minmax(0,1fr);
+    gap:1rem;
+    align-self:start;
+    padding-top:.75rem;
+}
+.spr-root .spr-pillar--brief svg {
+    width:2rem;
+    height:2rem;
+    fill:none;
+    stroke:var(--spr-accent);
+    stroke-width:1.65;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+.spr-root .spr-pillar--brief h3 { font-size:1.25rem }
+.spr-root .spr-pillar__link,
+.spr-root .spr-pillar summary {
+    display:inline-flex;
+    align-items:center;
+    gap:.55rem;
+    color:var(--spr-accent);
+    min-height:44px;
+    font-size:.9375rem;
+    font-weight:600;
+    cursor:pointer;
+    text-underline-offset:.28em;
+}
+.spr-root .spr-pillar--feature .spr-pillar__link { margin-top:auto }
+.spr-root .spr-pillar__link::after { content:"→"; font-size:1.25rem }
+.spr-root .spr-pillar summary::-webkit-details-marker { display:none }
+.spr-root .spr-pillar summary::after {
+    content:"";
+    width:.45rem;
+    height:.45rem;
+    border:solid currentColor;
+    border-width:0 2px 2px 0;
+    transform:translateY(-2px) rotate(45deg);
+}
+.spr-root .spr-pillar details[open] summary::after { transform:rotate(225deg) }
+.spr-root .spr-pillar details p { margin-top:0 }
+.spr-root .spr-stage .spr-pillar__link:is(:hover,:focus-visible) { text-decoration:underline }
+.spr-root .spr-pillars :is(.spr-pillar__link,summary) { text-decoration:none }
+@media (hover:hover) and (pointer:fine) {
+    .spr-root .spr-pillars :is(.spr-pillar__link,summary):hover { color:#593a04 }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    .spr-root .spr-pillars .spr-pillar__link::after { transition:transform 180ms ease-out }
+    .spr-root .spr-pillars .spr-pillar__link:hover::after { transform:translateX(4px) }
+}
+.spr-root .spr-pillars :is(.spr-pillar__link,summary):active {
+    color:#593a04;
+    background-color:#f4e8cd;
+    border-radius:.35rem;
+}
+@media (max-width:63.99rem) {
+    .spr-root .spr-pillars__intro { grid-template-columns:1fr; gap:1rem }
+    .spr-root .spr-pillars__intro > p { max-width:60ch }
+    .spr-root .spr-pillar--feature img { aspect-ratio:1.9 }
+}
+@media (max-width:47.4375rem) {
+    .spr-root .spr-pillars__grid { grid-template-columns:1fr }
+    .spr-root .spr-pillars h2 { font-size:clamp(1.48rem,6.4vw,1.75rem) }
+    .spr-root .spr-pillar--brief { gap:.75rem }
+    .spr-root .spr-pillar--brief + .spr-pillar--brief { border-top:1px solid var(--spr-rule); padding-top:1.5rem }
+}

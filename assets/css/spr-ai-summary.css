@@ -1,0 +1,180 @@
+.spr-root .spr-service-overview {
+    border-top:1px solid var(--spr-rule);
+    padding-block:clamp(2.5rem,5vw,5rem) clamp(2rem,4vw,4rem);
+}
+.spr-root .spr-service-overview h2 {
+    margin:0 0 clamp(1.75rem,3vw,3rem);
+    font-size:clamp(2rem,3.6vw,3.5rem);
+    line-height:1.15;
+    letter-spacing:-.04em;
+}
+.spr-root .spr-service-overview__list {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    --spr-col-pad:min(3vw,3rem);
+    margin-inline:calc(-1 * var(--spr-col-pad));
+}
+.spr-root .spr-service-overview__item {
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    padding-inline:var(--spr-col-pad);
+}
+@supports (grid-template-rows:subgrid) {
+    @media (min-width:850px) {
+        .spr-root .spr-service-overview__item {
+            display:grid; grid-row:span 4; grid-template-rows:subgrid;
+            grid-template-columns:minmax(0,1fr); justify-items:start;
+        }
+    }
+}
+.spr-root .spr-service-overview__item + div { border-inline-start:1px solid var(--spr-rule) }
+.spr-root .spr-service-overview svg { width:2.25rem; height:2.25rem; color:var(--spr-accent) }
+.spr-root .spr-service-overview h3 {
+    margin:1rem 0 0;
+    font-size:clamp(1.25rem,1.65vw,1.5rem);
+    line-height:1.3;
+    letter-spacing:-.025em;
+    text-wrap:balance;
+}
+.spr-root .spr-service-overview .spr-service-overview__item p { margin:.65rem 0 1rem }
+.spr-root .spr-service-overview .spr-service-overview__item a {
+    margin-top:auto; width:auto; gap:.65rem; min-height:44px;
+}
+@media(max-width:849px) {
+    .spr-root .spr-service-overview__list { grid-template-columns:minmax(0,1fr); margin:0; gap:1.25rem }
+    .spr-root .spr-service-overview__item { padding:0; display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:1rem }
+    @supports (grid-template-rows:subgrid) {
+    @media (min-width:850px) {
+        .spr-root .spr-service-overview__item {
+            display:grid; grid-row:span 4; grid-template-rows:subgrid;
+            grid-template-columns:minmax(0,1fr); justify-items:start;
+        }
+    }
+}
+.spr-root .spr-service-overview__item + div { border-inline-start:0; border-top:1px solid var(--spr-rule); padding-top:1.5rem }
+    .spr-root .spr-service-overview svg { width:1.75rem; height:1.75rem }
+    .spr-root .spr-service-overview h3 { margin:0 }
+    .spr-root .spr-service-overview .spr-service-overview__item p { grid-column:2; margin-bottom:.25rem }
+    .spr-root .spr-service-overview__item a { grid-column:2; justify-self:start }
+}
+.spr-root .spr-ai-summary .spr-service-feature {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);
+    gap:clamp(2rem,5vw,5rem);
+    align-items:center;
+    padding-block:clamp(2.25rem,4vw,4rem) clamp(3rem,5vw,5rem);
+    border-top:1px solid var(--spr-rule);
+}
+.spr-root .spr-service-feature h3 {
+    margin:0;
+    font-size:clamp(1.6rem,2.65vw,2.5rem);
+    line-height:1.25;
+    letter-spacing:-.035em;
+    text-wrap:balance;
+}
+.spr-root .spr-ai-summary p {
+    margin:1rem 0 0;
+    color:var(--spr-muted);
+    line-height:1.75;
+    text-wrap:pretty;
+}
+.spr-root .spr-ai-summary__actions {
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    margin-top:1rem;
+    max-width:25rem;
+}
+.spr-root .spr-ai-summary .spr-pillar__link {
+    justify-content:flex-start;
+    width:auto;
+    gap:.65rem;
+    font-size:1rem;
+    text-decoration:none;
+    padding-block:.5rem;
+}
+.spr-root .spr-ai-summary .spr-pillar__link + a.spr-pillar__link { border-top:1px solid var(--spr-rule) }
+.spr-root .spr-ai-summary .spr-pillar__link:hover { color:var(--spr-text) }
+.spr-root .spr-ai-summary .spr-button { margin-top:1rem }
+.spr-root .spr-ai-map {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    margin:0;
+    padding:2.4rem 0 2rem;
+    position:relative;
+    color:var(--spr-text);
+    border:1px solid var(--spr-rule);
+    border-radius:var(--spr-panel-radius);
+    background:
+        radial-gradient(ellipse at center,color-mix(in srgb,var(--spr-gold) 11%,transparent),transparent 65%),
+        radial-gradient(circle,var(--spr-rule) .7px,transparent 1px) center / 20px 20px,
+        var(--spr-dark);
+}
+.spr-root .spr-ai-map figcaption {
+    position:absolute;
+    top:.75rem;
+    right:1rem;
+    font-size:.75rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--spr-muted);
+}
+.spr-root .spr-ai-map__node {
+    display:grid;
+    grid-template-rows:auto 1fr;
+    place-items:center;
+    gap:.5rem;
+    padding-inline:6%;
+    font-size:var(--spr-type-small);
+    font-weight:600;
+    text-align:center;
+    text-wrap:balance;
+    overflow-wrap:anywhere;
+}
+
+.spr-root .spr-ai-map__node svg {
+    width:2rem;
+    height:2rem;
+    color:var(--spr-gold);
+}
+.spr-root .spr-ai-map__circuit {
+    grid-area:2/1/3/-1;
+    width:100%;
+    margin-block:.7rem;
+    color:var(--spr-gold);
+}
+.spr-root .spr-ai-map__pulse { opacity:0 }
+@supports (offset-path:path("M0 0 L1 1")) {
+    .spr-root .spr-ai-map.spr-moving .spr-ai-map__pulse {
+        offset-path:path("M-150 -72V-63Q-150 -48 -135 -48H-120C-87 -48 -99 -18 -66 -18H-42");
+        offset-anchor:0 0;
+        offset-rotate:0deg;
+        animation:spr-ai-transmit 6s ease-in-out infinite paused;
+    }
+    .spr-root .spr-ai-map.spr-moving g:nth-child(n+3) > .spr-ai-map__pulse {
+        animation-name:spr-ai-return;
+    }
+    .spr-root .spr-ai-map.spr-running .spr-ai-map__pulse { animation-play-state:running }
+}
+/* Two 1.25s legs and 3.5s at rest. */
+@keyframes spr-ai-transmit {
+    from { offset-distance:0%; opacity:0 }
+    3%,18% { opacity:1 }
+    20.83333%,100% { offset-distance:100%; opacity:0 }
+}
+@keyframes spr-ai-return {
+    0%,20.83333% { offset-distance:100%; opacity:0 }
+    24%,39% { opacity:1 }
+    41.66667%,100% { offset-distance:0%; opacity:0 }
+}
+@media (max-width:849px) {
+    .spr-root .spr-ai-summary .spr-service-feature { grid-template-columns:minmax(0,1fr); gap:2rem }
+    .spr-root .spr-ai-summary__actions { max-width:none }
+    .spr-root .spr-ai-map { width:min(100%,36rem); justify-self:center }
+}
+@media (max-width:600px) {
+    .spr-root .spr-ai-summary .spr-button { width:100% }
+    .spr-root .spr-ai-map { padding-block:2.6rem 1.4rem }
+    .spr-root .spr-ai-map__node svg { width:1.65rem; height:1.65rem }
+}

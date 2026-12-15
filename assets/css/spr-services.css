@@ -1,0 +1,53 @@
+.spr-root .spr-switch {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:.5rem;
+    border-radius:1.2rem;
+    background:#eee9de;
+    padding:.45rem;
+}
+.spr-root .spr-switch a {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    text-decoration:none;
+    min-height:48px;
+    padding:.65rem;
+    border-radius:.85rem;
+    color:#554f44;
+    font-weight:600;
+}
+.spr-root .spr-switch a:hover { background:#fffaf0 }
+.spr-root .spr-switch a[aria-current] { background:#181714; color:var(--spr-gold) }
+.spr-root .spr-options > section { padding-bottom:1.5rem; scroll-margin-top:20rem }
+.spr-root .spr-options > [hidden], .spr-root .spr-service-action { display:none }
+.spr-root .spr-inline h2 { margin:0; font-size:clamp(1.55rem,3vw,2.25rem); line-height:1.25; letter-spacing:-.025em }
+.spr-root .spr-service-action.is-ready { display:block; margin-bottom:2.5rem }
+.spr-root .spr-inline:not([hidden]) {
+    display:grid;
+    grid-template-columns:2fr 3fr;
+    gap:clamp(1rem,4vw,4rem);
+    border-top:1px solid var(--spr-rule);
+    padding-block:clamp(2rem,4vw,4rem);
+}
+.spr-root .spr-inline > div p { color:var(--spr-muted) }
+.spr-root .spr-inline form { min-width:0; max-width:40rem; font-size:.9375rem }
+.spr-root .spr-inline form p { margin:0 }
+@media(max-width:759px) {
+    .spr-root .spr-switch { grid-template-columns:repeat(2,minmax(0,1fr)); font-size:.9rem }
+    .spr-root .spr-inline:not([hidden]) { grid-template-columns:minmax(0,1fr) }
+    .spr-root .spr-service-action a { width:100% }
+}
+.spr-root .spr-service-intro { padding-block:clamp(2rem,4vw,4rem) 1.5rem }
+.spr-root .spr-service-intro h1 { margin:.4rem 0 0; font-size:clamp(2rem,4vw,3.5rem); line-height:1.25; letter-spacing:-.04em }
+
+.spr-root .spr-service-example {
+    margin-top:clamp(1.5rem,3vw,2.25rem);
+    border-inline-start:3px solid var(--spr-gold);
+    padding-inline-start:clamp(1rem,2vw,1.5rem);
+    max-width:82ch;
+}
+.spr-root .spr-service-example .spr-eyebrow { color:var(--spr-accent); font-size:.875rem; letter-spacing:.055em }
+.spr-root .spr-service-action a { max-width:100%; text-align:center; white-space:normal; overflow-wrap:anywhere }
+.spr-root .spr-switch a { min-width:0; overflow-wrap:anywhere }

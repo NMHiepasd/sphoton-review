@@ -1,0 +1,104 @@
+.spr-root {
+    --spr-ink: #101010;
+    --spr-ivory: #faf7f0;
+    --spr-gold: #e8bd51;
+    --spr-gutter: clamp(20px, 4vw, 52px);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    margin: 0;
+    background: var(--spr-ivory);
+    color: var(--spr-ink);
+    font: 1rem/1.55 "Segoe UI", Arial, sans-serif;
+    overflow-wrap: anywhere;
+}
+
+.spr-root .spr-preview__skip {
+    position: absolute;
+    inset: 8px auto auto 8px;
+    z-index: 1;
+    transform: translateY(calc(-100% - 12px));
+    padding: 12px 18px;
+    color: var(--spr-ink);
+    background: var(--spr-gold);
+}
+
+.spr-root .spr-preview__skip:focus {
+    transform: none;
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
+
+.spr-root .spr-preview__row {
+    box-sizing: border-box;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding: 16px var(--spr-gutter);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.875rem;
+}
+
+.spr-root .spr-preview__header {
+    color: var(--spr-ivory);
+    background: var(--spr-ink);
+}
+
+.spr-root .spr-preview__header .spr-preview__row {
+    min-height: 76px;
+}
+
+.spr-root .spr-preview__brand {
+    font-size: 1.625rem;
+    font-weight: 750;
+    letter-spacing: -0.045em;
+}
+
+.spr-root .spr-preview__brand::first-letter,
+.spr-root .spr-preview__label {
+    color: var(--spr-gold);
+}
+
+.spr-root .spr-preview__main {
+    display: grid;
+    place-items: center;
+    padding: 48px var(--spr-gutter);
+    text-align: center;
+}
+
+.spr-root .spr-preview__main:focus-visible {
+    outline: 2px solid #855806;
+    outline-offset: -5px;
+}
+
+.spr-root .spr-preview__placeholder {
+    max-width: 28rem;
+}
+
+.spr-root .spr-preview__title {
+    margin: 0;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    line-height: 1.18;
+    letter-spacing: -0.04em;
+}
+
+.spr-root .spr-preview__description {
+    margin: 16px 0 0;
+    color: #58554e;
+    text-wrap: balance;
+}
+
+.spr-root .spr-preview__footer {
+    color: #58554e;
+    border-top: 1px solid #dcd7cb;
+}
+
+.spr-root .spr-preview__revision {
+    color: #724a06;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}

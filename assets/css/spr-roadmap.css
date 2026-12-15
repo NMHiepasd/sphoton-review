@@ -1,0 +1,60 @@
+.spr-root .spr-capabilities h2 {
+    margin:0 0 1.5rem;
+    font-size:clamp(1.6rem,2.65vw,2.5rem);
+    line-height:1.25;
+    letter-spacing:-.035em;
+}
+.spr-root .spr-capabilities :is(ul,ol) {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    list-style:none;
+    margin:0;
+    padding:0;
+    gap:1rem;
+}
+.spr-root .spr-capabilities li {
+    padding:clamp(1.25rem,2vw,1.75rem);
+    border-radius:1rem;
+    background:#151411;
+}
+.spr-root .spr-capabilities li > div {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    color:var(--spr-gold);
+    font-weight:600;
+    margin-bottom:1rem;
+}
+.spr-root .spr-capabilities h3 {
+    margin:0;
+    font-size:clamp(1.1rem,1.5vw,1.3rem);
+    line-height:1.35;
+    letter-spacing:-.02em;
+    text-wrap:balance;
+}
+.spr-root .spr-capabilities p {
+    margin:.55rem 0 0;
+    color:var(--spr-muted);
+    text-wrap:pretty;
+}
+@media (hover:hover) {
+    .spr-root .spr-capabilities li:hover { background:#231f16 }
+}
+@media (prefers-reduced-motion:no-preference) {
+    .spr-root .spr-capabilities li { transition:background-color .18s ease }
+}
+@media (max-width:759px) {
+    .spr-root .spr-capabilities :is(ul,ol) { grid-template-columns:minmax(0,1fr); gap:.75rem }
+    .spr-root .spr-capabilities li { padding:1.125rem }
+    .spr-root .spr-capabilities li > div { margin-bottom:.7rem }
+}
+@supports (grid-template-rows:subgrid) {
+    @media (min-width:760px) {
+        .spr-root .spr-capabilities li {
+            display:grid;
+            grid-row:span 3;
+            grid-template-rows:subgrid;
+            row-gap:0;
+        }
+    }
+}

@@ -1,0 +1,162 @@
+.spr-root .spr-about {
+    --spr-about-space: clamp(2.5rem,5vw,4.75rem);
+    padding-bottom: var(--spr-about-space);
+}
+.spr-root .spr-about :is(h1,h2,h3,dl,dt,dd,figure,p,blockquote) { margin:0 }
+.spr-root .spr-about :is(h1,h2,h3) { line-height:1.24; letter-spacing:-.03em; text-wrap:balance }
+.spr-root .spr-about h1 { font-size:clamp(2.2rem,4.7vw,4.5rem); margin:.65rem 0 1.15rem; line-height:1.12; word-spacing:.075em; letter-spacing:-.025em }
+.spr-root .spr-about h2 { font-size:clamp(1.65rem,2.7vw,2.5rem) }
+.spr-root .spr-about h3 { font-size:1.25rem }
+.spr-root .spr-about :is(dd,small,p:not(.spr-eyebrow)) { color:var(--spr-muted); text-wrap:pretty }
+.spr-root .spr-about :is(h2,h3) + p { margin-top:.85rem; max-width:68ch }
+.spr-root .spr-about__lead, .spr-root .spr-about__split {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.75rem,6vw,6rem);
+    padding-block:var(--spr-about-space);
+}
+.spr-root .spr-about__lead { align-items:center }
+.spr-root .spr-about__lead p:not(.spr-eyebrow) { font-size:1.0625rem }
+.spr-root .spr-about__lead figure {
+    background:var(--spr-dark); border:1px solid var(--spr-rule); border-radius:1.125rem;
+    padding:clamp(1.25rem,2.5vw,2.5rem);
+}
+.spr-root .spr-about__lead img { display:block; margin:auto; width:min(100%,clamp(12rem,18vw,18rem)); height:auto }
+.spr-root .spr-about__lead figcaption { border-top:1px solid var(--spr-rule); margin-top:1rem; padding-top:1rem }
+.spr-root .spr-about__lead strong { display:block; margin-bottom:.25rem }
+.spr-root .spr-about__links { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.25rem }
+.spr-root #spr-main.spr-about .spr-pillar__link {
+    justify-content:center; text-align:center; text-decoration:none;
+    color:var(--spr-dark); border:1px solid currentColor; border-radius:999px;
+    padding:.6rem 1rem; min-height:44px; max-width:100%; line-height:1.4;
+    overflow-wrap:anywhere;
+}
+.spr-root .spr-about .spr-pillar__link::after { content:"↓" / ""; line-height:1 }
+.spr-root #nang-luc .spr-about__links .spr-pillar__link {
+    flex:1 1 auto; border-color:var(--spr-muted);
+    border-color:color-mix(in srgb,var(--spr-dark) 46%,transparent);
+}
+.spr-root #nang-luc .spr-pillar__link::after { content:"↗" / ""; line-height:1 }
+.spr-root #spr-main.spr-about .spr-pillar__link:is(:hover,:focus-visible) {
+    background-color:var(--spr-dark); border-color:var(--spr-dark); color:var(--spr-ivory);
+}
+@media (prefers-reduced-motion:no-preference) {
+    .spr-root .spr-about .spr-pillar__link { transition:background-color 180ms ease,color 180ms ease,border-color 180ms ease }
+}
+@media (max-width:30rem) {
+    .spr-root .spr-about__lead .spr-pillar__link { flex:1 1 auto }
+}
+.spr-root .spr-about__block { padding-block:var(--spr-about-space) }
+.spr-root .spr-about__block + .spr-about__block,.spr-root .spr-about__lead + .spr-about__block { border-top:1px solid var(--spr-rule) }
+.spr-root .spr-about :is(.spr-about__years,.spr-about__ventures,.spr-about__models) {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); margin-top:2rem; gap:1rem;
+}
+.spr-root .spr-about .spr-about__years { gap:1.5rem 0 }
+@media (min-width:38.01rem) {
+    .spr-root .spr-about__years dd { padding-right:1.5rem }
+    @supports (grid-template-rows:subgrid) {
+        .spr-root .spr-about__years div { display:grid; grid-row:span 2; grid-template-rows:subgrid; row-gap:0 }
+        .spr-root .spr-about__years dt { display:flex; flex-direction:column; justify-content:end }
+    }
+}
+.spr-root .spr-about__years dt { font-weight:700; color:var(--spr-accent); font-size:1.375rem; font-variant-numeric:tabular-nums }
+.spr-root .spr-about__years dt::after {
+    content:""; display:block; margin:.65rem 0 .9rem; height:.75rem;
+    background:radial-gradient(circle at .375rem 50%,var(--spr-gold) .34rem,transparent .36rem),
+        linear-gradient(var(--spr-rule),var(--spr-rule)) center / 100% 1px no-repeat;
+}
+.spr-root .spr-about .spr-about__list { margin-top:.5rem }
+.spr-root .spr-about__list div { padding-block:1rem }
+.spr-root .spr-about__list div + div { border-top:1px solid var(--spr-rule) }
+.spr-root .spr-about__list dt { font-size:1.125rem; font-weight:700; margin-bottom:.3rem }
+.spr-root .spr-about__mission {
+    position:relative;
+    overflow:hidden;
+    border:1px solid var(--spr-rule);
+    border-radius:var(--spr-panel-radius);
+    padding:clamp(1.25rem,3vw,2.75rem);
+    padding-bottom:clamp(3rem,5vw,4.5rem);
+    min-width:0;
+    overflow-wrap:anywhere;
+}
+.spr-root .spr-about__mission > h2 { color:var(--spr-gold) }
+.spr-root .spr-about .spr-about__mission > p {
+    color:var(--spr-text);
+    font-size:clamp(1.0625rem,1.45vw,1.25rem);
+    line-height:1.55;
+    font-weight:400;
+}
+.spr-root .spr-about__letter {
+    margin-top:1.5rem;
+    padding-top:1.5rem;
+    border-top:1px solid var(--spr-rule);
+}
+.spr-root .spr-about__letter h2 {
+    display:flex;
+    align-items:center;
+    gap:.85rem;
+    font-size:1.0625rem;
+    letter-spacing:0;
+    color:var(--spr-gold);
+}
+.spr-root .spr-about__letter svg { flex:none; width:2.25rem; height:auto }
+.spr-root .spr-about__letter blockquote {
+    margin-block:1rem 1.35rem;
+    font:700 clamp(1.25rem,1.85vw,1.625rem)/1.4 var(--spr-heading);
+    letter-spacing:-.015em;
+    text-wrap:balance;
+}
+.spr-root .spr-about__letter strong { font-size:1.0625rem }
+.spr-root .spr-about .spr-about__letter p { margin-top:.15rem; font-size:var(--spr-type-small) }
+.spr-root .spr-about__trace {
+    position:absolute;
+    right:0;
+    bottom:0;
+    color:var(--spr-gold);
+    pointer-events:none;
+    width:min(78%,26rem);
+    height:clamp(2.8rem,4.8vw,4.25rem);
+}
+.spr-root .spr-about__values { align-self:center; overflow-wrap:anywhere }
+.spr-root .spr-about__values dl { margin-block:.6rem .25rem }
+.spr-root .spr-about__values dl div { padding-block:clamp(1.25rem,2vw,1.875rem) }
+.spr-root .spr-about__values dl div + div { border-top:1px solid var(--spr-rule) }
+.spr-root .spr-about__values dt {
+    display:flex;
+    align-items:center;
+    gap:1rem;
+    font:700 clamp(1.25rem,1.75vw,1.5rem)/1.35 var(--spr-heading);
+}
+.spr-root .spr-about__values svg { flex:none; color:var(--spr-accent); width:1.875rem; height:auto }
+.spr-root .spr-about__values dd { margin:.4rem 0 0 2.875rem }
+.spr-root .spr-about__values small { font-size:var(--spr-type-small) }
+@media (max-width:28rem) {
+    .spr-root .spr-about__values dd { margin-left:0 }
+    .spr-root .spr-about__letter h2 { flex-wrap:wrap }
+}
+.spr-root .spr-about__schools { padding:0; list-style:none; font-size:var(--spr-type-small); display:grid; gap:.6rem 1rem; grid-template-columns:repeat(2,minmax(0,1fr)); margin:1.25rem 0 0 }
+.spr-root .spr-about__schools li { padding-left:1rem; position:relative }
+.spr-root .spr-about__schools li::before { content:""; position:absolute; left:0; top:.6em; width:.35rem; height:.35rem; background:var(--spr-accent); border-radius:50% }
+.spr-root .spr-about article { padding:clamp(1.15rem,2vw,1.75rem); border:1px solid var(--spr-rule); border-radius:1rem }
+.spr-root .spr-about article svg { color:var(--spr-accent) }
+.spr-root .spr-about article h3 { margin-top:1.1rem }
+.spr-root .spr-about__ventures h3 { font-size:1.5rem }
+.spr-root .spr-about__models span {
+    display:inline-flex; justify-content:center; align-items:center; width:2.375rem; padding:.15rem 0;
+    background:var(--spr-dark); color:var(--spr-gold); font-weight:700; border-radius:.375rem; font-size:var(--spr-type-small);
+}
+.spr-root .spr-about .spr-about__split > dl { margin:0 }
+.spr-root .spr-about__split > dl div:first-child { padding-top:0 }
+.spr-root .spr-about section[tabindex="-1"]:focus { outline:none }
+@media(max-width:64rem){
+    .spr-root .spr-about :is(.spr-about__years,.spr-about__ventures) { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:52rem){
+    .spr-root .spr-about__lead,.spr-root .spr-about__split,.spr-root .spr-about .spr-about__models { grid-template-columns:minmax(0,1fr) }
+}
+@media(max-width:38rem){
+    .spr-root .spr-about :is(.spr-about__years,.spr-about__ventures,.spr-about__schools) { grid-template-columns:minmax(0,1fr) }
+    .spr-root .spr-about .spr-about__years { gap:0 }
+    .spr-root .spr-about__years div { border-left:1px solid var(--spr-rule); padding:0 0 1.4rem 1.2rem }
+    .spr-root .spr-about__years div:last-child { padding-bottom:0 }
+    .spr-root .spr-about__years dt::after { display:none }
+    .spr-root .spr-about__years dt::before { content:""; display:inline-block; width:.75rem; height:.75rem; margin:0 .85rem 0 calc(-1.575rem - .5px); border-radius:50%; background:var(--spr-gold) }
+}

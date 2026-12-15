@@ -1,0 +1,120 @@
+.spr-root .spr-head .spr-brand { gap:0; color:#f5f5f5 }
+.spr-root .spr-brand b { color:var(--spr-gold); font-weight:inherit }
+.spr-root .spr-hero {
+    background:linear-gradient(90deg,#d9ad4109 1px,transparent 1px) 0 0/48px 48px,
+        linear-gradient(#d9ad4109 1px,transparent 1px) 0 0/48px 48px,
+        radial-gradient(ellipse 36% 36% at 78% 22%,#35270f,transparent);
+    border-bottom:1px solid var(--spr-rule);
+}
+.spr-root .spr-hero__lead { display:grid; grid-template-columns:59% 41%; align-items:center; padding-block:2.5rem }
+.spr-root .spr-hero h1 { text-transform:uppercase; margin:1.3rem 0; font-size:clamp(1.7rem,3.8vw,3.45rem); line-height:1.28; letter-spacing:-.035em }
+.spr-root .spr-hero em { color:var(--spr-gold); font-style:normal }
+.spr-root .spr-hero__copy { max-width:33rem; color:var(--spr-muted); font-size:clamp(1rem,1.4vw,1.125rem); margin:0 }
+.spr-root .spr-hero__actions { display:flex; flex-wrap:wrap; gap:1rem; margin-top:2rem }
+.spr-root .spr-hero__actions .spr-button { color:var(--spr-dark) }
+.spr-root .spr-hero__actions .spr-button--outline { color:var(--spr-text); border-color:#8d8062 }
+.spr-root .spr-hero__actions .spr-button--outline:hover { color:var(--spr-dark) }
+.spr-root .spr-hero__actions span { font-size:1.25rem; line-height:1 }
+.spr-root .spr-hero__art { display:block; width:100%; max-width:31rem; height:auto; justify-self:end }
+.spr-root .spr-metrics { display:grid; grid-template-columns:repeat(4,1fr); gap:2rem; margin:0; padding:2rem 0; border-top:1px solid var(--spr-rule) }
+.spr-root .spr-metrics div { display:flex; flex-direction:column-reverse; justify-content:end; gap:.45rem }
+.spr-root .spr-metrics dd { margin:0; font-size:clamp(1.85rem,3.65vw,3.3rem); font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:-.04em; line-height:1.2; text-transform:uppercase }
+.spr-root .spr-metrics dt { color:var(--spr-muted); font-size:.9rem }
+/* Optical adjustment for the stacked accents in “Đồng hành từ 2014”. */
+.spr-root:lang(vi) .spr-metrics > div:first-child dt { position:relative; top:2px }
+
+.spr-root .spr-partners__title {
+    margin:1.5rem 0 2rem;
+    color:var(--spr-gold);
+    font-size:1.75rem;
+    font-weight:600;
+    line-height:1.35;
+    text-align:center;
+    text-wrap:balance;
+}
+.spr-root .spr-partners { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; list-style:none; margin:0; padding:0 0 4rem; row-gap:2rem }
+.spr-root .spr-partners li { width:16.66%; text-align:center }
+.spr-root .spr-partners img { display:block; margin:auto; width:74%; max-width:148px; height:54px; object-fit:scale-down }
+@media(max-width:1023px){
+ .spr-root .spr-metrics { grid-template-columns:repeat(2,1fr) }
+ .spr-root .spr-partners li { width:25% }
+ .spr-root .spr-hero__lead { grid-template-columns:63% 37% }
+ .spr-root .spr-hero__actions .spr-button { flex:1 1 12rem; padding-inline:.7rem }
+}
+@media(max-width:700px){
+ .spr-root .spr-partners__title { font-size:1.375rem; margin:.5rem 0 1.5rem }
+ .spr-root .spr-hero { background:radial-gradient(ellipse 65% 220px at 50% 520px,#30230c,transparent) }
+ .spr-root .spr-hero__lead { grid-template-columns:100%; padding-block:2.6rem 1rem }
+ .spr-root .spr-hero__art { width:220px; max-width:100%; justify-self:center; margin-top:1.4rem }
+ .spr-root .spr-hero h1 { font-size:clamp(1.55rem,6.8vw,2.6rem); margin:1rem 0 }
+ .spr-root .spr-hero__actions { flex-direction:column; gap:.75rem; margin-top:1.5rem }
+ .spr-root .spr-hero__actions .spr-button { flex:auto; width:100% }
+ .spr-root .spr-metrics { gap:1.5rem 1rem; padding-top:1.5rem }
+ .spr-root .spr-partners li { width:33.33% }
+ .spr-root .spr-partners { row-gap:1rem }
+ .spr-root .spr-partners img { width:85%; height:42px }
+}
+@media(max-width:68rem){
+ .spr-root .spr-head:not([data-spr-ready]) nav, .spr-root .spr-head:not([data-spr-ready]) .spr-toggle { display:none }
+}
+.spr-root .spr-hero :is(.spr-eyebrow,.spr-hero__copy) { text-wrap:balance }
+.spr-root .spr-hero__art { aspect-ratio:1 }
+
+.spr-root .spr-hero__art img { display:block; width:100%; height:auto }
+.spr-root .spr-hero__art { position:relative; container-type:inline-size }
+.spr-root .spr-orbit { position:relative; container-type:inline-size }
+@media (min-width:1101px) and (hover:hover) and (pointer:fine) {
+.spr-root .spr-moving .spr-orbit {
+    animation:spr-float 13s ease-in-out infinite;
+}
+.spr-root .spr-moving .spr-orbit::before {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(ellipse 46% 62%,#ffd57636,#ef9d1b19 55%,transparent 82%);
+    animation:spr-breathe 7s ease-in-out infinite;
+}
+}
+.spr-root .spr-moving .spr-orbit::after,
+.spr-root .spr-moving .spr-tail {
+    position:absolute; top:50%; left:50%; pointer-events:none;
+    width:7px; height:7px; margin:-3.5px; border-radius:50%;
+    background:var(--spr-ivory);
+    box-shadow:0 0 5px 2px var(--spr-gold),0 0 14px 5px #ffb128aa;
+    opacity:0; animation:spr-orbit-pass 5s cubic-bezier(.39,.31,.69,.62) 1.05s infinite;
+}
+.spr-root .spr-moving .spr-orbit::after { content:"" }
+.spr-root .spr-moving .spr-tail {
+    animation-delay:1.08s;
+    background:var(--spr-gold);
+    box-shadow:0 0 6px var(--spr-gold);
+    width:4px; height:4px; margin:-2px;
+}
+.spr-root .spr-moving:not(.spr-running) .spr-orbit,
+.spr-root .spr-moving:not(.spr-running) .spr-orbit::before,
+.spr-root .spr-moving:not(.spr-running) .spr-orbit::after,
+.spr-root .spr-moving:not(.spr-running) .spr-tail { animation-play-state:paused }
+@keyframes spr-float {
+    0%,100% { transform:perspective(960px) translateY(7px) rotateY(-5deg) rotateX(2deg) rotateZ(1deg) }
+    50% { transform:perspective(960px) translateY(-7px) rotateY(5deg) rotateX(-2deg) rotateZ(-1deg) }
+}
+@keyframes spr-breathe {
+    0%,100% { opacity:.06 }
+    50% { opacity:1 }
+}
+@keyframes spr-orbit-pass {
+    0%,70%,100% { opacity:0 }
+    5%,63% { opacity:1 }
+    0% { transform:rotate(-22.35deg) scaleY(.27232) rotate(0deg) translateX(44.8cqw) rotate(0deg) scaleY(3.672) }
+    70%,100% { transform:rotate(-22.35deg) scaleY(.27232) rotate(360deg) translateX(44.8cqw) rotate(-360deg) scaleY(3.672) }
+}
+@media (prefers-reduced-motion:no-preference) {
+ .spr-root .spr-metrics.spr-moving > div {
+     animation:spr-metric-in .55s cubic-bezier(.22,1,.36,1) var(--spr-delay,0s) backwards;
+ }
+ .spr-root .spr-metrics.spr-moving > div:nth-child(2) { --spr-delay:.07s }
+ .spr-root .spr-metrics.spr-moving > div:nth-child(3) { --spr-delay:.14s }
+ .spr-root .spr-metrics.spr-moving > div:nth-child(4) { --spr-delay:.21s }
+}
+@keyframes spr-metric-in {
+ from { opacity:0; transform:translateY(8px) }
+ to { opacity:1; transform:none }
+}

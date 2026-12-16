@@ -1,0 +1,19 @@
+#photons{position:fixed;inset:0;max-width:1440px;margin:auto;pointer-events:none;overflow:hidden;z-index:1}
+#photons div{position:absolute;width:16px;height:16px;margin:-8px;animation:drift linear infinite}
+#photons .mid{animation-name:rise}
+#photons .near{animation-name:arc;animation-timing-function:ease-in-out}
+#photons div:last-child{animation-name:returnArc}
+#photons .far{opacity:.64}
+#photons .mid{opacity:.82}
+#photons.low .extra,.fit+#photons{display:none}
+#photons.pause div,#photons.still div{animation-play-state:paused}
+button:disabled{opacity:.6;cursor:default}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(1.6vw,-5vh)}}
+@keyframes rise{0%,90%,100%{opacity:0;transform:translate(0,0)}12%{opacity:.86}62%{opacity:.86}80%{opacity:0;transform:translate(-4vw,-22vh)}}
+@keyframes arc{0%,100%{opacity:0;transform:translate(0,0)}12%{opacity:1}32%{transform:translate(6vw,-24vh)}57%{opacity:1}75%{opacity:0;transform:translate(-3vw,-58vh)}}
+@keyframes returnArc{0%,100%{opacity:0;transform:translate(0,0)}12%{opacity:1}32%{transform:translate(-7vw,-21vh)}57%{opacity:1}75%{opacity:0;transform:translate(1vw,-46vh)}}
+@media(max-width:940px){header small{display:none}}
+@media(max-width:700px){#photons div:not(.near){animation-play-state:paused}#photons div:last-child{display:none}}
+@media(prefers-reduced-motion:reduce){#photons div{animation-play-state:paused}}
+@keyframes solo{0%,100%{opacity:.68;transform:translate(0,0)}38%{opacity:1;transform:translate(5vw,-23vh)}72%{opacity:.38;transform:translate(-2vw,-43vh)}85%{opacity:.22;transform:translate(-6vw,-22vh)}}#photons.low .near{animation-name:solo}@media(max-width:700px){#photons .near{animation-name:solo}}
+

@@ -1,0 +1,46 @@
+/* E04-r05 · Localized obsidian card translucency study (00 / T1 / T2 / T3) on locked B+ / Desktop Q2 / Mobile Q1 */
+body[data-r05] :is(.spr-story__spine,.spr-products__spine,.spr-join>svg:first-child){visibility:hidden}
+body[data-r05] :is(.spr-story,.spr-products--home){isolation:auto}
+.spr-root .spr-join svg.r05-art{position:absolute;display:block;pointer-events:none;overflow:hidden;left:0;width:100%;z-index:1}
+
+/* Card-internal localized light transmission layers: strictly behind text & photos (z-index 0 < content 1), zero backdrop-filter blur */
+body[data-r05] .spr-values>:not(.r05-xray):not(.r05-rim),
+body[data-r05] .spr-offer__surface>:not(.r05-xray):not(.r05-rim){position:relative;z-index:1}
+.spr-root svg.r05-xray,
+.spr-root svg.r05-rim{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none;border-radius:inherit;overflow:hidden}
+.spr-root svg.r05-xray{z-index:0}
+.spr-root svg.r05-rim{z-index:2;mix-blend-mode:screen}
+body[data-r05="00"] :is(.r05-xray,.r05-rim),
+body[data-r05="T1"] .r05-rim{display:none}
+
+/* Respect accessibility preferences: instant solid high-contrast obsidian fallback */
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){
+ .spr-root :is(.r05-xray,.r05-rim){display:none!important}
+}
+
+#r05,#r05-map{font:500 14px/1.35 "IBM Plex Sans",system-ui,sans-serif;color:#faf7f0;background:#10100ff2;border:1px solid #887144;border-radius:16px;box-shadow:0 8px 28px #08080844;letter-spacing:0}
+#r05{position:fixed;z-index:4;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:5px;align-items:center;padding:6px;max-width:calc(100% - 12px);width:max-content}
+#r05 button,#r05-map button{font:inherit;font-weight:600;letter-spacing:0;cursor:pointer;padding:0 12px;min-height:44px;min-width:44px;border:1px solid #ffffff26;border-radius:10px;color:inherit;background:#181816}
+#r05 button:is(:hover,:focus-visible),#r05-map button:focus-visible{outline:2px solid #efc969;outline-offset:-3px}
+#r05 button[aria-pressed=true]{background:#ebc15d;color:#15130e;border-color:#ebc15d}
+#r05 small{padding:0 10px;color:#ecc76e;font-weight:600;letter-spacing:.04em;white-space:nowrap}
+#r05.fold{left:auto;right:10px;transform:none}
+#r05.fold>:not(:last-child),#r05-map:not([open]),body:has(dialog[open]) #r05,body:has(.spr-head [aria-expanded=true]) #r05{display:none}
+
+#r05-map{padding:12px;margin:auto;max-width:96vw;max-height:96dvh}
+#r05-map::backdrop{background:#090805d6}
+#r05-map .map-stage{display:flex;justify-content:center}
+#r05-map svg{display:block;margin:0 auto 10px;max-width:90vw;max-height:74dvh;width:auto;height:74dvh;border-radius:8px}
+#r05-map form{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+#r05-map strong{padding-left:4px;font-size:14px;color:#ecc76e}
+#r05-map .map-legend{font-size:12px;color:#c9c3b8;padding-left:4px}
+
+@media(max-width:1180px){#r05 small{display:none}#r05 button{padding:0 9px}}
+@media(max-width:860px){
+ #r05:not(.fold){display:grid;grid-template-columns:repeat(4,1fr) auto;gap:4px;padding:5px;width:min(96vw,470px)}
+ #r05 button{padding:0 4px;font-size:13px}
+ #r05 button span{display:none}
+ #r05 small{grid-area:1/1/2/4;display:block;line-height:1.25;padding:0 6px;font-size:11.5px;letter-spacing:.015em;overflow:hidden;text-overflow:ellipsis}
+ #r05 .map{grid-area:1/4/2/6;font-size:12px;min-height:44px}
+}
+@media print{#r05{display:none}}

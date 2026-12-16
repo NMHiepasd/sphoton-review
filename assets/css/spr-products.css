@@ -75,7 +75,7 @@
     margin-top:auto;
     padding-top:1.25rem;
 }
-.spr-root .spr-offer__actions :is(a,button), .spr-root .spr-products__all {
+.spr-root .spr-offer__actions :is(a,button,.spr-offer__cta), .spr-root .spr-products__all {
     display:inline-flex;
     align-items:center;
     justify-content:center;
@@ -100,7 +100,7 @@
     border-color:#855806;
     color:#704800;
 }
-.spr-root .spr-offer__actions span, .spr-root .spr-products__all span { font-size:1.3rem; display:inline-block; pointer-events:none }
+.spr-root .spr-offer__actions span[aria-hidden], .spr-root .spr-products__all span { font-size:1.3rem; display:inline-block; pointer-events:none }
 .spr-root .spr-offer__actions a { color:var(--spr-text) }
 .spr-root .spr-offer__actions a:focus-visible { color:var(--spr-gold) }
 .spr-root .spr-offer__actions [data-spr-consult],
@@ -174,7 +174,7 @@
 .spr-root .spr-products--home .spr-products__grid {
     gap:2rem;
 }
-.spr-root[data-spr-design] .spr-products--home .spr-offer {
+.spr-root[data-spr-design] .spr-products--home .spr-offer.spr-surface--dark {
     position:relative;
     border:0;
     background:transparent;
@@ -243,15 +243,17 @@
     color:#f5f5f5;
     letter-spacing:.02em;
 }
+/* Keep the native link stationary while its only visual surface lifts. */
 .spr-root .spr-products--home .spr-offer__link {
+    display:flex;
+    flex:1;
+    min-width:0;
+    color:inherit;
     text-decoration:none;
+    border-radius:inherit;
 }
-.spr-root .spr-products--home .spr-offer__link::after {
-    content:"";
-    position:absolute;
-    inset:0;
-    border-radius:var(--spr-panel-radius,.875rem);
-}
+.spr-root .spr-products--home .spr-offer__cta { color:var(--spr-text) }
+.spr-root .spr-products--home .spr-offer__link:focus-visible .spr-offer__cta { color:var(--spr-gold) }
 @supports selector(:has(*)) {
     .spr-root .spr-products--home .spr-offer .spr-offer__link:focus-visible {
         outline:none;
@@ -288,7 +290,7 @@
     .spr-root .spr-products--home .spr-offer:hover .spr-offer__surface::after {
         width:3.25rem;
     }
-    .spr-root .spr-products--home .spr-offer:hover .spr-offer__link {
+    .spr-root .spr-products--home .spr-offer:hover .spr-offer__cta {
         color:var(--spr-gold);
     }
 }
@@ -317,7 +319,7 @@
         .spr-root:not(.spr-reduced) .spr-products--home .spr-offer:hover img {
             transform:scale(1.028);
         }
-        .spr-root:not(.spr-reduced) .spr-products--home .spr-offer:hover .spr-offer__link span {
+        .spr-root:not(.spr-reduced) .spr-products--home .spr-offer:hover .spr-offer__cta span {
             transform:translate3d(3px,0,0);
         }
     }
@@ -335,6 +337,18 @@
     margin-top:clamp(2rem,3vw,2.5rem);
     background:var(--spr-ivory);
     text-decoration:none;
+    /* Switch foreground and background together to avoid a low-contrast midpoint. */
+    transition:border-color var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out);
+}
+@media (hover:hover) and (pointer:fine) {
+    .spr-root .spr-products--home .spr-products__all:hover {
+        background:var(--spr-dark);
+        color:var(--spr-gold);
+    }
+}
+.spr-root .spr-products--home .spr-products__all:active {
+    background:#2a2720;
+    color:var(--spr-gold);
 }
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more) {
     .spr-root .spr-products--home .spr-offer__surface,

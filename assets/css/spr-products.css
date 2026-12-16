@@ -374,3 +374,103 @@
     .spr-root .spr-products--home .spr-products__grid { gap:1.75rem }
     .spr-root .spr-products--home .spr-products__all { margin-top:1.75rem }
 }
+
+/* v1.3 E04-r07 · Locked homepage dragon integration (B+ / Desktop Q2 & Mobile Q1 / T1 Thấm mép / 02 Bay nhẹ).
+   Scoped strictly to .spr-root[data-spr-dragon="e04"] so catalog, inner pages, no-JS fallback, and /v13/* labs remain untouched. */
+.spr-root[data-spr-dragon="e04"] :is(.spr-story__spine,.spr-products__spine,.spr-join>svg:first-child) { visibility:hidden }
+.spr-root[data-spr-dragon="e04"] :is(.spr-story,.spr-products--home) { isolation:auto }
+.spr-root[data-spr-dragon="e04"] .spr-join svg.spr-dragon-body {
+    position:absolute;
+    display:block;
+    pointer-events:none;
+    overflow:hidden;
+    left:0;
+    width:100%;
+    z-index:var(--spr-z-mid,1);
+}
+.spr-root[data-spr-dragon="e04"] .spr-values>:not(.spr-card-xray),
+.spr-root[data-spr-dragon="e04"] .spr-offer__surface>:not(.spr-card-xray) {
+    position:relative;
+    z-index:1;
+}
+.spr-root[data-spr-dragon="e04"] svg.spr-card-xray {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    display:block;
+    pointer-events:none;
+    user-select:none;
+    border-radius:inherit;
+    overflow:hidden;
+    z-index:0;
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active) {
+    .spr-root[data-spr-dragon="e04"] svg.spr-card-xray { display:none!important }
+}
+.spr-root[data-spr-dragon="e04"] :is(.spr-dragon-pulse,.spr-dragon-pearl,.spr-dragon-xpulse) {
+    opacity:0;
+    pointer-events:none;
+}
+.spr-root[data-spr-dragon="e04"] :is(.spr-dragon-fin-drag,.spr-dragon-fin-breath) { transform-origin:0 0 }
+.spr-root[data-spr-dragon="e04"] .spr-dragon-fin-drag { transition:transform .68s cubic-bezier(.22,1,.36,1) }
+@media (prefers-reduced-motion:no-preference) {
+    .spr-root[data-spr-dragon="e04"]:where(:not(.spr-reduced):not([data-spr-static])) .spr-dragon-body { --spr-dragon-drag-deg:2.4deg }
+    .spr-root[data-spr-dragon="e04"]:where(:not(.spr-reduced):not([data-spr-static])) .spr-dragon-fin-drag {
+        transform:rotate(calc(var(--spr-dragon-drag,0) * var(--spr-dragon-side,1) * var(--spr-dragon-drag-deg,2.4deg)));
+    }
+    .spr-root[data-spr-dragon="e04"]:where(:not(.spr-reduced):not([data-spr-static])) .spr-dragon-fin-breath {
+        animation:spr-dragon-fin var(--spr-dragon-fdur,11s) ease-in-out var(--spr-dragon-fdel,0s) infinite;
+    }
+    .spr-root[data-spr-dragon="e04"]:where(:not(.spr-reduced):not([data-spr-static])) .spr-dragon-pulse--core {
+        stroke-dasharray:12 120;
+        stroke-dashoffset:12;
+        animation:spr-dragon-up 11.5s linear 0s infinite;
+    }
+    .spr-root[data-spr-dragon="e04"]:where(:not(.spr-reduced):not([data-spr-static])) .spr-dragon-xpulse--core {
+        stroke-dasharray:12 120;
+        stroke-dashoffset:12;
+        animation:spr-dragon-xup 11.5s linear 0s infinite;
+    }
+    .spr-root[data-spr-dragon="e04"]:where(:not(.spr-reduced):not([data-spr-static])) .spr-dragon-pearl {
+        offset-path:var(--spr-dragon-pearl);
+        offset-anchor:0 0;
+        offset-rotate:0deg;
+        animation:spr-dragon-pearl 11.5s linear 0s infinite;
+    }
+}
+@supports not (offset-path:path("M0 0 L1 1")) {
+    .spr-root[data-spr-dragon="e04"] .spr-dragon-pearl { display:none }
+}
+.spr-root[data-spr-dragon="e04"][data-spr-space-state="paused"] :is(.spr-dragon-body,.spr-card-xray) *,
+.spr-root[data-spr-dragon="e04"].spr-drawer-open :is(.spr-dragon-body,.spr-card-xray) *,
+.spr-root[data-spr-dragon="e04"].spr-locked :is(.spr-dragon-body,.spr-card-xray) *,
+body:has(dialog[open]) :is(.spr-dragon-body,.spr-card-xray) *,
+.spr-dragon-body[data-spr-dragon-inview="0"] *,
+.spr-card-xray[data-spr-dragon-inview="0"] * { animation-play-state:paused!important }
+.spr-root[data-spr-dragon="e04"].spr-reduced :is(.spr-dragon-pulse,.spr-dragon-pearl,.spr-dragon-xpulse),
+.spr-root[data-spr-dragon="e04"][data-spr-static] :is(.spr-dragon-pulse,.spr-dragon-pearl,.spr-dragon-xpulse) { display:none!important }
+.spr-root[data-spr-dragon="e04"].spr-reduced .spr-dragon-fin-drag,
+.spr-root[data-spr-dragon="e04"][data-spr-static] .spr-dragon-fin-drag { transform:none!important; transition:none!important }
+@keyframes spr-dragon-up {
+    0% { stroke-dashoffset:12; opacity:0 }
+    7% { opacity:.58 }
+    68% { opacity:.52 }
+    78%,100% { stroke-dashoffset:-102; opacity:0 }
+}
+@keyframes spr-dragon-xup {
+    0% { stroke-dashoffset:12; opacity:0 }
+    7% { opacity:.38 }
+    68% { opacity:.34 }
+    78%,100% { stroke-dashoffset:-102; opacity:0 }
+}
+@keyframes spr-dragon-pearl {
+    0% { offset-distance:0%; opacity:0 }
+    6% { opacity:.86 }
+    70% { opacity:.84 }
+    78%,100% { offset-distance:100%; opacity:0 }
+}
+@keyframes spr-dragon-fin {
+    0%,100% { transform:rotate(0deg) }
+    50% { transform:rotate(calc(var(--spr-dragon-side,1) * 0.65deg)) }
+}

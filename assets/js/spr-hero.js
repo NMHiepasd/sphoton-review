@@ -318,16 +318,443 @@
                 }
             }
         }
-        const ro = window.ResizeObserver ? new ResizeObserver(fit) : null;
+        const isV13Lab = location.pathname.startsWith('/v13/');
+        const joinEl = svg.parentElement;
+        const dragonNs = 'http://www.w3.org/2000/svg';
+        const mkSvg = tag => document.createElementNS(dragonNs, tag);
+        let dragonArt = null, cardTargets = [], dragonFrame = 0, dragonScrollRaf = 0, dragonSettleTimer = 0, dragonIo = null;
+        let lastDragonY = scrollY, lastDragonT = performance.now();
+        const useLockedDragon = Boolean(!isV13Lab && story && prodSec && storyValues && prodGrid && joinEl);
+        if (useLockedDragon) {
+            dragonArt = mkSvg('svg');
+            dragonArt.classList.add('spr-dragon-body');
+            dragonArt.setAttribute('aria-hidden', 'true');
+            dragonArt.dataset.sprDragonInview = '1';
+            joinEl.append(dragonArt);
+            cardTargets = [
+                { key: 'val', el: storyValues },
+                ...[...prodSec.querySelectorAll('.spr-offer__surface')].map((el, i) => ({ key: 'c' + i, el })),
+            ].filter(t => t.el);
+            for (const t of cardTargets) {
+                const xray = mkSvg('svg');
+                xray.classList.add('spr-card-xray');
+                xray.setAttribute('aria-hidden', 'true');
+                xray.dataset.sprDragonInview = '1';
+                t.el.prepend(xray);
+                t.xray = xray;
+            }
+            root.dataset.sprDragon = 'e04';
+        }
+
+        function drawLockedDragon() {
+            dragonFrame = 0;
+            if (!useLockedDragon || sig.signal.aborted || !dragonArt) return;
+            const W = joinEl.clientWidth;
+            const seam = joinEl.getBoundingClientRect().top;
+            const top = svg.getBoundingClientRect().top - seam;
+            const unshiftBox = e => {
+                const r = e.getBoundingClientRect();
+                let dy = 0;
+                for (let cur = e; cur && cur !== document.body; cur = cur.parentElement) {
+                    const tr = getComputedStyle(cur).transform;
+                    if (tr && tr !== 'none') dy += new DOMMatrixReadOnly(tr).m42;
+                }
+                return { x: r.left, X: r.right, y: r.top - seam - dy, Y: r.bottom - seam - dy };
+            };
+            const cardsEls = [...prodSec.querySelectorAll('article')];
+            if (cardsEls.length < 2 || !storyIntro || !prodTitle || !prodAll) return;
+            const introLastP = storyIntro.querySelector('p:last-of-type');
+            const introA = storyIntro.querySelector('a');
+            const oldPath = svg.querySelector('g path:nth-child(3)')?.getAttribute('d');
+            if (!introLastP || !introA || !oldPath || top >= 0 || !W) return;
+
+            const [intro, val, title, one, two, button, end] = [
+                storyIntro, storyValues, prodTitle, cardsEls[0], cardsEls[1], prodAll, prodSec
+            ].map(unshiftBox);
+            const introText = unshiftBox(introLastP);
+            const introLink = unshiftBox(introA);
+            const H = end.Y - top;
+            if (H <= 0) return;
+
+            const wide = val.x > intro.X + 16;
+            const pair = two.x > one.X + 10;
+            const small = W < 701;
+            const start = oldPath.split(' L')[0];
+            const mid = Number(start.split(' ').at(-2));
+            const clamp = (v, min, max) => Math.max(min, Math.min(v, max));
+            const fmt = v => Number(v.toFixed(2));
+            const pt = (a, b) => fmt(a) + ' ' + fmt(b);
+            const PI = Math.PI;
+            const inBox = (a, b, box, inset = 0) => a >= box.x + inset && a <= box.X - inset && b >= box.y + inset && b <= box.Y - inset;
+            const distBox = (a, b, box) => Math.hypot(Math.max(box.x - a, 0, a - box.X), Math.max(box.y - b, 0, b - box.Y));
+
+            // Locked E04-r04 trajectory: Desktop/Tablet Q2 (Đan xen) + Mobile Q1 (Lướt góc)
+            let d = start + ' L' + pt(mid, -top - 22);
+            const C = (a, b, c, f, ax, ay) => { d += ' C' + pt(a, b - top) + ' ' + pt(c, f - top) + ' ' + pt(ax, ay - top); };
+            const gx = (intro.X + val.x) / 2;
+            const gap = (one.X + two.x) / 2;
+            const edgeL = Math.max(8, Math.min(18, val.x * 0.58));
+            const edgeR = W - edgeL;
+            const valH = val.Y - val.y, oneH = one.Y - one.y, twoH = two.Y - two.y;
+            const exitDesktopX = Math.min(W - 44, Math.max(button.X + 78, W * 0.70));
+            let finSpecs, ringSpecs;
+
+            if (wide && pair) {
+                const minPkX = Math.max(title.X + 42, introLink.X + 80);
+                const maxPkX = Math.max(minPkX + 10, gap - 110);
+                const pkX = clamp(W * 0.32, minPkX, maxPkX);
+                const pkY = clamp((Math.max(intro.Y + 68, val.Y + 18) + (title.y - 52)) * 0.5, intro.Y + 52, title.y - 42) + 8;
+                const vX = val.x + clamp((val.X - val.x) * 0.098, 34, 58), vY = val.y + 32;
+                const midGX = Math.max(intro.X + 22, gx - 12), midGY = val.y + valH * 0.60;
+                const c1X = one.X - clamp((one.X - one.x) * 0.08, 28, 48), c1Y = one.y + 28;
+                const gX = gap - 6, gY = one.y + oneH * 0.375;
+                const c2X = two.x + clamp((two.X - two.x) * 0.056, 22, 34), c2Y = one.y + oneH * 0.815;
+                C(mid, 44, (mid + vX) * 0.55, vY - 72, vX, vY);
+                C(vX - 54, vY + 50, midGX + 28, midGY - 116, midGX, midGY);
+                C(midGX - 28, midGY + 116, pkX + 18, pkY - 82, pkX, pkY);
+                C(pkX - 14, pkY + 66, c1X - 68, c1Y - 88, c1X, c1Y);
+                C(c1X + 38, c1Y + 50, gX - 10, gY - 92, gX, gY);
+                C(gX + 10, gY + 92, c2X - 38, c2Y - 94, c2X, c2Y);
+                C(c2X + 42, c2Y + 94, exitDesktopX - 106, end.Y - 108, exitDesktopX, end.Y);
+                finSpecs = [[34, 1, 96], [midGY + 24, -1, 90], [pkY - 56, -1, 120], [one.y - 54, 1, 100], [gY + 34, -1, 66], [two.Y + 46, 1, 98]];
+                ringSpecs = [[(mid + vX) * 0.52, 42, Math.min(82, W * 0.056), PI], [pkX + 46, pkY + 44, 56, -1.28], [exitDesktopX - 58, button.y + 34, 48, 0.78]];
+            } else {
+                const safeRight = Math.max(edgeR, introText.X + 4);
+                const safeLeft = Math.min(edgeL, val.x - 4);
+                const titleRoomRight = W - title.X;
+                const openProdX = titleRoomRight >= 74
+                    ? clamp(Math.max(title.X + 40, W * 0.84), title.X + 34, edgeR - 8)
+                    : clamp(W * 0.66, safeLeft + 44, edgeR - 14);
+                const openProdY = titleRoomRight >= 74
+                    ? clamp(title.y - 2, val.Y + 34, one.y - 36)
+                    : clamp((val.Y + title.y) * 0.54, val.Y + 24, title.y - 18);
+                const p1Y = Math.min(intro.y + 8, 78);
+                const p2Y = Math.max(introText.Y + 2, p1Y + 80);
+                const linkPocketX = clamp(Math.max(introLink.X + 38, W * 0.52), introLink.X + 24, safeRight - 36);
+                const linkPocketY = (introText.Y + val.y) * 0.5 + 14;
+                const vTopX = val.x + clamp(W * 0.055, 16, 26), vTopY = val.y + Math.min(92, valH * 0.17);
+                const vMidY = val.y + valH * 0.56;
+                const vBotX = val.x + clamp(W * 0.065, 18, 28), vBotY = val.Y + 14;
+                C(mid, 28, safeRight - 20, p1Y - 52, safeRight, p1Y);
+                C(safeRight + 5, p1Y + 22, safeRight + 5, p2Y - 66, safeRight - 2, p2Y);
+                C(safeRight - 10, p2Y + 64, linkPocketX + 78, linkPocketY - 18, linkPocketX, linkPocketY);
+                C(linkPocketX - 80, linkPocketY + 18, vTopX + 18, vTopY - 58, vTopX, vTopY);
+                C(vTopX - 22, vTopY + 70, safeLeft - 3, vMidY - 96, safeLeft + 1, vMidY);
+                C(safeLeft + 5, vMidY + 84, vBotX - 40, vBotY - 36, vBotX + 38, vBotY);
+                if (pair) {
+                    const c1X = one.X - 42, c1Y = one.y + 28;
+                    const gX = gap - 6, gY = one.y + oneH * 0.38;
+                    const c2X = two.x + 30, c2Y = one.y + oneH * 0.81;
+                    C(vBotX + 94, vBotY + 46, c1X - 70, one.y - 68, c1X, c1Y);
+                    C(c1X + 36, c1Y + 50, gX - 10, gY - 90, gX, gY);
+                    C(gX + 10, gY + 90, c2X - 36, c2Y - 90, c2X, c2Y);
+                    C(c2X + 40, c2Y + 90, exitDesktopX - 96, end.Y - 98, exitDesktopX, end.Y);
+                    finSpecs = [[28, 1, 68], [linkPocketY - 16, 1, 64], [val.Y + 34, 1, 76], [gY + 30, -1, 56], [two.Y + 36, 1, 74]];
+                    ringSpecs = [[W * 0.76, 32, 42, 2.3], [W * 0.56, val.Y + 48, 38, -1.2]];
+                } else {
+                    const c1TopX = one.X - clamp(W * 0.048, 14, 24), c1TopY = one.y + Math.min(88, oneH * 0.19);
+                    const c1MidY = one.y + oneH * 0.56;
+                    const c1BotX = one.X - clamp(W * 0.105, 28, 44), c1BotY = one.Y - 24;
+                    const cy = (one.Y + two.y) * 0.5;
+                    const c2TopX = two.x + clamp(W * 0.115, 30, 48), c2TopY = two.y + 18;
+                    const c2MidY = two.y + twoH * 0.35;
+                    const c2BotX = two.x + clamp(W * 0.042, 12, 22), c2BotY = two.Y - 68;
+                    const btnMidX = W * 0.53, btnMidY = (button.y + button.Y) * 0.5;
+                    const exitMobX = W * 0.66;
+                    C(vBotX + 94, vBotY + 42, openProdX - 56, openProdY - 62, openProdX, openProdY);
+                    C(openProdX + 28, openProdY + 34, c1TopX - 6, c1TopY - 56, c1TopX, c1TopY);
+                    C(c1TopX + 8, c1TopY + 72, safeRight + 2, c1MidY - 64, safeRight, c1MidY);
+                    C(safeRight - 2, c1MidY + 68, c1BotX + 30, c1BotY - 46, c1BotX, c1BotY);
+                    C(c1BotX - 34, cy + 16, c2TopX + 58, cy - 14, c2TopX, c2TopY);
+                    C(c2TopX - 36, c2TopY + 28, safeLeft + 5, c2MidY - 78, safeLeft, c2MidY);
+                    C(safeLeft - 5, c2MidY + 82, c2BotX - 18, c2BotY - 90, c2BotX, c2BotY);
+                    C(c2BotX + 18, c2BotY + 82, btnMidX - 70, btnMidY - 40, btnMidX, btnMidY);
+                    C(btnMidX + 36, btnMidY + 20, exitMobX + 2, end.Y - 20, exitMobX, end.Y);
+                    finSpecs = [[32, 1, 62], [linkPocketY - 14, 1, 60], [openProdY - 38, 1, 68], [cy - 2, -1, 44], [button.Y + 8, 1, 44]];
+                    ringSpecs = [[W * 0.75, 34, 34, 2.35], [clamp(openProdX - 48, 56, W - 56), Math.max(val.Y + 46, openProdY - 26), 34, -1.25], [W * 0.50, cy, 22, 0.5]];
+                }
+            }
+
+            const pathEl = mkSvg('path');
+            pathEl.setAttribute('d', d);
+            const len = pathEl.getTotalLength();
+            const step = 3, steps = Math.ceil(len / step);
+            const points = [];
+            for (let i = 0; i <= steps; i++) {
+                const q = pathEl.getPointAtLength((i * len) / steps);
+                points.push({ x: q.x, y: q.y + top, ly: q.y });
+            }
+
+            const textGuards = [{ ...intro, Y: introText.Y }, introLink, title];
+            const cardOccluders = [val, one, two, button];
+            const lineRects = (sel, scope = root) => [...scope.querySelectorAll(sel)].flatMap(el => {
+                let dy = 0;
+                for (let cur = el; cur && cur !== document.body; cur = cur.parentElement) {
+                    const tr = getComputedStyle(cur).transform;
+                    if (tr && tr !== 'none') dy += new DOMMatrixReadOnly(tr).m42;
+                }
+                const rng = document.createRange();
+                rng.selectNodeContents(el);
+                return [...rng.getClientRects()].filter(b => b.width > 1 && b.height > 1).map(b => ({ x: b.left, X: b.right, y: b.top - seam - dy, Y: b.bottom - seam - dy }));
+            });
+            const textLines = lineRects('.spr-story__intro p,.spr-story__intro h2,.spr-story__intro a,#spr-products-title');
+            const metricLines = lineRects('.spr-metrics dt,.spr-metrics dd');
+
+            for (let i = 0; i <= steps; i++) {
+                const a = points[Math.max(0, i - 2)], b = points[Math.min(steps, i + 2)], p = points[i];
+                const l = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+                p.nx = (b.y - a.y) / l;
+                p.ny = (a.x - b.x) / l;
+                let rad = small ? 21 : 40;
+                if (p.y < 0) rad = 6.5 + Math.max(0, 1 + p.y / 44) * (rad - 6.5);
+                let cl = 999;
+                for (const bx of textGuards) cl = Math.min(cl, distBox(p.x, p.y, bx));
+                rad = Math.min(rad, Math.max(small ? 11 : 18, cl * 0.78));
+                p.r = rad * (0.82 + 0.15 * Math.cos(p.y / 68 + 0.6) + 0.03 * Math.sin(p.x / 23));
+                p.inCard = cardOccluders.some(c => inBox(p.x, p.y, c, 1.5));
+            }
+
+            const fXY = (i, n = 0) => {
+                const p = points[clamp(Math.round(i), 0, steps)];
+                return [p.x + p.nx * n, p.ly + p.ny * n];
+            };
+            const f = (i, n = 0) => { const [ax, ay] = fXY(i, n); return pt(ax, ay); };
+            const yAt = y => { const i = points.findIndex(p => p.y >= y); return i < 0 ? steps : i; };
+            const fall = (dist, r) => clamp(dist / r, 0, 1);
+            const pct = y => ((100 * (y - top)) / H).toFixed(2) + '%';
+            const mkRect = (b, pad, fill, rx = 4, op = 1) =>
+                '<rect x="' + fmt(b.x - pad) + '" y="' + fmt(b.y - top - pad) + '" width="' + fmt(b.X - b.x + pad * 2) + '" height="' + fmt(b.Y - b.y + pad * 2) + '" rx="' + rx + '" fill="' + fill + '"' + (op < 1 ? ' opacity="' + op + '"' : '') + '/>';
+            const paint = (dp, w, o, cls = '', ink = 'url(#spr-d-ink)') =>
+                '<path' + (cls ? ' class="' + cls + '"' : '') + ' d="' + dp + '" stroke="' + ink + '" stroke-width="' + w + '" opacity="' + o + '"/>';
+
+            const leftEnv = [], rightEnv = [];
+            for (let i = 0; i <= steps; i += 2) {
+                const p = points[i], z = fall(p.ly, 56);
+                leftEnv.push(pt(p.x - p.nx * p.r * 0.92 * z, p.ly - p.ny * p.r * 0.92 * z));
+                rightEnv.unshift(pt(p.x + p.nx * p.r * 0.92 * z, p.ly + p.ny * p.r * 0.92 * z));
+            }
+            const bodyGlow = '<path class="spr-dragon-glow" d="M' + leftEnv.join(' L') + ' L' + rightEnv.join(' L') + ' Z" fill="url(#spr-d-fill)" stroke="none"/>';
+
+            // Locked B+ morphology: 11 refined harmonic strands + bottom->top upward conduit
+            let layers = '', xrayStrands = '', coreD = '', upCoreD = '', pearlPath = '';
+            const count = 5;
+            for (let j = -count; j <= count; j++) {
+                const u = j / count, coords = [];
+                for (let i = 0; i <= steps; i++) {
+                    const p = points[i], s = i / steps, z = fall(p.ly, 56), tight = fall(p.r - 4, 19);
+                    const phase = s * PI * 6.2 + u * 1.9;
+                    let n = p.r * u * (1 - tight * 0.26 * (1 + Math.cos(phase))) + tight * p.r * 0.21 * Math.sin(phase * 1.55) * (1 - u * u);
+                    if (!j) n = 0;
+                    if (p.r < 12 && Math.abs(j) > 1) n += tight * 0.3 * Math.sin(i / 22);
+                    coords.push(f(i, n * z));
+                }
+                const line = 'M' + coords.join('L');
+                if (!j) {
+                    coreD = line;
+                    upCoreD = 'M' + [...coords].reverse().join('L');
+                    const ds = [];
+                    for (let k = coords.length - 1; k >= 0; k -= 4) ds.push(coords[k]);
+                    if (ds[ds.length - 1] !== coords[0]) ds.push(coords[0]);
+                    pearlPath = 'M' + ds.join(' L');
+                }
+                const sw = !j ? 2.15 : Math.abs(j) === 1 ? 1.15 : 0.84;
+                const op = !j ? 0.96 : fmt(0.68 - Math.abs(u) * 0.36);
+                layers += paint(line, sw, op, !j ? 'core' : '');
+                const xsw = !j ? 2.25 : Math.abs(j) === 1 ? 1.18 : 0.86;
+                const xop = !j ? 1 : fmt(0.76 - Math.abs(u) * 0.40);
+                xrayStrands += '<path d="' + line + '" stroke="' + (!j ? '#ffdf86' : '#e8bd51') + '" stroke-width="' + xsw + '" opacity="' + xop + '"/>';
+            }
+
+            // Locked B+ hybrid fins anchored strictly at root (0,0) inside translate(stX, stY)
+            let fins = '', xrayFins = '', scales = '', rings = '';
+            const finMeta = [];
+            for (const [fy, side, size] of finSpecs) {
+                const i = yAt(fy), p = points[i], l = (size * 1.14) / step, w = side * size * 0.34;
+                const [stX, stY] = fXY(i, side * p.r * 0.24);
+                const [tipX, tipY] = fXY(i + l, w);
+                let localRays = '';
+                for (let k = 0; k <= 4; k++) {
+                    const v = k / 4;
+                    const [ax, ay] = fXY(i + l * 0.24, side * p.r * 0.54 + w * (0.18 + v * 0.68));
+                    const [bx, by] = fXY(i + l * 0.62, w * (0.56 + v * 0.64));
+                    localRays += paint('M0 0 C' + pt(ax - stX, ay - stY) + ' ' + pt(bx - stX, by - stY) + ' ' + pt(tipX - stX, tipY - stY), k === 0 ? 1.25 : 0.76, k === 0 ? 0.86 : 0.46);
+                    xrayFins += '<path d="M' + pt(stX, stY) + ' C' + pt(ax, ay) + ' ' + pt(bx, by) + ' ' + pt(tipX, tipY) + '" stroke="#f4cd6d" stroke-width="' + (k === 0 ? 1.2 : 0.75) + '" opacity="' + (k === 0 ? 0.82 : 0.42) + '"/>';
+                }
+                const idx = finMeta.length;
+                finMeta.push({ side, fdur: fmt(9.4 + (idx % 3) * 1.45) + 's', fdel: fmt(-(idx * 1.9)) + 's' });
+                fins += '<g class="spr-dragon-fin-anchor" transform="translate(' + pt(stX, stY) + ')"><g class="spr-dragon-fin-drag"><g class="spr-dragon-fin-breath">' + localRays + '</g></g></g>';
+            }
+
+            for (let i = yAt(-15); i < steps - 8;) {
+                const p = points[i], r = p.r, side = Math.sin(i * 0.09) > 0 ? 1 : -1;
+                if (r > 12 && !p.inCard) {
+                    for (const j of [0, 1.45]) {
+                        const a = i + j;
+                        scales += paint('M' + f(a, -r * 0.94) + ' Q' + f(a + 1, -r * 0.42) + ' ' + f(a + 3.6, side * r * 0.08) + ' Q' + f(a + 1, r * 0.42) + ' ' + f(a, r * 0.94), 0.82, 0.54);
+                    }
+                }
+                i += Math.round(15 + r * 0.34);
+            }
+
+            for (const [rx, ry, rr, angle] of ringSpecs) {
+                const ly = ry - top;
+                let piece = '';
+                const arc = (a, rad) => pt(rx + Math.cos(a + angle) * rad, ly + Math.sin(a + angle) * rad);
+                for (const [rad, a, b, w] of [[1, -2.2, 2.46, 1], [0.94, -2.36, 2.47, 0.6], [0.75, -2.1, 1.9, 0.9], [0.70, -2.6, 2.25, 0.6], [0.42, -1.9, 0.97, 0.8]]) {
+                    piece += paint('M' + arc(a, rr * rad) + ' A' + pt(rr * rad, rr * rad) + ' 0 ' + (b - a > PI ? 1 : 0) + ' 1 ' + arc(b, rr * rad), w, 0.46);
+                }
+                for (let k = -13; k <= 13; k++) {
+                    const a = k * 0.145;
+                    piece += paint('M' + arc(a - 0.062, rr * 0.91) + 'L' + arc(a, rr * 0.77) + 'L' + arc(a + 0.062, rr * 0.91), 0.9, 0.62);
+                    if (k % 3 === 0) piece += paint('M' + arc(a, rr * 0.98) + 'L' + arc(a, rr * 1.09), 0.9, 0.66);
+                }
+                rings += '<g opacity=".68">' + piece + '</g>';
+            }
+
+            const maskRects = [
+                ...textLines.map(b => mkRect(b, 4, 'black', 4)),
+                ...metricLines.map(b => mkRect(b, 3, 'black', 3)),
+            ].join('');
+
+            dragonArt.style.top = top + 'px';
+            dragonArt.style.height = H + 'px';
+            dragonArt.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+            dragonArt.innerHTML =
+                '<defs>'
+                + '<linearGradient id="spr-d-ink" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="' + fmt(H) + '">'
+                + [[top, '#f5cf74', 0], [top + 48, '#f3cb66', 0.76], [-1, '#ffda7a', 0.96], [0, '#8d5807', 1], [end.Y - 64, '#986313', 0.94], [end.Y, '#986313', 0]]
+                    .map(([y, c, o]) => '<stop offset="' + pct(y) + '" stop-color="' + c + '" stop-opacity="' + o + '"/>').join('')
+                + '</linearGradient>'
+                + '<linearGradient id="spr-d-pulse" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="' + fmt(H) + '">'
+                + [[top, '#fff0b8', 0], [top + 44, '#ffe28d', 0.92], [-1, '#ffdf86', 1], [0, '#c98818', 0.96], [end.Y - 64, '#b87612', 0.88], [end.Y, '#b87612', 0]]
+                    .map(([y, c, o]) => '<stop offset="' + pct(y) + '" stop-color="' + c + '" stop-opacity="' + o + '"/>').join('')
+                + '</linearGradient>'
+                + '<linearGradient id="spr-d-fill" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="' + fmt(H) + '">'
+                + [[top, '#f5cf74', 0], [-1, '#f5cf74', 0.06], [0, '#9a6510', 0.065], [end.Y - 64, '#9a6510', 0.05], [end.Y, '#9a6510', 0]]
+                    .map(([y, c, o]) => '<stop offset="' + pct(y) + '" stop-color="' + c + '" stop-opacity="' + o + '"/>').join('')
+                + '</linearGradient>'
+                + '<radialGradient id="spr-d-pearl"><stop offset="0%" stop-color="#ffea9f" stop-opacity=".95"/><stop offset="44%" stop-color="#c98818" stop-opacity=".56"/><stop offset="100%" stop-color="#986313" stop-opacity="0"/></radialGradient>'
+                + '<mask id="spr-d-safe" maskUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + fmt(H) + '"><rect width="' + W + '" height="' + fmt(H) + '" fill="white"/>' + maskRects + '</mask>'
+                + '</defs>'
+                + '<g fill="none" stroke-linecap="round" stroke-linejoin="round" mask="url(#spr-d-safe)">'
+                + '<g class="spr-dragon-rings">' + rings + '</g>'
+                + bodyGlow
+                + '<g class="spr-dragon-threads">' + layers + '</g>'
+                + '<g class="spr-dragon-fins">' + fins + '</g>'
+                + '<g class="spr-dragon-scales">' + scales + '</g>'
+                + '<path class="spr-dragon-pulse spr-dragon-pulse--core" pathLength="100" d="' + upCoreD + '" stroke="url(#spr-d-pulse)" stroke-width="' + (small ? 3.0 : 3.4) + '"/>'
+                + '<g class="spr-dragon-pearl" stroke="none"><circle r="' + (small ? 6.8 : 8.2) + '" fill="url(#spr-d-pearl)"/><circle r="' + (small ? 2.5 : 3.0) + '" fill="#d6951e"/><circle r="' + (small ? 1.2 : 1.5) + '" fill="#fff6d6"/></g>'
+                + '</g>';
+
+            // CSP-safe CSSOM custom properties
+            dragonArt.style.setProperty('--spr-dragon-pearl', 'path("' + pearlPath + '")');
+            dragonArt.querySelectorAll('.spr-dragon-fin-drag').forEach((el, idx) => {
+                const fm = finMeta[idx];
+                if (!fm) return;
+                el.style.setProperty('--spr-dragon-side', String(fm.side));
+                el.style.setProperty('--spr-dragon-fdur', fm.fdur);
+                el.style.setProperty('--spr-dragon-fdel', fm.fdel);
+            });
+
+            // Locked T1 (Thấm mép) localized edge translucency inside the 3 dark cards (0px on <figure>, zero backdrop-filter)
+            const rim = small ? 34 : 46;
+            for (const t of cardTargets) {
+                const cb = unshiftBox(t.el);
+                const cw = Math.max(1, cb.X - cb.x), ch = Math.max(1, cb.Y - cb.y), lby = cb.y - top;
+                t.xray.setAttribute('viewBox', fmt(cb.x) + ' ' + fmt(lby) + ' ' + fmt(cw) + ' ' + fmt(ch));
+                t.xray.setAttribute('preserveAspectRatio', 'none');
+                const innerW = Math.max(0, cw - rim * 2), innerH = Math.max(0, ch - rim * 2);
+                const cardText = lineRects('h2,h3,dt,dd,p,.spr-offer__name,.spr-offer__cta', t.el);
+                const textShields = cardText.map(b => mkRect(b, 5, 'black', 5, 0.88)).join('');
+                const fId = 'spr-df-' + t.key, mId = 'spr-dm-' + t.key, hId = 'spr-dh-' + t.key;
+                t.xray.innerHTML =
+                    '<defs>'
+                    + '<filter id="' + fId + '" filterUnits="userSpaceOnUse" x="' + fmt(cb.x - 48) + '" y="' + fmt(lby - 48) + '" width="' + fmt(cw + 96) + '" height="' + fmt(ch + 96) + '"><feGaussianBlur stdDeviation="' + (small ? 13 : 18) + '"/></filter>'
+                    + '<filter id="' + hId + '" filterUnits="userSpaceOnUse" x="' + fmt(cb.x - 48) + '" y="' + fmt(lby - 48) + '" width="' + fmt(cw + 96) + '" height="' + fmt(ch + 96) + '"><feGaussianBlur stdDeviation="9"/></filter>'
+                    + '<mask id="' + mId + '" maskUnits="userSpaceOnUse" x="' + fmt(cb.x) + '" y="' + fmt(lby) + '" width="' + fmt(cw) + '" height="' + fmt(ch) + '">'
+                    + '<rect x="' + fmt(cb.x) + '" y="' + fmt(lby) + '" width="' + fmt(cw) + '" height="' + fmt(ch) + '" fill="white"/>'
+                    + (innerW > 4 && innerH > 4 ? '<rect x="' + fmt(cb.x + rim) + '" y="' + fmt(lby + rim) + '" width="' + fmt(innerW) + '" height="' + fmt(innerH) + '" rx="16" fill="black" filter="url(#' + fId + ')"/>' : '')
+                    + (textShields ? '<g filter="url(#' + hId + ')">' + textShields + '</g>' : '')
+                    + '</mask>'
+                    + '</defs>'
+                    + '<g fill="none" stroke-linecap="round" stroke-linejoin="round" mask="url(#' + mId + ')">'
+                    + '<path d="' + coreD + '" stroke="#e8bd51" stroke-width="22" opacity="0.09" filter="url(#' + hId + ')"/>'
+                    + '<g opacity="0.34">' + xrayStrands + xrayFins + '</g>'
+                    + '<path class="spr-dragon-xpulse spr-dragon-xpulse--core" pathLength="100" d="' + upCoreD + '" stroke="#ffea9f" stroke-width="2.6"/>'
+                    + '</g>';
+            }
+        }
+
+        function scheduleDragon() {
+            if (useLockedDragon && !dragonFrame && !sig.signal.aborted) {
+                dragonFrame = requestAnimationFrame(drawLockedDragon);
+            }
+        }
+
+        if (useLockedDragon) {
+            const resetDrag = () => dragonArt?.style.setProperty('--spr-dragon-drag', '0');
+            window.addEventListener('scroll', () => {
+                if (root.classList.contains('spr-reduced') || root.hasAttribute('data-spr-static') || document.hidden || dragonArt.dataset.sprDragonInview === '0') {
+                    resetDrag();
+                    return;
+                }
+                if (!dragonScrollRaf) {
+                    dragonScrollRaf = requestAnimationFrame(() => {
+                        dragonScrollRaf = 0;
+                        const now = performance.now();
+                        const dt = Math.max(16, Math.min(75, now - lastDragonT));
+                        const dy = scrollY - lastDragonY;
+                        lastDragonY = scrollY;
+                        lastDragonT = now;
+                        const vel = dy / dt;
+                        const drag = dy >= 0 ? Math.max(0, Math.min(1, vel * 0.42)) : Math.max(0, Math.min(0.18, Math.abs(vel) * 0.08));
+                        dragonArt.style.setProperty('--spr-dragon-drag', Number(drag.toFixed(2)));
+                        clearTimeout(dragonSettleTimer);
+                        dragonSettleTimer = setTimeout(resetDrag, 140);
+                    });
+                }
+            }, { ...sig, passive: true });
+
+            if ('IntersectionObserver' in window) {
+                let storyVis = true, prodVis = true;
+                const syncVis = () => {
+                    const v = (storyVis || prodVis) && !document.hidden ? '1' : '0';
+                    dragonArt.dataset.sprDragonInview = v;
+                    for (const t of cardTargets) t.xray.dataset.sprDragonInview = v;
+                };
+                dragonIo = new IntersectionObserver(entries => {
+                    for (const e of entries) {
+                        if (e.target === story) storyVis = e.isIntersecting;
+                        if (e.target === prodSec) prodVis = e.isIntersecting;
+                    }
+                    syncVis();
+                }, { rootMargin: '120px 0px' });
+                dragonIo.observe(story);
+                dragonIo.observe(prodSec);
+                document.addEventListener('visibilitychange', syncVis, sig);
+            }
+        }
+
+        const fitAll = () => { fit(); scheduleDragon(); };
+        const ro = window.ResizeObserver ? new ResizeObserver(fitAll) : null;
         [lead,copy,metrics,story,prodSec,root.querySelector('.spr-hero')].filter(Boolean).forEach(el=>ro?.observe(el));
         window.addEventListener('scroll',()=>{if(limit && !pending) pending=requestAnimationFrame(move)}, {...sig,passive:true});
-        window.addEventListener('resize',fit,sig);
-        window.addEventListener('pageshow',fit,sig);
-        document.fonts?.ready.then(fit);
+        window.addEventListener('resize',fitAll,sig);
+        window.addEventListener('pageshow',fitAll,sig);
+        document.fonts?.ready.then(fitAll);
         sig.signal.addEventListener('abort',()=>{
-            ro?.disconnect(); cancelAnimationFrame(pending); copy.style.transform='';
+            ro?.disconnect();
+            dragonIo?.disconnect();
+            cancelAnimationFrame(pending);
+            cancelAnimationFrame(dragonFrame);
+            cancelAnimationFrame(dragonScrollRaf);
+            clearTimeout(dragonSettleTimer);
+            dragonArt?.remove();
+            for (const t of cardTargets) t.xray?.remove();
+            delete root.dataset.sprDragon;
+            copy.style.transform='';
         },{once:true});
-        fit();
+        fitAll();
         return move;
     }
 

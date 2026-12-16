@@ -1,0 +1,36 @@
+*{box-sizing:border-box}
+body.spr-root{background:var(--spr-dark);color:var(--spr-ivory);margin:0}
+header,nav,section,.pair,.brand{display:flex;align-items:center}
+header{position:sticky;top:0;z-index:3;background:var(--spr-dark);border-bottom:1px solid #ffffff26;justify-content:space-between;padding:10px 4vw;gap:8px}
+.brand{font-size:21px;font-weight:700;gap:14px}
+small{font:600 12px/1.6 "Be Vietnam Pro",sans-serif;letter-spacing:.14em;color:var(--spr-gold)}
+button{font:600 14px "Be Vietnam Pro",sans-serif;color:inherit;background:none;border:1px solid #ffffff40;border-radius:9px;cursor:pointer;padding:0 16px;min-height:44px}
+button:hover{border-color:var(--spr-gold)}
+button:focus-visible{outline:3px solid var(--spr-gold);outline-offset:3px}
+button[aria-pressed=true]{background:var(--spr-gold);color:var(--spr-dark)}
+nav{gap:5px}
+section{max-width:1340px;margin:auto;justify-content:space-evenly;padding:24px 4vw;gap:4vw;min-height:calc(100svh - 65px)}
+.intro{max-width:360px}
+h1{font-size:clamp(38px,4.4vw,64px);line-height:1.09;letter-spacing:-.055em;margin:16px 0 24px}
+p{color:#faf7f0cc;line-height:1.7}
+.legend{margin:30px 0;line-height:2.4;border-block:1px solid #ffffff26;padding:14px 0}
+b{color:var(--spr-gold);display:inline-block;width:38px}
+.note{font-size:14px}
+.pair{align-items:start;gap:clamp(12px,2vw,36px)}
+.strip{width:clamp(165px,calc((100svh - 156px)*.28406),min(26vw,350px));padding:0;border-radius:0;overflow:hidden}
+.strip span{display:block;padding:10px 0;background:#ffffff0d}
+svg{display:block;width:100%;height:auto}
+[hidden],.nohead .crown{display:none!important}
+#detail{max-width:1440px;margin:auto}
+@media(max-width:800px){
+section{flex-direction:column;justify-content:start;padding:20px 12px;gap:18px}
+.intro{max-width:540px;text-align:center}
+.intro small,.legend,.note,br{display:none}
+h1{font-size:28px;margin:0 0 10px}
+p{font-size:14px;margin:0}
+header{flex-wrap:wrap;padding:6px 12px;gap:4px}
+nav{order:3;width:100%}nav button{flex:1;padding:0 3px}
+button{font-size:13px;padding:0 8px}
+.brand{font-size:16px;gap:7px}.brand small{font-size:10px}
+.strip{width:min(44vw,225px,calc((100svh - 270px)*.28406));min-width:min(40vw,138px)}
+}

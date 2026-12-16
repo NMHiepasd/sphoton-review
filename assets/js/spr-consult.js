@@ -171,6 +171,13 @@
         let failOnce = new URLSearchParams(location.search).get('consult') === 'offline';
         const status = form.querySelector('[role="status"]');
         const submit = form.querySelector('[type="submit"]');
+        function revealDrawerStatus() {
+            // A delayed result must never move the document or interrupt another dialog.
+            if (!drawer.open || policy.open || !drawer.contains(form) || document.activeElement !== submit) return;
+            const box = form.getBoundingClientRect();
+            const bottom = status.getBoundingClientRect().bottom;
+            if (bottom > box.bottom) form.scrollTop += Math.ceil(bottom - box.bottom);
+        }
         function syncNeed() {
             field('type').value = need.selectedOptions[0]?.dataset.sprType || '';
         }
@@ -212,7 +219,8 @@
             submit.setAttribute('aria-disabled','true');
             status.dataset.sprStatus = 'loading';
             status.textContent = form.dataset.sprLoading;
-            status.scrollIntoView({block:'nearest'});
+            if (drawer.contains(form)) revealDrawerStatus();
+            else status.scrollIntoView({block:'nearest'});
             timer = setTimeout(() => {
                 timer = null;
                 const failed = failOnce || !navigator.onLine;
@@ -221,7 +229,7 @@
                 status.dataset.sprStatus = failed ? 'error' : 'success';
                 status.classList.toggle('spr-drawer__error',failed);
                 status.textContent = failed ? form.dataset.sprFailed : form.dataset.sprValid;
-                status.scrollIntoView({block:'nearest'});
+                revealDrawerStatus();
             }, 650);
         };
         return {syncNeed, clearStatus};

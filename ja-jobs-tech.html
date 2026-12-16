@@ -325,13 +325,13 @@
                                             </div>
                 <div class="spr-drawer__hint">架空の情報のみ入力してください。 <button type="button" aria-haspopup="dialog" data-spr-policy>データの取り扱い</button></div>
         <button type="submit" class="spr-button">送信テスト</button>
-        <p role="status" aria-live="polite"></p>
+        <p role="status" aria-live="polite" aria-atomic="true"></p>
     </form>
 </dialog>
 <dialog class="spr-policy spr-surface--ivory" id="spr-data-policy" aria-labelledby="spr-policy-title" aria-describedby="spr-policy-text">
     <h2 id="spr-policy-title">データの取り扱い</h2>
     <p id="spr-policy-text">このブラウザ内でサンプル入力を確認します。送信先はなく、送信や永続保存も行いません。画面を閉じるかページを離れると入力内容は消去されます。</p>
-    <button type="button" class="spr-button" autofocus>閉じる</button>
+    <button type="button" class="spr-button" data-spr-policy-close autofocus>閉じる</button>
 </dialog>
 </body>
 </html>

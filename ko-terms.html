@@ -225,13 +225,13 @@
                                             </div>
                 <div class="spr-drawer__hint">예시 정보만 입력하세요. <button type="button" aria-haspopup="dialog" data-spr-policy>데이터 처리 안내</button></div>
         <button type="submit" class="spr-button">전송 테스트</button>
-        <p role="status" aria-live="polite"></p>
+        <p role="status" aria-live="polite" aria-atomic="true"></p>
     </form>
 </dialog>
 <dialog class="spr-policy spr-surface--ivory" id="spr-data-policy" aria-labelledby="spr-policy-title" aria-describedby="spr-policy-text">
     <h2 id="spr-policy-title">데이터 처리 안내</h2>
     <p id="spr-policy-text">이 브라우저에서만 예시 입력값을 확인합니다. 수신자가 없으며 전송하거나 영구 저장하지 않습니다. 창을 닫거나 페이지를 떠나면 입력값이 삭제됩니다.</p>
-    <button type="button" class="spr-button" autofocus>닫기</button>
+    <button type="button" class="spr-button" data-spr-policy-close autofocus>닫기</button>
 </dialog>
 </body>
 </html>

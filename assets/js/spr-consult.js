@@ -10,8 +10,28 @@
     const notice = form.querySelector('[data-spr-policy]');
     const references = () => [...form.querySelectorAll('[data-spr-reference]')];
     const viewport = window.visualViewport;
-    let opener, scrollY;
+    let opener, policyOpener, scrollY;
     const {syncNeed, clearStatus} = bindForm(form);
+    function lockScroll() {
+        if (root.classList.contains('spr-drawer-open')) return;
+        const sbw = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+        root.style.setProperty('--spr-sbw', sbw + 'px');
+        root.classList.add('spr-drawer-open');
+    }
+    function unlockScroll() {
+        if (drawer.open || policy.open) return;
+        root.classList.remove('spr-drawer-open');
+        root.style.removeProperty('--spr-sbw');
+    }
+    function openPolicy(trigger) {
+        policyOpener = trigger || document.activeElement;
+        if (!drawer.open) scrollY = window.scrollY;
+        lockScroll();
+        policy.showModal();
+    }
+    function closePolicy() {
+        if (policy.open) policy.close();
+    }
     const inline = root.querySelector('.spr-inline');
     if (inline) {
         // Reuse the same fields, labels and validation without sharing input values.
@@ -24,7 +44,8 @@
             local.querySelectorAll('[' + attr + ']').forEach(el => el.setAttribute(attr, 'inline-' + el.getAttribute(attr)));
         }
         local.elements.namedItem('source').value = 'services';
-        local.querySelector('[data-spr-policy]').onclick = () => policy.showModal();
+        const inlinePolicyBtn = local.querySelector('[data-spr-policy]');
+        inlinePolicyBtn.onclick = () => openPolicy(inlinePolicyBtn);
         const controls = bindForm(local);
         inline.append(local);
         window.addEventListener('pagehide', () => {
@@ -75,8 +96,10 @@
         reset();
         viewport?.removeEventListener('resize', fit);
         viewport?.removeEventListener('scroll', fit);
-        root.classList.remove('spr-drawer-open');
-        opener?.focus({preventScroll:true});
+        drawer.style.height = '';
+        drawer.style.top = '';
+        unlockScroll();
+        if (opener?.isConnected) opener.focus({preventScroll:true});
         window.scrollTo({top:scrollY, behavior:'instant'});
         opener = null;
     }
@@ -97,7 +120,7 @@
         need.value = sprNeed || '';
         if (need.selectedIndex < 0) need.selectedIndex = 0;
         syncNeed();
-        root.classList.add('spr-drawer-open');
+        lockScroll();
         drawer.showModal();
         viewport?.addEventListener('resize', fit);
         viewport?.addEventListener('scroll', fit);
@@ -109,15 +132,31 @@
     drawer.addEventListener('click', event => {
         if (event.target === drawer && event.clientX < drawer.getBoundingClientRect().left) close();
     });
-    notice.onclick = () => policy.showModal();
-    policy.querySelector('button').onclick = () => policy.close();
-    policy.onclose = () => { if (drawer.open) notice.focus(); };
-    window.addEventListener('pagehide', () => { if (drawer.open) close(); });
+    notice.onclick = () => openPolicy(notice);
+    policy.querySelector('button').onclick = closePolicy;
+    policy.addEventListener('click', event => {
+        if (event.target !== policy) return;
+        const r = policy.getBoundingClientRect();
+        if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) closePolicy();
+    });
+    policy.onclose = () => {
+        unlockScroll();
+        const target = drawer.open ? notice : policyOpener;
+        policyOpener = null;
+        if (target?.isConnected) target.focus({preventScroll:true});
+        if (!drawer.open && typeof scrollY === 'number') window.scrollTo({top:scrollY, behavior:'instant'});
+    };
+    window.addEventListener('pagehide', () => {
+        if (policy.open) closePolicy();
+        if (drawer.open) close();
+    });
 
     for (const dialog of [drawer, policy]) {
         dialog.addEventListener('keydown', event => {
             if (event.key !== 'Tab') return;
-            const items = [...dialog.querySelectorAll('button,input:not([type="hidden"]),select,textarea')];
+            const items = [...dialog.querySelectorAll('button,input:not([type="hidden"]),select,textarea')]
+                .filter(el => !el.disabled && el.getClientRects().length > 0);
+            if (!items.length) return;
             const first = items[0], last = items.at(-1);
             if (event.target === (event.shiftKey ? first : last)) {
                 event.preventDefault();
@@ -140,6 +179,7 @@
             timer = null;
             submit.removeAttribute('aria-disabled');
             status.textContent = '';
+            delete status.dataset.sprStatus;
             status.classList.remove('spr-drawer__error');
         }
         function validate(el) {
@@ -170,6 +210,7 @@
             }
             // Simulate latency only. No serialization, network, analytics or persistence.
             submit.setAttribute('aria-disabled','true');
+            status.dataset.sprStatus = 'loading';
             status.textContent = form.dataset.sprLoading;
             status.scrollIntoView({block:'nearest'});
             timer = setTimeout(() => {
@@ -177,6 +218,7 @@
                 const failed = failOnce || !navigator.onLine;
                 failOnce = false;
                 if (failed) submit.removeAttribute('aria-disabled');
+                status.dataset.sprStatus = failed ? 'error' : 'success';
                 status.classList.toggle('spr-drawer__error',failed);
                 status.textContent = failed ? form.dataset.sprFailed : form.dataset.sprValid;
                 status.scrollIntoView({block:'nearest'});

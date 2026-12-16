@@ -528,13 +528,13 @@
                                             </div>
                 <div class="spr-drawer__hint">请仅使用模拟数据。 <button type="button" aria-haspopup="dialog" data-spr-policy>数据处理说明</button></div>
         <button type="submit" class="spr-button">模拟提交</button>
-        <p role="status" aria-live="polite"></p>
+        <p role="status" aria-live="polite" aria-atomic="true"></p>
     </form>
 </dialog>
 <dialog class="spr-policy spr-surface--ivory" id="spr-data-policy" aria-labelledby="spr-policy-title" aria-describedby="spr-policy-text">
     <h2 id="spr-policy-title">数据处理说明</h2>
     <p id="spr-policy-text">仅在本机浏览器内校验模拟数据。没有接收方，不会发送或持久保存。关闭窗口或离开页面时将清空输入内容。</p>
-    <button type="button" class="spr-button" autofocus>关闭</button>
+    <button type="button" class="spr-button" data-spr-policy-close autofocus>关闭</button>
 </dialog>
 </body>
 </html>

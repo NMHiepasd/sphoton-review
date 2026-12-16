@@ -281,13 +281,13 @@
                                             </div>
                 <div class="spr-drawer__hint">Chỉ nhập dữ liệu giả. <button type="button" aria-haspopup="dialog" data-spr-policy>Cách xử lý dữ liệu</button></div>
         <button type="submit" class="spr-button">Gửi thử</button>
-        <p role="status" aria-live="polite"></p>
+        <p role="status" aria-live="polite" aria-atomic="true"></p>
     </form>
 </dialog>
 <dialog class="spr-policy spr-surface--ivory" id="spr-data-policy" aria-labelledby="spr-policy-title" aria-describedby="spr-policy-text">
     <h2 id="spr-policy-title">Cách xử lý dữ liệu</h2>
     <p id="spr-policy-text">Biểu mẫu chỉ kiểm tra dữ liệu mẫu trong trình duyệt trên thiết bị này. Không có người nhận. Nội dung không được gửi hay lưu vào bộ nhớ lâu dài và sẽ bị xóa khi bạn đóng hộp hoặc rời trang.</p>
-    <button type="button" class="spr-button" autofocus>Đóng</button>
+    <button type="button" class="spr-button" data-spr-policy-close autofocus>Đóng</button>
 </dialog>
 </body>
 </html>

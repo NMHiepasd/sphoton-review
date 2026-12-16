@@ -347,13 +347,13 @@
                                             </div>
                 <div class="spr-drawer__hint">Use sample data only. <button type="button" aria-haspopup="dialog" data-spr-policy>How data is handled</button></div>
         <button type="submit" class="spr-button">Test submission</button>
-        <p role="status" aria-live="polite"></p>
+        <p role="status" aria-live="polite" aria-atomic="true"></p>
     </form>
 </dialog>
 <dialog class="spr-policy spr-surface--ivory" id="spr-data-policy" aria-labelledby="spr-policy-title" aria-describedby="spr-policy-text">
     <h2 id="spr-policy-title">How data is handled</h2>
     <p id="spr-policy-text">This form checks sample entries in this browser only. There is no recipient. Entries are never sent or saved to persistent storage and are cleared when you close this panel or leave the page.</p>
-    <button type="button" class="spr-button" autofocus>Close</button>
+    <button type="button" class="spr-button" data-spr-policy-close autofocus>Close</button>
 </dialog>
 </body>
 </html>

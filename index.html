@@ -225,13 +225,35 @@
     </div>
 </section>
         <span class="spr-anchor" id="giai-phap" aria-hidden="true"></span>
-            <section id="san-pham" class="spr-products spr-surface--ivory" tabindex="-1" aria-labelledby="spr-products-title">
-        <div class="spr-container">
-                            <h2 id="spr-products-title">Sản phẩm sPhoton</h2>
+            <section id="san-pham" class="spr-products spr-surface--ivory spr-products--home" tabindex="-1" aria-labelledby="spr-products-title">
+                    <div class="spr-products__body spr-space__mid" aria-hidden="true">
+                <svg class="spr-products__spine" focusable="false" fill="none" stroke-linecap="round">
+                    <defs>
+                        <linearGradient id="spr-products-ink" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="100">
+                            <stop offset="0" stop-color="#855806" stop-opacity=".54"/>
+                            <stop offset=".18" stop-color="#855806" stop-opacity=".62"/>
+                            <stop offset=".55" stop-color="#855806" stop-opacity=".68"/>
+                            <stop offset=".85" stop-color="#855806" stop-opacity=".58"/>
+                            <stop offset="1" stop-color="#855806" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+                    <g class="spr-products__strands" stroke="url(#spr-products-ink)" stroke-width=".85">
+                        <path opacity=".45"/><path opacity=".7"/><path stroke-width="1.6"/><path opacity=".68"/><path opacity=".4"/>
+                    </g>
+                    <g class="spr-products__draft" stroke="#855806" opacity=".28" stroke-width=".8">
+                        <circle/><circle stroke-dasharray="1 5"/><path stroke-dasharray="16 4 1 4"/>
+                    </g>
+                    <g class="spr-products__scales" stroke="#855806" opacity=".32" stroke-width=".85">
+                        <path/><path/><path/>
+                    </g>
+                </svg>
+            </div>
+                <div class="spr-container">
+                            <h2 id="spr-products-title" data-spr-reveal="heading">Sản phẩm sPhoton</h2>
                 <p class="spr-products__notice spr-products__legacy" id="du-an" tabindex="-1">Chọn ERP hoặc Ecommerce để xem các dự án đã triển khai cho từng giải pháp.</p>
                                     <div class="spr-products__grid">
-                                    <article class="spr-offer spr-surface--dark" data-spr-product="product-workdone" id="product-workdone" tabindex="-1">
-                                                    <figure>
+                                    <article class="spr-offer spr-surface--dark" data-spr-product="product-workdone" id="product-workdone" tabindex="-1" data-spr-reveal="card">
+                        <div class="spr-offer__surface">                                                    <figure>
                                 <img loading="lazy" decoding="async" width="1050" height="700"
                                      src="assets/images/demo-workdone.webp" alt="Minh họa · WorkdoneERP">
                                 <figcaption>Minh họa</figcaption>
@@ -241,14 +263,14 @@
                                 <p class="spr-offer__name">WorkdoneERP</p>
                                 <p>Khi nhận đơn hàng, bộ phận sản xuất có thể kiểm tra tồn kho để lên kế hoạch giao hàng.</p>
                                                         <div class="spr-offer__actions">
-                                                                    <a href="/vi-product-workdone#chi-tiet"                                        aria-label="Xem giải pháp ERP">
+                                                                    <a class="spr-offer__link" href="/vi-product-workdone#chi-tiet"                                        aria-label="Xem giải pháp ERP">
                                         Xem giải pháp ERP<span aria-hidden="true">→</span>
                                     </a>
                                                             </div>
                         </div>
-                    </article>
-                                    <article class="spr-offer spr-surface--dark" data-spr-product="product-ecom" id="product-ecom" tabindex="-1">
-                                                    <figure>
+                        </div>                    </article>
+                                    <article class="spr-offer spr-surface--dark" data-spr-product="product-ecom" id="product-ecom" tabindex="-1" data-spr-reveal="card">
+                        <div class="spr-offer__surface">                                                    <figure>
                                 <img loading="lazy" decoding="async" width="1050" height="700"
                                      src="assets/images/demo-ecom.webp" alt="Minh họa · sPhoton eCom">
                                 <figcaption>Minh họa</figcaption>
@@ -258,12 +280,12 @@
                                 <p class="spr-offer__name">sPhoton eCom</p>
                                 <p>Cửa hàng có thể giới thiệu sản phẩm trên website, nhận đơn qua ứng dụng và gửi thông báo ưu đãi cho thành viên.</p>
                                                         <div class="spr-offer__actions">
-                                                                    <a href="/vi-product-ecom#chi-tiet"                                        aria-label="Xem giải pháp Ecommerce">
+                                                                    <a class="spr-offer__link" href="/vi-product-ecom#chi-tiet"                                        aria-label="Xem giải pháp Ecommerce">
                                         Xem giải pháp Ecommerce<span aria-hidden="true">→</span>
                                     </a>
                                                             </div>
                         </div>
-                    </article>
+                        </div>                    </article>
                             </div>
                             <a class="spr-products__all" href="/vi-products#san-pham">Tất cả sản phẩm<span aria-hidden="true">→</span></a>
                     </div>

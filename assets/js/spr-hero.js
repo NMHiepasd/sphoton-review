@@ -66,6 +66,11 @@
         const storySvg = story.querySelector('.spr-story__spine');
         const storyIntro = story.querySelector('.spr-story__intro');
         const storyValues = story.querySelector('.spr-values');
+        const prodSec = root.querySelector('.spr-products--home');
+        const prodSvg = prodSec?.querySelector('.spr-products__spine');
+        const prodTitle = prodSec?.querySelector('#spr-products-title');
+        const prodGrid = prodSec?.querySelector('.spr-products__grid');
+        const prodAll = prodSec?.querySelector('.spr-products__all');
         let limit = 0, last = 0, pending = 0;
         function move() {
             pending = 0;
@@ -137,23 +142,25 @@
             axis.setAttribute('d','M'+point(cx-r*2,cy)+'h'+r*4+' M'+point(cx,end+3)+'v'+(tail-6));
 
             // E03 · Continue the 5-strand bronze body cleanly through Story/Values negative space.
+            let storyExitViewportX = 0;
             if (storySvg && sr.width > 0 && sr.height > 0 && ir && vr) {
                 const sw = sr.width, sh = sr.height;
                 storySvg.setAttribute('viewBox', '0 0 ' + sw.toFixed(1) + ' ' + sh.toFixed(1));
+                const endOp = prodSvg ? '.54' : '0';
                 const sInk = storySvg.querySelector('#spr-story-ink');
                 if (sInk) {
                     sInk.setAttribute('y1', tail.toFixed(1));
                     sInk.setAttribute('y2', sh.toFixed(1));
                     const stops = [...sInk.children];
                     if (twoCol) {
-                        const vals = [[0, '.62'], [.24, '.54'], [.58, '.66'], [.86, '.54'], [1, '0']];
+                        const vals = [[0, '.62'], [.24, '.54'], [.58, '.66'], [.86, '.54'], [1, endOp]];
                         vals.forEach(([o, op], idx) => { if (stops[idx]) { stops[idx].setAttribute('offset', o); stops[idx].setAttribute('stop-opacity', op); } });
                     } else {
                         const span = Math.max(1, sh - tail);
                         const t1 = Math.max(.02, Math.min(.22, ((ir.top - sr.top - 16) - tail) / span));
                         const t2 = Math.max(t1 + .08, Math.min(.72, ((ir.bottom - sr.top + 4) - tail) / span));
                         const t3 = Math.max(t2 + .05, Math.min(.92, ((vr.top - sr.top + 8) - tail) / span));
-                        const vals = [[0, '.38'], [t1, '.04'], [t2, '.04'], [t3, '.52'], [1, '0']];
+                        const vals = [[0, '.38'], [t1, '.04'], [t2, '.04'], [t3, '.52'], [1, endOp]];
                         vals.forEach(([o, op], idx) => { if (stops[idx]) { stops[idx].setAttribute('offset', o.toFixed(3)); stops[idx].setAttribute('stop-opacity', op); } });
                     }
                 }
@@ -168,6 +175,7 @@
                     const exitX = roomBelow >= 58
                         ? Math.max(ir.left - sr.left + 32, Math.min(x0 - 40, sw * 0.31))
                         : Math.max(ir.right - sr.left + 12, x0 - 28);
+                    storyExitViewportX = sr.left + exitX;
                     strands.forEach((el, i) => {
                         const n = (i - 2) * spread;
                         const sx = x0 + n, ex = exitX + n;
@@ -198,6 +206,7 @@
                     const gapY = Math.min(vr.top - sr.top - 10, (ir.bottom - sr.top + vr.top - sr.top) * .5);
                     const marginX = sw - 16;
                     const exitX = Math.min(sw - 24, sw * .86);
+                    storyExitViewportX = sr.left + exitX;
                     strands.forEach((el, i) => {
                         const n = (i - 2) * spread;
                         el.setAttribute('d',
@@ -219,9 +228,98 @@
                     scales.forEach(el => el.setAttribute('d', ''));
                 }
             }
+
+            // E04 · Continue the 5-strand bronze body cleanly through the Products card gutter toward Services (Anchor 5).
+            if (prodSvg && prodSec && prodGrid && storyExitViewportX > 0) {
+                const pr = rect(prodSec), gr = rect(prodGrid);
+                const cards = [...prodGrid.querySelectorAll('.spr-offer')];
+                if (pr.width > 0 && pr.height > 0 && cards.length >= 2) {
+                    const pw = pr.width, ph = pr.height;
+                    prodSvg.setAttribute('viewBox', '0 0 ' + pw.toFixed(1) + ' ' + ph.toFixed(1));
+                    const pInk = prodSvg.querySelector('#spr-products-ink');
+                    if (pInk) {
+                        pInk.setAttribute('y1', '0');
+                        pInk.setAttribute('y2', ph.toFixed(1));
+                    }
+                    const pStrands = [...prodSvg.querySelectorAll('.spr-products__strands path')];
+                    const [pRing, pDots, pAxis] = prodSvg.querySelector('.spr-products__draft')?.children || [];
+                    const pScales = [...prodSvg.querySelectorAll('.spr-products__scales path')];
+                    const c1 = rect(cards[0]), c2 = rect(cards[1]);
+                    const tr = prodTitle ? rect(prodTitle) : null;
+                    const ar = prodAll ? rect(prodAll) : null;
+                    const entryX = storyExitViewportX - pr.left;
+                    const sideBySide = c2.left > c1.right + 10;
+
+                    if (sideBySide) {
+                        const gutterX = (c1.right + c2.left) / 2 - pr.left;
+                        const gridTop = gr.top - pr.top;
+                        const gridBot = gr.bottom - pr.top;
+                        const titleRight = tr ? (tr.right - pr.left) : 0;
+                        // Stay safely clear of #spr-products-title before settling dead-center in the 32px card gutter.
+                        const bendY = Math.max(24, Math.min(gridTop - 10, tr ? Math.max(26, tr.top - pr.top - 10) : gridTop * .45));
+                        const clearX = Math.max(gutterX, Math.min(gutterX, titleRight + 32));
+                        const exitX = Math.min(pw - 48, Math.max(gutterX + 110, pw * 0.70));
+                        const exitAnchorY = ar ? Math.min(ph - 16, ar.bottom - pr.top + 14) : ph - 24;
+                        pStrands.forEach((el, i) => {
+                            const n = (i - 2) * spread;
+                            const ex0 = entryX + n, gx = clearX + n, ex1 = exitX + n;
+                            el.setAttribute('d',
+                                'M' + point(ex0, 0)
+                                + ' C' + point(ex0, bendY * .65)
+                                + ' ' + point(gx, Math.max(12, gridTop * .22))
+                                + ' ' + point(gx, gridTop)
+                                + ' L' + point(gx, gridBot)
+                                + ' C' + point(gx, gridBot + (ph - gridBot) * .62)
+                                + ' ' + point(ex1 - 42, Math.min(ph - 6, exitAnchorY))
+                                + ' ' + point(ex1, ph));
+                        });
+                        // Đông Sơn drafting ring resting cleanly in the open ivory pocket right of "Tất cả sản phẩm".
+                        if (pRing && pDots && pAxis) {
+                            const btnRight = ar ? (ar.right - pr.left) : pw * .56;
+                            const rx = Math.min(pw - 64, Math.max(btnRight + 74, (gutterX + exitX) * .54));
+                            const ry = Math.min(ph - 28, gridBot + (ph - gridBot) * .56);
+                            const rr = Math.min(22, Math.max(14, (ph - gridBot) * .22));
+                            pRing.setAttribute('cx', rx.toFixed(1)); pRing.setAttribute('cy', ry.toFixed(1)); pRing.setAttribute('r', rr.toFixed(1));
+                            pDots.setAttribute('cx', rx.toFixed(1)); pDots.setAttribute('cy', ry.toFixed(1)); pDots.setAttribute('r', (rr * 1.32).toFixed(1));
+                            pAxis.setAttribute('d', 'M' + point(rx - rr * 1.85, ry) + 'h' + (rr * 3.7).toFixed(1) + ' M' + point(rx, ry - rr * 1.5) + 'v' + (rr * 3).toFixed(1));
+                        }
+                        // 3 restrained scale arcs tucked cleanly in the upper open approach above the gutter
+                        pScales.forEach((el, idx) => {
+                            const t = .34 + idx * .18;
+                            const sy = gridTop * t;
+                            const sx = entryX + (gutterX - entryX) * t;
+                            const srR = 8 + idx * 1.2;
+                            el.setAttribute('d', 'M' + point(sx + srR, sy - 5) + ' Q' + point(sx + srR * 1.6, sy + 1) + ' ' + point(sx + srR * .65, sy + 6));
+                        });
+                    } else {
+                        // Single-column mobile: curve cleanly down right edge behind Card 1, across 28px gap, exit bottom-left toward Anchor 5.
+                        const gapY = (c1.bottom + c2.top) / 2 - pr.top;
+                        const exitX = Math.max(24, pw * 0.14);
+                        const rEdge = Math.min(pw - 18, pw * 0.86);
+                        pStrands.forEach((el, i) => {
+                            const n = (i - 2) * spread;
+                            el.setAttribute('d',
+                                'M' + point(entryX + n, 0)
+                                + ' C' + point(entryX + n, Math.max(48, gapY * .32))
+                                + ' ' + point(rEdge + n, Math.max(64, gapY - 72))
+                                + ' ' + point(rEdge * .74 + n, gapY)
+                                + ' C' + point(pw * .32 + n, gapY + 26)
+                                + ' ' + point(exitX + n, ph - 96)
+                                + ' ' + point(exitX + n, ph));
+                        });
+                        if (pRing && pDots && pAxis) {
+                            const rx = pw * .74, ry = gapY, rr = 12;
+                            pRing.setAttribute('cx', rx.toFixed(1)); pRing.setAttribute('cy', ry.toFixed(1)); pRing.setAttribute('r', rr);
+                            pDots.setAttribute('cx', rx.toFixed(1)); pDots.setAttribute('cy', ry.toFixed(1)); pDots.setAttribute('r', (rr * 1.32).toFixed(1));
+                            pAxis.setAttribute('d', 'M' + point(rx - rr * 1.6, ry) + 'h' + (rr * 3.2).toFixed(1) + ' M' + point(rx, ry - rr * 1.4) + 'v' + (rr * 2.8).toFixed(1));
+                        }
+                        pScales.forEach(el => el.setAttribute('d', ''));
+                    }
+                }
+            }
         }
         const ro = window.ResizeObserver ? new ResizeObserver(fit) : null;
-        [lead,copy,metrics,story,root.querySelector('.spr-hero')].forEach(el=>ro?.observe(el));
+        [lead,copy,metrics,story,prodSec,root.querySelector('.spr-hero')].filter(Boolean).forEach(el=>ro?.observe(el));
         window.addEventListener('scroll',()=>{if(limit && !pending) pending=requestAnimationFrame(move)}, {...sig,passive:true});
         window.addEventListener('resize',fit,sig);
         window.addEventListener('pageshow',fit,sig);

@@ -137,3 +137,226 @@
 @media (max-width:980px) {
     .spr-root .spr-offer__actions [data-spr-consult] { width:100% }
 }
+
+/* v1.3 E04 · Homepage two featured products only (strictly scoped to .spr-products--home; catalog untouched). */
+.spr-root .spr-products--home {
+    position:relative;
+    isolation:isolate;
+    overflow:clip;
+    scroll-margin-top:5.5rem;
+    padding-bottom:clamp(3.5rem,6vw,6rem);
+}
+.spr-root .spr-products--home .spr-products__body {
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    user-select:none;
+}
+.spr-root .spr-products--home .spr-products__spine {
+    display:block;
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    overflow:visible;
+}
+.spr-root .spr-products--home .spr-container {
+    position:relative;
+    z-index:var(--spr-z-content,3);
+    padding-top:clamp(2.5rem,4.2vw,4.25rem);
+}
+.spr-root .spr-products--home #spr-products-title {
+    width:fit-content;
+    margin-bottom:clamp(1.75rem,2.6vw,2.25rem);
+}
+/* A04 budgeted gutter: 24px -> 32px desktop, 20px -> 28px mobile for continuous dragon spine */
+.spr-root .spr-products--home .spr-products__grid {
+    gap:2rem;
+}
+.spr-root[data-spr-design] .spr-products--home .spr-offer {
+    position:relative;
+    border:0;
+    background:transparent;
+    box-shadow:none;
+    border-radius:var(--spr-panel-radius,.875rem);
+}
+.spr-root .spr-products--home .spr-offer__surface {
+    position:relative;
+    isolation:isolate;
+    display:flex;
+    flex-direction:column;
+    flex:1;
+    height:100%;
+    border-radius:var(--spr-panel-radius,.875rem);
+    border:1px solid #4d4330;
+    background-color:var(--spr-dark);
+    background-image:
+        radial-gradient(ellipse 68% 36% at 16% 0%,#e8bd511c,transparent 72%),
+        linear-gradient(160deg var(--spr-in-oklab),#181611 0%,#0d0c0a 56%,#080808 100%);
+    box-shadow:
+        inset 0 1px 0 #e8bd5133,
+        0 1px 2px #08080818,
+        0 14px 32px -12px #08080833,
+        0 26px 52px -24px #08080826;
+    transition:
+        border-color var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out),
+        box-shadow var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out);
+}
+.spr-root .spr-products--home .spr-offer__surface::before {
+    content:"";
+    position:absolute;
+    inset:-1px 1rem auto 1rem;
+    height:1px;
+    pointer-events:none;
+    z-index:2;
+    opacity:.48;
+    background:linear-gradient(90deg,transparent,#e8bd5199 22%,#faf7f0d9 48%,#e8bd5180 78%,transparent);
+    transition:opacity var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out);
+}
+.spr-root .spr-products--home .spr-offer__surface::after {
+    content:"";
+    position:absolute;
+    top:-1px;
+    left:clamp(1.25rem,2.4vw,2.25rem);
+    width:2.25rem;
+    height:2px;
+    pointer-events:none;
+    z-index:2;
+    background:var(--spr-gold);
+    opacity:.35;
+    transition:opacity var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out),width var(--spr-dur-icon,320ms) var(--spr-ease-out,ease-out);
+}
+.spr-root .spr-products--home .spr-offer figure {
+    overflow:hidden;
+    border-radius:calc(var(--spr-panel-radius,.875rem) - 1px) calc(var(--spr-panel-radius,.875rem) - 1px) 0 0;
+    border-bottom:1px solid #393832;
+    background:#0c0b09;
+}
+.spr-root[data-spr-design] .spr-products--home .spr-offer img {
+    border-radius:0;
+}
+.spr-root .spr-products--home .spr-offer figcaption {
+    z-index:1;
+    background:#11100ce8;
+    border:1px solid #e8bd5140;
+    color:#f5f5f5;
+    letter-spacing:.02em;
+}
+.spr-root .spr-products--home .spr-offer__link {
+    text-decoration:none;
+}
+.spr-root .spr-products--home .spr-offer__link::after {
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:var(--spr-panel-radius,.875rem);
+}
+@supports selector(:has(*)) {
+    .spr-root .spr-products--home .spr-offer .spr-offer__link:focus-visible {
+        outline:none;
+    }
+    .spr-root .spr-products--home .spr-offer:has(.spr-offer__link:focus-visible) .spr-offer__surface {
+        outline:3px solid var(--spr-focus);
+        outline-offset:4px;
+        border-color:var(--spr-gold);
+        box-shadow:
+            inset 0 1px 0 #e8bd5155,
+            0 16px 36px -12px #08080842,
+            0 28px 56px -22px #0808082e;
+    }
+    .spr-root .spr-products--home .spr-offer:has(.spr-offer__link:focus-visible) .spr-offer__surface::before,
+    .spr-root .spr-products--home .spr-offer:has(.spr-offer__link:focus-visible) .spr-offer__surface::after {
+        opacity:1;
+    }
+    .spr-root .spr-products--home .spr-offer:has(.spr-offer__link:focus-visible) .spr-offer__surface::after {
+        width:3.25rem;
+    }
+}
+@media (hover:hover) and (pointer:fine) {
+    .spr-root .spr-products--home .spr-offer:hover .spr-offer__surface {
+        border-color:var(--spr-gold);
+        box-shadow:
+            inset 0 1px 0 #e8bd5155,
+            0 18px 38px -12px #08080845,
+            0 32px 62px -22px #08080833;
+    }
+    .spr-root .spr-products--home .spr-offer:hover .spr-offer__surface::before,
+    .spr-root .spr-products--home .spr-offer:hover .spr-offer__surface::after {
+        opacity:1;
+    }
+    .spr-root .spr-products--home .spr-offer:hover .spr-offer__surface::after {
+        width:3.25rem;
+    }
+    .spr-root .spr-products--home .spr-offer:hover .spr-offer__link {
+        color:var(--spr-gold);
+    }
+}
+.spr-root .spr-products--home .spr-offer:active .spr-offer__surface {
+    border-color:var(--spr-gold);
+    box-shadow:0 8px 20px -10px #08080838;
+}
+@media (prefers-reduced-motion:no-preference) {
+    .spr-root:not(.spr-reduced) .spr-products--home .spr-offer__surface {
+        transition:
+            transform var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out),
+            border-color var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out),
+            box-shadow var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out);
+    }
+    .spr-root:not(.spr-reduced) .spr-products--home .spr-offer img {
+        transition:transform 380ms var(--spr-ease-out,ease-out);
+        will-change:transform;
+    }
+    @media (hover:hover) and (pointer:fine) {
+        .spr-root:not(.spr-reduced) .spr-products--home .spr-offer:hover .spr-offer__surface {
+            transform:translate3d(0,calc(-1 * var(--spr-lift-card,4px)),0);
+        }
+        .spr-root:not(.spr-reduced) .spr-products--home .spr-offer:active .spr-offer__surface {
+            transform:translate3d(0,0,0);
+        }
+        .spr-root:not(.spr-reduced) .spr-products--home .spr-offer:hover img {
+            transform:scale(1.028);
+        }
+        .spr-root:not(.spr-reduced) .spr-products--home .spr-offer:hover .spr-offer__link span {
+            transform:translate3d(3px,0,0);
+        }
+    }
+    .spr-root:not(.spr-reduced) .spr-products--home .spr-offer:has(.spr-offer__link:focus-visible) img {
+        transform:scale(1.024);
+    }
+}
+.spr-root.spr-reduced .spr-products--home .spr-offer__surface,
+.spr-root.spr-reduced .spr-products--home .spr-offer img {
+    transform:none;
+}
+.spr-root .spr-products--home .spr-products__all {
+    position:relative;
+    z-index:var(--spr-z-content,3);
+    margin-top:clamp(2rem,3vw,2.5rem);
+    background:var(--spr-ivory);
+    text-decoration:none;
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more) {
+    .spr-root .spr-products--home .spr-offer__surface,
+    .spr-root .spr-products--home .spr-offer:hover .spr-offer__surface,
+    .spr-root .spr-products--home .spr-offer:has(.spr-offer__link:focus-visible) .spr-offer__surface {
+        background-color:var(--spr-dark);
+        background-image:none;
+        box-shadow:none;
+    }
+    .spr-root .spr-products--home .spr-offer__surface { border-color:var(--spr-rule) }
+    .spr-root .spr-products--home .spr-offer__surface::before { display:none }
+}
+@media (forced-colors:active) {
+    .spr-root .spr-products--home .spr-offer__surface {
+        background:Canvas;
+        border-color:CanvasText;
+        box-shadow:none;
+    }
+    .spr-root .spr-products--home .spr-offer__surface::before,
+    .spr-root .spr-products--home .spr-offer__surface::after { display:none }
+}
+@media (max-width:759px) {
+    .spr-root .spr-products--home .spr-products__grid { gap:1.75rem }
+    .spr-root .spr-products--home .spr-products__all { margin-top:1.75rem }
+}

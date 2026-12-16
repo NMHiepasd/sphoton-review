@@ -1,12 +1,34 @@
 .spr-root { --spr-container:80rem; --spr-bar:76px; --spr-gutter:clamp(1rem,4vw,4rem) }
 .spr-root *, .spr-root *::before, .spr-root *::after { box-sizing:border-box }
 .spr-root [hidden] { display:none }
-.spr-root .spr-skip { z-index:10 }
+.spr-root .spr-skip { z-index:var(--spr-z-skip,10) }
 .spr-root :is([id],a,button) { scroll-margin-top:calc(var(--spr-bar) + 12px) }
-.spr-root :is(a,button) { color:inherit; text-decoration:none; cursor:pointer }
+.spr-root :is(a,button) { color:inherit; text-decoration:none; cursor:pointer; touch-action:manipulation }
 .spr-root button { font:inherit; background:none; border:0; padding:0 }
 .spr-root.spr-locked { overflow:hidden }
-.spr-root .spr-head { position:sticky; top:0; z-index:5; background:var(--spr-dark); border-bottom:1px solid var(--spr-rule) }
+.spr-root .spr-head {
+    position:sticky; top:0; z-index:var(--spr-z-header,5);
+    background:var(--spr-dark);
+    background:color-mix(in srgb, var(--spr-dark) 92%, transparent);
+    border-bottom:1px solid var(--spr-rule);
+    transition:background-color var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out),
+        box-shadow var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out),
+        border-color var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out);
+}
+@supports (backdrop-filter:blur(8px)) {
+    .spr-root:not(.spr-locked) .spr-head { backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px) }
+}
+.spr-root .spr-head[data-spr-scrolled="true"] {
+    background:color-mix(in srgb, var(--spr-dark) 96%, transparent);
+    border-bottom-color:#494335;
+    box-shadow:0 1px 0 #e8bd5138, 0 8px 24px #0000004d;
+}
+.spr-root .spr-head[data-spr-menu-open="true"],
+.spr-root.spr-locked .spr-head {
+    background:var(--spr-dark);
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+}
 .spr-root .spr-head .spr-container, .spr-root .spr-head nav { display:flex; align-items:center; justify-content:space-between; gap:clamp(.75rem,1.7vw,2rem); font-weight:500; font-size:.9rem }
 .spr-root .spr-head .spr-container { min-height:var(--spr-bar) }
 .spr-root .spr-head nav { margin-inline:auto }
@@ -17,29 +39,61 @@
 .spr-root .spr-head .spr-toggle { display:none }
 .spr-root .spr-head span { color:var(--spr-muted) }
 .spr-root .spr-head small { display:none }
-.spr-root .spr-head .spr-consult { background:var(--spr-gold); color:var(--spr-dark); font-weight:700; font-size:.875rem; padding:.5rem 1rem; border-radius:2rem }
+.spr-root .spr-head .spr-consult { background:var(--spr-gold); color:var(--spr-dark); font-weight:700; font-size:.875rem; padding:.5rem 1rem; border-radius:2rem; transition:background-color var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out), box-shadow var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out) }
 .spr-root .spr-head .spr-consult span { color:inherit }
 .spr-root .spr-consult__compact { display:none }
-.spr-root .spr-head .spr-consult:hover { background:#ffda79 }
+@media (hover:hover) and (pointer:fine) {
+ .spr-root .spr-head .spr-consult:hover { background:#ffda79; box-shadow:0 0 0 1px #ffda7966 }
+}
+.spr-root .spr-head .spr-consult:active { background:#d8aa3b; box-shadow:inset 0 2px 4px #08080840 }
 .spr-root .spr-group { position:relative }
 .spr-root .spr-group button::after { content:""; width:7px; height:7px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg) }
 .spr-root .spr-group button[aria-expanded=true]::after { transform:rotate(225deg) }
-.spr-root .spr-lang button { min-width:44px; justify-content:center; gap:.45rem; padding-inline:.75rem; border:1px solid var(--spr-rule); border-radius:2rem; white-space:nowrap }
-.spr-root .spr-lang button:is(:hover,[aria-expanded=true]) { border-color:var(--spr-gold); color:var(--spr-gold) }
+@media (prefers-reduced-motion:no-preference) {
+ .spr-root:not(.spr-reduced) .spr-group button::after { transition:transform var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out) }
+}
+.spr-root .spr-lang button { min-width:44px; justify-content:center; gap:.45rem; padding-inline:.75rem; border:1px solid var(--spr-rule); border-radius:2rem; white-space:nowrap; transition:border-color var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out), color var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out) }
+.spr-root .spr-lang button[aria-expanded=true] { border-color:var(--spr-gold); color:var(--spr-gold) }
+@media (hover:hover) and (pointer:fine) {
+ .spr-root .spr-lang button:hover { border-color:var(--spr-gold); color:var(--spr-gold) }
+}
+.spr-root .spr-lang button:active { border-color:var(--spr-gold); background:#30291a; color:var(--spr-gold) }
 .spr-root .spr-lang__globe { flex:none; display:block }
-.spr-root .spr-panel { position:absolute; top:calc(100% + 8px); left:-1rem; padding:.65rem; width:16rem; border:1px solid var(--spr-rule); background:#161616; border-radius:14px; box-shadow:0 12px 35px #0003; max-height:calc(100dvh - var(--spr-bar)); overflow:auto }
-.spr-root .spr-head .spr-panel :is(span,a) { display:flex; padding:.65rem .75rem; border-radius:6px }
+.spr-root .spr-panel { position:absolute; top:calc(100% + 8px); left:-1rem; padding:.65rem; width:16rem; max-width:calc(100vw - 2 * var(--spr-gutter)); border:1px solid #494335; background:#141310; border-radius:14px; box-shadow:0 14px 36px #00000066; max-height:calc(100dvh - var(--spr-bar) - 16px); overflow:auto }
+@media (prefers-reduced-motion:no-preference) {
+ .spr-root:not(.spr-reduced) .spr-panel:not([hidden]) {
+  opacity:1; transform:translate3d(0,0,0);
+  transition:opacity 140ms var(--spr-ease-out,ease-out), transform 140ms var(--spr-ease-out,ease-out);
+  @starting-style { opacity:0; transform:translate3d(0,-4px,0) }
+ }
+}
+@media (min-width:68.01rem) {
+ .spr-root .spr-head nav a { white-space:nowrap }
+}
+@media (forced-colors:active) {
+ .spr-root .spr-head { background:Canvas; backdrop-filter:none; box-shadow:none }
+}
+.spr-root .spr-head .spr-panel :is(span,a) { display:flex; padding:.65rem .75rem; border-radius:6px; transition:background-color var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out), color var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out) }
 .spr-root .spr-panel p { border-top:1px solid var(--spr-rule); padding:.8rem .75rem 0; margin:0 0 .4rem; color:var(--spr-gold) }
 .spr-root .spr-lang .spr-panel { left:auto; right:0; width:10rem }
-.spr-root .spr-head :is([aria-current],.spr-active,button:hover,a:not(.spr-consult):hover), .spr-root .spr-foot a:hover { color:var(--spr-gold) }
+.spr-root .spr-head :is([aria-current],.spr-active) { color:var(--spr-gold) }
+@media (hover:hover) and (pointer:fine) {
+ .spr-root .spr-head :is(button:hover,a:not(.spr-consult):hover), .spr-root .spr-foot a:hover { color:var(--spr-gold) }
+ .spr-root .spr-head .spr-panel a:hover { background:#232018 }
+}
+.spr-root .spr-head :is(a:not(.spr-consult):active, .spr-panel a:active), .spr-root .spr-foot a:active { color:var(--spr-gold); opacity:.86 }
 .spr-root .spr-head nav > [aria-current], .spr-root .spr-active { box-shadow:inset 0 -2px var(--spr-gold) }
 .spr-root .spr-panel [aria-current] { background:#30291a }
 .spr-root .spr-stage { padding-block:clamp(4rem,8vw,8rem); min-height:53svh; display:grid; align-items:center; grid-template-columns:100% }
 .spr-root .spr-stage h1 { font-size:clamp(2.5rem,6vw,5.6rem); letter-spacing:-.055em; line-height:1.18; margin:1rem 0 }
 .spr-root .spr-stage p:not(.spr-eyebrow) { color:var(--spr-muted); max-width:36rem; margin:0; font-size:1.125rem }
 .spr-root .spr-list { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:2rem }
-.spr-root .spr-list a { border:1px solid var(--spr-rule); border-radius:2rem; padding:.65rem 1.1rem; font-size:.9rem }
-.spr-root .spr-list :is(a:hover,[aria-current]) { background:var(--spr-dark); color:var(--spr-ivory) }
+.spr-root .spr-list a { border:1px solid var(--spr-rule); border-radius:2rem; padding:.65rem 1.1rem; font-size:.9rem; transition:background-color var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out), color var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out), border-color var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out) }
+.spr-root .spr-list [aria-current] { background:var(--spr-dark); color:var(--spr-ivory); border-color:var(--spr-dark) }
+@media (hover:hover) and (pointer:fine) {
+ .spr-root .spr-list a:hover { background:var(--spr-dark); color:var(--spr-ivory); border-color:var(--spr-dark) }
+}
+.spr-root .spr-list a:active { background:var(--spr-dark); color:var(--spr-gold); border-color:var(--spr-dark) }
 .spr-root .spr-foot { padding-block:3.5rem 2rem; font-size:.9rem }
 .spr-root .spr-columns { display:grid; grid-template-columns:2fr repeat(3,1fr); gap:3vw }
 .spr-root .spr-foot__brand { display:block; margin-bottom:1.25rem }
@@ -123,7 +177,13 @@
     border-radius:1rem;
     background:radial-gradient(circle at .62rem 50%,var(--spr-text) .38rem,transparent .42rem);
     cursor:inherit;
+    touch-action:manipulation;
+    transition:border-color var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out), background-color var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out);
 }
+@media (hover:hover) and (pointer:fine) {
+    .spr-root .spr-motion-setting:hover input:not(:disabled) { border-color:var(--spr-gold) }
+}
+.spr-root .spr-motion-setting input:focus-visible { outline:3px solid var(--spr-focus); outline-offset:3px }
 .spr-root .spr-motion-setting input:checked {
     border-color:var(--spr-gold);
     background:radial-gradient(circle at calc(100% - .62rem) 50%,var(--spr-dark) .38rem,transparent .42rem), var(--spr-gold);

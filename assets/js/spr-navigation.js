@@ -21,7 +21,22 @@
         toggle.setAttribute('aria-label', open ? toggle.dataset.sprClose : toggle.dataset.sprOpen);
         for (const el of document.querySelectorAll('main, footer, .spr-skip')) el.inert = open;
         document.body.classList.toggle('spr-locked', open);
+        header.dataset.sprMenuOpen = open ? 'true' : '';
     }
+    let wasScrolled = null;
+    function syncScrolled() {
+        const scrolled = window.scrollY > 12;
+        if (scrolled === wasScrolled) return;
+        wasScrolled = scrolled;
+        if (scrolled) header.dataset.sprScrolled = 'true';
+        else delete header.dataset.sprScrolled;
+    }
+    window.addEventListener('scroll', syncScrolled, { passive: true });
+    window.addEventListener('pageshow', () => {
+        menu(false);
+        syncScrolled();
+    });
+    syncScrolled();
     toggle.onclick = () => menu(!expanded(toggle));
     controls.forEach(button => {
         button.onclick = () => {
@@ -170,18 +185,22 @@
     const preserve = new Set(['lien-he','san-pham','giai-phap','cau-chuyen','quy-trinh-hop-tac',
         'home','product-workdone','product-ecom','product-chat','spr-detail-flow','spr-detail-contact',
         'vi-du-trien-khai','spr-openings','spr-culture','ung-tuyen-ngay','spr-choose']);
+    const isPreservedAnchor = key => preserve.has(key) || /^muc-\d+$/.test(key);
     function syncPosition() {
         const key = location.hash.slice(1);
         for (const link of header.querySelectorAll('.spr-lang a[hreflang]')) {
-            if ((preserve.has(key) && document.getElementById(key)) || key === 'ung-tuyen-ngay' ||
+            if ((isPreservedAnchor(key) && document.getElementById(key)) || key === 'ung-tuyen-ngay' ||
                 (key === 'tu-van' && document.getElementById('home'))) link.hash = key;
-            else if (preserve.has(link.hash.slice(1))) link.hash = '';
+            else if (isPreservedAnchor(link.hash.slice(1))) link.hash = '';
         }
     }
+    syncPosition();
     window.addEventListener('load', () => {
         syncPosition();
         if (location.hash === '#ung-tuyen-ngay') resolveAnchor();
     });
+    window.addEventListener('popstate', () => queueMicrotask(syncPosition));
+    window.addEventListener('pageshow', () => queueMicrotask(syncPosition));
     window.addEventListener('hashchange', () => queueMicrotask(syncPosition));
     mobile.addEventListener('change', () => menu(false));
     menu(false);

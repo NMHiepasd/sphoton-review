@@ -100,17 +100,33 @@
     border-color:#855806;
     color:#704800;
 }
-.spr-root .spr-offer__actions span, .spr-root .spr-products__all span { font-size:1.3rem }
+.spr-root .spr-offer__actions span, .spr-root .spr-products__all span { font-size:1.3rem; display:inline-block; pointer-events:none }
 .spr-root .spr-offer__actions a { color:var(--spr-text) }
-.spr-root .spr-offer__actions a:is(:hover,:focus-visible) { color:var(--spr-gold) }
-@media (prefers-reduced-motion:no-preference) {
-    .spr-root .spr-offer__actions a { transition:color 180ms ease }
-    .spr-root .spr-offer__actions a span { transition:transform 180ms ease }
-    .spr-root .spr-offer__actions a:is(:hover,:focus-visible) span { transform:translateX(3px) }
-    .spr-root .spr-offer__actions a[data-spr-explore]:is(:hover,:focus-visible) span { transform:translateY(3px) }
+.spr-root .spr-offer__actions a:focus-visible { color:var(--spr-gold) }
+.spr-root .spr-offer__actions [data-spr-consult],
+.spr-root .spr-products__all {
+    transition:color var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out),
+        background-color var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out),
+        border-color var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out);
 }
-.spr-root .spr-offer__actions [data-spr-consult]:hover { color:#111; background:var(--spr-gold) }
-.spr-root .spr-products__all:hover { background:#151411; color:white; border-color:#151411 }
+@media (hover:hover) and (pointer:fine) {
+    .spr-root .spr-offer__actions a:hover { color:var(--spr-gold) }
+    .spr-root .spr-offer__actions [data-spr-consult]:hover { color:#111; background:var(--spr-gold); border-color:var(--spr-gold) }
+    .spr-root .spr-products__all:hover { background:#151411; color:white; border-color:#151411 }
+    .spr-root .spr-products--catalog .spr-offer { transition:border-color var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out) }
+    .spr-root .spr-products--catalog .spr-offer:hover { border-color:var(--spr-gold) }
+}
+.spr-root .spr-offer__actions a:active { color:var(--spr-gold); opacity:.86 }
+.spr-root .spr-offer__actions [data-spr-consult]:active { color:#111; background:#d8aa3b; border-color:#d8aa3b }
+.spr-root .spr-products__all:active { background:#2a2720; color:white; border-color:#2a2720 }
+@media (prefers-reduced-motion:no-preference) {
+    .spr-root:not(.spr-reduced) .spr-offer__actions a { transition:color var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out) }
+    .spr-root:not(.spr-reduced) .spr-offer__actions a span,
+    .spr-root:not(.spr-reduced) .spr-products__all span { transition:transform var(--spr-dur-hover,180ms) var(--spr-ease-out,ease-out) }
+    .spr-root:not(.spr-reduced) .spr-offer__actions a:is(:hover,:focus-visible) span,
+    .spr-root:not(.spr-reduced) .spr-products__all:is(:hover,:focus-visible) span { transform:translate3d(3px,0,0) }
+    .spr-root:not(.spr-reduced) .spr-offer__actions a[data-spr-explore]:is(:hover,:focus-visible) span { transform:translate3d(0,3px,0) }
+}
 .spr-root .spr-product-detail p + p { margin-top:1rem }
 .spr-root .spr-product-detail .spr-button { margin:1.5rem 1rem 0 0 }
 @media (max-width:759px) {

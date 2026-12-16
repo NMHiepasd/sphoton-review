@@ -1,0 +1,18 @@
+body[data-r03] :is(.spr-story__spine,.spr-products__spine,.spr-join>svg:first-child){visibility:hidden}
+.spr-root .spr-join svg.r03-art{position:absolute;display:block;pointer-events:none;overflow:hidden;left:0;width:100%;z-index:1}
+#r03,#r03-map{font:500 14px/1.35 "IBM Plex Sans",system-ui,sans-serif;color:#faf7f0;background:#10100fee;border:1px solid #887144;border-radius:16px;box-shadow:0 6px 26px #08080833;letter-spacing:0}
+#r03{position:fixed;z-index:4;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:5px;align-items:center;padding:6px;max-width:calc(100% - 12px);width:max-content}
+#r03 button,#r03-map button{font:inherit;font-weight:600;letter-spacing:0;cursor:pointer;padding:0 13px;min-height:44px;min-width:44px;border:1px solid #ffffff26;border-radius:10px;color:inherit;background:#181816}
+#r03 button:is(:hover,:focus-visible),#r03-map button:focus-visible{outline:2px solid #efc969;outline-offset:-3px}
+#r03 button[aria-pressed=true]{background:#ebc15d;color:#15130e}
+#r03 small{padding:0 10px;color:#ecc76e;font-weight:600;letter-spacing:.09em}
+#r03.fold{left:auto;right:10px;transform:none}
+#r03.fold>:not(:last-child),#r03-map:not([open]),body:has(dialog[open]) #r03,body:has(.spr-head [aria-expanded=true]) #r03{display:none}
+#r03-map{padding:10px;margin:auto;max-width:96vw;max-height:96dvh}
+#r03-map::backdrop{background:#090805cf}
+#r03-map svg{display:block;margin:0 auto 8px;max-width:90vw;max-height:75dvh;width:auto;height:74dvh}
+#r03-map form{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#r03-map strong{padding-left:6px}
+@media(max-width:1100px){#r03 small{display:none}#r03 button{padding:0 8px}}
+@media(max-width:860px){#r03:not(.fold){display:grid;grid-template-columns:repeat(4,1fr) auto;gap:4px;padding:5px;width:min(96vw,460px)}#r03 button{padding:0 4px}#r03 button span{display:none}#r03 small{grid-area:1/1/2/4;display:block;line-height:1.2;padding:0 5px;font-size:11px;letter-spacing:.025em}#r03 .map{grid-area:1/4/2/6;font-size:12px;min-height:44px}}
+@media print{#r03{display:none}}

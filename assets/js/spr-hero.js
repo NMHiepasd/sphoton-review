@@ -55,12 +55,92 @@
     const instances = new Map();
     const globalEvents = new AbortController();
 
+    // The artwork moves with the document. Only the copy receives the bounded E01 offset.
+    function homeJoin(root, sig) {
+        const svg = root.querySelector('.spr-join svg');
+        if (!svg) return;
+        const lead = root.querySelector('.spr-hero__lead'), copy = lead.firstElementChild;
+        const metrics = root.querySelector('.spr-metrics'), story = root.querySelector('#cau-chuyen');
+        const art = lead.querySelector('.spr-e01'), spine = art.querySelector('g').children[3];
+        if (!story || !spine) return;
+        let limit = 0, last = 0, pending = 0;
+        function move() {
+            pending = 0;
+            const dy = root.classList.contains('spr-reduced') ? 0 : Math.min(limit, Math.max(0, scrollY * .2));
+            if (dy !== last) copy.style.transform = dy ? 'translateY(' + dy + 'px)' : '';
+            last = dy;
+        }
+        const rect = el => el.getBoundingClientRect();
+        function fit() {
+            if (sig.signal.aborted) return;
+            const box = rect(art), numbers = rect(metrics), row = rect(lead);
+            const seam = rect(svg.parentElement).top;
+            const cells = [...metrics.children];
+            const wide = cells[2].offsetTop === cells[0].offsetTop;
+            const left = rect(cells[wide ? 2 : 0]), right = rect(cells[wide ? 3 : 1]);
+            const center = (left.right + right.left) / 2;
+            limit = innerWidth < 1100 ? 0 : Math.max(0, Math.min(innerWidth >= 1440 ? 64 : 52,
+                Math.floor(numbers.top - rect(copy).bottom + last - 64)));
+            move();
+            if (!box.width) return;
+            // Sample the lower arc before it fades, then follow its tangent into the grid gutter.
+            const length = spine.getTotalLength();
+            let lo = 0, hi = length;
+            for (let j = 0; j < 14; j++) {
+                const mid = (lo + hi) / 2;
+                if (spine.getPointAtLength(mid).y < 492) lo = mid;
+                else hi = mid;
+            }
+            const p = spine.getPointAtLength(hi), q = spine.getPointAtLength(hi - 1);
+            const x = box.left + p.x * box.width / 500, top = box.top + p.y * box.height / 500;
+            const end = seam - top, start = numbers.top - top, pad = left.top - numbers.top;
+            const reach = start + pad - 5;
+            const tail = Math.min(78, parseFloat(getComputedStyle(story).paddingTop) - 5);
+            const height = end + tail, curve = Math.min(44, reach * .32);
+            const run = Math.min(row.width * .32, 355);
+            svg.style.top = -end + 'px';
+            svg.style.height = height + 'px';
+            const ink = svg.querySelector('linearGradient');
+            ink.setAttribute('y2',height);
+            const offsets = [0,reach*.45,reach,end-26,end,end,height];
+            [...ink.children].forEach((s,i)=>s.setAttribute('offset',offsets[i]/height));
+            const point = (a,b) => a.toFixed(2)+' '+b.toFixed(2);
+            const spread = innerWidth <= 700 ? 1.7 : 3.3;
+            [...svg.querySelectorAll('g:first-of-type path')].forEach((el,i)=>{
+                const n = (i-2)*spread, c = center+n;
+                el.setAttribute('d','M'+point(x+n,0)+' C'+point(x+n+(p.x-q.x)*curve,(p.y-q.y)*curve)
+                    +' '+point(c,reach*.46)+' '+point(c,reach)+' L'+point(c,end-24)
+                    +' C'+point(c,end+tail*.76)+' '+point(center-run*.68,end+tail*.16+n)
+                    +' '+point(center-run,end+tail));
+            });
+            const [ring,dots,axis] = svg.lastElementChild.children;
+            const r = tail*.32, cx = center-run*.34, cy = end+tail*.51;
+            for (const el of [ring,dots]) {
+                el.setAttribute('cx',cx); el.setAttribute('cy',cy); el.setAttribute('r',r*(el===ring?1:1.28));
+            }
+            axis.setAttribute('d','M'+point(cx-r*2,cy)+'h'+r*4+' M'+point(cx,end+3)+'v'+(tail-6));
+        }
+        const ro = window.ResizeObserver ? new ResizeObserver(fit) : null;
+        [lead,copy,metrics,story,root.querySelector('.spr-hero')].forEach(el=>ro?.observe(el));
+        window.addEventListener('scroll',()=>{if(limit && !pending) pending=requestAnimationFrame(move)}, {...sig,passive:true});
+        window.addEventListener('resize',fit,sig);
+        window.addEventListener('pageshow',fit,sig);
+        document.fonts?.ready.then(fit);
+        sig.signal.addEventListener('abort',()=>{
+            ro?.disconnect(); cancelAnimationFrame(pending); copy.style.transform='';
+        },{once:true});
+        fit();
+        return move;
+    }
+
+
     function mount(root) {
         if (!root || !(root instanceof Element)) return null;
         if (instances.has(root)) dispose(root);
 
         const events = new AbortController();
         const sig = { signal: events.signal };
+        const syncCopy = homeJoin(root, sig);
         const visible = new Set();
         const restCovered = new Set();
         const metricMap = new Map();
@@ -354,6 +434,7 @@
             if (disposed) return;
             const st = computeState();
             root.classList.toggle('spr-reduced', st.reduced);
+            syncCopy?.();
             const nextSpaceState = st.farRunning ? 'running' : 'paused';
             if (root.dataset.sprSpaceState !== nextSpaceState) {
                 root.dataset.sprSpaceState = nextSpaceState;
@@ -606,3 +687,4 @@
 
     refresh();
 })();
+

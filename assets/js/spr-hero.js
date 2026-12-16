@@ -63,6 +63,9 @@
         const metrics = root.querySelector('.spr-metrics'), story = root.querySelector('#cau-chuyen');
         const art = lead.querySelector('.spr-e01'), spine = art.querySelector('g').children[3];
         if (!story || !spine) return;
+        const storySvg = story.querySelector('.spr-story__spine');
+        const storyIntro = story.querySelector('.spr-story__intro');
+        const storyValues = story.querySelector('.spr-values');
         let limit = 0, last = 0, pending = 0;
         function move() {
             pending = 0;
@@ -97,28 +100,125 @@
             const reach = start + pad - 5;
             const tail = Math.min(78, parseFloat(getComputedStyle(story).paddingTop) - 5);
             const height = end + tail, curve = Math.min(44, reach * .32);
-            const run = Math.min(row.width * .32, 355);
+            const sr = rect(story), ir = storyIntro ? rect(storyIntro) : null, vr = storyValues ? rect(storyValues) : null;
+            const twoCol = Boolean(storySvg && ir && vr && vr.left > ir.right + 16);
+            const gx = twoCol ? (ir.right + vr.left) / 2 : 0;
+            const run = twoCol ? Math.max(60, Math.min(row.width * .36, center - gx))
+                : (storySvg ? Math.min(row.width * .26, 150) : Math.min(row.width * .32, 355));
+            const joinEndX = twoCol ? gx : center - run;
             svg.style.top = -end + 'px';
             svg.style.height = height + 'px';
             const ink = svg.querySelector('linearGradient');
             ink.setAttribute('y2',height);
             const offsets = [0,reach*.45,reach,end-26,end,end,height];
             [...ink.children].forEach((s,i)=>s.setAttribute('offset',offsets[i]/height));
+            if (ink.children[6]) ink.children[6].setAttribute('stop-opacity', storySvg ? (twoCol ? '.62' : '.38') : '0');
             const point = (a,b) => a.toFixed(2)+' '+b.toFixed(2);
             const spread = innerWidth <= 700 ? 1.7 : 3.3;
             [...svg.querySelectorAll('g:first-of-type path')].forEach((el,i)=>{
-                const n = (i-2)*spread, c = center+n;
-                el.setAttribute('d','M'+point(x+n,0)+' C'+point(x+n+(p.x-q.x)*curve,(p.y-q.y)*curve)
-                    +' '+point(c,reach*.46)+' '+point(c,reach)+' L'+point(c,end-24)
-                    +' C'+point(c,end+tail*.76)+' '+point(center-run*.68,end+tail*.16+n)
-                    +' '+point(center-run,end+tail));
+                const n = (i-2)*spread, c = center+n, ex = joinEndX+n;
+                if (storySvg) {
+                    el.setAttribute('d','M'+point(x+n,0)+' C'+point(x+n+(p.x-q.x)*curve,(p.y-q.y)*curve)
+                        +' '+point(c,reach*.46)+' '+point(c,reach)+' L'+point(c,end-24)
+                        +' C'+point(c,end+tail*.66)+' '+point(ex,end+tail*.26)
+                        +' '+point(ex,end+tail));
+                } else {
+                    el.setAttribute('d','M'+point(x+n,0)+' C'+point(x+n+(p.x-q.x)*curve,(p.y-q.y)*curve)
+                        +' '+point(c,reach*.46)+' '+point(c,reach)+' L'+point(c,end-24)
+                        +' C'+point(c,end+tail*.76)+' '+point(center-run*.68,end+tail*.16+n)
+                        +' '+point(center-run,end+tail));
+                }
             });
             const [ring,dots,axis] = svg.lastElementChild.children;
-            const r = tail*.32, cx = center-run*.34, cy = end+tail*.51;
+            const r = tail*.32, cx = storySvg ? (center + joinEndX) * .5 : center-run*.34, cy = end+tail*.51;
             for (const el of [ring,dots]) {
                 el.setAttribute('cx',cx); el.setAttribute('cy',cy); el.setAttribute('r',r*(el===ring?1:1.28));
             }
             axis.setAttribute('d','M'+point(cx-r*2,cy)+'h'+r*4+' M'+point(cx,end+3)+'v'+(tail-6));
+
+            // E03 · Continue the 5-strand bronze body cleanly through Story/Values negative space.
+            if (storySvg && sr.width > 0 && sr.height > 0 && ir && vr) {
+                const sw = sr.width, sh = sr.height;
+                storySvg.setAttribute('viewBox', '0 0 ' + sw.toFixed(1) + ' ' + sh.toFixed(1));
+                const sInk = storySvg.querySelector('#spr-story-ink');
+                if (sInk) {
+                    sInk.setAttribute('y1', tail.toFixed(1));
+                    sInk.setAttribute('y2', sh.toFixed(1));
+                    const stops = [...sInk.children];
+                    if (twoCol) {
+                        const vals = [[0, '.62'], [.24, '.54'], [.58, '.66'], [.86, '.54'], [1, '0']];
+                        vals.forEach(([o, op], idx) => { if (stops[idx]) { stops[idx].setAttribute('offset', o); stops[idx].setAttribute('stop-opacity', op); } });
+                    } else {
+                        const span = Math.max(1, sh - tail);
+                        const t1 = Math.max(.02, Math.min(.22, ((ir.top - sr.top - 16) - tail) / span));
+                        const t2 = Math.max(t1 + .08, Math.min(.72, ((ir.bottom - sr.top + 4) - tail) / span));
+                        const t3 = Math.max(t2 + .05, Math.min(.92, ((vr.top - sr.top + 8) - tail) / span));
+                        const vals = [[0, '.38'], [t1, '.04'], [t2, '.04'], [t3, '.52'], [1, '0']];
+                        vals.forEach(([o, op], idx) => { if (stops[idx]) { stops[idx].setAttribute('offset', o.toFixed(3)); stops[idx].setAttribute('stop-opacity', op); } });
+                    }
+                }
+                const strands = [...storySvg.querySelectorAll('.spr-story__strands path')];
+                const [sRing, sDots, sAxis] = storySvg.querySelector('.spr-story__draft')?.children || [];
+                const scales = [...storySvg.querySelectorAll('.spr-story__scales path')];
+                const x0 = joinEndX - sr.left;
+                if (twoCol) {
+                    const introBot = ir.bottom - sr.top;
+                    const roomBelow = sh - introBot;
+                    const midY = Math.min(sh - 44, Math.max(tail + 96, introBot + 22));
+                    const exitX = roomBelow >= 58
+                        ? Math.max(ir.left - sr.left + 32, Math.min(x0 - 40, sw * 0.31))
+                        : Math.max(ir.right - sr.left + 12, x0 - 28);
+                    strands.forEach((el, i) => {
+                        const n = (i - 2) * spread;
+                        const sx = x0 + n, ex = exitX + n;
+                        el.setAttribute('d',
+                            'M' + point(sx, tail)
+                            + ' C' + point(sx, tail + (midY - tail) * .42)
+                            + ' ' + point(sx, tail + (midY - tail) * .78)
+                            + ' ' + point(sx, midY)
+                            + ' C' + point(sx, midY + (sh - midY) * .56)
+                            + ' ' + point(ex, midY + (sh - midY) * .42)
+                            + ' ' + point(ex, sh));
+                    });
+                    // Subtle Đông Sơn drafting ring + scale arcs in the lower open pocket beneath intro.
+                    if (sRing && sDots && sAxis) {
+                        const rx = roomBelow >= 58 ? (x0 + exitX) * .5 : x0;
+                        const ry = roomBelow >= 58 ? Math.min(sh - 34, introBot + roomBelow * .46) : sh * .54;
+                        const rr = Math.min(24, Math.max(15, (vr.left - ir.right) * .28));
+                        sRing.setAttribute('cx', rx.toFixed(1)); sRing.setAttribute('cy', ry.toFixed(1)); sRing.setAttribute('r', rr.toFixed(1));
+                        sDots.setAttribute('cx', rx.toFixed(1)); sDots.setAttribute('cy', ry.toFixed(1)); sDots.setAttribute('r', (rr * 1.32).toFixed(1));
+                        sAxis.setAttribute('d', 'M' + point(rx - rr * 1.9, ry) + 'h' + (rr * 3.8).toFixed(1) + ' M' + point(rx, ry - rr * 1.55) + 'v' + (rr * 3.1).toFixed(1));
+                    }
+                    scales.forEach((el, idx) => {
+                        const sy = tail + (midY - tail) * (.32 + idx * .18);
+                        const srR = 9 + idx * 1.5;
+                        el.setAttribute('d', 'M' + point(x0 - srR, sy - 6) + ' Q' + point(x0 - srR * 1.65, sy) + ' ' + point(x0 - srR * .75, sy + 7));
+                    });
+                } else {
+                    const gapY = Math.min(vr.top - sr.top - 10, (ir.bottom - sr.top + vr.top - sr.top) * .5);
+                    const marginX = sw - 16;
+                    const exitX = Math.min(sw - 24, sw * .86);
+                    strands.forEach((el, i) => {
+                        const n = (i - 2) * spread;
+                        el.setAttribute('d',
+                            'M' + point(x0 + n, tail)
+                            + ' C' + point(x0 + n, tail + 88)
+                            + ' ' + point(marginX + n, Math.max(tail + 76, gapY - 96))
+                            + ' ' + point(marginX + n, gapY)
+                            + ' C' + point(marginX + n, gapY + (sh - gapY) * .45)
+                            + ' ' + point(exitX + n, sh - 60)
+                            + ' ' + point(exitX + n, sh));
+                    });
+                    if (sRing && sDots && sAxis) {
+                        const rx = Math.max(sw - 42, sw * .82), ry = gapY;
+                        const rr = 14;
+                        sRing.setAttribute('cx', rx.toFixed(1)); sRing.setAttribute('cy', ry.toFixed(1)); sRing.setAttribute('r', rr);
+                        sDots.setAttribute('cx', rx.toFixed(1)); sDots.setAttribute('cy', ry.toFixed(1)); sDots.setAttribute('r', (rr * 1.32).toFixed(1));
+                        sAxis.setAttribute('d', 'M' + point(rx - rr * 1.7, ry) + 'h' + (rr * 3.4).toFixed(1) + ' M' + point(rx, ry - rr * 1.45) + 'v' + (rr * 2.9).toFixed(1));
+                    }
+                    scales.forEach(el => el.setAttribute('d', ''));
+                }
+            }
         }
         const ro = window.ResizeObserver ? new ResizeObserver(fit) : null;
         [lead,copy,metrics,story,root.querySelector('.spr-hero')].forEach(el=>ro?.observe(el));

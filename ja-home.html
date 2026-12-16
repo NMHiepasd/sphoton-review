@@ -143,43 +143,81 @@
     </svg>
 </div>
         <section class="spr-story spr-surface--ivory" id="cau-chuyen" aria-labelledby="spr-story-title">
+    <div class="spr-story__body spr-space__mid" aria-hidden="true">
+        <svg class="spr-story__spine" focusable="false" fill="none" stroke-linecap="round">
+            <defs>
+                <linearGradient id="spr-story-ink" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="100">
+                    <stop offset="0" stop-color="#855806" stop-opacity=".62"/>
+                    <stop offset=".24" stop-color="#855806" stop-opacity=".54"/>
+                    <stop offset=".58" stop-color="#855806" stop-opacity=".66"/>
+                    <stop offset=".86" stop-color="#855806" stop-opacity=".58"/>
+                    <stop offset="1" stop-color="#855806" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+            <g class="spr-story__strands" stroke="url(#spr-story-ink)" stroke-width=".85">
+                <path opacity=".45"/><path opacity=".7"/><path stroke-width="1.6"/><path opacity=".68"/><path opacity=".4"/>
+            </g>
+            <g class="spr-story__draft" stroke="#855806" opacity=".28" stroke-width=".8">
+                <circle/><circle stroke-dasharray="1 5"/><path stroke-dasharray="16 4 1 4"/>
+            </g>
+            <g class="spr-story__scales" stroke="#855806" opacity=".32" stroke-width=".85">
+                <path/><path/><path/>
+            </g>
+        </svg>
+    </div>
+    <div class="spr-story__photons spr-space__photons" aria-hidden="true">
+        <span class="spr-sp spr-sp--far spr-sp--1"><svg viewBox="-8 -8 16 16" focusable="false"><circle r="1.05" fill="#e8bd51" stroke="#855806" stroke-width=".65"/></svg></span>
+        <span class="spr-sp spr-sp--far spr-sp--2"><svg viewBox="-8 -8 16 16" focusable="false"><circle r="1" fill="#e8bd51" stroke="#855806" stroke-width=".65"/></svg></span>
+        <span class="spr-sp spr-sp--far spr-sp--3"><svg viewBox="-8 -8 16 16" focusable="false"><circle r=".95" fill="#e8bd51" stroke="#855806" stroke-width=".65"/></svg></span>
+        <span class="spr-sp spr-sp--mid spr-sp--4"><svg viewBox="-8 -8 16 16" focusable="false"><circle r="1.45" fill="#e8bd51" stroke="#855806" stroke-width=".65"/></svg></span>
+        <span class="spr-sp spr-sp--near spr-sp--5"><svg viewBox="-8 -8 16 16" focusable="false"><circle r="4.8" fill="#e8bd51" opacity=".16"/><path d="M0 1.4L.8 7.6" stroke="#855806" stroke-width=".7" opacity=".48"/><circle r="1.85" fill="#e8bd51" stroke="#855806" stroke-width=".65"/><circle r=".8" fill="#faf7f0"/></svg></span>
+    </div>
     <div class="spr-container">
-        <div class="spr-story__intro">
+        <div class="spr-story__intro spr-reading-zone" data-spr-reveal="heading">
             <p class="spr-eyebrow">sPhotonについて</p>
             <h2 id="spr-story-title">研究から実用化へ</h2>
             <p>2014年、sPhotonはハノイで文字・音声・画像認識の研究を始めました。</p>
             <p>その研究を基に、業務管理や販売を支えるERP、EC、AIの導入へと事業を広げました。</p>
             <a class="spr-pillar__link" href="/ja-about#gioi-thieu">sPhotonを詳しく知る</a>
         </div>
-        <div class="spr-values spr-surface--dark">
+        <div class="spr-values spr-surface--dark spr-reading-zone" data-spr-reveal="card">
             <h3>大切にする価値観</h3>
                 <dl>
-                    <div>
+                    <div data-spr-value="creative">
                 <dt>
-                    <svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6Z M19 2v4m-2-2h4"/>
-                    </svg>
-                    創造性                </dt>
+                    <span class="spr-value__mark" aria-hidden="true">
+                        <svg class="spr-icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6Z M19 2v4m-2-2h4"/>
+                        </svg>
+                    </span>
+                    <span>創造性</span>
+                </dt>
                 <dd>日々の作業を簡単にする新しい方法を試します。</dd>
             </div>
-                    <div>
+                    <div data-spr-value="passion">
                 <dt>
-                    <svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 22C2 22 2 12 8 7c0 3 2 4 2 4s4-4 2-9c12 9 9 20 0 20Z M12 22c-4-2-2-5 1-8 0 2 4 5-1 8Z"/>
-                    </svg>
-                    情熱                </dt>
+                    <span class="spr-value__mark" aria-hidden="true">
+                        <svg class="spr-icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 22C2 22 2 12 8 7c0 3 2 4 2 4s4-4 2-9c12 9 9 20 0 20Z M12 22c-4-2-2-5 1-8 0 2 4 5-1 8Z"/>
+                        </svg>
+                    </span>
+                    <span>情熱</span>
+                </dt>
                 <dd>難しい課題も解決策が見つかるまで追求します。</dd>
             </div>
-                    <div>
+                    <div data-spr-value="care">
                 <dt>
-                    <svg aria-hidden="true" focusable="false" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 21 4 13C-2 6 7 0 12 7c5-7 14-1 8 6Z M6 12h3l2-3 2 6 2-3h3"/>
-                    </svg>
-                    誠実さ                </dt>
+                    <span class="spr-value__mark" aria-hidden="true">
+                        <svg class="spr-icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 21 4 13C-2 6 7 0 12 7c5-7 14-1 8 6Z M6 12h3l2-3 2 6 2-3h3"/>
+                        </svg>
+                    </span>
+                    <span>誠実さ</span>
+                </dt>
                 <dd>お客様の声を聞き、業務に合わせて製品を改善します。</dd>
             </div>
             </dl>
-                <p>説明文は承認待ちの例です</p>
+                <p class="spr-values__note">説明文は承認待ちの例です</p>
         </div>
     </div>
 </section>

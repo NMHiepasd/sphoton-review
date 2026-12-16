@@ -1,50 +1,312 @@
+.spr-root {
+    --spr-in-oklab: ;
+}
+@supports (background: linear-gradient(in oklab, white, black)) {
+    .spr-root {
+        --spr-in-oklab: in oklab;
+    }
+}
 .spr-root .spr-story {
-    border-radius:clamp(1.25rem,3vw,2.75rem) clamp(1.25rem,3vw,2.75rem) 0 0;
-    padding-block:clamp(3rem,5vw,5rem);
-    background-image:linear-gradient(52deg,transparent 83%,#e7e3d844 83%,transparent 95%);
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    scroll-margin-top: 5.5rem;
+    border-radius: clamp(1.25rem, 3vw, 2.75rem) clamp(1.25rem, 3vw, 2.75rem) 0 0;
+    padding-block: clamp(3.5rem, 5.5vw, 5.5rem);
+    background-image: linear-gradient(52deg, transparent 83%, #e7e3d844 83%, transparent 95%);
+}
+.spr-root .spr-story__body,
+.spr-root .spr-story__photons {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+}
+.spr-root .spr-story__spine {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
 }
 .spr-root .spr-story .spr-container {
-    display:grid;
-    grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);
-    align-items:center;
-    gap:clamp(2rem,6vw,6rem);
+    position: relative;
+    z-index: var(--spr-z-content, 3);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    align-items: center;
+    gap: clamp(2.25rem, 5.8vw, 5.5rem);
+}
+.spr-root .spr-story__intro {
+    max-width: 34rem;
+    padding-block: 0.35rem;
 }
 .spr-root .spr-story__intro h2 {
-    margin:.7rem 0 1.35rem;
-    font-size:clamp(1.75rem,2.65vw,2.5rem);
-    line-height:1.23;
-    letter-spacing:-.035em;
-    text-wrap:balance;
+    margin: 0.75rem 0 1.35rem;
+    font-size: clamp(1.75rem, 2.65vw, 2.5rem);
+    line-height: 1.23;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
 }
 .spr-root .spr-story__intro p:not(.spr-eyebrow) {
-    margin:.8rem 0;
-    color:var(--spr-muted);
-    line-height:1.7;
-    text-wrap:pretty;
+    margin: 0.85rem 0;
+    color: var(--spr-muted);
+    line-height: 1.72;
+    text-wrap: pretty;
 }
-.spr-root .spr-story__intro .spr-pillar__link { text-decoration:none; margin-top:.45rem }
-.spr-root .spr-story__intro .spr-pillar__link:hover { color:#593a04 }
+.spr-root .spr-story__intro .spr-pillar__link {
+    text-decoration: none;
+    margin-top: 0.6rem;
+    transition: color var(--spr-dur-hover, 180ms) var(--spr-ease-out, ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+    .spr-root .spr-story__intro .spr-pillar__link:hover {
+        color: #593a04;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .spr-root:not(.spr-reduced) .spr-story__intro .spr-pillar__link::after {
+        transition: transform var(--spr-dur-hover, 180ms) var(--spr-ease-out, ease-out);
+    }
+    .spr-root:not(.spr-reduced) .spr-story__intro .spr-pillar__link:is(:hover, :focus-visible)::after {
+        transform: translate3d(3px, 0, 0);
+    }
+}
+
+/* Shared helper for values.php icon wrapper (unobtrusive on About, precision frame in .spr-values). */
+.spr-root .spr-value__mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+}
+
+/* E03 · Elevated dark surface with subtle directional depth & luminous rim over ivory (no wide blur). */
 .spr-root .spr-values {
-    padding:clamp(1.35rem,3vw,2.5rem);
-    border-radius:1.125rem;
-    background:#151411;
+    position: relative;
+    isolation: isolate;
+    padding: clamp(1.5rem, 3.1vw, 2.6rem);
+    border-radius: var(--spr-panel-radius, 1.125rem);
+    background: #151411;
 }
-.spr-root .spr-values h3 { font-size:clamp(1.35rem,2vw,1.75rem); line-height:1.3; letter-spacing:-.025em; margin:0 }
-.spr-root .spr-values dl { margin:.5rem 0 0 }
-.spr-root .spr-values dl div { padding-block:1rem }
-.spr-root .spr-values dl div + div { border-top:1px solid var(--spr-rule) }
-.spr-root .spr-values dt { display:flex; gap:1rem; align-items:center; font-weight:600; font-size:1.125rem }
-.spr-root .spr-values svg { color:var(--spr-gold); flex:none }
-.spr-root .spr-values dd { margin:.25rem 0 0 calc(26px + 1rem); color:var(--spr-muted); text-wrap:pretty }
-.spr-root .spr-values p { color:#b6b1a7; font-size:.875rem; margin:.4rem 0 0 }
-.spr-root .spr-anchor { display:block; height:0 }
-.spr-root .spr-history { display:grid; gap:clamp(3rem,6vw,5rem) }
-.spr-root .spr-history dl { max-width:55rem; margin:1.5rem 0 0 }
-.spr-root .spr-history dl div { padding-block:1rem; border-top:1px solid var(--spr-rule); display:flex; flex-wrap:wrap; gap:.5rem 1rem }
-.spr-root .spr-history dt { font-weight:700; color:#855806; flex:0 0 8rem }
-.spr-root .spr-history dd { margin:0; flex:1 1 22rem }
-.spr-root .spr-history h1 { letter-spacing:-.025em; word-spacing:.065em; text-wrap:balance }
-.spr-root .spr-history h2 { margin:0 0 1rem }
-@media (max-width:850px) {
-    .spr-root .spr-story .spr-container { grid-template-columns:minmax(0,1fr); gap:1.5rem }
+.spr-root[data-spr-design] .spr-story .spr-values {
+    background-color: var(--spr-dark);
+    background-image:
+        radial-gradient(ellipse 76% 46% at 18% 0%, #e8bd5126, transparent 72%),
+        linear-gradient(155deg var(--spr-in-oklab), #1b1812 0%, #0e0d0a 50%, #080808 100%);
+    border: 1px solid #5c4e35;
+    box-shadow:
+        inset 0 1px 0 #e8bd5147,
+        inset 0 0 0 1px #e8bd5114,
+        0 1px 2px #08080818,
+        0 16px 36px -12px #08080838,
+        0 30px 60px -24px #0808082b;
+}
+.spr-root[data-spr-design] .spr-story .spr-values::before {
+    content: "";
+    position: absolute;
+    inset: -1px 1rem auto 1rem;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, #e8bd5199 22%, #faf7f0d9 48%, #e8bd5180 78%, transparent);
+}
+.spr-root[data-spr-design] .spr-story .spr-values::after {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: clamp(1.5rem, 3.1vw, 2.6rem);
+    width: 2.25rem;
+    height: 2px;
+    pointer-events: none;
+    background: var(--spr-gold);
+}
+.spr-root .spr-values h3 {
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+    margin: 0;
+}
+.spr-root .spr-values dl {
+    margin: 0.75rem 0 0;
+}
+.spr-root .spr-values dl > div {
+    padding-block: 1.05rem;
+}
+.spr-root .spr-values dl > div + div {
+    border-top: 1px solid var(--spr-rule);
+}
+.spr-root .spr-values dt {
+    display: flex;
+    gap: 0.95rem;
+    align-items: center;
+    font-weight: 600;
+    font-size: 1.125rem;
+    color: var(--spr-text);
+}
+.spr-root .spr-values .spr-value__mark {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.5rem;
+    border: 1px solid #e8bd5136;
+    background: linear-gradient(160deg, #1f1b13, #11100c);
+    color: var(--spr-gold);
+}
+.spr-root .spr-values svg {
+    width: 1.3rem;
+    height: 1.3rem;
+    color: var(--spr-gold);
+    flex: none;
+}
+.spr-root .spr-values dd {
+    margin: 0.35rem 0 0 calc(2.25rem + 0.95rem);
+    color: var(--spr-muted);
+    line-height: 1.62;
+    text-wrap: pretty;
+}
+.spr-root .spr-values p,
+.spr-root .spr-values__note {
+    color: #b6b1a7;
+    font-size: 0.875rem;
+    margin: 0.65rem 0 0;
+    padding-top: 0.85rem;
+    border-top: 1px solid #2b2923;
+}
+
+/* E03 · Scoped CSS/SVG photons drifting in open space & passing behind .spr-values (D01/D02 controlled). */
+.spr-root .spr-story__photons .spr-sp {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    margin: -8px;
+    will-change: transform, opacity;
+}
+.spr-root .spr-story__photons svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.spr-root .spr-sp--far { opacity: var(--spr-space-photon-far, 0.64); }
+.spr-root .spr-sp--mid { opacity: var(--spr-space-photon-mid, 0.82); }
+.spr-root .spr-sp--near { opacity: var(--spr-space-photon-near, 1); }
+
+/* Positions place particles in open margins, central gutter, and drifting smoothly behind .spr-values rim. */
+.spr-root .spr-sp--1 { left: 48%; top: 22%; }
+.spr-root .spr-sp--2 { left: 94%; top: 34%; }
+.spr-root .spr-sp--3 { left: 45%; top: 82%; }
+.spr-root .spr-sp--4 { left: 52%; top: 76%; }
+.spr-root .spr-sp--5 { left: 56%; top: 86%; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .spr-root:not(.spr-reduced) .spr-sp--1 { animation: spr-story-drift 44s linear -12s infinite; }
+    .spr-root:not(.spr-reduced) .spr-sp--2 { animation: spr-story-drift 48s linear -28s infinite; }
+    .spr-root:not(.spr-reduced) .spr-sp--3 { animation: spr-story-drift 40s linear -6s infinite; }
+    .spr-root:not(.spr-reduced) .spr-sp--4 { animation: spr-story-rise 26s ease-in-out -9s infinite; }
+    .spr-root:not(.spr-reduced) .spr-sp--5 { animation: spr-story-arc 18s ease-in-out -5s infinite; }
+}
+.spr-root[data-spr-space-static] .spr-story__photons .spr-sp,
+.spr-root[data-spr-space-state="paused"] .spr-story__photons .spr-sp,
+.spr-root.spr-reduced .spr-story__photons .spr-sp,
+.spr-root.spr-drawer-open .spr-story__photons .spr-sp,
+.spr-root.spr-locked .spr-story__photons .spr-sp {
+    animation-play-state: paused;
+}
+@keyframes spr-story-drift {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    50% { transform: translate3d(18px, -28px, 0); }
+}
+@keyframes spr-story-rise {
+    0%, 90%, 100% { opacity: 0; transform: translate3d(0, 0, 0); }
+    14%, 64% { opacity: 0.84; }
+    82% { opacity: 0; transform: translate3d(-24px, -135px, 0); }
+}
+@keyframes spr-story-arc {
+    0%, 100% { opacity: 0; transform: translate3d(0, 0, 0); }
+    12% { opacity: 0.96; }
+    38% { transform: translate3d(34px, -130px, 0); }
+    60% { opacity: 0.92; }
+    78% { opacity: 0; transform: translate3d(-18px, -290px, 0); }
+}
+@keyframes spr-story-solo {
+    0%, 100% { opacity: 0.62; transform: translate3d(0, 0, 0); }
+    40% { opacity: 0.95; transform: translate3d(14px, -84px, 0); }
+    74% { opacity: 0.28; transform: translate3d(-10px, -152px, 0); }
+}
+
+/* Solid high-contrast fallback when user prefers reduced transparency, higher contrast, or forced colors. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .spr-root[data-spr-design] .spr-story .spr-values {
+        background-color: var(--spr-dark);
+        background-image: none;
+        border-color: var(--spr-rule);
+        box-shadow: none;
+    }
+    .spr-root[data-spr-design] .spr-story .spr-values::before {
+        display: none;
+    }
+    .spr-root .spr-values .spr-value__mark {
+        background: var(--spr-dark);
+        border-color: var(--spr-rule);
+    }
+}
+@media (forced-colors: active) {
+    .spr-root[data-spr-design] .spr-story .spr-values {
+        background: Canvas;
+        border-color: CanvasText;
+        box-shadow: none;
+    }
+    .spr-root[data-spr-design] .spr-story .spr-values::before,
+    .spr-root[data-spr-design] .spr-story .spr-values::after {
+        display: none;
+    }
+}
+
+.spr-root .spr-anchor { display: block; height: 0; }
+.spr-root .spr-history { display: grid; gap: clamp(3rem, 6vw, 5rem); }
+.spr-root .spr-history dl { max-width: 55rem; margin: 1.5rem 0 0; }
+.spr-root .spr-history dl div { padding-block: 1rem; border-top: 1px solid var(--spr-rule); display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
+.spr-root .spr-history dt { font-weight: 700; color: #855806; flex: 0 0 8rem; }
+.spr-root .spr-history dd { margin: 0; flex: 1 1 22rem; }
+.spr-root .spr-history h1 { letter-spacing: -0.025em; word-spacing: 0.065em; text-wrap: balance; }
+.spr-root .spr-history h2 { margin: 0 0 1rem; }
+
+@media (max-width: 850px) {
+    .spr-root .spr-story .spr-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+    }
+    .spr-root .spr-story__intro {
+        max-width: none;
+    }
+}
+@media (max-width: 700px) {
+    .spr-root .spr-story {
+        padding-block: 3.25rem 3.5rem;
+    }
+    .spr-root .spr-story__photons .spr-sp--far,
+    .spr-root .spr-story__photons .spr-sp--mid {
+        display: none;
+    }
+    .spr-root .spr-sp--5 {
+        left: 88%;
+        top: 66%;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .spr-root:not(.spr-reduced) .spr-sp--5 {
+            animation: spr-story-solo 18s ease-in-out -4s infinite;
+        }
+        .spr-root[data-spr-space-static] .spr-story__photons .spr-sp--5,
+        .spr-root[data-spr-space-state="paused"] .spr-story__photons .spr-sp--5,
+        .spr-root.spr-drawer-open .spr-story__photons .spr-sp--5,
+        .spr-root.spr-locked .spr-story__photons .spr-sp--5 {
+            animation-play-state: paused;
+        }
+    }
+}
+@media (max-width: 360px) {
+    .spr-root .spr-values dd {
+        margin-left: 0;
+        margin-top: 0.5rem;
+    }
 }

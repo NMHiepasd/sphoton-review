@@ -1,0 +1,222 @@
+/* E04-r06 · Ascending dragon motion study (01 Tĩnh lặng / 02 Bay nhẹ / 03 Điện ảnh)
+   Locked foundation: B+ morphology (r03) + Desktop Q2 / Mobile Q1 (r04) + T1 Thấm mép (r05) */
+body[data-r06] :is(.spr-story__spine,.spr-products__spine,.spr-join>svg:first-child){visibility:hidden}
+body[data-r06] :is(.spr-story,.spr-products--home){isolation:auto}
+.spr-root .spr-join svg.r06-art{position:absolute;display:block;pointer-events:none;overflow:hidden;left:0;width:100%;z-index:1}
+
+/* Locked T1 localized rim transmission inside dark cards (z-index 0 < text & photo 1, zero backdrop-filter) */
+body[data-r06] .spr-values>:not(.r06-xray),
+body[data-r06] .spr-offer__surface>:not(.r06-xray){position:relative;z-index:1}
+.spr-root svg.r06-xray{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none;border-radius:inherit;overflow:hidden;z-index:0}
+
+/* Accessibility: auto-disable T1 rim translucency under high contrast / reduced transparency */
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){
+ .spr-root .r06-xray{display:none!important}
+}
+
+/* Base static state (01 Tĩnh lặng, reduced-motion, or static mode): hide dynamic overlays cleanly */
+.spr-root .r06-pulse,
+.spr-root .r06-pearl,
+.spr-root .r06-xpulse{opacity:0;pointer-events:none}
+.spr-root .r06-fin-drag,
+.spr-root .r06-fin-breath{transform-origin:0 0}
+.spr-root .r06-fin-drag{transition:transform .68s cubic-bezier(.22,1,.36,1)}
+
+/* Opt-in compositor motion strictly inside prefers-reduced-motion: no-preference (Modern Web Guidance) */
+@media(prefers-reduced-motion:no-preference){
+ /* 02 · Bay nhẹ (calm upward current + 1 pearl + delicate root-anchored fin poise & scroll inertia) */
+ body.spr-root[data-r06="02"]:where(:not(.spr-reduced):not([data-spr-static])) .r06-art{--r06-drag-deg:2.4deg}
+ body.spr-root[data-r06="02"]:where(:not(.spr-reduced):not([data-spr-static])) .r06-fin-drag{
+  transform:rotate(calc(var(--r06-drag,0) * var(--r06-side,1) * var(--r06-drag-deg,2.4deg)));
+ }
+ body.spr-root[data-r06="02"]:where(:not(.spr-reduced):not([data-spr-static])) .r06-fin-breath{
+  animation:r06-fin-calm var(--r06-fdur,11s) ease-in-out var(--r06-fdel,0s) infinite;
+ }
+ body.spr-root[data-r06="02"]:where(:not(.spr-reduced):not([data-spr-static])) .r06-pulse--core{
+  stroke-dasharray:12 120;
+  stroke-dashoffset:12;
+  animation:r06-up-calm 11.5s linear 0s infinite;
+ }
+ body.spr-root[data-r06="02"]:where(:not(.spr-reduced):not([data-spr-static])) .r06-xpulse--core{
+  stroke-dasharray:12 120;
+  stroke-dashoffset:12;
+  animation:r06-xup-calm 11.5s linear 0s infinite;
+ }
+ body.spr-root[data-r06="02"]:where(:not(.spr-reduced):not([data-spr-static])) .r06-pearl--main{
+  offset-path:var(--r06-pearl-main);
+  offset-anchor:0 0;
+  offset-rotate:0deg;
+  animation:r06-pearl-calm 11.5s linear 0s infinite;
+ }
+
+ /* 03 · Điện ảnh (3-strand upward flow + 2 pearls on desktop + richer fin poise & subtle scale/ring breath) */
+ body.spr-root[data-r06="03"]:where(:not(.spr-reduced):not([data-spr-static])) .r06-art{--r06-drag-deg:4.8deg}
+ body.spr-root[data-r06="03"]:where(:not(.spr-reduced):not([data-spr-static])) .r06-fin-drag{
+  transform:rotate(calc(var(--r06-drag,0) * var(--r06-side,1) * var(--r06-drag-deg,4.8deg)));
+ }
+ body.spr-root[data-r06="03"]:where(:not(.spr-reduced):not([data-spr-static])) .r06-fin-breath{
+  animation:r06-fin-cine var(--r06-fdur,8.5s) ease-in-out var(--r06-fdel,0s) infinite;
+ }
+ body.spr-root[data-r06="03"]:where(:not(.spr-reduced):not([data-spr-static])) .r06-pulse--core{
+  stroke-dasharray:16 120;
+  stroke-dashoffset:16;
+  animation:r06-up-cine 8.8s linear 0s infinite;
+ }
+ body.spr-root[data-r06="03"]:where(:not(.spr-reduced):not([data-spr-static])) .r06-pulse--flankA{
+  stroke-dasharray:11 120;
+  stroke-dashoffset:11;
+  animation:r06-up-flank 10.8s linear -3.4s infinite;
+ }
+ body.spr-root[data-r06="03"]:where(:not(.spr-reduced):not([data-spr-static])) .r06-pulse--flankB{
+  stroke-dasharray:10 120;
+  stroke-dashoffset:10;
+  animation:r06-up-flank 12.6s linear -7.1s infinite;
+ }
+ body.spr-root[data-r06="03"]:where(:not(.spr-reduced):not([data-spr-static])) .r06-xpulse--core{
+  stroke-dasharray:16 120;
+  stroke-dashoffset:16;
+  animation:r06-xup-cine 8.8s linear 0s infinite;
+ }
+ body.spr-root[data-r06="03"]:where(:not(.spr-reduced):not([data-spr-static])) .r06-pearl--main{
+  offset-path:var(--r06-pearl-main);
+  offset-anchor:0 0;
+  offset-rotate:0deg;
+  animation:r06-pearl-cine 8.8s linear 0s infinite;
+ }
+ body.spr-root[data-r06="03"]:where(:not(.spr-reduced):not([data-spr-static])) .r06-pearl--sub{
+  offset-path:var(--r06-pearl-sub);
+  offset-anchor:0 0;
+  offset-rotate:0deg;
+  animation:r06-pearl-sub 12.6s linear -6.1s infinite;
+ }
+ body.spr-root[data-r06="03"]:where(:not(.spr-reduced):not([data-spr-static])) .r06-scales{
+  animation:r06-breathe-scales 9.6s ease-in-out infinite;
+ }
+ body.spr-root[data-r06="03"]:where(:not(.spr-reduced):not([data-spr-static])) .r06-rings{
+  animation:r06-breathe-rings 11.4s ease-in-out infinite;
+ }
+}
+
+/* Mobile C01 motion budget: 1 clean upward wave + 1 pearl, hide flanking waves & 2nd pearl */
+@media(max-width:700px){
+ .spr-root .r06-pulse--flankA,
+ .spr-root .r06-pulse--flankB,
+ .spr-root .r06-pearl--sub{display:none}
+}
+
+/* Fallback if offset-path is unavailable: hide pearls cleanly while keeping stroke pulses */
+@supports not (offset-path:path("M0 0 L1 1")){
+ .spr-root .r06-pearl{display:none}
+}
+
+/* D02 unified pause gates: hidden tab, modal/drawer open, D02 rest zone, out-of-viewport, or explicit Pause button */
+.spr-root[data-spr-space-state="paused"] :is(.r06-art,.r06-xray) *,
+.spr-root.spr-drawer-open :is(.r06-art,.r06-xray) *,
+.spr-root.spr-locked :is(.r06-art,.r06-xray) *,
+body:has(dialog[open]) :is(.r06-art,.r06-xray) *,
+body[data-r06-paused="1"] :is(.r06-art,.r06-xray) *,
+.r06-art[data-r06-inview="0"] *,
+.r06-xray[data-r06-inview="0"] *{animation-play-state:paused!important}
+
+/* Hard static override for 01, footer reduced toggle, or OS reduced-motion */
+body[data-r06="01"] :is(.r06-pulse,.r06-pearl,.r06-xpulse),
+.spr-root.spr-reduced :is(.r06-pulse,.r06-pearl,.r06-xpulse),
+.spr-root[data-spr-static] :is(.r06-pulse,.r06-pearl,.r06-xpulse){display:none!important}
+body[data-r06="01"] .r06-fin-drag,
+.spr-root.spr-reduced .r06-fin-drag,
+.spr-root[data-spr-static] .r06-fin-drag{transform:none!important;transition:none!important}
+
+/* Keyframes: strictly bottom-to-top ascension (tail -> Hero head), zero flashing (<0.15Hz) */
+@keyframes r06-up-calm{
+ 0%{stroke-dashoffset:12;opacity:0}
+ 7%{opacity:.58}
+ 68%{opacity:.52}
+ 78%{stroke-dashoffset:-102;opacity:0}
+ 100%{stroke-dashoffset:-102;opacity:0}
+}
+@keyframes r06-xup-calm{
+ 0%{stroke-dashoffset:12;opacity:0}
+ 7%{opacity:.38}
+ 68%{opacity:.34}
+ 78%{stroke-dashoffset:-102;opacity:0}
+ 100%{stroke-dashoffset:-102;opacity:0}
+}
+@keyframes r06-up-cine{
+ 0%{stroke-dashoffset:16;opacity:0}
+ 6%{opacity:.82}
+ 74%{opacity:.74}
+ 84%{stroke-dashoffset:-104;opacity:0}
+ 100%{stroke-dashoffset:-104;opacity:0}
+}
+@keyframes r06-up-flank{
+ 0%{stroke-dashoffset:11;opacity:0}
+ 8%{opacity:.46}
+ 70%{opacity:.42}
+ 80%{stroke-dashoffset:-102;opacity:0}
+ 100%{stroke-dashoffset:-102;opacity:0}
+}
+@keyframes r06-xup-cine{
+ 0%{stroke-dashoffset:16;opacity:0}
+ 6%{opacity:.58}
+ 74%{opacity:.52}
+ 84%{stroke-dashoffset:-104;opacity:0}
+ 100%{stroke-dashoffset:-104;opacity:0}
+}
+@keyframes r06-pearl-calm{
+ 0%{offset-distance:0%;opacity:0}
+ 6%{opacity:.86}
+ 70%{opacity:.84}
+ 78%{offset-distance:100%;opacity:0}
+ 100%{offset-distance:100%;opacity:0}
+}
+@keyframes r06-pearl-cine{
+ 0%{offset-distance:0%;opacity:0}
+ 6%{opacity:.96}
+ 76%{opacity:.92}
+ 84%{offset-distance:100%;opacity:0}
+ 100%{offset-distance:100%;opacity:0}
+}
+@keyframes r06-pearl-sub{
+ 0%{offset-distance:0%;opacity:0}
+ 8%{opacity:.68}
+ 72%{opacity:.62}
+ 80%{offset-distance:100%;opacity:0}
+ 100%{offset-distance:100%;opacity:0}
+}
+@keyframes r06-fin-calm{
+ 0%,100%{transform:rotate(0deg)}
+ 50%{transform:rotate(calc(var(--r06-side,1) * 0.65deg))}
+}
+@keyframes r06-fin-cine{
+ 0%,100%{transform:rotate(calc(var(--r06-side,1) * -0.45deg))}
+ 50%{transform:rotate(calc(var(--r06-side,1) * 1.45deg))}
+}
+@keyframes r06-breathe-scales{
+ 0%,100%{opacity:.86}
+ 50%{opacity:1}
+}
+@keyframes r06-breathe-rings{
+ 0%,100%{opacity:.82}
+ 50%{opacity:1}
+}
+
+/* Lab switcher bar (WCAG 2.2.2 Pause/Play control + 01/02/03 mode selector + fold) */
+#r06{font:500 14px/1.35 "IBM Plex Sans",system-ui,sans-serif;color:#faf7f0;background:#10100ff2;border:1px solid #887144;border-radius:16px;box-shadow:0 8px 28px #08080844;letter-spacing:0;position:fixed;z-index:4;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:5px;align-items:center;padding:6px;max-width:calc(100% - 12px);width:max-content}
+#r06 button{font:inherit;font-weight:600;letter-spacing:0;cursor:pointer;padding:0 12px;min-height:44px;min-width:44px;border:1px solid #ffffff26;border-radius:10px;color:inherit;background:#181816}
+#r06 button:is(:hover,:focus-visible){outline:2px solid #efc969;outline-offset:-3px}
+#r06 button[aria-pressed=true]{background:#ebc15d;color:#15130e;border-color:#ebc15d}
+#r06 .pause{border-color:#887144;color:#ecc76e}
+#r06 .pause[data-paused="1"]{background:#2a2212;color:#faf7f0;border-color:#ebc15d}
+#r06 small{padding:0 10px;color:#ecc76e;font-weight:600;letter-spacing:.04em;white-space:nowrap}
+#r06.fold{left:auto;right:10px;transform:none}
+#r06.fold>:not(:last-child),body:has(dialog[open]) #r06,body:has(.spr-head [aria-expanded=true]) #r06{display:none}
+
+@media(max-width:1180px){#r06 small{display:none}#r06 button{padding:0 9px}}
+@media(max-width:860px){
+ #r06:not(.fold){display:grid;grid-template-columns:repeat(3,1fr) auto;gap:4px;padding:5px;width:min(96vw,430px)}
+ #r06 button{padding:0 5px;font-size:13px}
+ #r06 button span{display:none}
+ #r06 small{grid-area:1/1/2/3;display:block;line-height:1.25;padding:0 6px;font-size:11.5px;letter-spacing:.015em;overflow:hidden;text-overflow:ellipsis}
+ #r06 .pause{grid-area:1/3/2/5;font-size:12px;min-height:44px}
+}
+@media print{#r06{display:none}}

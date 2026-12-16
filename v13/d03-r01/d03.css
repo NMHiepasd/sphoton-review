@@ -1,0 +1,604 @@
+/* v1.3 D03-r01 · Isolated showcase of D01 (layer/reading contract) + D02 (motion controller) + D03 (reveal & interactions) */
+
+/* 1. D01 + D02 + D03 shared foundation rules (mirrored directly from remake/public/assets/css/spr-foundation.css) */
+.spr-root {
+    --spr-container: 72rem;
+    --spr-z-far: 0;
+    --spr-z-mid: 1;
+    --spr-z-photon: 2;
+    --spr-z-content: 3;
+    --spr-z-rest: 4;
+    --spr-z-header: 5;
+    --spr-z-skip: 10;
+    --spr-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --spr-dur-hover: 180ms;
+    --spr-dur-icon: 320ms;
+    --spr-dur-heading: 400ms;
+    --spr-dur-card: 460ms;
+    --spr-dur-line: 720ms;
+    --spr-shift-heading: 8px;
+    --spr-shift-card: 12px;
+    --spr-lift-card: 4px;
+    --spr-stagger: 70ms;
+}
+.spr-root[data-spr-rhythm="crisp"] {
+    --spr-dur-hover: 140ms;
+    --spr-dur-icon: 220ms;
+    --spr-dur-heading: 280ms;
+    --spr-dur-card: 320ms;
+    --spr-dur-line: 480ms;
+    --spr-shift-heading: 6px;
+    --spr-shift-card: 8px;
+    --spr-lift-card: 3px;
+    --spr-stagger: 50ms;
+}
+.spr-root *, .spr-root *::before, .spr-root *::after { box-sizing: border-box; }
+.spr-root [hidden] { display: none; }
+.spr-root .spr-skip { z-index: var(--spr-z-skip); }
+.spr-root :is([id], a, button) { scroll-margin-top: 84px; }
+
+.spr-root .spr-button,
+.spr-root .spr-skip,
+.spr-root .spr-link {
+    touch-action: manipulation;
+}
+.spr-root .spr-button,
+.spr-root .spr-skip {
+    border-radius: 0.55rem;
+    transition: background-color var(--spr-dur-hover) var(--spr-ease-out),
+        color var(--spr-dur-hover) var(--spr-ease-out),
+        border-color var(--spr-dur-hover) var(--spr-ease-out),
+        box-shadow var(--spr-dur-hover) var(--spr-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+    .spr-root .spr-button:hover {
+        background: #ffda79;
+        box-shadow: 0 0 0 1px #ffda7966, 0 6px 18px #e8bd5126;
+    }
+    .spr-root .spr-button--outline:hover {
+        background: var(--spr-accent);
+        color: var(--spr-surface);
+        border-color: var(--spr-accent);
+        box-shadow: none;
+    }
+    .spr-root .spr-link:hover { color: var(--spr-text); text-decoration-thickness: 2px; }
+}
+.spr-root .spr-button:active {
+    background: #d8aa3b;
+    box-shadow: inset 0 2px 4px #08080840;
+}
+.spr-root .spr-button--outline[aria-pressed="true"],
+.spr-root .spr-button--outline[aria-selected="true"] {
+    background: var(--spr-accent);
+    color: var(--spr-surface);
+    border-color: var(--spr-accent);
+}
+.spr-root .spr-button--outline:active {
+    background: var(--spr-accent);
+    color: var(--spr-surface);
+    border-color: var(--spr-accent);
+    box-shadow: inset 0 2px 4px #08080833;
+}
+.spr-root .spr-link {
+    transition: color var(--spr-dur-hover) var(--spr-ease-out);
+}
+.spr-root .spr-link:active { color: var(--spr-text); opacity: 0.84; }
+.spr-root .spr-arrow { display: inline-block; flex: none; pointer-events: none; }
+.spr-root .spr-icon {
+    display: inline-block;
+    flex: none;
+    pointer-events: none;
+    transition: color var(--spr-dur-icon) var(--spr-ease-out), stroke var(--spr-dur-icon) var(--spr-ease-out);
+}
+
+/* Cards: stationary outer hitbox; inner surface lifts ONLY on interactive cards */
+.spr-root .spr-card { position: relative; min-width: 0; }
+.spr-root .spr-card__surface {
+    position: relative;
+    height: 100%;
+    border: 1px solid var(--spr-rule);
+    border-radius: 0.875rem;
+    background: var(--spr-surface);
+    transition: border-color var(--spr-dur-hover) var(--spr-ease-out),
+        box-shadow var(--spr-dur-hover) var(--spr-ease-out);
+}
+.spr-root .spr-surface--dark .spr-card__surface { background: #11100d; }
+.spr-root .spr-surface--ivory .spr-card__surface { background: #fffdf8; }
+.spr-root .spr-card--interactive .spr-card__surface::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 1.25rem;
+    width: 2.25rem;
+    height: 2px;
+    background: var(--spr-accent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--spr-dur-icon) var(--spr-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+    .spr-root .spr-card--interactive:hover .spr-card__surface {
+        border-color: var(--spr-accent);
+        box-shadow: 0 12px 28px #0808081f;
+    }
+    .spr-root .spr-card--interactive:hover .spr-card__surface::before { opacity: 1; }
+    .spr-root .spr-card--interactive:hover .spr-icon { color: var(--spr-accent); }
+}
+.spr-root .spr-card--interactive:has(:focus-visible) .spr-card__surface { border-color: var(--spr-focus); }
+.spr-root .spr-card--interactive:has(:focus-visible) .spr-card__surface::before { opacity: 1; }
+.spr-root .spr-card--interactive:active .spr-card__surface { border-color: var(--spr-accent); box-shadow: none; }
+
+/* Divider with bronze/gold focal diamond */
+.spr-root .spr-divider {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 1px;
+    border: 0;
+    margin: 0;
+    background: var(--spr-rule);
+    transform-origin: left center;
+}
+.spr-root .spr-divider::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: 0;
+    width: 7px;
+    height: 7px;
+    background: var(--spr-accent);
+    transform: rotate(45deg);
+    pointer-events: none;
+}
+
+/* Choices & chips */
+.spr-root .spr-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding: 0.5rem 0.95rem;
+    border: 1px solid var(--spr-rule);
+    border-radius: 0.55rem;
+    background: transparent;
+    color: var(--spr-text);
+    font: 600 0.875rem/1.35 "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color var(--spr-dur-hover) var(--spr-ease-out),
+        color var(--spr-dur-hover) var(--spr-ease-out),
+        border-color var(--spr-dur-hover) var(--spr-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+    .spr-root .spr-choice:hover:not([aria-pressed="true"]):not([aria-selected="true"]):not(:disabled) {
+        border-color: var(--spr-accent);
+        color: var(--spr-accent);
+    }
+}
+.spr-root .spr-choice:active:not(:disabled) {
+    border-color: var(--spr-accent);
+    box-shadow: inset 0 1px 3px #08080833;
+}
+.spr-root .spr-choice:is([aria-pressed="true"], [aria-selected="true"]) {
+    background: var(--spr-accent);
+    border-color: var(--spr-accent);
+    color: var(--spr-surface);
+}
+.spr-root .spr-choice:disabled { opacity: 0.55; cursor: default; }
+
+/* D01 Space Layers + Locked C04 14-Particle CSS/SVG Photon Field */
+.spr-root :is(.spr-space__far, .spr-space__mid, .spr-space__photons) {
+    pointer-events: none;
+    user-select: none;
+}
+.spr-root .spr-space__far {
+    position: fixed;
+    inset: 0;
+    z-index: var(--spr-z-far);
+    background: radial-gradient(ellipse 46% 38% at 78% 18%, #e8bd5118, transparent 74%),
+        radial-gradient(ellipse 38% 34% at 18% 72%, #85580614, transparent 74%);
+}
+.spr-root .spr-space__photons {
+    position: fixed;
+    inset: 0;
+    max-width: 1440px;
+    margin: auto;
+    overflow: hidden;
+    z-index: var(--spr-z-photon);
+}
+.spr-root .spr-space__photons div {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    margin: -8px;
+    animation: d03-drift linear infinite;
+}
+.spr-root .spr-space__photons .far { opacity: 0.64; }
+.spr-root .spr-space__photons .mid { opacity: 0.82; animation-name: d03-rise; }
+.spr-root .spr-space__photons .near { opacity: 1; animation-name: d03-arc; animation-timing-function: ease-in-out; }
+.spr-root .spr-space__photons div:last-child { animation-name: d03-return-arc; }
+@keyframes d03-drift { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(1.6vw, -5vh); } }
+@keyframes d03-rise { 0%, 90%, 100% { opacity: 0; transform: translate(0, 0); } 12%, 62% { opacity: 0.86; } 80% { opacity: 0; transform: translate(-4vw, -22vh); } }
+@keyframes d03-arc { 0%, 100% { opacity: 0; transform: translate(0, 0); } 12%, 57% { opacity: 1; } 32% { transform: translate(6vw, -24vh); } 75% { opacity: 0; transform: translate(-3vw, -58vh); } }
+@keyframes d03-return-arc { 0%, 100% { opacity: 0; transform: translate(0, 0); } 12%, 57% { opacity: 1; } 32% { transform: translate(-7vw, -21vh); } 75% { opacity: 0; transform: translate(1vw, -46vh); } }
+@keyframes d03-solo { 0%, 100% { opacity: 0.68; transform: translate(0, 0); } 38% { opacity: 1; transform: translate(5vw, -23vh); } 72% { opacity: 0.38; transform: translate(-2vw, -43vh); } 85% { opacity: 0.22; transform: translate(-6vw, -22vh); } }
+@media (max-width: 700px) {
+    .spr-root .spr-space__photons div:not(.near) { animation-play-state: paused; }
+    .spr-root .spr-space__photons div:last-child { display: none; }
+    .spr-root .spr-space__photons .near { animation-name: d03-solo; }
+}
+.spr-root[data-spr-space-state="paused"] .spr-space__photons *,
+.spr-root.spr-reduced .spr-space__photons *,
+.spr-root.spr-locked .spr-space__photons * { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+    .spr-root .spr-space__photons * { animation-play-state: paused; }
+}
+
+.spr-root .spr-reading-zone { position: relative; z-index: var(--spr-z-content); }
+.spr-root .spr-space-rest { position: relative; z-index: var(--spr-z-rest); background-color: var(--spr-dark); }
+
+/* Opt-in spatial micro-motion & one-shot reveal ONLY when motion is allowed */
+@media (prefers-reduced-motion: no-preference) {
+    .spr-root:not(.spr-reduced) .spr-arrow { transition: transform var(--spr-dur-hover) var(--spr-ease-out); }
+    .spr-root:not(.spr-reduced) :is(a, button):is(:hover, :focus-visible) .spr-arrow { transform: translate3d(3px, 0, 0); }
+    .spr-root:not(.spr-reduced) .spr-card--interactive .spr-card__surface {
+        transition: transform var(--spr-dur-hover) var(--spr-ease-out),
+            border-color var(--spr-dur-hover) var(--spr-ease-out),
+            box-shadow var(--spr-dur-hover) var(--spr-ease-out);
+    }
+    @media (hover: hover) and (pointer: fine) {
+        .spr-root:not(.spr-reduced) .spr-card--interactive:hover .spr-card__surface {
+            transform: translate3d(0, calc(-1 * var(--spr-lift-card)), 0);
+        }
+        .spr-root:not(.spr-reduced) .spr-card--interactive:active .spr-card__surface {
+            transform: translate3d(0, 0, 0);
+        }
+    }
+    .spr-root:not(.spr-reduced) [data-spr-reveal="heading"][data-spr-reveal-state="armed"],
+    .spr-root:not(.spr-reduced) [data-spr-reveal="process"][data-spr-reveal-state="armed"] {
+        opacity: 0;
+        transform: translate3d(0, var(--spr-shift-heading), 0);
+    }
+    .spr-root:not(.spr-reduced) [data-spr-reveal="card"][data-spr-reveal-state="armed"] {
+        opacity: 0;
+        transform: translate3d(0, var(--spr-shift-card), 0);
+    }
+    .spr-root:not(.spr-reduced) [data-spr-reveal="line"][data-spr-reveal-state="armed"] {
+        opacity: 0.35;
+        transform: scaleX(0);
+    }
+    .spr-root:not(.spr-reduced) [data-spr-reveal="heading"][data-spr-reveal-state="in"] {
+        animation: spr-reveal-heading var(--spr-dur-heading) var(--spr-ease-out) var(--spr-reveal-delay, 0ms) both;
+    }
+    .spr-root:not(.spr-reduced) [data-spr-reveal="card"][data-spr-reveal-state="in"] {
+        animation: spr-reveal-card var(--spr-dur-card) var(--spr-ease-out) var(--spr-reveal-delay, 0ms) both;
+    }
+    .spr-root:not(.spr-reduced) [data-spr-reveal="line"][data-spr-reveal-state="in"] {
+        animation: spr-reveal-line var(--spr-dur-line) var(--spr-ease-out) var(--spr-reveal-delay, 0ms) both;
+    }
+    .spr-root:not(.spr-reduced) [data-spr-reveal="process"][data-spr-reveal-state="in"] {
+        animation: spr-reveal-heading var(--spr-dur-card) var(--spr-ease-out) var(--spr-reveal-delay, 0ms) both;
+    }
+}
+@keyframes spr-reveal-heading {
+    from { opacity: 0; transform: translate3d(0, var(--spr-shift-heading), 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes spr-reveal-card {
+    from { opacity: 0; transform: translate3d(0, var(--spr-shift-card), 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes spr-reveal-line {
+    from { opacity: 0.35; transform: scaleX(0); }
+    to { opacity: 1; transform: scaleX(1); }
+}
+.spr-root.spr-reduced [data-spr-reveal],
+.spr-root[data-spr-static] [data-spr-reveal] { opacity: 1; transform: none; animation: none; }
+.spr-root.spr-reduced .spr-card--interactive .spr-card__surface,
+.spr-root.spr-reduced .spr-arrow { transform: none; }
+@media (prefers-reduced-motion: reduce) {
+    .spr-root [data-spr-reveal] { opacity: 1; transform: none; animation: none; }
+    .spr-root .spr-card--interactive .spr-card__surface,
+    .spr-root .spr-arrow { transform: none; }
+}
+
+/* 2. Review Bar & Legend */
+.d03-bar {
+    position: sticky;
+    top: 0;
+    z-index: var(--spr-z-header);
+    background: var(--spr-dark);
+    border-bottom: 1px solid var(--spr-rule);
+}
+.d03-bar__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 1rem;
+    padding-block: 0.65rem;
+}
+.d03-bar__brand { display: flex; align-items: center; gap: 0.65rem; min-width: 0; }
+.d03-tag {
+    font: 700 0.78rem/1.2 "IBM Plex Sans", "Be Vietnam Pro", sans-serif;
+    letter-spacing: 0.08em;
+    color: var(--spr-gold);
+}
+.d03-sub { font-size: 0.85rem; color: var(--spr-muted); }
+.d03-bar__rhythm, .d03-bar__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+.d03-bar__btn { font-size: 0.82rem; padding: 0.4rem 0.78rem; }
+
+.d03-legend {
+    position: fixed;
+    right: min(1.5rem, 3vw);
+    top: 4.75rem;
+    width: min(28rem, calc(100vw - 1.5rem));
+    max-height: calc(100svh - 6rem);
+    overflow: auto;
+    z-index: 8;
+    background: var(--spr-dark);
+    color: var(--spr-text);
+    border: 1px solid var(--spr-rule);
+    border-radius: 0.875rem;
+    padding: 1.15rem;
+    box-shadow: 0 18px 42px #000000b3;
+}
+.d03-legend__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.85rem;
+    border-bottom: 1px solid var(--spr-rule);
+}
+.d03-legend__head strong { color: var(--spr-gold); font: 700 0.92rem/1.3 "IBM Plex Sans", "Be Vietnam Pro", sans-serif; }
+.d03-legend__list { margin: 0; display: grid; gap: 0.75rem; }
+.d03-legend__list dt { color: var(--spr-gold); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; }
+.d03-legend__list dd { margin: 0.2rem 0 0; font-size: 0.86rem; color: var(--spr-muted); line-height: 1.55; }
+.d03-legend__list dd strong { color: var(--spr-text); }
+.d03-legend__list code { font-size: 0.82em; color: var(--spr-text); }
+
+/* 3. Showcase Bands & B04 Translucent Ivory Veil */
+.d03-band {
+    position: relative;
+    overflow: clip;
+    padding-block: clamp(2.75rem, 5.5vw, 4.75rem);
+}
+.d03-band--ivory {
+    background-image: linear-gradient(90deg, #85580614 0%, #e8bd5112 16%, transparent 32%, transparent 68%, #e8bd5114 84%, #85580612 100%);
+}
+.d03-mid {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: var(--spr-z-mid);
+}
+.d03-seam {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #e8bd5199 35%, #e8bd51cc 62%, transparent);
+    position: relative;
+    z-index: var(--spr-z-content);
+}
+.d03-hero { max-width: 48rem; margin-bottom: clamp(2rem, 4vw, 3.25rem); }
+.d03-hero h1 {
+    margin: 0.75rem 0 1rem;
+    font-size: clamp(1.75rem, 3.8vw, 3.1rem);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+}
+.d03-lead { margin: 0; color: var(--spr-muted); font-size: clamp(0.98rem, 1.35vw, 1.08rem); line-height: 1.7; max-width: 44rem; }
+.d03-lead strong { color: var(--spr-text); }
+
+.d03-group { padding-top: clamp(1.75rem, 3.5vw, 2.75rem); }
+.d03-group + .d03-group { margin-top: clamp(1.75rem, 3.5vw, 2.75rem); border-top: 1px solid var(--spr-rule); }
+.d03-group__head { max-width: 48rem; margin-bottom: 1.35rem; }
+.d03-group__head h2 {
+    margin: 0.35rem 0 0.5rem;
+    font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+.d03-group__head p:not(.spr-eyebrow) { margin: 0; color: var(--spr-muted); line-height: 1.65; }
+.spr-root .d03-divider { margin-bottom: 1.75rem; }
+
+.d03-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem 1rem; }
+.d03-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.15rem; }
+
+.d03-grid { display: grid; gap: 1.25rem; }
+.d03-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.d03-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.d03-card__pad {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: clamp(1.2rem, 2.2vw, 1.75rem);
+}
+.d03-card__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--spr-accent);
+}
+.d03-card__pad h3 { margin: 0; font-size: 1.18rem; line-height: 1.35; letter-spacing: -0.02em; }
+.d03-card__pad p { margin: 0; color: var(--spr-muted); font-size: 0.94rem; line-height: 1.65; }
+.d03-card__pad code { font-size: 0.86em; color: var(--spr-text); }
+.d03-card__note { margin-top: auto; padding-top: 0.5rem; font-size: 0.85rem; color: var(--spr-accent); font-weight: 600; }
+.d03-card__stretched { align-self: flex-start; margin-top: auto; text-decoration: none; }
+.d03-card__stretched::after { content: ""; position: absolute; inset: 0; border-radius: 0.875rem; }
+
+/* 4. Segmented Tabs on Ivory */
+.d03-tabs {
+    display: inline-grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.35rem;
+    padding: 0.35rem;
+    border: 1px solid var(--spr-rule);
+    border-radius: 0.85rem;
+    background: #f3ede0;
+    max-width: 100%;
+    margin-bottom: 1.25rem;
+}
+.d03-tab {
+    min-height: 44px;
+    padding: 0.55rem 1.1rem;
+    border: 1px solid transparent;
+    border-radius: 0.6rem;
+    background: transparent;
+    color: var(--spr-text);
+    font: 600 0.92rem/1.35 "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color var(--spr-dur-hover) var(--spr-ease-out),
+        color var(--spr-dur-hover) var(--spr-ease-out),
+        border-color var(--spr-dur-hover) var(--spr-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+    .d03-tab:hover:not([aria-selected="true"]) { color: var(--spr-bronze); border-color: var(--spr-rule); }
+}
+.d03-tab[aria-selected="true"] {
+    background: var(--spr-dark);
+    color: var(--spr-gold);
+}
+.d03-tabpanel {
+    border: 1px solid var(--spr-rule);
+    border-radius: 0.875rem;
+    background: #fffdf8;
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+    display: grid;
+    gap: 1.25rem;
+}
+.d03-tabpanel__copy h3 { margin: 0 0 0.45rem; font-size: 1.25rem; letter-spacing: -0.02em; }
+.d03-tabpanel__copy p { margin: 0; color: var(--spr-muted); max-width: 56ch; line-height: 1.65; }
+
+/* 5. 5-Step Process Relay */
+.d03-steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.35rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.d03-step__head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.7rem;
+    color: var(--spr-bronze);
+    font: 700 0.88rem/1.2 "IBM Plex Sans", "Be Vietnam Pro", sans-serif;
+    letter-spacing: 0.08em;
+    position: relative;
+}
+.d03-step__head svg { grid-column: 1 / -1; color: var(--spr-dark); }
+.d03-step__head::after { content: ""; height: 1px; background: linear-gradient(to right, var(--spr-bronze), var(--spr-gold)); }
+.d03-steps li:last-child .d03-step__head::after { background: linear-gradient(to right, var(--spr-bronze), transparent); }
+.d03-steps h3 { margin: 0; font-size: 1.05rem; line-height: 1.35; transition: color var(--spr-dur-icon) var(--spr-ease-out); }
+.d03-steps p { margin: 0.45rem 0 0; font-size: 0.9rem; color: var(--spr-muted); line-height: 1.6; }
+@media (hover: hover) and (pointer: fine) {
+    .d03-steps li:hover :is(svg, h3) { color: var(--spr-bronze); }
+}
+
+/* 6. Quiet Footer Rest Zone & Footer Switch */
+.d03-rest {
+    min-height: 92svh;
+    display: flex;
+    align-items: center;
+    padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+.d03-rest__inner {
+    display: grid;
+    gap: 1.75rem;
+    max-width: 48rem;
+}
+.d03-rest__copy h2 { margin: 0.65rem 0 0.75rem; font-size: clamp(1.45rem, 2.6vw, 2.2rem); letter-spacing: -0.025em; }
+.d03-rest__copy p { margin: 0; color: var(--spr-muted); line-height: 1.7; }
+.d03-rest__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--spr-rule);
+}
+.spr-root .spr-motion-setting:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 44px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.spr-root .spr-motion-setting input {
+    appearance: none;
+    flex: none;
+    margin: 0;
+    width: 2.35rem;
+    height: 1.35rem;
+    border: 1px solid var(--spr-muted);
+    border-radius: 1rem;
+    background: radial-gradient(circle at 0.64rem 50%, var(--spr-text) 0.4rem, transparent 0.44rem);
+    cursor: inherit;
+    touch-action: manipulation;
+    transition: border-color var(--spr-dur-hover) var(--spr-ease-out), background-color var(--spr-dur-hover) var(--spr-ease-out);
+}
+.spr-root .spr-motion-setting input:checked {
+    border-color: var(--spr-gold);
+    background: radial-gradient(circle at calc(100% - 0.64rem) 50%, var(--spr-dark) 0.4rem, transparent 0.44rem), var(--spr-gold);
+}
+.spr-root .spr-motion-setting:has(:disabled) { cursor: default; color: var(--spr-muted); }
+
+/* 7. Native Dialog Modal */
+.d03-dialog {
+    width: min(34rem, calc(100vw - 2rem));
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--spr-rule);
+    border-radius: 1rem;
+    box-shadow: 0 24px 60px #00000080;
+}
+.d03-dialog::backdrop { background: #080808b8; }
+.d03-dialog__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.d03-dialog__head h2 { margin: 0; font-size: 1.25rem; line-height: 1.3; }
+.d03-dialog p { margin: 0 0 1.25rem; color: var(--spr-muted); line-height: 1.65; }
+
+/* 8. Responsive Breakpoints (320px -> 1440px, zero overflow) */
+@media (max-width: 60rem) {
+    .d03-grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .d03-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 44rem) {
+    .d03-grid--2, .d03-grid--3, .d03-steps { grid-template-columns: minmax(0, 1fr); }
+    .d03-tabs { display: grid; width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .d03-tab { padding: 0.55rem 0.4rem; font-size: 0.84rem; }
+    .d03-sub { display: none; }
+}
+@media (max-width: 24rem) {
+    .d03-tabs { grid-template-columns: minmax(0, 1fr); }
+    .d03-bar__btn { padding: 0.4rem 0.62rem; font-size: 0.78rem; }
+}
+@media (forced-colors: active) {
+    .spr-root .spr-motion-setting input { appearance: auto; }
+    .spr-root .spr-choice:is([aria-pressed="true"], [aria-selected="true"]),
+    .d03-tab[aria-selected="true"] {
+        forced-color-adjust: none;
+        background: Highlight;
+        color: HighlightText;
+        border-color: Highlight;
+    }
+}

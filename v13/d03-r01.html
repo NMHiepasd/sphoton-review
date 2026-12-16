@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>Nhịp xuất hiện và tương tác D01–D03 · sPhoton v1.3</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/assets/css/spr-foundation.css">
+    <link rel="stylesheet" href="/assets/css/spr-photon.css">
+    <link rel="stylesheet" href="/v13/d03-r01/d03.css">
+    <script defer src="/v13/d03-r01/d03.js"></script>
+</head>
+<body class="spr-root spr-surface--dark" data-spr-design="plex" data-spr-template="home" data-spr-space-density="full" data-spr-space-surface="dual" data-spr-space-scroll="sync" data-spr-space-motif="thang-long-full">
+    <a class="spr-skip" href="#d03-main">Bỏ qua đến nội dung chính</a>
+
+    <div class="spr-space__far" aria-hidden="true"></div>
+    <div class="spr-space__photons" id="d03-photons" aria-hidden="true"></div>
+
+    <header class="d03-bar">
+        <div class="spr-container d03-bar__inner">
+            <div class="d03-bar__brand">
+                <span class="d03-tag">MINH HỌA · D03-r01</span>
+                <span class="d03-sub">Hệ D01–D03</span>
+            </div>
+            <nav class="d03-bar__rhythm" aria-label="Chọn nhịp chuyển động">
+                <button type="button" class="spr-choice d03-bar__btn" data-rhythm="standard" aria-pressed="true">Vừa đủ (Đề xuất)</button>
+                <button type="button" class="spr-choice d03-bar__btn" data-rhythm="crisp" aria-pressed="false">Gọn hơn</button>
+                <button type="button" class="spr-choice d03-bar__btn" data-rhythm="still" aria-pressed="false">Tĩnh</button>
+            </nav>
+            <div class="d03-bar__tools">
+                <button type="button" class="spr-choice d03-bar__btn" id="d03-replay">Phát lại nhịp vào</button>
+                <button type="button" class="spr-choice d03-bar__btn" id="d03-legend-btn" aria-expanded="false" aria-controls="d03-legend">Chú giải</button>
+            </div>
+        </div>
+    </header>
+
+    <aside id="d03-legend" class="d03-legend" aria-label="Thông số hệ thống D01 đến D03" hidden>
+        <div class="d03-legend__head">
+            <strong>Hợp đồng D01 · D02 · D03 · v1.3</strong>
+            <button type="button" class="spr-choice d03-legend__close" id="d03-legend-close" aria-label="Đóng chú giải">Đóng</button>
+        </div>
+        <dl class="d03-legend__list">
+            <div>
+                <dt>D01 · Lớp nền &amp; vùng đọc</dt>
+                <dd>Thang lớp <code>0→5</code> (xa, giữa, photon 14 hạt CSS/SVG, vùng đọc, vùng nghỉ, thanh điều hướng). Nền ngà bán trong giữ vùng đọc đặc sáng ở trung tâm.</dd>
+            </div>
+            <div>
+                <dt>D02 · Điều khiển chuyển động</dt>
+                <dd>Trạng thái trực tiếp: <strong id="d03-live-state">đang chạy</strong> · <span id="d03-live-meta">0 rAF · 1 root</span>. Tự dừng khi ẩn tab, mở modal, vào vùng nghỉ hoặc bật Giảm chuyển động.</dd>
+            </div>
+            <div>
+                <dt>D03 · Hai mức nhịp đối chiếu</dt>
+                <dd><strong>Vừa đủ:</strong> tiêu đề 8 px / 400 ms, thẻ 12 px / 460 ms, nét 720 ms, nâng thẻ 4 px, icon 320 ms.<br><strong>Gọn hơn:</strong> tiêu đề 6 px / 280 ms, thẻ 8 px / 320 ms, nét 480 ms, nâng thẻ 3 px, icon 220 ms.</dd>
+            </div>
+            <div>
+                <dt>Nguyên tắc bắt buộc</dt>
+                <dd>Không ẩn chữ chờ JS · Không đổi hitbox khi hover/nhấn/focus · Không hover giả trên thẻ tĩnh · Nhịp vào chỉ chạy một lần, không phát lại khi cuộn ngược.</dd>
+            </div>
+        </dl>
+    </aside>
+
+    <main id="d03-main" tabindex="-1">
+        <!-- BAND 1: DARK SURFACE (Hero & above-the-fold: NEVER delayed or hidden) -->
+        <section class="spr-surface--dark d03-band d03-band--dark" data-spr-space-zone="dark">
+            <svg class="spr-space__mid d03-mid d03-mid--dark" viewBox="0 0 1280 760" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+                <g fill="none" stroke="#e8bd51" stroke-linecap="round">
+                    <circle cx="1030" cy="210" r="175" stroke-opacity="0.16" stroke-width="1.2"/>
+                    <circle cx="1030" cy="210" r="140" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="3 8"/>
+                    <circle cx="1030" cy="210" r="96" stroke-opacity="0.18" stroke-width="1"/>
+                    <path d="M1110 72 C1020 190 890 360 808 545 C762 645 734 710 716 760" stroke-opacity="0.34" stroke-width="2"/>
+                    <path d="M1134 94 C1048 214 922 378 836 556 C788 654 756 716 738 760" stroke-opacity="0.16" stroke-width="1"/>
+                    <path d="M982 210 L1078 210 M1030 162 L1030 258" stroke-opacity="0.2" stroke-width="1" stroke-dasharray="10 5 2 5"/>
+                    <circle cx="1030" cy="210" r="4" stroke-opacity="0.65" stroke-width="1.4"/>
+                </g>
+            </svg>
+
+            <div class="spr-container spr-reading-zone">
+                <div class="d03-hero">
+                    <p class="spr-eyebrow">CHẶNG D · MẪU DÙNG CHUNG D01–D03</p>
+                    <h1>Nhịp xuất hiện một lần và phản hồi tương tác chính xác</h1>
+                    <p class="d03-lead">Vùng đầu trang luôn hiển thị tức thì (không ẩn chữ chờ JS). Hãy thử rê chuột, nhấn giữ, di chuyển bằng phím <strong>Tab / Mũi tên</strong>, mở hộp thoại và bật <strong>Giảm chuyển động</strong> để chọn nhịp vừa đủ trước khi phổ biến.</p>
+                </div>
+
+                <!-- Group 1: Buttons, Links, Chips & Icon Controls on Dark -->
+                <div class="d03-group">
+                    <div class="d03-group__head">
+                        <h2>01 · Nút, liên kết, icon và trạng thái chọn trên nền đen</h2>
+                        <p>Mọi nút đều có vùng chạm tối thiểu 44 px, giữ nguyên hitbox (lệch 0 px) khi hover, nhấn và focus bàn phím.</p>
+                    </div>
+
+                    <div class="d03-row">
+                        <button type="button" class="spr-button" id="d03-open-modal">
+                            Mở hộp thoại thử D02
+                            <span class="spr-arrow" aria-hidden="true">→</span>
+                        </button>
+                        <button type="button" class="spr-button spr-button--outline" id="d03-toggle-btn" aria-pressed="false">
+                            Trạng thái bật / tắt
+                        </button>
+                        <a class="spr-link" href="#d03-ivory-section">
+                            Cuộn tới vùng nền ngà
+                            <span class="spr-arrow" aria-hidden="true">→</span>
+                        </a>
+                        <button type="button" class="spr-choice d03-icon-btn" id="d03-bookmark" aria-pressed="false" aria-label="Đánh dấu mẫu tương tác">
+                            <svg class="spr-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M6 4h12v16l-6-4-6 4V4z"/>
+                            </svg>
+                            <span>Đánh dấu</span>
+                        </button>
+                    </div>
+
+                    <div class="d03-chips" role="group" aria-label="Bộ lọc trạng thái chọn trên nền đen">
+                        <button type="button" class="spr-choice" data-chip-group="dark" aria-pressed="true">Tất cả hệ thống</button>
+                        <button type="button" class="spr-choice" data-chip-group="dark" aria-pressed="false">Nền tảng ERP</button>
+                        <button type="button" class="spr-choice" data-chip-group="dark" aria-pressed="false">Thương mại eCom</button>
+                        <button type="button" class="spr-choice" data-chip-group="dark" aria-pressed="false">Trợ lý Chat AI</button>
+                    </div>
+                </div>
+
+                <!-- Group 2: Interactive Card vs Static Card on Dark (proves zero hitbox shift & zero fake hover) -->
+                <div class="d03-group">
+                    <div class="d03-group__head">
+                        <h2>02 · Thẻ tương tác so với thẻ tĩnh (không hover giả)</h2>
+                        <p>Thẻ có hành động nâng bề mặt bên trong 3–4 px trong khi khung hitbox ngoài đứng yên; thẻ thông tin tĩnh đứng yên hoàn toàn.</p>
+                    </div>
+
+                    <div class="d03-grid d03-grid--2">
+                        <article class="spr-card spr-card--interactive d03-card" id="d03-card-interactive-dark">
+                            <div class="spr-card__surface d03-card__pad">
+                                <div class="d03-card__meta">
+                                    <span>THẺ TƯƠNG TÁC</span>
+                                    <svg class="spr-icon d03-card__svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="9"/>
+                                        <path d="M9 12h6M12 9l3 3-3 3"/>
+                                    </svg>
+                                </div>
+                                <h3>Bề mặt nâng nhẹ, hitbox đứng yên</h3>
+                                <p>Khung ngoài <code>.spr-card</code> cố định tọa độ để không rung mép dưới khi rê chuột. Chỉ lớp bề mặt trong nâng nhẹ và sáng nét vàng ở một điểm đầu.</p>
+                                <a class="spr-link d03-card__stretched" href="#d03-tabs-section">
+                                    Xem bộ chọn trên nền ngà
+                                    <span class="spr-arrow" aria-hidden="true">→</span>
+                                </a>
+                            </div>
+                        </article>
+
+                        <article class="spr-card d03-card" id="d03-card-static-dark">
+                            <div class="spr-card__surface d03-card__pad">
+                                <div class="d03-card__meta">
+                                    <span>THẺ TĨNH · KHÔNG HOVER GIẢ</span>
+                                    <svg class="spr-icon d03-card__svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="4" y="4" width="16" height="16" rx="2"/>
+                                        <path d="M8 12h8"/>
+                                    </svg>
+                                </div>
+                                <h3>Không tạo cảm giác bấm được khi chỉ là thông tin</h3>
+                                <p>Khi rê chuột qua thẻ này, con trỏ không đổi thành bàn tay, viền và vị trí đứng yên hoàn toàn — tránh gây hiểu nhầm cho người dùng.</p>
+                                <p class="d03-card__note">Trạng thái: Tĩnh hoàn toàn trên cả chuột và bàn phím.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEAM 01: DARK -> IVORY -->
+        <div class="d03-seam" aria-hidden="true"></div>
+
+        <!-- BAND 2: IVORY TRANSLUCENT SURFACE (B04 veil + one-shot reveal + tabs + 5-step process) -->
+        <section class="spr-surface--ivory d03-band d03-band--ivory" id="d03-ivory-section" data-spr-space-zone="ivory">
+            <svg class="spr-space__mid d03-mid d03-mid--ivory" viewBox="0 0 1280 1240" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+                <g fill="none" stroke="#855806" stroke-linecap="round">
+                    <path d="M716 0 C620 210 420 430 412 640 C404 860 870 980 916 1240" stroke-opacity="0.24" stroke-width="2"/>
+                    <path d="M738 0 C642 216 446 436 438 642 C430 854 892 976 940 1240" stroke-opacity="0.12" stroke-width="1"/>
+                    <circle cx="424" cy="640" r="158" stroke-opacity="0.13" stroke-width="1.1"/>
+                    <circle cx="424" cy="640" r="126" stroke-opacity="0.1" stroke-width="1" stroke-dasharray="2 7"/>
+                    <ellipse cx="890" cy="860" rx="165" ry="52" stroke-opacity="0.15" stroke-width="1.2"/>
+                    <ellipse cx="890" cy="860" rx="122" ry="36" stroke-opacity="0.11" stroke-width="1" stroke-dasharray="4 6"/>
+                    <path d="M876 838 L890 822 L904 838 M880 848 L900 848 M874 860 L906 860" stroke-opacity="0.22" stroke-width="1.2"/>
+                </g>
+            </svg>
+
+            <div class="spr-container spr-reading-zone">
+                <!-- Group 3: One-shot reveal (heading, divider, 3 cards) -->
+                <div class="d03-group" id="d03-reveal-group">
+                    <div class="d03-group__head" data-spr-reveal="heading">
+                        <p class="spr-eyebrow">NHÓM CHỌN LỌC · CHẠY MỘT LẦN DUY NHẤT</p>
+                        <h2>03 · Đường ngăn và thẻ xuất hiện một lượt khi cuộn tới</h2>
+                        <p>Tiêu đề (8 px), đường ngăn có điểm nhấn đồng (scaleX) và bộ thẻ (12 px, lệch nhịp 70 ms) chỉ vào một lần; cuộn ngược lên rồi cuộn xuống lại sẽ giữ yên, không nhấp nháy phát lại.</p>
+                    </div>
+
+                    <hr class="spr-divider d03-divider" data-spr-reveal="line">
+
+                    <div class="d03-grid d03-grid--3">
+                        <article class="spr-card spr-card--interactive d03-card" data-spr-reveal="card">
+                            <div class="spr-card__surface d03-card__pad">
+                                <div class="d03-card__meta">
+                                    <span>01 · TIÊU ĐỀ &amp; NHỊP</span>
+                                    <svg class="spr-icon d03-card__svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M4 18L10 12L14 16L20 8"/>
+                                        <path d="M16 8h4v4"/>
+                                    </svg>
+                                </div>
+                                <h3>Nhẹ và gọn trên compositor</h3>
+                                <p>Chỉ chạy <code>transform</code> và <code>opacity</code>. Không đọc layout theo từng khung hình, không gây dịch chuyển bố cục (CLS = 0).</p>
+                                <a class="spr-link d03-card__stretched" href="#d03-process-section">
+                                    Tới quy trình 5 bước
+                                    <span class="spr-arrow" aria-hidden="true">→</span>
+                                </a>
+                            </div>
+                        </article>
+
+                        <article class="spr-card spr-card--interactive d03-card" data-spr-reveal="card">
+                            <div class="spr-card__surface d03-card__pad">
+                                <div class="d03-card__meta">
+                                    <span>02 · ĐỌC AN TOÀN</span>
+                                    <svg class="spr-icon d03-card__svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M12 3l8 4v6c0 4.5-3.4 7.5-8 8-4.6-.5-8-3.5-8-8V7l8-4z"/>
+                                        <path d="M9 12l2 2 4-4"/>
+                                    </svg>
+                                </div>
+                                <h3>Không bao giờ ẩn chữ chờ JS</h3>
+                                <p>Tắt JavaScript hoặc bật Giảm chuyển động vẫn đọc trọn vẹn 100% nội dung ở độ rõ tối đa ngay khung đầu tiên.</p>
+                                <a class="spr-link d03-card__stretched" href="#d03-footer-rest">
+                                    Thử công tắc Footer
+                                    <span class="spr-arrow" aria-hidden="true">→</span>
+                                </a>
+                            </div>
+                        </article>
+
+                        <article class="spr-card spr-card--interactive d03-card" data-spr-reveal="card">
+                            <div class="spr-card__surface d03-card__pad">
+                                <div class="d03-card__meta">
+                                    <span>03 · HỆ BÀN PHÍM</span>
+                                    <svg class="spr-icon d03-card__svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="3" y="6" width="18" height="12" rx="2"/>
+                                        <path d="M7 10h2M11 10h2M15 10h2M8 14h8"/>
+                                    </svg>
+                                </div>
+                                <h3>Vòng focus rõ trên cả hai nền</h3>
+                                <p>Dùng <code>:focus-visible</code> tương phản cao: vàng sáng trên nền đen, đồng đậm trên nền ngà, tách biệt với hover.</p>
+                                <a class="spr-link d03-card__stretched" href="#d03-tabs-section">
+                                    Thử phím mũi tên
+                                    <span class="spr-arrow" aria-hidden="true">→</span>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Group 4: Keyboard Segmented Tabs & Controls on Ivory -->
+                <div class="d03-group" id="d03-tabs-section">
+                    <div class="d03-group__head" data-spr-reveal="heading">
+                        <h2>04 · Trạng thái chọn và điều hướng bàn phím trên nền ngà</h2>
+                        <p>Dùng phím <strong>Tab</strong> để vào thanh chọn, sau đó dùng <strong>Mũi tên Trái / Phải</strong>, <strong>Home / End</strong> để chuyển nhanh sản phẩm mà không rò rỉ listener D02.</p>
+                    </div>
+
+                    <div class="d03-tabs" role="tablist" aria-label="Bộ chọn sản phẩm mẫu">
+                        <button type="button" class="d03-tab" role="tab" id="tab-workdone" aria-selected="true" aria-controls="panel-workdone" tabindex="0">WorkdoneERP</button>
+                        <button type="button" class="d03-tab" role="tab" id="tab-ecom" aria-selected="false" aria-controls="panel-ecom" tabindex="-1">sPhoton eCom</button>
+                        <button type="button" class="d03-tab" role="tab" id="tab-chat" aria-selected="false" aria-controls="panel-chat" tabindex="-1">sPhoton Chat AI</button>
+                    </div>
+
+                    <div class="d03-tabpanel" role="tabpanel" id="panel-workdone" aria-labelledby="tab-workdone">
+                        <div class="d03-tabpanel__copy">
+                            <h3>WorkdoneERP · Vận hành tập trung theo mô-đun</h3>
+                            <p>Liên kết dự án, bán hàng, nhân sự, tài chính và vận hành trong một kiến trúc dữ liệu thống nhất. Các nút dưới đây kiểm chứng tương phản nút đặc, nút viền và liên kết mũi tên trên nền ngà.</p>
+                        </div>
+                        <div class="d03-row">
+                            <button type="button" class="spr-button" data-open-modal-trigger="true">
+                                Nhận tư vấn giải pháp
+                                <span class="spr-arrow" aria-hidden="true">→</span>
+                            </button>
+                            <button type="button" class="spr-button spr-button--outline" data-ivory-toggle="true" aria-pressed="false">
+                                Lưu cấu hình đối chiếu
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="d03-tabpanel" role="tabpanel" id="panel-ecom" aria-labelledby="tab-ecom" hidden>
+                        <div class="d03-tabpanel__copy">
+                            <h3>sPhoton eCom · Thương mại số đa kênh</h3>
+                            <p>Quản lý danh mục, đơn hàng và trải nghiệm mua hàng đồng bộ giữa web, ứng dụng và vận hành nội bộ. Chuyển tab phát sự kiện <code>spr:productchange</code> để kiểm chứng D02 không nhân listener.</p>
+                        </div>
+                        <div class="d03-row">
+                            <button type="button" class="spr-button" data-open-modal-trigger="true">
+                                Đặt lịch xem bản thử
+                                <span class="spr-arrow" aria-hidden="true">→</span>
+                            </button>
+                            <button type="button" class="spr-button spr-button--outline" data-ivory-toggle="true" aria-pressed="false">
+                                Đánh dấu quan tâm
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="d03-tabpanel" role="tabpanel" id="panel-chat" aria-labelledby="tab-chat" hidden>
+                        <div class="d03-tabpanel__copy">
+                            <h3>sPhoton Chat AI · Tích hợp tri thức doanh nghiệp</h3>
+                            <p>Hỗ trợ tra cứu tài liệu, tóm tắt quy trình và trợ giúp đội ngũ theo ngữ cảnh nội bộ. Mọi trạng thái focus và chọn đều đạt chuẩn tương phản trên nền ngà bán trong.</p>
+                        </div>
+                        <div class="d03-row">
+                            <button type="button" class="spr-button" data-open-modal-trigger="true">
+                                Trao đổi kịch bản AI
+                                <span class="spr-arrow" aria-hidden="true">→</span>
+                            </button>
+                            <button type="button" class="spr-button spr-button--outline" data-ivory-toggle="true" aria-pressed="false">
+                                Giữ mục này để đối chiếu
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Group 5: 5-Step Process Relay (one-shot) -->
+                <div class="d03-group" id="d03-process-section">
+                    <div class="d03-group__head" data-spr-reveal="heading">
+                        <h2>05 · Quy trình 5 bước (vào một lượt, phản hồi icon gọn)</h2>
+                        <p>Dải nối bước chạy gọn một lượt khi cuộn vào khung nhìn; rê chuột trên desktop nhấn sáng icon và tiêu đề trong 320 ms mà không nhảy bố cục.</p>
+                    </div>
+                    <ol class="d03-steps" data-spr-motion="process">
+                        <li data-spr-reveal="process">
+                            <div class="d03-step__head">
+                                <svg class="spr-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                                <span>01</span>
+                            </div>
+                            <h3>Khảo sát bài toán</h3>
+                            <p>Chốt phạm vi, luồng nghiệp vụ và điểm nghẽn hiện tại.</p>
+                        </li>
+                        <li data-spr-reveal="process">
+                            <div class="d03-step__head">
+                                <svg class="spr-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
+                                <span>02</span>
+                            </div>
+                            <h3>Kiến trúc hệ thống</h3>
+                            <p>Thiết kế mô hình dữ liệu, phân quyền và tích hợp.</p>
+                        </li>
+                        <li data-spr-reveal="process">
+                            <div class="d03-step__head">
+                                <svg class="spr-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3M13 6l-2 12"/></svg>
+                                <span>03</span>
+                            </div>
+                            <h3>Triển khai từng mốc</h3>
+                            <p>Bàn giao theo chặng, đo kiểm trực tiếp trước khi mở rộng.</p>
+                        </li>
+                        <li data-spr-reveal="process">
+                            <div class="d03-step__head">
+                                <svg class="spr-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v6c0 4.5-3.4 7.5-8 8-4.6-.5-8-3.5-8-8V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+                                <span>04</span>
+                            </div>
+                            <h3>Kiểm thử &amp; đào tạo</h3>
+                            <p>Đảm bảo ổn định, bảo mật và đội ngũ làm chủ vận hành.</p>
+                        </li>
+                        <li data-spr-reveal="process">
+                            <div class="d03-step__head">
+                                <svg class="spr-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                                <span>05</span>
+                            </div>
+                            <h3>Đồng hành phát triển</h3>
+                            <p>Theo dõi hiệu năng thực tế và nâng cấp theo tăng trưởng.</p>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEAM 02: IVORY -> DARK -->
+        <div class="d03-seam" aria-hidden="true"></div>
+    </main>
+
+    <!-- LAYER 4: QUIET FOOTER REST ZONE (D01 + D02 pauses far photons when >= 85% viewport) -->
+    <footer class="spr-surface--dark spr-space-rest d03-rest" id="d03-footer-rest">
+        <div class="spr-container spr-reading-zone d03-rest__inner">
+            <div class="d03-rest__copy">
+                <p class="spr-eyebrow">VÙNG NGHỈ CUỐI TRANG · D01 + D02</p>
+                <h2>Khoảng nghỉ yên tĩnh và công tắc Giảm chuyển động</h2>
+                <p>Khi cuộn xuống hết vùng này (chiếm ≥ 85% khung nhìn), bộ điều khiển D02 tự động tạm dừng toàn bộ hạt photon nền xa. Bạn cũng có thể bật hoặc tắt công tắc bên dưới (đồng bộ trực tiếp với thanh chọn phía trên và lưu vào <code>localStorage</code>).</p>
+            </div>
+            <div class="d03-rest__controls">
+                <label class="spr-motion-setting" hidden>
+                    <input type="checkbox" data-spr-reduce data-spr-locked="Thiết bị đang bật chế độ Giảm chuyển động của hệ điều hành">
+                    <span>Giảm chuyển động</span>
+                </label>
+                <a class="spr-link" href="#d03-main">
+                    Quay lại đầu mẫu thử
+                    <span class="spr-arrow" aria-hidden="true">↑</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- NATIVE DIALOG MODAL (D02 auto-pauses background motion while open; Escape closes & restores focus) -->
+    <dialog id="d03-modal" class="d03-dialog spr-surface--ivory" aria-labelledby="d03-modal-title">
+        <div class="d03-dialog__head">
+            <h2 id="d03-modal-title">Hộp thoại thử nghiệm D02 &amp; bàn phím</h2>
+            <button type="button" class="spr-choice d03-dialog__close" id="d03-modal-close" aria-label="Đóng hộp thoại">Đóng</button>
+        </div>
+        <p>Khi hộp thoại gốc <code>&lt;dialog&gt;</code> này mở bằng <code>showModal()</code>, bộ điều khiển D02 lập tức tạm dừng trường photon nền phía sau, trình duyệt tự khóa vùng nền (inert) và nhấn <strong>Esc</strong> sẽ đóng hộp thoại đồng thời trả focus đúng về nút đã mở.</p>
+        <div class="d03-row">
+            <button type="button" class="spr-button" id="d03-modal-ok">Đã hiểu · Đóng hộp thoại</button>
+        </div>
+    </dialog>
+</body>
+</html>

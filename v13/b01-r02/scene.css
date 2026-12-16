@@ -1,0 +1,29 @@
+*{box-sizing:border-box}
+body.spr-root{background:var(--spr-dark);color:var(--spr-ivory);margin:0}
+header,nav,nav div,section,.label{display:flex;align-items:center}
+header{gap:20px;border-bottom:1px solid #ffffff24;padding:8px 4vw}
+strong{font-size:22px;letter-spacing:-.04em}
+header a{margin-left:auto;color:var(--spr-ivory);font-size:14px;padding:12px 0;text-decoration:none}
+small,.num{color:var(--spr-gold);font:600 12px "Be Vietnam Pro",sans-serif;letter-spacing:.12em}
+main{max-width:1580px;margin:auto}
+.intro{padding:38px 4% 10px}
+h1{font-size:clamp(30px,3.4vw,55px);line-height:1.17;margin:10px 0;letter-spacing:-.045em}
+p{color:#faf7f0bf;margin:0;font-size:15px}
+nav{background:var(--spr-dark);padding:12px 4%;position:sticky;top:0;z-index:2;justify-content:space-between;gap:6px;flex-wrap:wrap}
+nav div{gap:6px}
+button{min-width:44px;min-height:44px;background:none;border:1px solid #ffffff38;color:inherit;cursor:pointer;font:600 14px "Be Vietnam Pro",sans-serif;border-radius:10px;padding:0 15px}
+button:hover,a:hover{border-color:var(--spr-gold);color:var(--spr-gold)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--spr-gold);outline-offset:2px}
+button[aria-pressed=true]{color:var(--spr-dark);background:var(--spr-gold)}
+section{padding:8px 4% 36px;gap:16px;align-items:stretch}
+.card{flex:1;min-width:0;overflow:hidden;padding:0;border-radius:16px;text-align:left;background:#101010;display:flex;flex-direction:column}
+svg{display:block;width:100%;height:auto;flex:none}
+.label{gap:12px;padding:18px 16px 8px;border-top:1px solid #ffffff26;width:100%;font-size:clamp(16px,1.45vw,22px)}
+.num{border:1px solid #e8bd5166;padding:5px 8px;border-radius:6px}
+.arrow{margin-left:auto;color:var(--spr-gold)}
+.desc{display:block;padding:0 16px 20px;color:#faf7f0bd;font:400 14px/1.65 "Be Vietnam Pro",sans-serif}
+#detail{max-width:1440px;margin:auto}
+#detail.zoom{max-width:900px}
+[hidden]{display:none!important}
+@media(max-width:800px){section{flex-direction:column;align-items:center}.card{width:100%;max-width:520px;flex:auto}.intro{padding-top:22px}header{gap:10px}strong{font-size:17px}header a{font-size:12px}button{font-size:13px;padding:0 10px}nav{padding-block:8px}nav div{flex:1}nav button{flex:1;white-space:nowrap}.label{font-size:19px}}
+h1{text-wrap:balance}

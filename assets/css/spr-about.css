@@ -19,7 +19,28 @@
     background:var(--spr-dark); border:1px solid var(--spr-rule); border-radius:1.125rem;
     padding:clamp(1.25rem,2.5vw,2.5rem);
 }
-.spr-root .spr-about__lead img { display:block; margin:auto; width:min(100%,clamp(12rem,18vw,18rem)); height:auto }
+.spr-root .spr-origin { position:relative; margin:.35rem auto 1.5rem; max-width:38rem }
+.spr-root .spr-origin img { display:block; width:100%; height:auto }
+.spr-root .spr-origin__place {
+    display:inline-flex; align-items:center; gap:.5rem; min-height:44px; padding-inline:27% .35rem; -webkit-tap-highlight-color:transparent;
+    text-decoration:underline; position:absolute; left:5%; top:14%; transform:translateY(-50%);
+    color:var(--spr-gold); font-weight:600; font-size:clamp(.875rem,1.2vw,1rem);
+    text-underline-offset:.24em; text-decoration-thickness:1px;
+}
+.spr-root .spr-origin__place:is(:focus-visible,:active) { color:var(--spr-ivory) }
+@media (hover:hover) {
+    .spr-root .spr-origin__place:hover { color:var(--spr-ivory) }
+}
+.spr-root .spr-about__years dt { position:relative }
+.spr-root .spr-origin__tower {
+    position:absolute; width:4.75rem; height:auto; bottom:2.4rem; left:4.75rem;
+    pointer-events:none; color:var(--spr-bronze)
+}
+.spr-root #hanh-trinh { scroll-margin-top:6rem }
+@media (max-width:38rem) {
+    .spr-root .spr-origin__tower { bottom:0; left:5.5rem; width:4rem }
+    .spr-root .spr-about .spr-about__years { margin-top:2.75rem }
+}
 .spr-root .spr-about__lead figcaption { border-top:1px solid var(--spr-rule); margin-top:1rem; padding-top:1rem }
 .spr-root .spr-about__lead strong { display:block; margin-bottom:.25rem }
 .spr-root .spr-about__links { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1.25rem }

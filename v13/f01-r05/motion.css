@@ -1,0 +1,102 @@
+/* The control inherits r04 without overriding its light geometry or timing. */
+[data-mode=mix] .lights i:last-child,
+:is([data-mode=m3],[data-mode=m4]) .lights i:nth-child(n+5){display:none}
+.lights {--spark:clamp(14px,2.25vw,33px);--grain:clamp(7px,1vw,15px);--wash:clamp(27px,5.2vw,77px)}
+[data-mode=m3] .lights i {animation-name:flare;animation-duration:var(--time);animation-delay:var(--phase)}
+[data-mode=m4] .lights i {animation-name:orbit;animation-duration:var(--time);animation-delay:var(--phase)}
+[data-mode=m5] .lights i {--period:6s;--delay:0s;animation-name:wave;animation-duration:6s;animation-delay:var(--phase)}
+body:not([data-mode=mix]) .lights i {animation-direction:normal;animation-timing-function:ease-in-out}
+@keyframes flare{
+ 0%,72%,100%{opacity:0} 22%{opacity:1} 41%{opacity:.34} 52%{opacity:.46}
+}
+@keyframes orbit{
+ 0%,100%{transform:translate(0,0);opacity:.04}
+ 19%{opacity:1} 48%{transform:translate(var(--dx),var(--dy));opacity:.83}
+ 76%{opacity:.97}
+}
+@keyframes wave{
+ 0%,46%,100%{opacity:0} 14%{opacity:1} 26%{opacity:.38}
+}
+@media(max-width:42.5rem){
+ .spr-root .study-name strong{font-size:.72rem}
+ .lights{--spark:clamp(14px,3.8vw,20px);--grain:7.5px;--wash:clamp(25px,7vw,43px)}
+}
+[data-mode=m3] .lights i:nth-child(1){--time:2.7s;--phase:-0.18s;background:radial-gradient(circle var(--spark) at 5.40% 30.83%,#fff 0 7%,#fffbd9 10%,#ffda60b0 23%,#ffb12642 50%,transparent 100%),radial-gradient(ellipse var(--spark) 1px at 5.40% 30.83%,#fffbd7 0%,#ffe29370 48%,transparent 100%),radial-gradient(ellipse 1px calc(var(--spark)*.69) at 5.40% 30.83%,#fffadb 0%,#ffecae75 38%,transparent 100%),
+radial-gradient(circle var(--spark) at 46.71% 32.08%,#fff 0 7%,#fffbd9 10%,#ffda60b0 23%,#ffb12642 50%,transparent 100%),radial-gradient(ellipse var(--spark) 1px at 46.71% 32.08%,#fffbd7 0%,#ffe29370 48%,transparent 100%),radial-gradient(ellipse 1px calc(var(--spark)*.69) at 46.71% 32.08%,#fffadb 0%,#ffecae75 38%,transparent 100%),
+radial-gradient(circle var(--spark) at 77.82% 65.42%,#fff 0 7%,#fffbd9 10%,#ffda60b0 23%,#ffb12642 50%,transparent 100%),radial-gradient(ellipse var(--spark) 1px at 77.82% 65.42%,#fffbd7 0%,#ffe29370 48%,transparent 100%),radial-gradient(ellipse 1px calc(var(--spark)*.69) at 77.82% 65.42%,#fffadb 0%,#ffecae75 38%,transparent 100%)}
+[data-mode=m3] .lights i:nth-child(2){--time:3.3s;--phase:-1.6s;background:radial-gradient(circle var(--spark) at 30.99% 68.75%,#fff 0 7%,#fffbd9 10%,#ffda60b0 23%,#ffb12642 50%,transparent 100%),radial-gradient(ellipse var(--spark) 1px at 30.99% 68.75%,#fffbd7 0%,#ffe29370 48%,transparent 100%),radial-gradient(ellipse 1px calc(var(--spark)*.69) at 30.99% 68.75%,#fffadb 0%,#ffecae75 38%,transparent 100%),
+radial-gradient(circle var(--spark) at 62.68% 22.92%,#fff 0 7%,#fffbd9 10%,#ffda60b0 23%,#ffb12642 50%,transparent 100%),radial-gradient(ellipse var(--spark) 1px at 62.68% 22.92%,#fffbd7 0%,#ffe29370 48%,transparent 100%),radial-gradient(ellipse 1px calc(var(--spark)*.69) at 62.68% 22.92%,#fffadb 0%,#ffecae75 38%,transparent 100%),
+radial-gradient(circle var(--spark) at 94.25% 32.50%,#fff 0 7%,#fffbd9 10%,#ffda60b0 23%,#ffb12642 50%,transparent 100%),radial-gradient(ellipse var(--spark) 1px at 94.25% 32.50%,#fffbd7 0%,#ffe29370 48%,transparent 100%),radial-gradient(ellipse 1px calc(var(--spark)*.69) at 94.25% 32.50%,#fffadb 0%,#ffecae75 38%,transparent 100%)}
+[data-mode=m3] .lights i:nth-child(3){--time:3.8s;--phase:-2.85s;background:radial-gradient(circle var(--spark) at 13.97% 47.92%,#fff 0 7%,#fffbd9 10%,#ffda60b0 23%,#ffb12642 50%,transparent 100%),radial-gradient(ellipse var(--spark) 1px at 13.97% 47.92%,#fffbd7 0%,#ffe29370 48%,transparent 100%),radial-gradient(ellipse 1px calc(var(--spark)*.69) at 13.97% 47.92%,#fffadb 0%,#ffecae75 38%,transparent 100%),
+radial-gradient(circle var(--spark) at 37.68% 62.08%,#fff 0 7%,#fffbd9 10%,#ffda60b0 23%,#ffb12642 50%,transparent 100%),radial-gradient(ellipse var(--spark) 1px at 37.68% 62.08%,#fffbd7 0%,#ffe29370 48%,transparent 100%),radial-gradient(ellipse 1px calc(var(--spark)*.69) at 37.68% 62.08%,#fffadb 0%,#ffecae75 38%,transparent 100%),
+radial-gradient(circle var(--spark) at 83.80% 63.75%,#fff 0 7%,#fffbd9 10%,#ffda60b0 23%,#ffb12642 50%,transparent 100%),radial-gradient(ellipse var(--spark) 1px at 83.80% 63.75%,#fffbd7 0%,#ffe29370 48%,transparent 100%),radial-gradient(ellipse 1px calc(var(--spark)*.69) at 83.80% 63.75%,#fffadb 0%,#ffecae75 38%,transparent 100%)}
+[data-mode=m3] .lights i:nth-child(4){--time:3.1s;--phase:-0.89s;background:radial-gradient(circle var(--spark) at 20.54% 25.00%,#fff 0 7%,#fffbd9 10%,#ffda60b0 23%,#ffb12642 50%,transparent 100%),radial-gradient(ellipse var(--spark) 1px at 20.54% 25.00%,#fffbd7 0%,#ffe29370 48%,transparent 100%),radial-gradient(ellipse 1px calc(var(--spark)*.69) at 20.54% 25.00%,#fffadb 0%,#ffecae75 38%,transparent 100%),
+radial-gradient(circle var(--spark) at 57.98% 63.33%,#fff 0 7%,#fffbd9 10%,#ffda60b0 23%,#ffb12642 50%,transparent 100%),radial-gradient(ellipse var(--spark) 1px at 57.98% 63.33%,#fffbd7 0%,#ffe29370 48%,transparent 100%),radial-gradient(ellipse 1px calc(var(--spark)*.69) at 57.98% 63.33%,#fffadb 0%,#ffecae75 38%,transparent 100%),
+radial-gradient(circle var(--spark) at 72.30% 20.42%,#fff 0 7%,#fffbd9 10%,#ffda60b0 23%,#ffb12642 50%,transparent 100%),radial-gradient(ellipse var(--spark) 1px at 72.30% 20.42%,#fffbd7 0%,#ffe29370 48%,transparent 100%),radial-gradient(ellipse 1px calc(var(--spark)*.69) at 72.30% 20.42%,#fffadb 0%,#ffecae75 38%,transparent 100%)}
+[data-mode=m4] .lights i:nth-child(1){--time:4.5s;--phase:-0.35s;--dx:-5px;--dy:-16px;background:radial-gradient(circle calc(var(--grain)*0.62) at 4.58% 22.08%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle calc(var(--grain)*1) at 30.28% 28.75%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle calc(var(--grain)*0.72) at 41.43% 19.17%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle calc(var(--grain)*0.84) at 75.70% 24.17%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle calc(var(--grain)*0.57) at 91.67% 52.08%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%)}
+@media(max-width:42.5rem){[data-mode=m4] .lights i:nth-child(1){--dx:-3.0px;--dy:-9.6px}}
+[data-mode=m4] .lights i:nth-child(2){--time:5.7s;--phase:-1.8s;--dx:-6px;--dy:14px;background:radial-gradient(circle calc(var(--grain)*1) at 5.75% 68.33%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle calc(var(--grain)*0.72) at 20.42% 77.92%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle calc(var(--grain)*0.84) at 48.47% 58.33%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle calc(var(--grain)*0.57) at 57.98% 74.58%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle calc(var(--grain)*0.62) at 84.04% 63.75%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%)}
+@media(max-width:42.5rem){[data-mode=m4] .lights i:nth-child(2){--dx:-3.6px;--dy:8.4px}}
+[data-mode=m4] .lights i:nth-child(3){--time:4.2s;--phase:-2.7s;--dx:9px;--dy:-11px;background:radial-gradient(circle calc(var(--grain)*0.72) at 16.20% 40.00%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle calc(var(--grain)*0.84) at 22.42% 25.42%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle calc(var(--grain)*0.57) at 52.23% 22.08%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle calc(var(--grain)*0.62) at 78.40% 33.33%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle calc(var(--grain)*1) at 86.62% 30.42%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%)}
+@media(max-width:42.5rem){[data-mode=m4] .lights i:nth-child(3){--dx:5.4px;--dy:-6.6px}}
+[data-mode=m4] .lights i:nth-child(4){--time:5.1s;--phase:-4.3s;--dx:6px;--dy:17px;background:radial-gradient(circle calc(var(--grain)*0.84) at 13.15% 55.00%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle calc(var(--grain)*0.57) at 30.99% 65.00%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle calc(var(--grain)*0.62) at 42.49% 75.83%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle calc(var(--grain)*1) at 72.89% 70.00%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle calc(var(--grain)*0.72) at 94.01% 77.08%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%)}
+@media(max-width:42.5rem){[data-mode=m4] .lights i:nth-child(4){--dx:3.6px;--dy:10.2px}}
+[data-mode=m5] .lights i:nth-child(1){--phase:-0.38s;background:radial-gradient(circle var(--spark) at 5.40% 22.92%,#fff 0 7%,#fffbd9 10%,#ffda60b0 23%,#ffb12642 50%,transparent 100%),radial-gradient(ellipse var(--spark) 1px at 5.40% 22.92%,#fffbd7 0%,#ffe29370 48%,transparent 100%),radial-gradient(ellipse 1px calc(var(--spark)*.69) at 5.40% 22.92%,#fffadb 0%,#ffecae75 38%,transparent 100%),
+radial-gradient(circle var(--spark) at 5.40% 70.00%,#fff 0 7%,#fffbd9 10%,#ffda60b0 23%,#ffb12642 50%,transparent 100%),radial-gradient(ellipse var(--spark) 1px at 5.40% 70.00%,#fffbd7 0%,#ffe29370 48%,transparent 100%),radial-gradient(ellipse 1px calc(var(--spark)*.69) at 5.40% 70.00%,#fffadb 0%,#ffecae75 38%,transparent 100%),
+radial-gradient(circle var(--grain) at 14.55% 32.50%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle var(--grain) at 9.62% 55.83%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle var(--grain) at 10.68% 21.25%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle var(--wash) at 14.55% 32.50%,#ffdc738a 0%,#ffbd3240 44%,transparent 100%),
+radial-gradient(circle var(--wash) at 5.40% 70.00%,#ffc43c77 0%,#ffbd3226 50%,transparent 100%)}
+[data-mode=m5] .lights i:nth-child(2){--phase:0.43s;background:radial-gradient(circle var(--spark) at 21.01% 32.92%,#fff 0 7%,#fffbd9 10%,#ffda60b0 23%,#ffb12642 50%,transparent 100%),radial-gradient(ellipse var(--spark) 1px at 21.01% 32.92%,#fffbd7 0%,#ffe29370 48%,transparent 100%),radial-gradient(ellipse 1px calc(var(--spark)*.69) at 21.01% 32.92%,#fffadb 0%,#ffecae75 38%,transparent 100%),
+radial-gradient(circle var(--spark) at 30.87% 70.42%,#fff 0 7%,#fffbd9 10%,#ffda60b0 23%,#ffb12642 50%,transparent 100%),radial-gradient(ellipse var(--spark) 1px at 30.87% 70.42%,#fffbd7 0%,#ffe29370 48%,transparent 100%),radial-gradient(ellipse 1px calc(var(--spark)*.69) at 30.87% 70.42%,#fffadb 0%,#ffecae75 38%,transparent 100%),
+radial-gradient(circle var(--grain) at 25.35% 49.58%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle var(--grain) at 30.87% 23.75%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle var(--grain) at 20.66% 62.92%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle var(--wash) at 25.35% 49.58%,#ffdc738a 0%,#ffbd3240 44%,transparent 100%),
+radial-gradient(circle var(--wash) at 30.87% 70.42%,#ffc43c77 0%,#ffbd3226 50%,transparent 100%)}
+[data-mode=m5] .lights i:nth-child(3){--phase:1.24s;background:radial-gradient(circle var(--spark) at 38.26% 33.75%,#fff 0 7%,#fffbd9 10%,#ffda60b0 23%,#ffb12642 50%,transparent 100%),radial-gradient(ellipse var(--spark) 1px at 38.26% 33.75%,#fffbd7 0%,#ffe29370 48%,transparent 100%),radial-gradient(ellipse 1px calc(var(--spark)*.69) at 38.26% 33.75%,#fffadb 0%,#ffecae75 38%,transparent 100%),
+radial-gradient(circle var(--spark) at 41.55% 77.08%,#fff 0 7%,#fffbd9 10%,#ffda60b0 23%,#ffb12642 50%,transparent 100%),radial-gradient(ellipse var(--spark) 1px at 41.55% 77.08%,#fffbd7 0%,#ffe29370 48%,transparent 100%),radial-gradient(ellipse 1px calc(var(--spark)*.69) at 41.55% 77.08%,#fffadb 0%,#ffecae75 38%,transparent 100%),
+radial-gradient(circle var(--grain) at 44.95% 22.50%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle var(--grain) at 48.24% 53.33%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle var(--grain) at 37.44% 60.42%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle var(--wash) at 44.95% 22.50%,#ffdc738a 0%,#ffbd3240 44%,transparent 100%),
+radial-gradient(circle var(--wash) at 41.55% 77.08%,#ffc43c77 0%,#ffbd3226 50%,transparent 100%)}
+[data-mode=m5] .lights i:nth-child(4){--phase:2.05s;background:radial-gradient(circle var(--spark) at 53.40% 24.17%,#fff 0 7%,#fffbd9 10%,#ffda60b0 23%,#ffb12642 50%,transparent 100%),radial-gradient(ellipse var(--spark) 1px at 53.40% 24.17%,#fffbd7 0%,#ffe29370 48%,transparent 100%),radial-gradient(ellipse 1px calc(var(--spark)*.69) at 53.40% 24.17%,#fffadb 0%,#ffecae75 38%,transparent 100%),
+radial-gradient(circle var(--spark) at 62.32% 22.50%,#fff 0 7%,#fffbd9 10%,#ffda60b0 23%,#ffb12642 50%,transparent 100%),radial-gradient(ellipse var(--spark) 1px at 62.32% 22.50%,#fffbd7 0%,#ffe29370 48%,transparent 100%),radial-gradient(ellipse 1px calc(var(--spark)*.69) at 62.32% 22.50%,#fffadb 0%,#ffecae75 38%,transparent 100%),
+radial-gradient(circle var(--grain) at 58.10% 35.83%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle var(--grain) at 57.86% 70.42%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle var(--grain) at 57.63% 56.67%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle var(--wash) at 58.10% 35.83%,#ffdc738a 0%,#ffbd3240 44%,transparent 100%),
+radial-gradient(circle var(--wash) at 62.32% 22.50%,#ffc43c77 0%,#ffbd3226 50%,transparent 100%)}
+[data-mode=m5] .lights i:nth-child(5){--phase:2.86s;background:radial-gradient(circle var(--spark) at 68.54% 34.17%,#fff 0 7%,#fffbd9 10%,#ffda60b0 23%,#ffb12642 50%,transparent 100%),radial-gradient(ellipse var(--spark) 1px at 68.54% 34.17%,#fffbd7 0%,#ffe29370 48%,transparent 100%),radial-gradient(ellipse 1px calc(var(--spark)*.69) at 68.54% 34.17%,#fffadb 0%,#ffecae75 38%,transparent 100%),
+radial-gradient(circle var(--spark) at 72.07% 76.67%,#fff 0 7%,#fffbd9 10%,#ffda60b0 23%,#ffb12642 50%,transparent 100%),radial-gradient(ellipse var(--spark) 1px at 72.07% 76.67%,#fffbd7 0%,#ffe29370 48%,transparent 100%),radial-gradient(ellipse 1px calc(var(--spark)*.69) at 72.07% 76.67%,#fffadb 0%,#ffecae75 38%,transparent 100%),
+radial-gradient(circle var(--grain) at 74.30% 22.08%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle var(--grain) at 78.05% 60.00%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle var(--grain) at 67.14% 57.08%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle var(--wash) at 74.30% 22.08%,#ffdc738a 0%,#ffbd3240 44%,transparent 100%),
+radial-gradient(circle var(--wash) at 72.07% 76.67%,#ffc43c77 0%,#ffbd3226 50%,transparent 100%)}
+[data-mode=m5] .lights i:nth-child(6){--phase:3.67s;background:radial-gradient(circle var(--spark) at 84.51% 25.83%,#fff 0 7%,#fffbd9 10%,#ffda60b0 23%,#ffb12642 50%,transparent 100%),radial-gradient(ellipse var(--spark) 1px at 84.51% 25.83%,#fffbd7 0%,#ffe29370 48%,transparent 100%),radial-gradient(ellipse 1px calc(var(--spark)*.69) at 84.51% 25.83%,#fffadb 0%,#ffecae75 38%,transparent 100%),
+radial-gradient(circle var(--spark) at 94.25% 33.75%,#fff 0 7%,#fffbd9 10%,#ffda60b0 23%,#ffb12642 50%,transparent 100%),radial-gradient(ellipse var(--spark) 1px at 94.25% 33.75%,#fffbd7 0%,#ffe29370 48%,transparent 100%),radial-gradient(ellipse 1px calc(var(--spark)*.69) at 94.25% 33.75%,#fffadb 0%,#ffecae75 38%,transparent 100%),
+radial-gradient(circle var(--grain) at 84.27% 67.08%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle var(--grain) at 89.67% 50.42%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle var(--grain) at 94.72% 74.17%,#fff 0 12%,#ffed94 17%,#ffc53db0 28%,#ffca3926 58%,transparent 100%),
+radial-gradient(circle var(--wash) at 84.27% 67.08%,#ffdc738a 0%,#ffbd3240 44%,transparent 100%),
+radial-gradient(circle var(--wash) at 94.25% 33.75%,#ffc43c77 0%,#ffbd3226 50%,transparent 100%)}
+[data-mode=m5] .lights i{animation-fill-mode:both}

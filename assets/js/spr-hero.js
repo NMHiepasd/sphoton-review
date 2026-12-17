@@ -227,6 +227,92 @@
         const aiSec = root.querySelector('#dich-vu-cong-nghe');
         const aiMapEl = aiSec?.querySelector('.spr-ai-map');
         const coopSec = root.querySelector('#quy-trinh-hop-tac');
+        // E07 D2: keep the C exit and bend through the gap only on a horizontal CTA.
+        function drawTail(){
+         const section=root.querySelector('#tu-van'),arc=tailArc;
+         if(!section||!arc||!arc.dataset.tailX||!root.querySelector('.spr-foot'))return;
+         section.querySelector('.spr-tail-d2')?.remove();
+         section.classList.add('spr-tail-ready');
+
+         const box=section.getBoundingClientRect(),card=section.firstElementChild.getBoundingClientRect();
+         const w=box.width,h=card.bottom-box.top,y=root.querySelector('.spr-foot').getBoundingClientRect().top-box.top;
+         const start=+arc.dataset.tailX-box.left;
+         const paint=(name,end,stops)=>'<linearGradient id="'+name+'" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="'+end+'">'+stops.map(([at,c,o])=>'<stop offset="'+at+'" stop-color="'+c+'" stop-opacity="'+o+'"/>').join('')+'</linearGradient>';
+         const holes=[...section.querySelectorAll('.spr-container > div,.spr-button')].map((el,i)=>{
+         const r=el.getBoundingClientRect();
+         const span=r.height+38;
+         return paint('fade-area'+i,span,[[0,'black',0],[16/span,'black',1],[1-16/span,'black',1],[1,'black',0]])+
+         '<rect transform="translate('+(r.left-box.left-9)+' '+(r.top-box.top-19)+')" width="'+(r.width+18)+'" height="'+span+'" fill="url(#fade-area'+i+')"/>';
+         }).join('');
+         const path=(d,weight,opacity=1)=>'<path d="'+d+'" stroke-width="'+weight+'" opacity="'+opacity+'" vector-effect="non-scaling-stroke" />';
+        return dissolve({section,w,h,y,start,left:card.left-box.left,right:card.right-box.left,holes,paint,path});
+        }
+        function dissolve({section,w,h,y,start,left,right,holes,paint,path}){
+
+         const small=w<640,gap=y-h,depth=small?20:29,side=-1;
+         const l=left,r=right,span=r-l,m=Math.min(38,l*.64),outer=r+m;
+         const base=h+gap*.42, tx=l+span*(small?.46:.42);
+         const len=Math.min(small?95:170,w*.255),dy=y+depth-base;
+         const route=[[start-35,h*.24,outer,h*.16,outer,h*.61],
+         [outer,h*.89,r-span*.07,h+gap*.8,r-span*.24,h+gap*.72],
+         [r-span*.40,h+gap*.65,tx+len*.63,base-len*.13,tx,base]];
+         const box=section.getBoundingClientRect();
+         const copy=section.querySelector('.spr-container > div').getBoundingClientRect();
+         const btn=section.querySelector('.spr-button').getBoundingClientRect();
+         const free=btn.left-copy.right,custom=free>0;
+         if(custom){
+           const mid=(btn.left+copy.right)/2-box.left, bx=btn.left-box.left;
+           const room=Math.min(1,free/210),above=btn.top-box.top;
+           const crest=above*.47;
+           const reach=Math.min(112,free*.31+14);
+           const low=mid-free*.09, valley=above*.64+room*(h*.68-above*.64),peak=bx+34;
+           // Join the saved C exit with a vertical tangent at the outside shoulder.
+           route.splice(0,1,[start-31,h*.27,low-reach*2.8,above*.24,low-reach*1.6,valley*.66],
+                [low-reach*.88,valley*.91,low-reach*.67,valley,low,valley],
+                [low+reach*.86,valley,peak-105,crest,peak,crest],
+                [peak+130,crest,outer,h*.32,outer,h*.61]);
+         }
+         const midPoint=(btn.left+copy.right)/2-box.left;
+         const extra=route.length-3;
+
+         const bronze='var(--spr-bronze)',gold='var(--spr-gold)';
+         const rect='<rect width="'+w+'" height="'+(y+depth+4)+'" fill="white"/>';
+         const card='<rect x="'+l+'" width="'+span+'" height="'+h+'" rx="16" fill="black"/>';
+         // Feather the side edges as well as the top and bottom of the text masks.
+         holes=holes.replace(/<rect transform="translate[(]([^ ]+) ([^)]+)[)]" width="([^"]+)" height="([^"]+)" fill="([^"]+)"\/>/g,(_,x,t,width,height,fill)=>
+         [0,3,6,9,12,15].map((pad,i)=>'<rect transform="translate('+(+x-pad)+' '+t+')" width="'+(+width+2*pad)+'" height="'+height+'" fill="'+fill+'" opacity="'+[1,.5,.34,.25,.2,.14][i]+'"/>').join(''));
+         const defs=paint('drift',h,[[0,gold,.97],[.23,gold,custom?.58:.45],[.55,gold,custom?.53:.18],[.95,gold,.65],[1,gold,.92]])+
+         '<mask id="d2-out">'+rect+card+'</mask><mask id="d2-in">'+rect+holes+'</mask>'+
+         '<clipPath id="panel-cut"><rect x="'+l+'" width="'+span+'" height="'+h+'" rx="16"/></clipPath>'+
+         paint('fall',dy,[[0,bronze,1],[(y-base)/dy-.002,bronze,.88],[(y-base)/dy,gold,.92],[.92,gold,.25],[1,gold,0]]);
+         let lines='',tips='';
+         for(let i=-2;i<=2;i++){
+         const a=Math.abs(i),opacity=[.65,.34,.19][a],weight=[1.6,1,.85][a];
+         let x=start,t=0,d='M'+(start+i*1.2)+' 0';
+         // Offset each fibre along the local normal so the bundle turns as one.
+         for(const [j,[u,v,b,c,e,f]] of route.entries()){
+         for(let k=1;k<=36;k++){
+         const z=k/36,q=1-z,X=q*q*q*x+3*q*q*z*u+3*q*z*z*b+z*z*z*e,Y=q*q*q*t+3*q*q*z*v+3*q*z*z*c+z*z*z*f;
+         const dx=q*q*(u-x)+2*q*z*(b-u)+z*z*(e-b),dt=q*q*(v-t)+2*q*z*(c-v)+z*z*(f-c);
+         const progress=j<=extra?(j+z)/(extra+1):(j-extra+z);
+         const spread=custom?1.55*Math.exp(-Math.pow((X-midPoint)/Math.max(40,free*.38),2))*Math.min(1,free/120)*Math.min(1,(1-progress)*6):0;
+         const offset=i*(1.2+.8*progress/3+1.1*Math.sin(Math.PI*progress/3)+Math.max(0,spread))/Math.max(.01,Math.hypot(dx,dt));
+         d+='L'+(X-dt*offset).toFixed(2)+' '+(Y+dx*offset).toFixed(2);
+         }
+         x=e;t=f;
+         }
+         lines+=path(d,weight,opacity);
+         const n=i*side;
+         tips+=path('M0 '+(n*2)+' C'+len*.4+' '+(n*4+len*.06)+' '+len*.63+' '+(dy*.58+n*6)+' '+len*(1-a*.135)+' '+(dy*(1-a*.18)+n*4),weight,opacity);
+         }
+         tips+=path('M0 -4 Q'+len*.27+' -12 '+len*.56+' '+dy*.18,.92,.25)+
+         path('M0 4 Q'+len*.16+' '+dy*.50+' '+len*.48+' '+dy*.78,.94,.23);
+         for(const [x,t,r,o] of [[.65,.42,1.3,.62],[.8,.65,1,.48],[.94,.83,1.35,.43],[1.05,.99,.9,.26]]){
+         tips+='<circle cx="'+x*len+'" cy="'+t*dy+'" r="'+r+'" fill="'+(t*dy>=y-base?gold:bronze)+'" stroke="none" opacity="'+o+'"/>';
+         }
+         section.insertAdjacentHTML('beforeend','<svg class="spr-tail-d2" aria-hidden="true" width="'+w+'" height="'+(y+depth+4)+'" fill="none"><defs>'+defs+'<g id="threads">'+lines+'</g></defs><use href="#threads" stroke="'+bronze+'" mask="url(#d2-out)"/><use href="#threads" stroke="url(#drift)" clip-path="url(#panel-cut)" mask="url(#d2-in)"/><g transform="translate('+tx+' '+base+') scale('+side+' 1)" stroke="url(#fall)">'+tips+'</g></svg>');
+        }
+
         const tailArc = root.querySelector('#tu-van .spr-photon');
         let tailY = 0, tailBottom = 0, tailPath = '', tailPlayed = false, previousTailScroll = scrollY;
         // One small upward glint on the ivory tail after the footer has left the viewport.
@@ -1589,7 +1675,7 @@
                     if (tailArc) {
                         tailArc.dataset.tailX = String(coopBox.x + p3End.x);
                         tailArc.dataset.tailSlope = String(Math.abs((p3End.y - p3Prev.y) / (p3End.x - p3Prev.x || 1)));
-                        fitArc(tailArc);
+                        drawTail();
                         const arcBounds = tailArc.getBoundingClientRect();
                         tailY = arcBounds.top + scrollY;
                         tailBottom = arcBounds.bottom + scrollY;
@@ -1681,6 +1767,8 @@
         }
 
         const ro = window.ResizeObserver ? new ResizeObserver(fitAll) : null;
+        const tailObserver = useLockedDragon && tailArc && window.ResizeObserver ? new ResizeObserver(drawTail) : null;
+        tailObserver?.observe(tailArc.parentElement);
         [lead,copy,metrics,story,prodSec,aiSec,coopSec,root.querySelector('.spr-hero')].filter(Boolean).forEach(el=>ro?.observe(el));
         window.addEventListener('scroll',()=>{if(limit && !pending) pending=requestAnimationFrame(move)}, {...sig,passive:true});
         window.addEventListener('resize', () => { if (!ro || innerWidth !== previousWidth) fitAll(); }, sig);
@@ -1699,6 +1787,9 @@
             servicesArt?.remove();
             aiXray?.remove();
             coopArt?.remove();
+            tailObserver?.disconnect();
+            root.querySelector('.spr-tail-d2')?.remove();
+            root.querySelector('.spr-tail-ready')?.classList.remove('spr-tail-ready');
             for (const t of cardTargets) t.xray?.remove();
             delete root.dataset.sprDragon;
             copy.style.transform='';

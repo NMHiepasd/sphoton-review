@@ -137,10 +137,10 @@
  .spr-root:where(:not(.spr-reduced):not([data-spr-static])) .spr-e02-conduit{animation:spr-e02-conduit 8s ease-out 0s infinite}
  .spr-root:where(:not(.spr-reduced):not([data-spr-static])) .spr-e02-headpulse path{animation:spr-e02-head 8s ease-out 0s infinite}
 }
-.spr-root .spr-hero__art:not(.spr-running) .spr-e02-energy *,
-.spr-root[data-spr-space-state="paused"] .spr-e02-energy *,
-.spr-root.spr-drawer-open .spr-e02-energy *,
-.spr-root.spr-locked .spr-e02-energy *{animation-play-state:paused}
+.spr-root .spr-hero__art:not(.spr-running) :is(.spr-e02-photon,.spr-e02-trail,.spr-e02-conduit,.spr-e02-headpulse path,.spr-e02-eye),
+.spr-root[data-spr-space-state="paused"] :is(.spr-e02-photon,.spr-e02-trail,.spr-e02-conduit,.spr-e02-headpulse path,.spr-e02-eye),
+.spr-root.spr-drawer-open :is(.spr-e02-photon,.spr-e02-trail,.spr-e02-conduit,.spr-e02-headpulse path,.spr-e02-eye),
+.spr-root.spr-locked :is(.spr-e02-photon,.spr-e02-trail,.spr-e02-conduit,.spr-e02-headpulse path,.spr-e02-eye){animation-play-state:paused}
 .spr-root.spr-reduced .spr-e02-energy,
 .spr-root[data-spr-static] .spr-e02-energy{display:none}
 @media(prefers-reduced-motion:reduce){.spr-root .spr-e02-energy{display:none}}
@@ -162,7 +162,7 @@
  .spr-root .spr-hero__art{width:clamp(190px,56vw,260px);margin-block:54px 30px;right:3%}
  .spr-root .spr-hero__actions{margin-top:1.2rem;gap:.6rem}
  .spr-root .spr-hero__lead::after{left:50%;bottom:.85rem}
- .spr-root .spr-e02-photon--sub,.spr-root .spr-e02-trail,.spr-root .spr-e02-conduit,.spr-root .spr-e02-headpulse{display:none}
+ .spr-root .spr-e02-photon--sub,.spr-root .spr-e02-trail,.spr-root .spr-e02-conduit,.spr-root .spr-e02-headpulse,.spr-root .spr-e02-headpulse path{display:none;animation:none;will-change:auto}
 }
 @media(min-width:520px) and (max-width:700px) and (min-height:681px){.spr-root .spr-hero__art{margin-top:68px}}
 @media(max-width:700px) and (max-height:680px){

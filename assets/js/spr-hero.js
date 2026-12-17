@@ -5,7 +5,7 @@
     }
 
     const STORAGE_KEY = 'sphoton.reduceMotion';
-    const SECTION_SEL = '.spr-ai-map, .spr-about__years, #quy-trinh-hop-tac ol, .spr-invite .spr-container, [data-spr-motion]';
+    const SECTION_SEL = '.spr-ai-map, .spr-about__years, .spr-invite .spr-container, [data-spr-motion]';
     const REST_SEL = '.spr-space-rest, #quy-trinh-hop-tac, .spr-foot, .spr-inline';
     const motionQuery = typeof window.matchMedia === 'function'
         ? window.matchMedia('(prefers-reduced-motion: no-preference)')
@@ -141,9 +141,9 @@
             }
             axis.setAttribute('d','M'+point(cx-r*2,cy)+'h'+r*4+' M'+point(cx,end+3)+'v'+(tail-6));
 
-            // E03 · Continue the 5-strand bronze body cleanly through Story/Values negative space.
+            // E03 · Continue the 5-strand bronze body cleanly through Story/Values negative space (legacy /v13/ labs only).
             let storyExitViewportX = 0;
-            if (storySvg && sr.width > 0 && sr.height > 0 && ir && vr) {
+            if (!useLockedDragon && storySvg && sr.width > 0 && sr.height > 0 && ir && vr) {
                 const sw = sr.width, sh = sr.height;
                 storySvg.setAttribute('viewBox', '0 0 ' + sw.toFixed(1) + ' ' + sh.toFixed(1));
                 const endOp = prodSvg ? '.54' : '0';
@@ -229,8 +229,8 @@
                 }
             }
 
-            // E04 · Continue the 5-strand bronze body cleanly through the Products card gutter toward Services (Anchor 5).
-            if (prodSvg && prodSec && prodGrid && storyExitViewportX > 0) {
+            // E04 · Continue the 5-strand bronze body cleanly through the Products card gutter toward Services (legacy /v13/ labs only).
+            if (!useLockedDragon && prodSvg && prodSec && prodGrid && storyExitViewportX > 0) {
                 const pr = rect(prodSec), gr = rect(prodGrid);
                 const cards = [...prodGrid.querySelectorAll('.spr-offer')];
                 if (pr.width > 0 && pr.height > 0 && cards.length >= 2) {
@@ -319,6 +319,7 @@
             }
         }
         const isV13Lab = location.pathname.startsWith('/v13/');
+        const lightMotion = matchMedia('(max-width: 900px), (hover: none), (pointer: coarse)');
         const joinEl = svg.parentElement;
         const dragonNs = 'http://www.w3.org/2000/svg';
         const mkSvg = tag => document.createElementNS(dragonNs, tag);
@@ -339,7 +340,6 @@
                 const xray = mkSvg('svg');
                 xray.classList.add('spr-card-xray');
                 xray.setAttribute('aria-hidden', 'true');
-                xray.dataset.sprDragonInview = '1';
                 t.el.prepend(xray);
                 t.xray = xray;
             }
@@ -432,8 +432,9 @@
                 target: t, bounds: unshiftBox(t.el),
                 text: lineRects('h2,h3,dt,dd,p,.spr-offer__name,.spr-offer__cta', t.el)
             }));
+            const isLight = lightMotion.matches;
             // Compare document-relative layout, independent of scroll and reveal transforms.
-            const layout = JSON.stringify([W, top, H, oldPath, intro, val, title, one, two,
+            const layout = JSON.stringify([W, top, H, isLight, oldPath, intro, val, title, one, two,
                 button, introText, introLink, textLines, metricLines,
                 cards.map(c => [c.bounds, c.text])], (_, v) =>
                     typeof v === 'number' ? Math.round(v * 16) : v);
@@ -712,19 +713,23 @@
                 + '<g class="spr-dragon-threads">' + layers + '</g>'
                 + '<g class="spr-dragon-fins">' + fins + '</g>'
                 + '<g class="spr-dragon-scales">' + scales + '</g>'
-                + '<path class="spr-dragon-pulse spr-dragon-pulse--core" pathLength="100" d="' + upCoreD + '" stroke="url(#spr-d-pulse)" stroke-width="' + (small ? 3.0 : 3.4) + '"/>'
-                + '<g class="spr-dragon-pearl" stroke="none"><circle r="' + (small ? 6.8 : 8.2) + '" fill="url(#spr-d-pearl)"/><circle r="' + (small ? 2.5 : 3.0) + '" fill="#d6951e"/><circle r="' + (small ? 1.2 : 1.5) + '" fill="#fff6d6"/></g>'
+                + (isLight ? '' : '<path class="spr-dragon-pulse spr-dragon-pulse--core" pathLength="100" d="' + upCoreD + '" stroke="url(#spr-d-pulse)" stroke-width="' + (small ? 3.0 : 3.4) + '"/>'
+                + '<g class="spr-dragon-pearl" stroke="none"><circle r="' + (small ? 6.8 : 8.2) + '" fill="url(#spr-d-pearl)"/><circle r="' + (small ? 2.5 : 3.0) + '" fill="#d6951e"/><circle r="' + (small ? 1.2 : 1.5) + '" fill="#fff6d6"/></g>')
                 + '</g>';
 
-            // CSP-safe CSSOM custom properties
-            dragonArt.style.setProperty('--spr-dragon-pearl', 'path("' + pearlPath + '")');
-            dragonArt.querySelectorAll('.spr-dragon-fin-drag').forEach((el, idx) => {
-                const fm = finMeta[idx];
-                if (!fm) return;
-                el.style.setProperty('--spr-dragon-side', String(fm.side));
-                el.style.setProperty('--spr-dragon-fdur', fm.fdur);
-                el.style.setProperty('--spr-dragon-fdel', fm.fdel);
-            });
+            // CSP-safe CSSOM custom properties (skip unused motion properties on static mobile/touch devices)
+            if (!isLight) {
+                dragonArt.style.setProperty('--spr-dragon-pearl', 'path("' + pearlPath + '")');
+                dragonArt.querySelectorAll('.spr-dragon-fin-drag').forEach((el, idx) => {
+                    const fm = finMeta[idx];
+                    if (!fm) return;
+                    el.style.setProperty('--spr-dragon-side', String(fm.side));
+                    el.style.setProperty('--spr-dragon-fdur', fm.fdur);
+                    el.style.setProperty('--spr-dragon-fdel', fm.fdel);
+                });
+            } else {
+                dragonArt.style.removeProperty('--spr-dragon-pearl');
+            }
 
             // Locked T1 (Thấm mép) localized edge translucency inside the 3 dark cards (0px on <figure>, zero backdrop-filter)
             const rim = small ? 34 : 46;
@@ -732,12 +737,12 @@
                 const cw = Math.max(1, cb.X - cb.x), ch = Math.max(1, cb.Y - cb.y), lby = cb.y - top;
                 t.xray.setAttribute('viewBox', fmt(cb.x) + ' ' + fmt(lby) + ' ' + fmt(cw) + ' ' + fmt(ch));
                 t.xray.setAttribute('preserveAspectRatio', 'none');
-                // Static T1 feather. Nested translucent steps replace full-card blur surfaces.
+                // Static T1 feather (8 stepped rects verified visually equivalent to 16 with half mask overdraw).
                 let fade = '';
-                for (let i = 0; i < 16; i++) {
-                    const inset = rim * (0.4 + i * 0.08);
+                for (let i = 0; i < 8; i++) {
+                    const inset = rim * (0.4 + i * 0.16);
                     if (2 * inset >= Math.min(cw, ch)) break;
-                    fade += mkRect(cb, -inset, 'black', 16, fmt(1 / (16 - i)));
+                    fade += mkRect(cb, -inset, 'black', 16, fmt(1 / (8 - i)));
                 }
                 const textShields = cardText.map(b => mkRect(b, 10, 'black', 8, 0.32) + mkRect(b, 5, 'black', 5, 0.88)).join('');
                 const mId = 'spr-dm-' + t.key;
@@ -783,8 +788,13 @@
         }
 
         if (useLockedDragon) {
-            const lightMotion = matchMedia('(max-width: 900px), (hover: none), (pointer: coarse)');
-            const resetDrag = () => dragonArt?.style.setProperty('--spr-dragon-drag', '0');
+            let lastDragVal = '0';
+            const setDrag = val => {
+                if (val === lastDragVal) return;
+                lastDragVal = val;
+                dragonArt?.style.setProperty('--spr-dragon-drag', val);
+            };
+            const resetDrag = () => setDrag('0');
             window.addEventListener('scroll', () => {
                 if (lightMotion.matches) return;
                 if (root.classList.contains('spr-reduced') || root.hasAttribute('data-spr-static') || document.hidden || dragonArt.dataset.sprDragonInview === '0') {
@@ -801,7 +811,7 @@
                         lastDragonT = now;
                         const vel = dy / dt;
                         const drag = dy >= 0 ? Math.max(0, Math.min(1, vel * 0.42)) : Math.max(0, Math.min(0.18, Math.abs(vel) * 0.08));
-                        dragonArt.style.setProperty('--spr-dragon-drag', Number(drag.toFixed(2)));
+                        setDrag(String(Number(drag.toFixed(2))));
                         clearTimeout(dragonSettleTimer);
                         dragonSettleTimer = setTimeout(resetDrag, 140);
                     });
@@ -811,9 +821,9 @@
             if ('IntersectionObserver' in window) {
                 let storyVis = true, prodVis = true;
                 const syncVis = () => {
+                    if (lightMotion.matches) return;
                     const v = (storyVis || prodVis) && !document.hidden ? '1' : '0';
-                    dragonArt.dataset.sprDragonInview = v;
-                    for (const t of cardTargets) t.xray.dataset.sprDragonInview = v;
+                    if (dragonArt.dataset.sprDragonInview !== v) dragonArt.dataset.sprDragonInview = v;
                 };
                 dragonIo = new IntersectionObserver(entries => {
                     for (const e of entries) {
@@ -876,6 +886,10 @@
         let disposed = false;
         let activeRafCount = 0;
         let prevOverlayOpen = false;
+        let prevToggleKey = '';
+        const lightDeviceQuery = typeof window.matchMedia === 'function'
+            ? window.matchMedia('(max-width: 900px), (hover: none), (pointer: coarse)')
+            : { matches: false };
 
         function cancelMetricRaf(block) {
             if (block.raf) {
@@ -1042,6 +1056,7 @@
 
         function syncTargets() {
             if (disposed) return;
+            prevToggleKey = '';
             // Home invitation keeps its responsive arc and resting spark, without a motion observer.
             sections = [...root.querySelectorAll(SECTION_SEL)].filter(el =>
                 root.dataset.sprDragon !== 'e04' || !el.closest('#tu-van'));
@@ -1096,7 +1111,7 @@
                     }
                 }
                 if (el.dataset.sprRevealed === '1') continue;
-                if (stNow.reduced || !io) {
+                if (stNow.reduced || !io || (root.dataset.sprDragon === 'e04' && lightDeviceQuery.matches)) {
                     finishReveal(el);
                     continue;
                 }
@@ -1163,16 +1178,20 @@
             const photons = root.querySelector('.spr-space__photons');
             if (photons) photons.classList.toggle('spr-running', st.farRunning);
 
-            // Sync all footer motion toggles within this root
-            root.querySelectorAll('[data-spr-reduce]').forEach(toggle => {
-                toggle.checked = st.reduced;
-                toggle.disabled = st.locked;
-                toggle.setAttribute('aria-disabled', String(st.locked));
-                if (toggle.parentElement) {
-                    toggle.parentElement.title = st.locked ? (toggle.dataset.sprLocked || '') : '';
-                    toggle.parentElement.hidden = false;
-                }
-            });
+            // Sync footer motion toggles only when reduced/locked state changes (avoids DOM churn on scroll)
+            const toggleKey = (st.reduced ? '1' : '0') + (st.locked ? '1' : '0');
+            if (toggleKey !== prevToggleKey) {
+                prevToggleKey = toggleKey;
+                root.querySelectorAll('[data-spr-reduce]').forEach(toggle => {
+                    toggle.checked = st.reduced;
+                    toggle.disabled = st.locked;
+                    toggle.setAttribute('aria-disabled', String(st.locked));
+                    if (toggle.parentElement) {
+                        toggle.parentElement.title = st.locked ? (toggle.dataset.sprLocked || '') : '';
+                        toggle.parentElement.hidden = false;
+                    }
+                });
+            }
 
             const art = root.querySelector('[data-spr-motion]');
             const img = activeImage;

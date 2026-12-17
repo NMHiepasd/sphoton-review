@@ -177,18 +177,15 @@
 .spr-root.spr-reduced :is(a,button,svg,h3,a span) { transition:none }
 .spr-root.spr-reduced .spr-offer__actions a:is(:hover,:focus-visible) span { transform:none }
 
-/* Follow the existing connectors only when the items form a single row. */
+/* Follow the existing connectors on About timeline only when items form a single row (E04-r11: Cooperation relay removed). */
 @media(min-width:64rem) {
-    .spr-root :is(.spr-about__years,#quy-trinh-hop-tac ol).spr-moving > :nth-child(2) { --spr-delay:.48s }
-    .spr-root :is(.spr-about__years,#quy-trinh-hop-tac ol).spr-moving > :nth-child(3) { --spr-delay:.96s }
-    .spr-root :is(.spr-about__years,#quy-trinh-hop-tac ol).spr-moving > :nth-child(4) { --spr-delay:1.44s }
-    .spr-root #quy-trinh-hop-tac ol.spr-moving > :nth-child(5) { --spr-delay:1.92s }
-    .spr-root #quy-trinh-hop-tac .spr-moving li div { position:relative }
-    .spr-root #quy-trinh-hop-tac .spr-moving li div::before,
+    .spr-root .spr-about__years.spr-moving > :nth-child(2) { --spr-delay:.48s }
+    .spr-root .spr-about__years.spr-moving > :nth-child(3) { --spr-delay:.96s }
+    .spr-root .spr-about__years.spr-moving > :nth-child(4) { --spr-delay:1.44s }
     .spr-root .spr-about__years.spr-moving dt::before {
         content:"";
         position:absolute;
-        left:2.15em; right:0; bottom:.625em;
+        left:0; right:0; bottom:1.275rem;
         height:8px; margin-bottom:-4px;
         pointer-events:none;
         background:radial-gradient(circle,var(--spr-accent) 2px,var(--spr-gold) 3px,transparent 4px) no-repeat 0 50% / 8px 8px;
@@ -196,8 +193,6 @@
         animation:spr-relay .54s linear var(--spr-delay,0s) paused;
     }
     .spr-root .spr-about__years.spr-moving dt { position:relative }
-    .spr-root .spr-about__years.spr-moving dt::before { left:0; bottom:1.275rem }
-    .spr-root #quy-trinh-hop-tac .spr-running li div::before,
     .spr-root .spr-about__years.spr-running dt::before { animation-play-state:running }
 }
 @keyframes spr-relay {

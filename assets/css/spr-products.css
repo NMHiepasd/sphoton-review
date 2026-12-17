@@ -480,3 +480,12 @@ body:has(dialog[open]) :is(.spr-dragon-body,.spr-card-xray) *,
         transform:none;
     }
 }
+
+/* E04-r10: avoid sampling the scrolling page behind the mobile header. */
+@media (max-width:900px),(hover:none),(pointer:coarse) {
+    .spr-root[data-spr-dragon="e04"] .spr-head {
+        background:var(--spr-dark);
+        backdrop-filter:none;
+        -webkit-backdrop-filter:none;
+    }
+}

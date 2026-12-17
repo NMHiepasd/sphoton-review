@@ -616,11 +616,11 @@
                     if (ds[ds.length - 1] !== coords[0]) ds.push(coords[0]);
                     pearlPath = 'M' + ds.join(' L');
                 }
-                const sw = !j ? 2.15 : Math.abs(j) === 1 ? 1.15 : 0.84;
-                const op = !j ? 0.96 : fmt(0.68 - Math.abs(u) * 0.36);
+                const sw = !j ? 1.68 : Math.abs(j) === 1 ? 1.15 : 0.84;
+                const op = !j ? 0.53 : fmt(0.68 - Math.abs(u) * 0.36);
                 layers += paint(line, sw, op, !j ? 'core' : '');
-                const xsw = !j ? 2.25 : Math.abs(j) === 1 ? 1.18 : 0.86;
-                const xop = !j ? 1 : fmt(0.76 - Math.abs(u) * 0.40);
+                const xsw = !j ? 1.76 : Math.abs(j) === 1 ? 1.18 : 0.86;
+                const xop = !j ? 0.55 : fmt(0.76 - Math.abs(u) * 0.40);
                 for (const card of cards) {
                     if (card.last < card.first) continue;
                     const segment = 'M' + coords.slice(card.first, card.last + 1).join('L');
@@ -1042,7 +1042,9 @@
 
         function syncTargets() {
             if (disposed) return;
-            sections = [...root.querySelectorAll(SECTION_SEL)];
+            // Home invitation keeps its responsive arc and resting spark, without a motion observer.
+            sections = [...root.querySelectorAll(SECTION_SEL)].filter(el =>
+                root.dataset.sprDragon !== 'e04' || !el.closest('#tu-van'));
             const explicitZones = [...root.querySelectorAll('[data-spr-space-zone]')];
             const mainEl = root.querySelector('main');
             allowedZones = explicitZones.length ? explicitZones : (mainEl ? [mainEl] : [root]);

@@ -408,7 +408,7 @@
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active) {
     .spr-root[data-spr-dragon="e04"] svg.spr-card-xray { display:none!important }
 }
-.spr-root[data-spr-dragon="e04"] :is(.spr-dragon-pulse,.spr-dragon-pearl,.spr-dragon-xpulse) {
+.spr-root[data-spr-dragon="e04"] :is(.spr-dragon-pulse,.spr-dragon-pearl) {
     opacity:0;
     pointer-events:none;
 }
@@ -427,11 +427,6 @@
         stroke-dashoffset:12;
         animation:spr-dragon-up 11.5s linear 0s infinite;
     }
-    .spr-root[data-spr-dragon="e04"]:where(:not(.spr-reduced):not([data-spr-static])) .spr-dragon-xpulse--core {
-        stroke-dasharray:12 120;
-        stroke-dashoffset:12;
-        animation:spr-dragon-xup 11.5s linear 0s infinite;
-    }
     .spr-root[data-spr-dragon="e04"]:where(:not(.spr-reduced):not([data-spr-static])) .spr-dragon-pearl {
         offset-path:var(--spr-dragon-pearl);
         offset-anchor:0 0;
@@ -448,20 +443,14 @@
 body:has(dialog[open]) :is(.spr-dragon-body,.spr-card-xray) *,
 .spr-dragon-body[data-spr-dragon-inview="0"] *,
 .spr-card-xray[data-spr-dragon-inview="0"] * { animation-play-state:paused!important }
-.spr-root[data-spr-dragon="e04"].spr-reduced :is(.spr-dragon-pulse,.spr-dragon-pearl,.spr-dragon-xpulse),
-.spr-root[data-spr-dragon="e04"][data-spr-static] :is(.spr-dragon-pulse,.spr-dragon-pearl,.spr-dragon-xpulse) { display:none!important }
+.spr-root[data-spr-dragon="e04"].spr-reduced :is(.spr-dragon-pulse,.spr-dragon-pearl),
+.spr-root[data-spr-dragon="e04"][data-spr-static] :is(.spr-dragon-pulse,.spr-dragon-pearl) { display:none!important }
 .spr-root[data-spr-dragon="e04"].spr-reduced .spr-dragon-fin-drag,
 .spr-root[data-spr-dragon="e04"][data-spr-static] .spr-dragon-fin-drag { transform:none!important; transition:none!important }
 @keyframes spr-dragon-up {
     0% { stroke-dashoffset:12; opacity:0 }
     7% { opacity:.58 }
     68% { opacity:.52 }
-    78%,100% { stroke-dashoffset:-102; opacity:0 }
-}
-@keyframes spr-dragon-xup {
-    0% { stroke-dashoffset:12; opacity:0 }
-    7% { opacity:.38 }
-    68% { opacity:.34 }
     78%,100% { stroke-dashoffset:-102; opacity:0 }
 }
 @keyframes spr-dragon-pearl {
@@ -473,4 +462,21 @@ body:has(dialog[open]) :is(.spr-dragon-body,.spr-card-xray) *,
 @keyframes spr-dragon-fin {
     0%,100% { transform:rotate(0deg) }
     50% { transform:rotate(calc(var(--spr-dragon-side,1) * 0.65deg)) }
+}
+
+/* E04-r09: keep the long masked SVG static on phones and touch devices. */
+@media (max-width:900px),(hover:none),(pointer:coarse) {
+    .spr-root[data-spr-dragon="e04"] :is(.spr-dragon-fin-drag,.spr-dragon-fin-breath,.spr-dragon-pulse,.spr-dragon-pearl,.spr-story__photons .spr-sp) {
+        animation:none;
+        transition:none;
+        will-change:auto;
+    }
+    .spr-root[data-spr-dragon="e04"] .spr-dragon-fin-drag { transform:none }
+    .spr-root[data-spr-dragon="e04"] :is(.spr-dragon-pulse,.spr-dragon-pearl) { display:none }
+    /* Show reading content immediately even during a fast fling. */
+    .spr-root[data-spr-dragon="e04"] :is(.spr-story,.spr-products--home) [data-spr-reveal][data-spr-reveal-state] {
+        animation:none;
+        opacity:1;
+        transform:none;
+    }
 }

@@ -583,7 +583,20 @@
             const bodyGlow = '<path class="spr-dragon-glow" d="M' + leftEnv.join(' L') + ' L' + rightEnv.join(' L') + ' Z" fill="url(#spr-d-fill)" stroke="none"/>';
 
             // Locked B+ morphology: 11 refined harmonic strands + bottom->top upward conduit
-            let layers = '', xrayStrands = '', coreD = '', upCoreD = '', pearlPath = '';
+            // Bound each card copy to a padded run of the unchanged B+ samples.
+            // Retain adjacent segments and all intermediate bends on re-entry.
+            for (const card of cards) {
+                const b = card.bounds;
+                card.first = steps + 1;
+                card.last = -1;
+                card.strands = card.fins = card.core = '';
+                points.forEach((p, i) => {
+                    if (!inBox(p.x, p.y, b, -2 * p.r - 32)) return;
+                    card.first = Math.min(card.first, Math.max(0, i - 1));
+                    card.last = Math.min(steps, i + 1);
+                });
+            }
+            let layers = '', upCoreD = '', pearlPath = '';
             const count = 5;
             for (let j = -count; j <= count; j++) {
                 const u = j / count, coords = [];
@@ -597,7 +610,6 @@
                 }
                 const line = 'M' + coords.join('L');
                 if (!j) {
-                    coreD = line;
                     upCoreD = 'M' + [...coords].reverse().join('L');
                     const ds = [];
                     for (let k = coords.length - 1; k >= 0; k -= 4) ds.push(coords[k]);
@@ -609,11 +621,16 @@
                 layers += paint(line, sw, op, !j ? 'core' : '');
                 const xsw = !j ? 2.25 : Math.abs(j) === 1 ? 1.18 : 0.86;
                 const xop = !j ? 1 : fmt(0.76 - Math.abs(u) * 0.40);
-                xrayStrands += '<path d="' + line + '" stroke="' + (!j ? '#ffdf86' : '#e8bd51') + '" stroke-width="' + xsw + '" opacity="' + xop + '"/>';
+                for (const card of cards) {
+                    if (card.last < card.first) continue;
+                    const segment = 'M' + coords.slice(card.first, card.last + 1).join('L');
+                    if (!j) card.core = segment;
+                    card.strands += '<path d="' + segment + '" stroke="' + (!j ? '#ffdf86' : '#e8bd51') + '" stroke-width="' + xsw + '" opacity="' + xop + '"/>';
+                }
             }
 
             // Locked B+ hybrid fins anchored strictly at root (0,0) inside translate(stX, stY)
-            let fins = '', xrayFins = '', scales = '', rings = '';
+            let fins = '', scales = '', rings = '';
             const finMeta = [];
             for (const [fy, side, size] of finSpecs) {
                 const i = yAt(fy), p = points[i], l = (size * 1.14) / step, w = side * size * 0.34;
@@ -625,7 +642,13 @@
                     const [ax, ay] = fXY(i + l * 0.24, side * p.r * 0.54 + w * (0.18 + v * 0.68));
                     const [bx, by] = fXY(i + l * 0.62, w * (0.56 + v * 0.64));
                     localRays += paint('M0 0 C' + pt(ax - stX, ay - stY) + ' ' + pt(bx - stX, by - stY) + ' ' + pt(tipX - stX, tipY - stY), k === 0 ? 1.25 : 0.76, k === 0 ? 0.86 : 0.46);
-                    xrayFins += '<path d="M' + pt(stX, stY) + ' C' + pt(ax, ay) + ' ' + pt(bx, by) + ' ' + pt(tipX, tipY) + '" stroke="#f4cd6d" stroke-width="' + (k === 0 ? 1.2 : 0.75) + '" opacity="' + (k === 0 ? 0.82 : 0.42) + '"/>';
+                    // Cubic curves stay within their control point bounds.
+                    for (const card of cards) {
+                        const b = card.bounds;
+                        if (Math.max(stX, ax, bx, tipX) < b.x - 2 || Math.min(stX, ax, bx, tipX) > b.X + 2 ||
+                            Math.max(stY, ay, by, tipY) < b.y - top - 2 || Math.min(stY, ay, by, tipY) > b.Y - top + 2) continue;
+                        card.fins += '<path d="M' + pt(stX, stY) + ' C' + pt(ax, ay) + ' ' + pt(bx, by) + ' ' + pt(tipX, tipY) + '" stroke="#f4cd6d" stroke-width="' + (k === 0 ? 1.2 : 0.75) + '" opacity="' + (k === 0 ? 0.82 : 0.42) + '"/>';
+                    }
                 }
                 const idx = finMeta.length;
                 finMeta.push({ side, fdur: fmt(9.4 + (idx % 3) * 1.45) + 's', fdel: fmt(-(idx * 1.9)) + 's' });
@@ -705,27 +728,29 @@
 
             // Locked T1 (Thấm mép) localized edge translucency inside the 3 dark cards (0px on <figure>, zero backdrop-filter)
             const rim = small ? 34 : 46;
-            for (const {target: t, bounds: cb, text: cardText} of cards) {
+            for (const {target: t, bounds: cb, text: cardText, core, strands, fins: cardFins} of cards) {
                 const cw = Math.max(1, cb.X - cb.x), ch = Math.max(1, cb.Y - cb.y), lby = cb.y - top;
                 t.xray.setAttribute('viewBox', fmt(cb.x) + ' ' + fmt(lby) + ' ' + fmt(cw) + ' ' + fmt(ch));
                 t.xray.setAttribute('preserveAspectRatio', 'none');
-                const innerW = Math.max(0, cw - rim * 2), innerH = Math.max(0, ch - rim * 2);
-                const textShields = cardText.map(b => mkRect(b, 5, 'black', 5, 0.88)).join('');
-                const fId = 'spr-df-' + t.key, mId = 'spr-dm-' + t.key, hId = 'spr-dh-' + t.key;
+                // Static T1 feather. Nested translucent steps replace full-card blur surfaces.
+                let fade = '';
+                for (let i = 0; i < 16; i++) {
+                    const inset = rim * (0.4 + i * 0.08);
+                    if (2 * inset >= Math.min(cw, ch)) break;
+                    fade += mkRect(cb, -inset, 'black', 16, fmt(1 / (16 - i)));
+                }
+                const textShields = cardText.map(b => mkRect(b, 10, 'black', 8, 0.32) + mkRect(b, 5, 'black', 5, 0.88)).join('');
+                const mId = 'spr-dm-' + t.key;
                 t.xray.innerHTML =
                     '<defs>'
-                    + '<filter id="' + fId + '" filterUnits="userSpaceOnUse" x="' + fmt(cb.x - 48) + '" y="' + fmt(lby - 48) + '" width="' + fmt(cw + 96) + '" height="' + fmt(ch + 96) + '"><feGaussianBlur stdDeviation="' + (small ? 13 : 18) + '"/></filter>'
-                    + '<filter id="' + hId + '" filterUnits="userSpaceOnUse" x="' + fmt(cb.x - 48) + '" y="' + fmt(lby - 48) + '" width="' + fmt(cw + 96) + '" height="' + fmt(ch + 96) + '"><feGaussianBlur stdDeviation="9"/></filter>'
                     + '<mask id="' + mId + '" maskUnits="userSpaceOnUse" x="' + fmt(cb.x) + '" y="' + fmt(lby) + '" width="' + fmt(cw) + '" height="' + fmt(ch) + '">'
                     + '<rect x="' + fmt(cb.x) + '" y="' + fmt(lby) + '" width="' + fmt(cw) + '" height="' + fmt(ch) + '" fill="white"/>'
-                    + (innerW > 4 && innerH > 4 ? '<rect x="' + fmt(cb.x + rim) + '" y="' + fmt(lby + rim) + '" width="' + fmt(innerW) + '" height="' + fmt(innerH) + '" rx="16" fill="black" filter="url(#' + fId + ')"/>' : '')
-                    + (textShields ? '<g filter="url(#' + hId + ')">' + textShields + '</g>' : '')
+                    + fade + textShields
                     + '</mask>'
                     + '</defs>'
                     + '<g fill="none" stroke-linecap="round" stroke-linejoin="round" mask="url(#' + mId + ')">'
-                    + '<path d="' + coreD + '" stroke="#e8bd51" stroke-width="22" opacity="0.09" filter="url(#' + hId + ')"/>'
-                    + '<g opacity="0.34">' + xrayStrands + xrayFins + '</g>'
-                    + '<path class="spr-dragon-xpulse spr-dragon-xpulse--core" pathLength="100" d="' + upCoreD + '" stroke="#ffea9f" stroke-width="2.6"/>'
+                    + (core ? '<path d="' + core + '" stroke="#e8bd51" stroke-width="22" opacity="0.045"/>' : '')
+                    + '<g opacity="0.34">' + strands + cardFins + '</g>'
                     + '</g>';
             }
         }
@@ -758,8 +783,10 @@
         }
 
         if (useLockedDragon) {
+            const lightMotion = matchMedia('(max-width: 900px), (hover: none), (pointer: coarse)');
             const resetDrag = () => dragonArt?.style.setProperty('--spr-dragon-drag', '0');
             window.addEventListener('scroll', () => {
+                if (lightMotion.matches) return;
                 if (root.classList.contains('spr-reduced') || root.hasAttribute('data-spr-static') || document.hidden || dragonArt.dataset.sprDragonInview === '0') {
                     resetDrag();
                     return;

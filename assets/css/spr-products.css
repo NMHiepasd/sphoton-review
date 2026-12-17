@@ -407,7 +407,7 @@
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active) {
     .spr-root[data-spr-dragon="e04"] svg.spr-card-xray { display:none!important }
 }
-.spr-root[data-spr-dragon="e04"] :is(.spr-dragon-pulse,.spr-dragon-pearl) {
+.spr-root[data-spr-dragon="e04"] .spr-dragon-pulse {
     opacity:0;
     pointer-events:none;
 }
@@ -424,37 +424,22 @@
     .spr-root[data-spr-dragon="e04"]:where(:not(.spr-reduced):not([data-spr-static])) .spr-dragon-pulse--core {
         stroke-dasharray:12 120;
         stroke-dashoffset:12;
-        animation:spr-dragon-up 11.5s linear 0s infinite;
-    }
-    .spr-root[data-spr-dragon="e04"]:where(:not(.spr-reduced):not([data-spr-static])) .spr-dragon-pearl {
-        offset-path:var(--spr-dragon-pearl);
-        offset-anchor:0 0;
-        offset-rotate:0deg;
-        animation:spr-dragon-pearl 11.5s linear 0s infinite;
+        animation:spr-dragon-up 16s linear 0s infinite;
     }
 }
-@supports not (offset-path:path("M0 0 L1 1")) {
-    .spr-root[data-spr-dragon="e04"] .spr-dragon-pearl { display:none }
-}
-.spr-root[data-spr-dragon="e04"][data-spr-space-state="paused"] :is(.spr-dragon-fin-breath,.spr-dragon-pulse,.spr-dragon-pearl),
-.spr-root[data-spr-dragon="e04"].spr-drawer-open :is(.spr-dragon-fin-breath,.spr-dragon-pulse,.spr-dragon-pearl),
-.spr-root[data-spr-dragon="e04"].spr-locked :is(.spr-dragon-fin-breath,.spr-dragon-pulse,.spr-dragon-pearl),
-.spr-dragon-body[data-spr-dragon-inview="0"] :is(.spr-dragon-fin-breath,.spr-dragon-pulse,.spr-dragon-pearl) { animation-play-state:paused!important }
-.spr-root[data-spr-dragon="e04"].spr-reduced :is(.spr-dragon-pulse,.spr-dragon-pearl),
-.spr-root[data-spr-dragon="e04"][data-spr-static] :is(.spr-dragon-pulse,.spr-dragon-pearl) { display:none!important }
+.spr-root[data-spr-dragon="e04"][data-spr-space-state="paused"] :is(.spr-dragon-fin-breath,.spr-dragon-pulse),
+.spr-root[data-spr-dragon="e04"].spr-drawer-open :is(.spr-dragon-fin-breath,.spr-dragon-pulse),
+.spr-root[data-spr-dragon="e04"].spr-locked :is(.spr-dragon-fin-breath,.spr-dragon-pulse),
+.spr-dragon-body[data-spr-dragon-inview="0"] :is(.spr-dragon-fin-breath,.spr-dragon-pulse) { animation-play-state:paused!important }
+.spr-root[data-spr-dragon="e04"].spr-reduced .spr-dragon-pulse,
+.spr-root[data-spr-dragon="e04"][data-spr-static] .spr-dragon-pulse { display:none!important }
 .spr-root[data-spr-dragon="e04"].spr-reduced .spr-dragon-fin-drag,
 .spr-root[data-spr-dragon="e04"][data-spr-static] .spr-dragon-fin-drag { transform:none!important; transition:none!important }
 @keyframes spr-dragon-up {
     0% { stroke-dashoffset:12; opacity:0 }
-    7% { opacity:.58 }
-    68% { opacity:.52 }
-    78%,100% { stroke-dashoffset:-102; opacity:0 }
-}
-@keyframes spr-dragon-pearl {
-    0% { offset-distance:0%; opacity:0 }
-    6% { opacity:.86 }
-    70% { opacity:.84 }
-    78%,100% { offset-distance:100%; opacity:0 }
+    5% { opacity:.58 }
+    49% { opacity:.52 }
+    56%,100% { stroke-dashoffset:-102; opacity:0 }
 }
 @keyframes spr-dragon-fin {
     0%,100% { transform:rotate(0deg) }
@@ -463,13 +448,13 @@
 
 /* E04-r09: keep the long masked SVG static on phones and touch devices. */
 @media (max-width:900px),(hover:none),(pointer:coarse) {
-    .spr-root[data-spr-dragon="e04"] :is(.spr-dragon-fin-drag,.spr-dragon-fin-breath,.spr-dragon-pulse,.spr-dragon-pearl,.spr-story__photons .spr-sp) {
+    .spr-root[data-spr-dragon="e04"] :is(.spr-dragon-fin-drag,.spr-dragon-fin-breath,.spr-dragon-pulse,.spr-story__photons .spr-sp) {
         animation:none;
         transition:none;
         will-change:auto;
     }
     .spr-root[data-spr-dragon="e04"] .spr-dragon-fin-drag { transform:none }
-    .spr-root[data-spr-dragon="e04"] :is(.spr-dragon-pulse,.spr-dragon-pearl) { display:none }
+    .spr-root[data-spr-dragon="e04"] .spr-dragon-pulse { display:none }
     /* Show reading content immediately even during a fast fling. */
     .spr-root[data-spr-dragon="e04"] :is(.spr-story,.spr-products--home) [data-spr-reveal][data-spr-reveal-state] {
         animation:none;
@@ -486,3 +471,5 @@
         -webkit-backdrop-filter:none;
     }
 }
+
+.spr-root[data-spr-dragon="e04"] .spr-dragon-body[data-spr-fast] .spr-dragon-pulse { animation-play-state:paused!important }

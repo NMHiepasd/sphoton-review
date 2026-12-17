@@ -963,7 +963,7 @@
                     card.last = Math.min(steps, i + 1);
                 });
             }
-            let layers = '', upCoreD = '', pearlPath = '';
+            let layers = '', upCoreD = '';
             const count = 5;
             for (let j = -count; j <= count; j++) {
                 const u = j / count, coords = [];
@@ -978,10 +978,6 @@
                 const line = 'M' + coords.join('L');
                 if (!j && !isLight) {
                     upCoreD = 'M' + [...coords].reverse().join('L');
-                    const ds = [];
-                    for (let k = coords.length - 1; k >= 0; k -= 4) ds.push(coords[k]);
-                    if (ds[ds.length - 1] !== coords[0]) ds.push(coords[0]);
-                    pearlPath = 'M' + ds.join(' L');
                 }
                 const sw = !j ? 1.68 : Math.abs(j) === 1 ? 1.15 : 0.84;
                 const op = !j ? 0.53 : fmt(0.68 - Math.abs(u) * 0.36);
@@ -1089,7 +1085,7 @@
                 + [[top, '#f5cf74', 0], [-1, '#f5cf74', 0.06], [0, '#9a6510', 0.065], [end.Y - 64, '#9a6510', 0.05], [end.Y, '#9a6510', hasServices ? 0.045 : 0], ...(hasServices ? [[end.Y + seamPad, '#9a6510', 0.045]] : [])]
                     .map(([y, c, o]) => '<stop offset="' + pctArt(y) + '" stop-color="' + c + '" stop-opacity="' + o + '"/>').join('')
                 + '</linearGradient>'
-                + '<radialGradient id="spr-d-pearl"><stop offset="0%" stop-color="#ffea9f" stop-opacity=".95"/><stop offset="44%" stop-color="#c98818" stop-opacity=".56"/><stop offset="100%" stop-color="#986313" stop-opacity="0"/></radialGradient>'
+
                 + '<mask id="spr-d-safe" maskUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + fmt(artH) + '"><rect width="' + W + '" height="' + fmt(artH) + '" fill="white"/>' + maskRects + '</mask>'
                 + '</defs>'
                 + '<g fill="none" stroke-linecap="round" stroke-linejoin="round" mask="url(#spr-d-safe)">'
@@ -1098,14 +1094,13 @@
                 + '<g class="spr-dragon-threads">' + layers + '</g>'
                 + '<g class="spr-dragon-fins">' + fins + '</g>'
                 + '<g class="spr-dragon-scales">' + scales + '</g>'
-                + (isLight ? '' : '<path class="spr-dragon-pulse spr-dragon-pulse--core" pathLength="100" d="' + upCoreD + '" stroke="url(#spr-d-pulse)" stroke-width="' + (small ? 3.0 : 3.4) + '"/>'
-                + '<g class="spr-dragon-pearl" stroke="none"><circle r="' + (small ? 6.8 : 8.2) + '" fill="url(#spr-d-pearl)"/><circle r="' + (small ? 2.5 : 3.0) + '" fill="#d6951e"/><circle r="' + (small ? 1.2 : 1.5) + '" fill="#fff6d6"/></g>')
+                + (isLight ? '' : '<path class="spr-dragon-pulse spr-dragon-pulse--core" pathLength="100" d="' + upCoreD + '" stroke="url(#spr-d-pulse)" stroke-width="' + (small ? 3.0 : 3.4) + '"/>')
                 + '</g>';
 
             applyFlow(dragonArt,"spr-d",points,[...textLines,...metricLines],top);
             // CSP-safe CSSOM custom properties (skip unused motion properties on static mobile/touch devices)
             if (!isLight) {
-                dragonArt.style.setProperty('--spr-dragon-pearl', 'path("' + pearlPath + '")');
+
                 dragonArt.querySelectorAll('.spr-dragon-fin-drag').forEach((el, idx) => {
                     const fm = finMeta[idx];
                     if (!fm) return;
@@ -1115,8 +1110,7 @@
                     el.style.setProperty('--spr-dragon-fdur', fm.fdur);
                     el.style.setProperty('--spr-dragon-fdel', fm.fdel);
                 });
-            } else {
-                dragonArt.style.removeProperty('--spr-dragon-pearl');
+
             }
 
             // Locked T1 (Thấm mép) localized edge translucency inside the 3 dark cards (0px on <figure>, zero backdrop-filter)
@@ -1393,11 +1387,11 @@
                         }
                     }
                     const yLastStart = Math.round(iconLs[2].Y + 7) + 0.5;
-                    const yDiv = Math.round(featL.y - 3) + 0.5;
+                    const yDiv = Math.round(featL.y - 24) + 0.5;
                     if (yDiv - yLastStart > 10) {
                         busStatic += '<path d="M' + pt(railX, yLastStart) + ' L' + pt(railX, yDiv) + '" stroke="#8d5807" stroke-width="1.05" opacity="0.34"/>';
                         busNodes += '<circle cx="' + fmt(railX) + '" cy="' + fmt(yLastStart) + '" r="1.8" fill="#986313" opacity="0.68"/>'
-                            + '<path d="M' + pt(railX - 3.5, yDiv - 4.5) + ' L' + pt(railX, yDiv) + ' L' + pt(railX + 3.5, yDiv - 4.5) + '" stroke="#986313" stroke-width="1.15" opacity="0.68"/>';
+                            + '<circle cx="' + fmt(railX) + '" cy="' + fmt(yDiv) + '" r="1.8" fill="#986313" opacity="0.68"/>';
                     }
                     const feedTop = actL ? Math.max(Math.round(actL.Y + 6) + 0.5, portY - 22) : portY - 20;
                     if (portY - feedTop >= 8) {
@@ -1747,7 +1741,10 @@
                     fin.style.setProperty('--spr-dragon-drag', val);
                 }
             };
-            const resetDrag = () => setDrag('0');
+            const resetDrag = () => {
+                setDrag('0');
+                dragonArt.removeAttribute('data-spr-fast');
+            };
             window.addEventListener('scroll', () => {
                 if (lightMotion.matches) return;
                 riseFromTail();
@@ -1764,6 +1761,7 @@
                         lastDragonY = scrollY;
                         lastDragonT = now;
                         const vel = dy / dt;
+                        if (Math.abs(vel) > 1.7 && !dragonArt.hasAttribute('data-spr-fast')) dragonArt.setAttribute('data-spr-fast', '');
                         const drag = dy >= 0 ? Math.max(0, Math.min(1, vel * 0.42)) : Math.max(0, Math.min(0.18, Math.abs(vel) * 0.08));
                         setDrag(String(Number(drag.toFixed(2))));
                         clearTimeout(dragonSettleTimer);
@@ -1806,7 +1804,7 @@
                         if (e.target === prodSec) prodVis = e.isIntersecting;
                     }
                     syncVis();
-                });
+                }, {rootMargin:'-144px 0px'});
                 dragonIo.observe(story);
                 dragonIo.observe(prodSec);
                 lightMotion.addEventListener('change', () => { syncVis(); fitAll(); }, sig);
@@ -2004,7 +2002,7 @@
                         }
                     }
                 }
-                if (entry.intersectionRatio >= 0.05) { visible.add(target); stateDirty = true; }
+                if (entry.intersectionRatio >= (target.classList.contains('spr-hero__art') ? 0.5 : 0.05)) { visible.add(target); stateDirty = true; }
                 else { visible.delete(target); stateDirty = true; }
 
                 if (target === coopSection && coopSection.dataset.sprCoopRelay === 'armed') {

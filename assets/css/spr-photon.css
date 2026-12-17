@@ -211,3 +211,15 @@
 .spr-root[data-spr-dragon="e04"] .spr-story__photons .spr-sp[data-spr-offscreen] {
     animation-play-state:paused!important;
 }
+
+/* Home touch feedback. Keep keyboard focus and native feedback on other controls. */
+@media (any-pointer:coarse) and (forced-colors:none) {
+    .spr-root[data-spr-template="home"] :is(a,button,summary) {
+        -webkit-tap-highlight-color:color-mix(in srgb,var(--spr-gold) 10%,transparent);
+    }
+    .spr-root[data-spr-template="home"] :is(.spr-offer__link,.spr-button,.spr-pillar__link,.spr-products__all,.spr-consult) {
+        -webkit-tap-highlight-color:transparent;
+    }
+    .spr-root[data-spr-template="home"] .spr-offer__link:active :is(.spr-offer__cta,.spr-offer__name) { color:var(--spr-gold) }
+    .spr-root[data-spr-template="home"] .spr-pillar__link:active { text-decoration:underline; text-underline-offset:.2em }
+}

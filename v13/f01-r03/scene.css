@@ -1,0 +1,16 @@
+main.spr-about {container-type:inline-size}
+.spr-root .signature::before {inset-inline:0}
+@supports (width:100cqw) {
+ .spr-root .signature::before {inset-inline:calc((100% - 100cqw)/2)}
+}
+.signature .art {position:relative}
+.signature .heritage {position:absolute;pointer-events:none;inset-block:-100%;left:50%;transform:translateX(-50%);width:100%;width:100cqw;overflow:clip;z-index:-2}
+.signature .heritage::before {content:"";position:absolute;inset:0;background:var(--heritage) left center/auto 100% no-repeat}
+[data-scene=a] .heritage {--heritage:url(a.svg)}
+[data-scene=b] .heritage {--heritage:url(b.svg)}
+[data-scene=c] .heritage {--heritage:url(c.svg)}
+[data-scene=r02] .heritage {display:none}
+@media(max-width:42.5rem){
+ .signature .heritage {inset-block:-75%;mask-image:linear-gradient(black 56%,transparent 76%)}
+ .signature .heritage::before {background-size:auto 88%}
+}

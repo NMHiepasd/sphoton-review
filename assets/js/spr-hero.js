@@ -154,6 +154,12 @@
         const panel = getComputedStyle(svg.parentElement);
         const gutter = parseFloat(panel.paddingRight) || 0;
         const gap = parseFloat(panel.paddingBottom) || 0;
+        // D2 replaces this legacy arc. Keep its viewport in sync without redrawing hidden paths.
+        if (svg.closest('.spr-tail-ready')) {
+            const view = '0 0 ' + w + ' ' + h;
+            if (svg.getAttribute('viewBox') !== view) svg.setAttribute('viewBox', view);
+            return;
+        }
         // E07: the closing panel follows the measured end of the cooperation spine.
         // Other templates retain their original arc.
         if (svg.closest('#tu-van') && svg.dataset.tailX) {
@@ -228,15 +234,25 @@
         const aiMapEl = aiSec?.querySelector('.spr-ai-map');
         const coopSec = root.querySelector('#quy-trinh-hop-tac');
         // E07 D2: keep the C exit and bend through the gap only on a horizontal CTA.
+        let tailLayout = '';
         function drawTail(){
          const section=root.querySelector('#tu-van'),arc=tailArc;
          if(!section||!arc||!arc.dataset.tailX||!root.querySelector('.spr-foot'))return;
-         section.querySelector('.spr-tail-d2')?.remove();
+         const existing = section.querySelector('.spr-tail-d2');
          section.classList.add('spr-tail-ready');
 
          const box=section.getBoundingClientRect(),card=section.firstElementChild.getBoundingClientRect();
          const w=box.width,h=card.bottom-box.top,y=root.querySelector('.spr-foot').getBoundingClientRect().top-box.top;
          const start=+arc.dataset.tailX-box.left;
+         const layout=[w,h,y,start,card.left-box.left,card.width];
+         for(const el of section.querySelectorAll('.spr-container > div,.spr-button')){
+             const r=el.getBoundingClientRect();
+             layout.push(r.left-box.left,r.top-box.top,r.width,r.height);
+         }
+         const key=layout.join(',');
+         if(existing && tailLayout===key)return;
+         tailLayout=key;
+         existing?.remove();
          const paint=(name,end,stops)=>'<linearGradient id="'+name+'" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="'+end+'">'+stops.map(([at,c,o])=>'<stop offset="'+at+'" stop-color="'+c+'" stop-opacity="'+o+'"/>').join('')+'</linearGradient>';
          const holes=[...section.querySelectorAll('.spr-container > div,.spr-button')].map((el,i)=>{
          const r=el.getBoundingClientRect();
@@ -596,6 +612,9 @@
             }
         }
         const isV13Lab = location.pathname.startsWith('/v13/');
+        // Keep the scroll variable on the six small animated groups, not the SVG root.
+        const movingFins = new Set();
+        let detailObserver;
         const lightMotion = matchMedia('(max-width: 900px), (hover: none), (pointer: coarse)');
         const joinEl = svg.parentElement;
         const dragonNs = 'http://www.w3.org/2000/svg';
@@ -607,7 +626,7 @@
             dragonArt = mkSvg('svg');
             dragonArt.classList.add('spr-dragon-body');
             dragonArt.setAttribute('aria-hidden', 'true');
-            dragonArt.dataset.sprDragonInview = '1';
+            dragonArt.dataset.sprDragonInview = 'IntersectionObserver' in window ? '0' : '1';
             joinEl.append(dragonArt);
             if (aiSec) {
                 servicesArt = mkSvg('svg');
@@ -957,7 +976,7 @@
                     coords.push(f(i, n * z));
                 }
                 const line = 'M' + coords.join('L');
-                if (!j) {
+                if (!j && !isLight) {
                     upCoreD = 'M' + [...coords].reverse().join('L');
                     const ds = [];
                     for (let k = coords.length - 1; k >= 0; k -= 4) ds.push(coords[k]);
@@ -1054,6 +1073,8 @@
             dragonArt.style.top = top + 'px';
             dragonArt.style.height = artH + 'px';
             dragonArt.setAttribute('viewBox', '0 0 ' + W + ' ' + artH);
+            for (const fin of movingFins) detailObserver?.unobserve(fin.parentElement);
+            movingFins.clear();
             dragonArt.innerHTML =
                 '<defs>'
                 + '<linearGradient id="spr-d-ink" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="' + fmt(artH) + '">'
@@ -1089,6 +1110,8 @@
                     const fm = finMeta[idx];
                     if (!fm) return;
                     el.style.setProperty('--spr-dragon-side', String(fm.side));
+                    movingFins.add(el);
+                    detailObserver?.observe(el.parentElement);
                     el.style.setProperty('--spr-dragon-fdur', fm.fdur);
                     el.style.setProperty('--spr-dragon-fdel', fm.fdel);
                 });
@@ -1719,7 +1742,10 @@
             const setDrag = val => {
                 if (val === lastDragVal) return;
                 lastDragVal = val;
-                dragonArt?.style.setProperty('--spr-dragon-drag', val);
+                for (const fin of movingFins) {
+                    if (fin.parentElement.hasAttribute('data-spr-offscreen')) continue;
+                    fin.style.setProperty('--spr-dragon-drag', val);
+                }
             };
             const resetDrag = () => setDrag('0');
             window.addEventListener('scroll', () => {
@@ -1747,21 +1773,43 @@
             }, { ...sig, passive: true });
 
             if ('IntersectionObserver' in window) {
-                let storyVis = true, prodVis = true;
+                let storyVis = false, prodVis = false;
                 const syncVis = () => {
-                    if (lightMotion.matches) return;
-                    const v = (storyVis || prodVis) && !document.hidden ? '1' : '0';
-                    if (dragonArt.dataset.sprDragonInview !== v) dragonArt.dataset.sprDragonInview = v;
+                    const active = (storyVis || prodVis) && !document.hidden && !lightMotion.matches;
+                    const v = active ? '1' : '0';
+                    if (dragonArt.dataset.sprDragonInview === v) return;
+                    dragonArt.dataset.sprDragonInview = v;
+                    if (!active) resetDrag();
+                    lastDragonY = scrollY;
+                    lastDragonT = performance.now();
                 };
+                // Observe each stable anchor rather than the animated child transform.
+                detailObserver = new IntersectionObserver(entries => {
+                    for (const {target, isIntersecting} of entries) {
+                        if (!target.isConnected) continue;
+                        target.toggleAttribute('data-spr-offscreen', !isIntersecting);
+                        if (!isIntersecting && target.classList.contains('spr-dragon-fin-anchor')) {
+                            target.firstElementChild?.style.removeProperty('--spr-dragon-drag');
+                        }
+                    }
+                }, {rootMargin:'32px 0px'});
+                const sparks = story.querySelectorAll('.spr-story__photons .spr-sp');
+                for (const spark of sparks) detailObserver.observe(spark);
+                sig.signal.addEventListener('abort', () => {
+                    detailObserver.disconnect();
+                    movingFins.clear();
+                    for (const spark of sparks) spark.removeAttribute('data-spr-offscreen');
+                }, {once:true});
                 dragonIo = new IntersectionObserver(entries => {
                     for (const e of entries) {
                         if (e.target === story) storyVis = e.isIntersecting;
                         if (e.target === prodSec) prodVis = e.isIntersecting;
                     }
                     syncVis();
-                }, { rootMargin: '120px 0px' });
+                });
                 dragonIo.observe(story);
                 dragonIo.observe(prodSec);
+                lightMotion.addEventListener('change', () => { syncVis(); fitAll(); }, sig);
                 document.addEventListener('visibilitychange', syncVis, sig);
             }
         }
@@ -1770,7 +1818,7 @@
         const tailObserver = useLockedDragon && tailArc && window.ResizeObserver ? new ResizeObserver(drawTail) : null;
         tailObserver?.observe(tailArc.parentElement);
         [lead,copy,metrics,story,prodSec,aiSec,coopSec,root.querySelector('.spr-hero')].filter(Boolean).forEach(el=>ro?.observe(el));
-        window.addEventListener('scroll',()=>{if(limit && !pending) pending=requestAnimationFrame(move)}, {...sig,passive:true});
+        window.addEventListener('scroll',()=>{if(limit && !pending && (last < limit || scrollY * .2 < limit)) pending=requestAnimationFrame(move)}, {...sig,passive:true});
         window.addEventListener('resize', () => { if (!ro || innerWidth !== previousWidth) fitAll(); }, sig);
         window.addEventListener('pageshow',fitAll,sig);
         document.fonts?.ready.then(fitAll);

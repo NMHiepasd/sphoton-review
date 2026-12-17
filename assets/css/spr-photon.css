@@ -205,3 +205,9 @@
 .spr-root #tu-van.spr-tail-ready { position:relative; overflow:visible }
 .spr-root .spr-tail-ready .spr-photon { visibility:hidden }
 .spr-root .spr-tail-d2 { position:absolute; left:0; top:0; z-index:2; pointer-events:none; max-width:none }
+
+/* E08: pause only the moving details outside the viewport. Preserve their phase. */
+.spr-root[data-spr-dragon="e04"] .spr-dragon-fin-anchor[data-spr-offscreen] .spr-dragon-fin-breath,
+.spr-root[data-spr-dragon="e04"] .spr-story__photons .spr-sp[data-spr-offscreen] {
+    animation-play-state:paused!important;
+}

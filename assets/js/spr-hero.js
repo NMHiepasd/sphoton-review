@@ -346,6 +346,45 @@
             root.dataset.sprDragon = 'e04';
         }
 
+        // The join and the body emit only absolute M/L/C commands. Flatten each cubic
+        // once, then walk its length table in order instead of rewalking the whole
+        // SVG for each sample. Bound linear interpolation error by max|B″| / (8*n²).
+        function sampleDragon(d, steps, top) {
+            const tokens = d.match(/[MLC]|-?\d+(?:\.\d+)?/g);
+            const table = [];
+            let x = +tokens[1], y = +tokens[2], total = 0;
+            table.push({ x, y, at: 0 });
+            function add(px, py) {
+                total += Math.hypot(px - x, py - y);
+                table.push({ x: px, y: py, at: total });
+                x = px; y = py;
+            }
+            for (let k = 3; k < tokens.length;) {
+                const command = tokens[k++], ax = +tokens[k++], ay = +tokens[k++];
+                if (command === 'L') { add(ax, ay); continue; }
+                const x0 = x, y0 = y, bx = +tokens[k++], by = +tokens[k++];
+                const ex = +tokens[k++], ey = +tokens[k++];
+                const bound = 6 * Math.max(Math.hypot(x0 - 2*ax + bx, y0 - 2*ay + by),
+                    Math.hypot(ax - 2*bx + ex, ay - 2*by + ey));
+                const segments = Math.max(1, Math.ceil(Math.sqrt(bound / (8 * 0.002))));
+                for (let j = 1; j <= segments; j++) {
+                    const t = j / segments, u = 1 - t;
+                    const a = u*u*u, b = 3*u*u*t, c = 3*u*t*t, e = t*t*t;
+                    add(a*x0 + b*ax + c*bx + e*ex, a*y0 + b*ay + c*by + e*ey);
+                }
+            }
+            const samples = [];
+            for (let i = 0, k = 1; i <= steps; i++) {
+                const target = total * i / steps;
+                while (k < table.length - 1 && table[k].at < target) k++;
+                const a = table[k-1], b = table[k], t = (target - a.at) / (b.at - a.at || 1);
+                const ly = a.y + (b.y - a.y) * t;
+                samples.push({ x: a.x + (b.x - a.x) * t, y: ly + top, ly });
+            }
+            return samples;
+        }
+
+        let previousLayout = '';
         function drawLockedDragon() {
             dragonFrame = 0;
             if (!useLockedDragon || sig.signal.aborted || !dragonArt) return;
@@ -375,6 +414,31 @@
             const introLink = unshiftBox(introA);
             const H = end.Y - top;
             if (H <= 0) return;
+
+            const lineRects = (sel, scope = root) => [...scope.querySelectorAll(sel)].flatMap(el => {
+                let dy = 0;
+                for (let cur = el; cur && cur !== document.body; cur = cur.parentElement) {
+                    const tr = getComputedStyle(cur).transform;
+                    if (tr && tr !== 'none') dy += new DOMMatrixReadOnly(tr).m42;
+                }
+                const rng = document.createRange();
+                rng.selectNodeContents(el);
+                return [...rng.getClientRects()].filter(b => b.width > 1 && b.height > 1).map(b => ({ x: b.left, X: b.right, y: b.top - seam - dy, Y: b.bottom - seam - dy }));
+            });
+            const textLines = lineRects('.spr-story__intro p,.spr-story__intro h2,.spr-story__intro a,#spr-products-title');
+            const metricLines = lineRects('.spr-metrics dt,.spr-metrics dd');
+
+            const cards = cardTargets.map(t => ({
+                target: t, bounds: unshiftBox(t.el),
+                text: lineRects('h2,h3,dt,dd,p,.spr-offer__name,.spr-offer__cta', t.el)
+            }));
+            // Compare document-relative layout, independent of scroll and reveal transforms.
+            const layout = JSON.stringify([W, top, H, oldPath, intro, val, title, one, two,
+                button, introText, introLink, textLines, metricLines,
+                cards.map(c => [c.bounds, c.text])], (_, v) =>
+                    typeof v === 'number' ? Math.round(v * 16) : v);
+            if (layout === previousLayout) return;
+            previousLayout = layout;
 
             const wide = val.x > intro.X + 16;
             const pair = two.x > one.X + 10;
@@ -479,26 +543,9 @@
             pathEl.setAttribute('d', d);
             const len = pathEl.getTotalLength();
             const step = 3, steps = Math.ceil(len / step);
-            const points = [];
-            for (let i = 0; i <= steps; i++) {
-                const q = pathEl.getPointAtLength((i * len) / steps);
-                points.push({ x: q.x, y: q.y + top, ly: q.y });
-            }
-
+            const points = sampleDragon(d, steps, top);
             const textGuards = [{ ...intro, Y: introText.Y }, introLink, title];
             const cardOccluders = [val, one, two, button];
-            const lineRects = (sel, scope = root) => [...scope.querySelectorAll(sel)].flatMap(el => {
-                let dy = 0;
-                for (let cur = el; cur && cur !== document.body; cur = cur.parentElement) {
-                    const tr = getComputedStyle(cur).transform;
-                    if (tr && tr !== 'none') dy += new DOMMatrixReadOnly(tr).m42;
-                }
-                const rng = document.createRange();
-                rng.selectNodeContents(el);
-                return [...rng.getClientRects()].filter(b => b.width > 1 && b.height > 1).map(b => ({ x: b.left, X: b.right, y: b.top - seam - dy, Y: b.bottom - seam - dy }));
-            });
-            const textLines = lineRects('.spr-story__intro p,.spr-story__intro h2,.spr-story__intro a,#spr-products-title');
-            const metricLines = lineRects('.spr-metrics dt,.spr-metrics dd');
 
             for (let i = 0; i <= steps; i++) {
                 const a = points[Math.max(0, i - 2)], b = points[Math.min(steps, i + 2)], p = points[i];
@@ -658,13 +705,11 @@
 
             // Locked T1 (Thấm mép) localized edge translucency inside the 3 dark cards (0px on <figure>, zero backdrop-filter)
             const rim = small ? 34 : 46;
-            for (const t of cardTargets) {
-                const cb = unshiftBox(t.el);
+            for (const {target: t, bounds: cb, text: cardText} of cards) {
                 const cw = Math.max(1, cb.X - cb.x), ch = Math.max(1, cb.Y - cb.y), lby = cb.y - top;
                 t.xray.setAttribute('viewBox', fmt(cb.x) + ' ' + fmt(lby) + ' ' + fmt(cw) + ' ' + fmt(ch));
                 t.xray.setAttribute('preserveAspectRatio', 'none');
                 const innerW = Math.max(0, cw - rim * 2), innerH = Math.max(0, ch - rim * 2);
-                const cardText = lineRects('h2,h3,dt,dd,p,.spr-offer__name,.spr-offer__cta', t.el);
                 const textShields = cardText.map(b => mkRect(b, 5, 'black', 5, 0.88)).join('');
                 const fId = 'spr-df-' + t.key, mId = 'spr-dm-' + t.key, hId = 'spr-dh-' + t.key;
                 t.xray.innerHTML =
@@ -685,10 +730,31 @@
             }
         }
 
-        function scheduleDragon() {
-            if (useLockedDragon && !dragonFrame && !sig.signal.aborted) {
-                dragonFrame = requestAnimationFrame(drawLockedDragon);
-            }
+        // Coalesce pageshow, font readiness and ResizeObserver notifications.
+        // A changing mobile address bar alone does not affect the measured layout.
+        let previousWidth = 0, fontTimer = 0, fontsWaited = false;
+        function afterFonts() {
+            clearTimeout(fontTimer);
+            fontTimer = 0;
+            fitAll();
+        }
+        function fitAll() {
+            if (dragonFrame || sig.signal.aborted) return;
+            dragonFrame = requestAnimationFrame(() => {
+                dragonFrame = 0;
+                if (sig.signal.aborted) return;
+                previousWidth = innerWidth;
+                fit();
+                if (!useLockedDragon || fontTimer) return;
+                // Delay only the first expensive build while text metrics are settling.
+                if (!previousLayout && document.fonts?.status === 'loading' && !fontsWaited) {
+                    fontsWaited = true;
+                    fontTimer = setTimeout(afterFonts, 450);
+                    document.fonts.ready.then(afterFonts);
+                    return;
+                }
+                drawLockedDragon();
+            });
         }
 
         if (useLockedDragon) {
@@ -735,17 +801,17 @@
             }
         }
 
-        const fitAll = () => { fit(); scheduleDragon(); };
         const ro = window.ResizeObserver ? new ResizeObserver(fitAll) : null;
         [lead,copy,metrics,story,prodSec,root.querySelector('.spr-hero')].filter(Boolean).forEach(el=>ro?.observe(el));
         window.addEventListener('scroll',()=>{if(limit && !pending) pending=requestAnimationFrame(move)}, {...sig,passive:true});
-        window.addEventListener('resize',fitAll,sig);
+        window.addEventListener('resize', () => { if (!ro || innerWidth !== previousWidth) fitAll(); }, sig);
         window.addEventListener('pageshow',fitAll,sig);
         document.fonts?.ready.then(fitAll);
         sig.signal.addEventListener('abort',()=>{
             ro?.disconnect();
             dragonIo?.disconnect();
             cancelAnimationFrame(pending);
+            clearTimeout(fontTimer);
             cancelAnimationFrame(dragonFrame);
             cancelAnimationFrame(dragonScrollRaf);
             clearTimeout(dragonSettleTimer);

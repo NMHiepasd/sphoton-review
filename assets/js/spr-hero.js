@@ -717,9 +717,23 @@
                 rings += '<g opacity=".68">' + piece + '</g>';
             }
 
+            const nearSpine = (b, pts) => {
+                for (let i = 0; i < pts.length; i += 4) {
+                    const p = pts[i];
+                    if (distBox(p.x, p.y, b) <= p.r + 30) return true;
+                }
+                const lastP = pts[pts.length - 1];
+                return Boolean(lastP && distBox(lastP.x, lastP.y, b) <= lastP.r + 30);
+            };
+            // Soft 3-step feathered halo (zero blur): 100% -> 72% -> 40.3% -> 14.1% translucent dragon whisper behind text.
+            const softHalo = (mkFn, b) =>
+                mkFn(b, 16, 'black', 16, 0.28)
+                + mkFn(b, 9, 'black', 11, 0.44)
+                + mkFn(b, 3, 'black', 6, 0.65);
+
             const maskRects = [
-                ...textLines.map(b => mkRect(b, 4, 'black', 4)),
-                ...metricLines.map(b => mkRect(b, 3, 'black', 3)),
+                ...textLines.filter(b => nearSpine(b, points)).map(b => softHalo(mkRect, b)),
+                ...metricLines.filter(b => nearSpine(b, points)).map(b => softHalo(mkRect, b)),
             ].join('');
 
             const seamPad = hasServices ? 36 : 0;
@@ -850,7 +864,9 @@
                     const midSvcX = clamp(edgeR2 - 22, aiW * 0.78, edgeR2 - 14);
                     const p2X = edgeR2 + 2, p2Y = itemLs.length >= 3 ? itemLs[2].y + 26 : listL.Y - 40;
                     const divGapY = featL.y + 4;
-                    const divGapX = clamp(edgeR2 - 24, aiW * 0.78, edgeR2 - 14);
+                    const divGapX = clamp(edgeR2 - 20, aiW * 0.80, edgeR2 - 12);
+                    const aiParaMidY = (featL.y + mapL.y) * 0.52;
+                    const aiParaX = edgeR2 + 2;
                     const mSkimX = mapL.X - clamp(aiW * 0.055, 14, 24);
                     const mSkimY = mapL.y + (mapL.Y - mapL.y) * 0.68;
                     const exit2X = aiW * 0.58;
@@ -858,7 +874,8 @@
                     C2(p1X + 4, p1Y + 56, midSvcX + 16, midSvcY - 46, midSvcX, midSvcY);
                     C2(midSvcX - 14, midSvcY + 48, p2X + 6, p2Y - 58, p2X, p2Y);
                     C2(p2X - 4, p2Y + 56, divGapX + 18, divGapY - 48, divGapX, divGapY);
-                    C2(divGapX - 14, divGapY + 56, mSkimX + 34, mSkimY - 76, mSkimX, mSkimY);
+                    C2(divGapX - 10, divGapY + 46, aiParaX + 4, aiParaMidY - 56, aiParaX, aiParaMidY);
+                    C2(aiParaX - 2, aiParaMidY + 56, mSkimX + 30, mSkimY - 68, mSkimX, mSkimY);
                     C2(mSkimX - 28, mSkimY + 66, exit2X + 64, aiH - 36, exit2X, aiH);
                     fin2Specs = [[Math.min(aiH - 18, mapL.Y + 10), -1, 46]];
                     if (aiW - h2TextRight >= 78) {
@@ -1053,9 +1070,10 @@
                     }
                 }
 
+                const aiTextLocal = aiTextLines.map(L);
                 const mask2Rects = [
-                    ...aiTextLines.map(b => mkLocalRect(L(b), 4, 'black', 4)),
-                    ...iconLs.map(b => mkLocalRect(b, 4, 'black', 4)),
+                    ...aiTextLocal.filter(b => nearSpine(b, pts2)).map(b => softHalo(mkLocalRect, b)),
+                    ...iconLs.filter(b => nearSpine(b, pts2)).map(b => softHalo(mkLocalRect, b)),
                 ].join('');
                 const aiTop = -36;
                 const aiFullH = aiH - aiTop;
@@ -1248,6 +1266,9 @@
         let activeArc = null;
         let activeImage = null;
         let imageCtrl = null;
+        let mobileAiMap = null;
+        let mobileAiDeep = false;
+        let mobileAiTimer = 0;
         let rescanScheduled = false;
         let disposed = false;
         let activeRafCount = 0;
@@ -1409,6 +1430,48 @@
             ? new ResizeObserver(() => { if (!disposed && activeArc) fitArc(activeArc); })
             : null;
 
+        function disarmMobileAi(dropMoving = false) {
+            if (mobileAiTimer) {
+                clearTimeout(mobileAiTimer);
+                mobileAiTimer = 0;
+            }
+            if (!mobileAiMap) return;
+            mobileAiMap.classList.remove('spr-running');
+            if (dropMoving) mobileAiMap.classList.remove('spr-moving');
+        }
+        function syncMobileAi() {
+            if (disposed || !mobileAiMap || !lightDeviceQuery.matches) return;
+            const st = computeState();
+            if (!mobileAiDeep || st.reduced || st.hidden || st.modalOpen) {
+                disarmMobileAi(st.reduced);
+                return;
+            }
+            if (mobileAiTimer) clearTimeout(mobileAiTimer);
+            mobileAiTimer = setTimeout(() => {
+                mobileAiTimer = 0;
+                if (disposed || !mobileAiMap || !mobileAiDeep || !lightDeviceQuery.matches) return;
+                const cur = computeState();
+                if (cur.reduced || cur.hidden || cur.modalOpen) return;
+                mobileAiMap.classList.add('spr-moving', 'spr-running');
+            }, 220);
+        }
+        const mobileAiIo = hasIO ? new IntersectionObserver(entries => {
+            if (disposed) return;
+            for (const entry of entries) {
+                if (entry.target === mobileAiMap) {
+                    mobileAiDeep = entry.isIntersecting && entry.intersectionRatio >= 0.35;
+                    syncMobileAi();
+                }
+            }
+        }, { threshold: [0, 0.35] }) : null;
+        window.addEventListener('scroll', () => {
+            if (!mobileAiDeep || !mobileAiMap || !lightDeviceQuery.matches) return;
+            if (mobileAiMap.classList.contains('spr-running')) {
+                mobileAiMap.classList.remove('spr-running');
+            }
+            syncMobileAi();
+        }, { ...sig, passive: true });
+
         function bindImage(img) {
             if (activeImage === img) return;
             imageCtrl?.abort();
@@ -1461,6 +1524,18 @@
             // Reconcile hero art image load listener (without leaking)
             const art = root.querySelector('[data-spr-motion]');
             bindImage(art?.querySelector('img') || null);
+
+            // Reconcile mobile settle-activated AI chip observer (zero cost during fast fling)
+            const nextMobileAi = (root.dataset.sprDragon === 'e04' && lightDeviceQuery.matches)
+                ? root.querySelector('.spr-ai-map')
+                : null;
+            if (nextMobileAi !== mobileAiMap) {
+                if (mobileAiIo && mobileAiMap) mobileAiIo.unobserve(mobileAiMap);
+                disarmMobileAi(true);
+                mobileAiDeep = false;
+                mobileAiMap = nextMobileAi;
+                if (mobileAiMap && mobileAiIo) mobileAiIo.observe(mobileAiMap);
+            }
 
             // Reconcile one-shot reveal elements (never hide above-the-fold or under reduced motion)
             reveals = [...root.querySelectorAll('[data-spr-reveal]')];
@@ -1572,6 +1647,7 @@
                 section.classList.toggle('spr-moving', enabled && (isVis || section.classList.contains('spr-moving')));
                 section.classList.toggle('spr-running', enabled && isVis && !st.hidden && !st.modalOpen);
             }
+            syncMobileAi();
 
             if (st.reduced) {
                 for (const el of reveals) {
@@ -1723,6 +1799,10 @@
                 events.abort();
                 imageCtrl?.abort();
                 io?.disconnect();
+                mobileAiIo?.disconnect();
+                disarmMobileAi(true);
+                mobileAiMap = null;
+                mobileAiDeep = false;
                 ro?.disconnect();
                 mo?.disconnect();
                 for (const tid of revealTimers) clearTimeout(tid);

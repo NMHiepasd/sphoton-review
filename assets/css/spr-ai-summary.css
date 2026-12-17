@@ -282,11 +282,33 @@
     39% { opacity:.64 }
     44%,100% { stroke-dashoffset:-102; opacity:0 }
 }
-/* Priority 5 Performance Budget: keep E05 signals and AI chip pulses static on phones and touch devices. */
+/* Priority 5 Performance Budget: keep external Services rail static on phones/touch; run AI chip on an immediate 4.2s rhythm only after scroll settles (>=35% in view). */
+@keyframes spr-ai-transmit-mob {
+    0% { offset-distance:0%; opacity:0 }
+    5%,24% { opacity:1 }
+    28%,100% { offset-distance:100%; opacity:0 }
+}
+@keyframes spr-ai-return-mob {
+    0%,28% { offset-distance:100%; opacity:0 }
+    33%,52% { opacity:1 }
+    56%,100% { offset-distance:0%; opacity:0 }
+}
 @media (max-width:900px),(hover:none),(pointer:coarse) {
-    .spr-root[data-spr-dragon="e04"] :is(.spr-svc-pulse,.spr-ai-map__pulse) {
+    .spr-root[data-spr-dragon="e04"] .spr-svc-pulse {
         display:none!important;
         animation:none!important;
-        offset-path:none!important;
+    }
+    @media (prefers-reduced-motion:no-preference) {
+        @supports (offset-path:path("M0 0 L1 1")) {
+            .spr-root[data-spr-dragon="e04"]:where(:not(.spr-reduced):not([data-spr-static])) .spr-ai-map.spr-moving .spr-ai-map__pulse {
+                animation:spr-ai-transmit-mob 4.2s ease-in-out infinite paused;
+            }
+            .spr-root[data-spr-dragon="e04"]:where(:not(.spr-reduced):not([data-spr-static])) .spr-ai-map.spr-moving g:nth-child(n+3) > .spr-ai-map__pulse {
+                animation-name:spr-ai-return-mob;
+            }
+            .spr-root[data-spr-dragon="e04"]:where(:not(.spr-reduced):not([data-spr-static])) .spr-ai-map.spr-running .spr-ai-map__pulse {
+                animation-play-state:running;
+            }
+        }
     }
 }

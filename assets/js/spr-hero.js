@@ -265,10 +265,10 @@
         }
         function dissolve({section,w,h,y,start,left,right,holes,paint,path}){
 
-         const small=w<640,gap=y-h,depth=small?20:29,side=-1;
+         const small=w<640,gap=y-h,depth=small?28:29,side=small?1:-1;
          const l=left,r=right,span=r-l,m=Math.min(38,l*.64),outer=r+m;
-         const base=h+gap*.42, tx=l+span*(small?.46:.42);
-         const len=Math.min(small?95:170,w*.255),dy=y+depth-base;
+         const base=h+gap*.42, tx=l+span*(small?.64:.42);
+         const len=Math.min(small?152:170,w*.255),dy=y+depth-base;
          const route=[[start-35,h*.24,outer,h*.16,outer,h*.61],
          [outer,h*.89,r-span*.07,h+gap*.8,r-span*.24,h+gap*.72],
          [r-span*.40,h+gap*.65,tx+len*.63,base-len*.13,tx,base]];
@@ -276,7 +276,17 @@
          const copy=section.querySelector('.spr-container > div').getBoundingClientRect();
          const btn=section.querySelector('.spr-button').getBoundingClientRect();
          const free=btn.left-copy.right,custom=free>0;
-         if(custom){
+         if(small){
+           // Roll over the shoulder, skim the outside of the button, then return under it.
+           const inset=Math.min(56,span*.15), turn=l+span*.33;
+           const under=(h+btn.bottom-box.top)*.5;
+           route.splice(0,route.length,
+             [start+18,16,r-12,19,r-9,58],
+             [r-6,97,outer,h*.52,outer,h*.69],
+             [outer,h*.91,r-inset,under,r-span*.35,under],
+             [l+span*.46,under,turn,under-2,turn,h+2],
+             [turn,h+gap*.75,tx-len*.42,base-len*.063,tx,base]);
+         }else if(custom){
            const mid=(btn.left+copy.right)/2-box.left, bx=btn.left-box.left;
            const room=Math.min(1,free/210),above=btn.top-box.top;
            const crest=above*.47;
@@ -296,7 +306,7 @@
          const card='<rect x="'+l+'" width="'+span+'" height="'+h+'" rx="16" fill="black"/>';
          // Feather the side edges as well as the top and bottom of the text masks.
          holes=holes.replace(/<rect transform="translate[(]([^ ]+) ([^)]+)[)]" width="([^"]+)" height="([^"]+)" fill="([^"]+)"\/>/g,(_,x,t,width,height,fill)=>
-         [0,3,6,9,12,15].map((pad,i)=>'<rect transform="translate('+(+x-pad)+' '+t+')" width="'+(+width+2*pad)+'" height="'+height+'" fill="'+fill+'" opacity="'+[1,.5,.34,.25,.2,.14][i]+'"/>').join(''));
+         [0,3,6,9,12,15].map((pad,i)=>'<rect transform="translate('+(+x-pad)+' '+t+')" width="'+(+width+2*pad-(small ? 5+pad*.5 : 0))+'" height="'+height+'" fill="'+fill+'" opacity="'+[1,.5,.34,.25,.2,.14][i]+'"/>').join(''));
          const defs=paint('drift',h,[[0,gold,.97],[.23,gold,custom?.58:.45],[.55,gold,custom?.53:.18],[.95,gold,.65],[1,gold,.92]])+
          '<mask id="d2-out">'+rect+card+'</mask><mask id="d2-in">'+rect+holes+'</mask>'+
          '<clipPath id="panel-cut"><rect x="'+l+'" width="'+span+'" height="'+h+'" rx="16"/></clipPath>'+
@@ -1537,13 +1547,20 @@
                         const w2X = edgeR3 + 1;
                         const botY = Math.min(coopH - 18, olL3.Y + 6);
                         const botX = clamp(coopW * 0.62, coopW * 0.50, edgeR3 - 48);
-                        const exit3X = clamp(coopW * 0.26, 48, 124);
+                        const mobileShoulder = coopW < 640;
+                        const exit3X = mobileShoulder ? coopW * .78 : clamp(coopW * 0.26, 48, 124);
                         C3(startX3 + tx2 * c1Len, startY3 + ty2 * c1Len, infX - 10, infY - 14, infX, infY);
                         C3(infX + 18, infY + 34, s1X - 12, s1Y - 68, s1X, s1Y);
                         C3(s1X + 4, s1Y + 58, w1X + 14, w1Y - 52, w1X, w1Y);
                         C3(w1X - 12, w1Y + 58, w2X + 5, w2Y - 64, w2X, w2Y);
-                        C3(w2X - 4, w2Y + 62, botX + 64, botY - 34, botX, botY);
-                        C3(botX - 54, botY + 18, exit3X + 44, coopH - 22, exit3X, coopH);
+                        if (mobileShoulder) {
+                            const dip = coopW * .68;
+                            C3(w2X - 4, w2Y + 62, dip, botY - 50, dip, botY);
+                            C3(dip, botY + (coopH - botY) * .46, exit3X - 18, coopH - 16, exit3X, coopH);
+                        } else {
+                            C3(w2X - 4, w2Y + 62, botX + 64, botY - 34, botX, botY);
+                            C3(botX - 54, botY + 18, exit3X + 44, coopH - 22, exit3X, coopH);
+                        }
                         fin3Specs = [[Math.min(coopH - 16, olL3.Y + 2), 1, 38]];
                     }
 

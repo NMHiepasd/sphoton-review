@@ -28,3 +28,4 @@
 .spr-root #tu-van.alt-tail{position:relative;overflow:visible}.alt-tail .spr-photon{visibility:hidden}.spr-root .tail-study{position:absolute;left:0;top:0;z-index:2;pointer-events:none;max-width:none}.spr-root:has(dialog[open]) .fade-lab{display:none}
 
 .spr-root .fade-modes button:nth-child(-n+2):not([aria-pressed=true]){box-shadow:inset 0 0 0 1px var(--spr-rule)}
+.spr-root .fade-nav button{min-width:44px}@media(max-width:355px){.spr-root .fade-nav{gap:2px}.spr-root .fade-nav strong{font-size:10px;margin-left:0;white-space:nowrap}}

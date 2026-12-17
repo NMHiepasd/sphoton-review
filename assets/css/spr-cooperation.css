@@ -42,10 +42,11 @@
     margin-bottom:.75rem;
     font-size:.9rem;
     font-weight:700;
+    font-variant-numeric:tabular-nums;
     letter-spacing:.08em;
     line-height:1.25;
 }
-.spr-root .spr-cooperation svg {
+.spr-root .spr-cooperation li svg {
     grid-column:1/-1;
     width:2.75rem;
     height:2.75rem;
@@ -65,7 +66,7 @@
     .spr-root .spr-cooperation li:hover :is(svg,h3) { color:#805306 }
 }
 @media (prefers-reduced-motion:no-preference) {
-    .spr-root .spr-cooperation :is(svg,h3) { transition:color .2s ease }
+    .spr-root .spr-cooperation li :is(svg,h3) { transition:color .2s ease }
 }
 .spr-root .spr-cooperation h3 {
     font-size:clamp(1.05rem,1.4vw,1.22rem);
@@ -84,7 +85,7 @@
     .spr-root .spr-cooperation li { position:relative; padding-left:3.75rem }
     .spr-root .spr-cooperation li:not(:last-child) { padding-bottom:1.75rem }
     .spr-root .spr-cooperation li div { display:block; margin-bottom:.3rem }
-    .spr-root .spr-cooperation svg { position:absolute; top:0; left:0; width:2.4rem; height:2.4rem }
+    .spr-root .spr-cooperation li svg { position:absolute; top:0; left:0; width:2.4rem; height:2.4rem }
     .spr-root .spr-cooperation li div::after {
         position:absolute;
         left:calc(1.2rem - 1px);
@@ -95,4 +96,78 @@
         margin:0;
     }
     .spr-root .spr-cooperation li:last-child div::after { content:none }
+}
+
+/* v1.3 E06 · Piece 3 tangent-joined calm dragon spine + architectural step connectors & one-shot desktop relay. */
+.spr-root[data-spr-dragon="e04"] .spr-cooperation {
+    position:relative;
+    isolation:isolate;
+    overflow-x:clip;
+    overflow-y:visible;
+}
+.spr-root[data-spr-dragon="e04"] .spr-cooperation > .spr-container {
+    position:relative;
+    z-index:var(--spr-z-content,3);
+}
+.spr-root[data-spr-dragon="e04"] svg.spr-dragon-coop {
+    position:absolute;
+    top:-36px;
+    left:0;
+    width:100%;
+    height:calc(100% + 36px);
+    display:block;
+    pointer-events:none;
+    user-select:none;
+    overflow:hidden;
+    z-index:var(--spr-z-mid,1);
+}
+@media (forced-colors:active) {
+    .spr-root[data-spr-dragon="e04"] svg.spr-dragon-coop { opacity:.45 }
+}
+@media (min-width:64rem) {
+    .spr-root[data-spr-design][data-spr-dragon="e04"] .spr-cooperation li div::after {
+        height:7px;
+        transform-origin:left center;
+        background:
+            radial-gradient(circle,var(--spr-accent) 2.2px,transparent 2.8px) 0 50% / 7px 7px no-repeat,
+            linear-gradient(to right,var(--spr-accent),var(--spr-gold)) 5px 50% / calc(100% - 5px) 1.5px no-repeat;
+    }
+    .spr-root[data-spr-design][data-spr-dragon="e04"] .spr-cooperation li:last-child div::after {
+        background:
+            radial-gradient(circle,var(--spr-accent) 2.2px,transparent 2.8px) 0 50% / 7px 7px no-repeat,
+            linear-gradient(to right,var(--spr-accent),transparent) 5px 50% / calc(100% - 5px) 1.5px no-repeat;
+    }
+}
+@media (max-width:63.999rem) {
+    .spr-root[data-spr-design][data-spr-dragon="e04"] .spr-cooperation li div::after {
+        left:calc(1.2rem - 3.5px);
+        width:7px;
+        background:
+            radial-gradient(circle,var(--spr-accent) 2px,transparent 2.6px) 50% 0 / 7px 7px no-repeat,
+            linear-gradient(to bottom,var(--spr-accent),var(--spr-gold)) 50% 5px / 1.5px calc(100% - 5px) no-repeat;
+    }
+}
+/* Default static; opt in to a single desktop-only compositor line draw once on entry, never hiding steps or replaying on scroll back. */
+@media (min-width:64rem) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    .spr-root[data-spr-design][data-spr-dragon="e04"]:where(:not(.spr-reduced):not([data-spr-static])) .spr-cooperation[data-spr-coop-relay="armed"] li div::after {
+        transform:scaleX(.14);
+        opacity:.48;
+    }
+    .spr-root[data-spr-design][data-spr-dragon="e04"]:where(:not(.spr-reduced):not([data-spr-static])) .spr-cooperation[data-spr-coop-relay="in"] li div::after {
+        animation:spr-coop-draw 420ms var(--spr-ease-out,cubic-bezier(.22,1,.36,1)) var(--spr-coop-delay,0ms) both;
+    }
+    .spr-root[data-spr-design][data-spr-dragon="e04"] .spr-cooperation li:nth-child(2) div::after { --spr-coop-delay:165ms }
+    .spr-root[data-spr-design][data-spr-dragon="e04"] .spr-cooperation li:nth-child(3) div::after { --spr-coop-delay:330ms }
+    .spr-root[data-spr-design][data-spr-dragon="e04"] .spr-cooperation li:nth-child(4) div::after { --spr-coop-delay:495ms }
+    .spr-root[data-spr-design][data-spr-dragon="e04"] .spr-cooperation li:nth-child(5) div::after { --spr-coop-delay:660ms }
+}
+@keyframes spr-coop-draw {
+    from { transform:scaleX(.14); opacity:.48 }
+    to { transform:scaleX(1); opacity:1 }
+}
+.spr-root[data-spr-design][data-spr-dragon="e04"].spr-reduced .spr-cooperation li div::after,
+.spr-root[data-spr-design][data-spr-dragon="e04"][data-spr-static] .spr-cooperation li div::after {
+    transform:none;
+    opacity:1;
+    animation:none;
 }

@@ -73,6 +73,7 @@
         const prodAll = prodSec?.querySelector('.spr-products__all');
         const aiSec = root.querySelector('#dich-vu-cong-nghe');
         const aiMapEl = aiSec?.querySelector('.spr-ai-map');
+        const coopSec = root.querySelector('#quy-trinh-hop-tac');
         let limit = 0, last = 0, pending = 0;
         function move() {
             pending = 0;
@@ -325,7 +326,7 @@
         const joinEl = svg.parentElement;
         const dragonNs = 'http://www.w3.org/2000/svg';
         const mkSvg = tag => document.createElementNS(dragonNs, tag);
-        let dragonArt = null, servicesArt = null, aiXray = null, cardTargets = [], dragonFrame = 0, dragonScrollRaf = 0, dragonSettleTimer = 0, dragonIo = null;
+        let dragonArt = null, servicesArt = null, aiXray = null, coopArt = null, cardTargets = [], dragonFrame = 0, dragonScrollRaf = 0, dragonSettleTimer = 0, dragonIo = null;
         let lastDragonY = scrollY, lastDragonT = performance.now();
         const useLockedDragon = Boolean(!isV13Lab && story && prodSec && storyValues && prodGrid && joinEl);
         if (useLockedDragon) {
@@ -345,6 +346,12 @@
                     aiXray.setAttribute('aria-hidden', 'true');
                     aiMapEl.prepend(aiXray);
                 }
+            }
+            if (coopSec) {
+                coopArt = mkSvg('svg');
+                coopArt.classList.add('spr-dragon-coop');
+                coopArt.setAttribute('aria-hidden', 'true');
+                coopSec.prepend(coopArt);
             }
             cardTargets = [
                 { key: 'val', el: storyValues },
@@ -465,13 +472,25 @@
             const aiMapBox = aiMapEl ? unshiftBox(aiMapEl) : null;
             const aiTextLines = hasServices ? lineRects('h2,h3,p,a,.spr-button', aiSec) : [];
             const aiMapShields = aiMapEl ? [...aiMapEl.querySelectorAll('figcaption,.spr-ai-map__node,.spr-ai-map__circuit')].map(unshiftBox) : [];
+            const hasCoop = Boolean(coopArt && coopSec);
+            const coopIntroEl = hasCoop ? coopSec.querySelector('.spr-cooperation__intro > div') : null;
+            const coopLinkEl = hasCoop ? coopSec.querySelector('.spr-cooperation__intro a') : null;
+            const coopOlEl = hasCoop ? coopSec.querySelector('ol') : null;
+            const coopItemEls = hasCoop ? [...coopSec.querySelectorAll('ol > li')] : [];
+            const coopBox = hasCoop ? unshiftBox(coopSec) : null;
+            const coopIntroBox = coopIntroEl ? unshiftBox(coopIntroEl) : null;
+            const coopLinkBox = coopLinkEl ? unshiftBox(coopLinkEl) : null;
+            const coopOlBox = coopOlEl ? unshiftBox(coopOlEl) : null;
+            const coopItemBoxes = coopItemEls.map(unshiftBox);
+            const coopTextLines = hasCoop ? lineRects('h2,h3,p,a,ol > li > div', coopSec) : [];
             const isLight = lightMotion.matches;
             // Compare document-relative layout, independent of scroll and reveal transforms.
             const layout = JSON.stringify([W, top, H, isLight, oldPath, intro, val, title, one, two,
                 button, introText, introLink, textLines, metricLines,
                 cards.map(c => [c.bounds, c.text]),
                 aiBox, aiH2Box, aiListBox, aiItemBoxes, aiLinkBoxes, aiIconBoxes,
-                aiFeatureBox, aiActionsBox, aiMapBox, aiTextLines, aiMapShields], (_, v) =>
+                aiFeatureBox, aiActionsBox, aiMapBox, aiTextLines, aiMapShields,
+                coopBox, coopIntroBox, coopLinkBox, coopOlBox, coopItemBoxes, coopTextLines], (_, v) =>
                     typeof v === 'number' ? Math.round(v * 16) : v);
             if (layout === previousLayout) return;
             previousLayout = layout;
@@ -720,10 +739,10 @@
             const nearSpine = (b, pts) => {
                 for (let i = 0; i < pts.length; i += 4) {
                     const p = pts[i];
-                    if (distBox(p.x, p.y, b) <= p.r + 30) return true;
+                    if (distBox(p.x, p.y, b) <= p.r + 18) return true;
                 }
                 const lastP = pts[pts.length - 1];
-                return Boolean(lastP && distBox(lastP.x, lastP.y, b) <= lastP.r + 30);
+                return Boolean(lastP && distBox(lastP.x, lastP.y, b) <= lastP.r + 18);
             };
             // Soft 3-step feathered halo (zero blur): 100% -> 72% -> 40.3% -> 14.1% translucent dragon whisper behind text.
             const softHalo = (mkFn, b) =>
@@ -1076,22 +1095,26 @@
                     ...iconLs.filter(b => nearSpine(b, pts2)).map(b => softHalo(mkLocalRect, b)),
                 ].join('');
                 const aiTop = -36;
-                const aiFullH = aiH - aiTop;
+                const coopConnected = Boolean(hasCoop && coopBox && coopOlBox);
+                const aiBotPad = coopConnected ? 36 : 0;
+                const aiFullH = aiH - aiTop + aiBotPad;
                 const pct2 = y => clamp((100 * (y - aiTop)) / aiFullH, 0, 100).toFixed(2) + '%';
                 const taperEndY = pts2[iTaper]?.y ?? 126;
 
+                if (coopConnected) servicesArt.dataset.sprSeamBot = '1';
+                else delete servicesArt.dataset.sprSeamBot;
                 servicesArt.setAttribute('viewBox', '0 ' + aiTop + ' ' + fmt(aiW) + ' ' + fmt(aiFullH));
                 servicesArt.innerHTML =
                     '<defs>'
-                    + '<linearGradient id="spr-d2-ink" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="' + aiTop + '" y2="' + fmt(aiH) + '">'
-                    + [[aiTop, '#986313', 0.90], [0, '#986313', 0.90], [aiH * 0.45, '#986313', 0.78], [Math.max(0, aiH - 56), '#986313', 0.76], [aiH, '#986313', 0]]
+                    + '<linearGradient id="spr-d2-ink" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="' + aiTop + '" y2="' + fmt(aiH + aiBotPad) + '">'
+                    + [[aiTop, '#986313', 0.90], [0, '#986313', 0.90], [aiH * 0.45, '#986313', 0.78], [Math.max(0, aiH - 56), '#986313', 0.76], [aiH, '#986313', coopConnected ? 0.76 : 0], ...(coopConnected ? [[aiH + aiBotPad, '#986313', 0.76]] : [])]
                         .map(([y, c, o]) => '<stop offset="' + pct2(y) + '" stop-color="' + c + '" stop-opacity="' + o + '"/>').join('')
                     + '</linearGradient>'
                     + '<linearGradient id="spr-d2-taper" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="' + aiTop + '" y2="' + fmt(Math.max(24, taperEndY)) + '">'
                     + '<stop offset="0%" stop-color="#986313" stop-opacity="0.90"/><stop offset="' + clamp((100 * (0 - aiTop)) / (Math.max(24, taperEndY) - aiTop), 0, 45).toFixed(1) + '%" stop-color="#986313" stop-opacity="0.90"/><stop offset="100%" stop-color="#986313" stop-opacity="0"/>'
                     + '</linearGradient>'
-                    + '<linearGradient id="spr-d2-fill" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="' + aiTop + '" y2="' + fmt(aiH) + '">'
-                    + [[aiTop, '#9a6510', 0.045], [0, '#9a6510', 0.045], [aiH * 0.5, '#9a6510', 0.036], [Math.max(0, aiH - 56), '#9a6510', 0.032], [aiH, '#9a6510', 0]]
+                    + '<linearGradient id="spr-d2-fill" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="' + aiTop + '" y2="' + fmt(aiH + aiBotPad) + '">'
+                    + [[aiTop, '#9a6510', 0.045], [0, '#9a6510', 0.045], [aiH * 0.5, '#9a6510', 0.036], [Math.max(0, aiH - 56), '#9a6510', 0.032], [aiH, '#9a6510', coopConnected ? 0.032 : 0], ...(coopConnected ? [[aiH + aiBotPad, '#9a6510', 0.032]] : [])]
                         .map(([y, c, o]) => '<stop offset="' + pct2(y) + '" stop-color="' + c + '" stop-opacity="' + o + '"/>').join('')
                     + '</linearGradient>'
                     + '<mask id="spr-d2-safe" maskUnits="userSpaceOnUse" x="0" y="' + aiTop + '" width="' + fmt(aiW) + '" height="' + fmt(aiFullH) + '"><rect y="' + aiTop + '" width="' + fmt(aiW) + '" height="' + fmt(aiFullH) + '" fill="white"/>' + mask2Rects + '</mask>'
@@ -1109,8 +1132,9 @@
 
                 const p2End = pts2[steps2], p2Prev = pts2[Math.max(0, steps2 - 2)];
                 const t2Len = Math.hypot(p2End.x - p2Prev.x, p2End.y - p2Prev.y) || 1;
+                const tx2 = (p2End.x - p2Prev.x) / t2Len, ty2 = (p2End.y - p2Prev.y) / t2Len;
                 servicesArt.dataset.sprSeam = JSON.stringify({ x: fmt(startX), y: fmt(startY), tx: fmt(tx0), ty: fmt(ty0), r: fmt(r0) });
-                servicesArt.dataset.sprExit = JSON.stringify({ x: fmt(p2End.x), y: fmt(p2End.y), tx: fmt((p2End.x - p2Prev.x) / t2Len), ty: fmt((p2End.y - p2Prev.y) / t2Len), r: fmt(p2End.r) });
+                servicesArt.dataset.sprExit = JSON.stringify({ x: fmt(p2End.x), y: fmt(p2End.y), tx: fmt(tx2), ty: fmt(ty2), r: fmt(p2End.r) });
 
                 if (aiXray) {
                     const mw = Math.max(1, mapL.X - mapL.x), mh = Math.max(1, mapL.Y - mapL.y);
@@ -1138,6 +1162,204 @@
                         + (mapCore ? '<path d="' + mapCore + '" stroke="#e8bd51" stroke-width="20" opacity="0.042"/>' : '')
                         + '<g opacity="0.30">' + mapStrands + '</g>'
                         + '</g>';
+                }
+
+                // E06 · Piece 3 tangent-joined calm dragon spine (7 -> 5 lithe tail-approach strands, static reading-zone pass).
+                if (coopConnected) {
+                    const coopW = Math.max(1, coopBox.X - coopBox.x);
+                    const coopH = Math.max(1, coopBox.Y - coopBox.y);
+                    const L3 = b => ({ x: b.x - coopBox.x, X: b.X - coopBox.x, y: b.y - coopBox.y, Y: b.Y - coopBox.y });
+                    const introL3 = coopIntroBox ? L3(coopIntroBox) : { x: 20, X: coopW * 0.6, y: 36, Y: 120 };
+                    const linkL3 = coopLinkBox ? L3(coopLinkBox) : { x: coopW - 180, X: coopW - 20, y: 48, Y: 92 };
+                    const olL3 = L3(coopOlBox);
+                    const itemL3s = coopItemBoxes.map(L3);
+                    const wideCoop = itemL3s.length >= 5 && itemL3s[1].x > itemL3s[0].X - 4;
+                    const introLines3 = coopIntroEl ? lineRects('h2,p', coopIntroEl).map(L3) : [];
+                    const introTextRight = introLines3.length ? Math.max(...introLines3.map(b => b.X)) : introL3.X;
+
+                    const startX3 = p2End.x + aiBox.x - coopBox.x;
+                    const startY3 = p2End.y + aiBox.y - coopBox.y;
+                    const r2End = p2End.r;
+
+                    let d3 = 'M' + pt(startX3, startY3);
+                    const C3 = (a, b, c, f, ax, ay) => { d3 += ' C' + pt(a, b) + ' ' + pt(c, f) + ' ' + pt(ax, ay); };
+                    let fin3Specs = [], ring3Specs = [];
+
+                    if (wideCoop) {
+                        const c1Len = clamp((olL3.y - startY3) * 0.62, 42, 92);
+                        const p1X = clamp(startX3 - clamp(coopW * 0.085, 58, 114), Math.max(olL3.x + 160, introL3.x + (introL3.X - introL3.x) * 0.56), startX3 - 18);
+                        const p1Y = clamp(olL3.y - 8, startY3 + 68, olL3.y + 18);
+                        const p2X = clamp(olL3.x + (olL3.X - olL3.x) * 0.30, olL3.x + 76, p1X - 88);
+                        const p2Y = clamp(olL3.y + (olL3.Y - olL3.y) * 0.58, p1Y + 92, coopH - 58);
+                        const exit3X = clamp(olL3.x + (olL3.X - olL3.x) * 0.22, 72, coopW * 0.28);
+                        C3(startX3 + tx2 * c1Len, startY3 + ty2 * c1Len, p1X + 46, p1Y - 52, p1X, p1Y);
+                        C3(p1X - 46, p1Y + 52, p2X + 76, p2Y - 54, p2X, p2Y);
+                        C3(p2X - 64, p2Y + 46, exit3X + 26, coopH - 56, exit3X, coopH);
+                        fin3Specs = [[Math.min(coopH - 18, Math.max(olL3.Y - 12, coopH - 48)), 1, 62]];
+                        const pocketW = linkL3.x - introTextRight;
+                        if (pocketW >= 150) {
+                            const rr = clamp((olL3.y - introL3.y) * 0.28, 24, 36);
+                            const rx = clamp(introTextRight + pocketW * 0.54, introTextRight + rr + 24, linkL3.x - rr - 24);
+                            const ry = introL3.y + (introL3.Y - introL3.y) * 0.52;
+                            ring3Specs = [[rx, ry, rr, -0.78]];
+                        }
+                    } else {
+                        // Mobile / single-column vertical timeline: wide calligraphic S-inflection from Piece 2's leftward exit into the calm right flank, then sweeping inward toward A04 Anchor 8.
+                        const edgeR3 = coopW - clamp(coopW * 0.04, 12, 18);
+                        const infX = clamp(startX3 - 10, coopW * 0.44, startX3);
+                        const infY = Math.max(startY3 + 46, introL3.y + 12);
+                        const c1Len = clamp((infY - startY3) * 0.56, 18, 30);
+                        const s1Y = Math.max(infY + 112, linkL3.Y + 26);
+                        const s1X = edgeR3;
+                        const w1Y = itemL3s.length >= 2 ? (itemL3s[0].Y + itemL3s[1].y) * 0.5 + 16 : olL3.y + (olL3.Y - olL3.y) * 0.30;
+                        const w1X = clamp(edgeR3 - 18, coopW * 0.80, edgeR3 - 10);
+                        const w2Y = itemL3s.length >= 4 ? itemL3s[3].y + 12 : olL3.y + (olL3.Y - olL3.y) * 0.68;
+                        const w2X = edgeR3 + 1;
+                        const botY = Math.min(coopH - 18, olL3.Y + 6);
+                        const botX = clamp(coopW * 0.62, coopW * 0.50, edgeR3 - 48);
+                        const exit3X = clamp(coopW * 0.26, 48, 124);
+                        C3(startX3 + tx2 * c1Len, startY3 + ty2 * c1Len, infX - 10, infY - 14, infX, infY);
+                        C3(infX + 18, infY + 34, s1X - 12, s1Y - 68, s1X, s1Y);
+                        C3(s1X + 4, s1Y + 58, w1X + 14, w1Y - 52, w1X, w1Y);
+                        C3(w1X - 12, w1Y + 58, w2X + 5, w2Y - 64, w2X, w2Y);
+                        C3(w2X - 4, w2Y + 62, botX + 64, botY - 34, botX, botY);
+                        C3(botX - 54, botY + 18, exit3X + 44, coopH - 22, exit3X, coopH);
+                        fin3Specs = [[Math.min(coopH - 16, olL3.Y + 2), 1, 38]];
+                    }
+
+                    const p3El = mkSvg('path');
+                    p3El.setAttribute('d', d3);
+                    const len3 = p3El.getTotalLength();
+                    const step3 = small ? 5 : 3, steps3 = Math.max(8, Math.ceil(len3 / step3));
+                    const pts3 = sampleDragon(d3, steps3, 0);
+                    const rTarget3 = small ? 9.5 : 16;
+
+                    for (let i = 0; i <= steps3; i++) {
+                        const p = pts3[i];
+                        if (i === 0) {
+                            p.nx = p2End.nx;
+                            p.ny = p2End.ny;
+                        } else {
+                            const a = pts3[Math.max(0, i - 2)], b = pts3[Math.min(steps3, i + 2)];
+                            const l = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+                            p.nx = (b.y - a.y) / l;
+                            p.ny = (a.x - b.x) / l;
+                        }
+                        const sDist = i * step3;
+                        const blend = clamp(sDist / 180, 0, 1);
+                        let rad = r2End * (1 - blend) + rTarget3 * blend;
+                        if (blend > 0) {
+                            rad = r2End * (1 - blend) + rad * (0.88 + 0.10 * Math.cos(p.y / 84 + 0.3)) * blend;
+                        }
+                        p.r = rad;
+                    }
+
+                    const f3XY = (i, n = 0) => {
+                        const p = pts3[clamp(Math.round(i), 0, steps3)];
+                        return [p.x + p.nx * n, p.y + p.ny * n];
+                    };
+                    const f3 = (i, n = 0) => { const [ax, ay] = f3XY(i, n); return pt(ax, ay); };
+                    const y3At = y => { const i = pts3.findIndex(p => p.y >= y); return i < 0 ? steps3 : i; };
+                    const paint3 = (dp, w, o, ink = 'url(#spr-d3-ink)') =>
+                        '<path d="' + dp + '" stroke="' + ink + '" stroke-width="' + w + '" opacity="' + o + '"/>';
+
+                    const env3L = [], env3R = [];
+                    for (let i = 0; i <= steps3; i += 2) {
+                        const p = pts3[i];
+                        env3L.push(pt(p.x - p.nx * p.r * 0.84, p.y - p.ny * p.r * 0.84));
+                        env3R.unshift(pt(p.x + p.nx * p.r * 0.84, p.y + p.ny * p.r * 0.84));
+                    }
+                    const bodyGlow3 = '<path class="spr-dragon-glow" d="M' + env3L.join(' L') + ' L' + env3R.join(' L') + ' Z" fill="url(#spr-d3-fill)" stroke="none"/>';
+
+                    const iTaper3 = Math.min(steps3, Math.max(8, Math.round(140 / step3)));
+                    let layers3 = '';
+                    for (let j = -3; j <= 3; j++) {
+                        const u = j / count;
+                        const outerFade3 = Math.abs(j) > 2;
+                        const stopAt3 = outerFade3 ? iTaper3 : steps3;
+                        const coords3 = [];
+                        for (let i = 0; i <= stopAt3; i++) {
+                            const p = pts3[i], s3 = i / steps3, tight = fall(p.r - 4, 19);
+                            const phase = PI * 10.0 + s3 * PI * 3.2 + u * 1.9;
+                            let n = p.r * u * (1 - tight * 0.26 * (1 + Math.cos(phase))) + tight * p.r * 0.21 * Math.sin(phase * 1.55) * (1 - u * u);
+                            if (!j) n = 0;
+                            if (p.r < 12 && Math.abs(j) > 1) n += tight * 0.3 * Math.sin((steps + steps2 + i) / 22);
+                            coords3.push(f3(i, n));
+                        }
+                        const line3 = 'M' + coords3.join('L');
+                        const sw = !j ? 1.56 : Math.abs(j) === 1 ? 1.08 : 0.82;
+                        const op = !j ? 0.50 : fmt(0.64 - Math.abs(u) * 0.34);
+                        layers3 += paint3(line3, sw, op, outerFade3 ? 'url(#spr-d3-taper)' : 'url(#spr-d3-ink)');
+                    }
+
+                    let fins3 = '', scales3 = '', rings3 = '';
+                    for (const [fy, side, size] of fin3Specs) {
+                        const i = y3At(fy), p = pts3[i], l = (size * 1.02) / step3, w = side * size * 0.30;
+                        const [stX, stY] = f3XY(i, side * p.r * 0.22);
+                        const [tipX, tipY] = f3XY(i + l, w);
+                        for (let k = 0; k <= 2; k++) {
+                            const v = k / 2;
+                            const [ax, ay] = f3XY(i + l * 0.24, side * p.r * 0.48 + w * (0.20 + v * 0.62));
+                            const [bx, by] = f3XY(i + l * 0.62, w * (0.54 + v * 0.58));
+                            fins3 += paint3('M' + pt(stX, stY) + ' C' + pt(ax, ay) + ' ' + pt(bx, by) + ' ' + pt(tipX, tipY), k === 0 ? 1.04 : 0.68, k === 0 ? 0.68 : 0.38);
+                        }
+                    }
+                    for (let i = 12; i < steps3 - 14;) {
+                        const p = pts3[i], r = p.r, side = Math.sin((steps + steps2 + i) * 0.09) > 0 ? 1 : -1;
+                        if (r > (small ? 11 : 11.5)) {
+                            scales3 += paint3('M' + f3(i, -r * 0.84) + ' Q' + f3(i + 1, -r * 0.36) + ' ' + f3(i + 2.8, side * r * 0.08) + ' Q' + f3(i + 1, r * 0.36) + ' ' + f3(i, r * 0.84), 0.72, 0.36);
+                        }
+                        i += Math.round(28 + r * 0.62);
+                    }
+                    for (const [rx, ry, rr, angle] of ring3Specs) {
+                        let piece = '';
+                        const arc = (a, rad) => pt(rx + Math.cos(a + angle) * rad, ry + Math.sin(a + angle) * rad);
+                        for (const [rad, a, b, w] of [[1, -1.9, 2.05, 0.9], [0.74, -1.75, 1.65, 0.76]]) {
+                            piece += paint3('M' + arc(a, rr * rad) + ' A' + pt(rr * rad, rr * rad) + ' 0 ' + (b - a > PI ? 1 : 0) + ' 1 ' + arc(b, rr * rad), w, 0.38);
+                        }
+                        for (let k = -9; k <= 9; k++) {
+                            const a = k * 0.165;
+                            piece += paint3('M' + arc(a - 0.055, rr * 0.90) + 'L' + arc(a, rr * 0.79) + 'L' + arc(a + 0.055, rr * 0.90), 0.76, 0.46);
+                            if (k % 3 === 0) piece += paint3('M' + arc(a, rr * 0.98) + 'L' + arc(a, rr * 1.07), 0.76, 0.50);
+                        }
+                        rings3 += '<g opacity=".52">' + piece + '</g>';
+                    }
+
+                    const coopTextLocal = coopTextLines.map(L3);
+                    const mask3Rects = coopTextLocal.filter(b => nearSpine(b, pts3)).map(b => softHalo(mkLocalRect, b)).join('');
+                    const coopTop = -36;
+                    const coopFullH = coopH - coopTop;
+                    const pct3 = y => clamp((100 * (y - coopTop)) / coopFullH, 0, 100).toFixed(2) + '%';
+                    const taper3EndY = pts3[iTaper3]?.y ?? 128;
+
+                    coopArt.setAttribute('viewBox', '0 ' + coopTop + ' ' + fmt(coopW) + ' ' + fmt(coopFullH));
+                    coopArt.innerHTML =
+                        '<defs>'
+                        + '<linearGradient id="spr-d3-ink" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="' + coopTop + '" y2="' + fmt(coopH) + '">'
+                        + [[coopTop, '#986313', 0.76], [0, '#986313', 0.76], [coopH * 0.48, '#986313', 0.66], [Math.max(0, coopH - 48), '#986313', 0.62], [coopH, '#986313', 0]]
+                            .map(([y, c, o]) => '<stop offset="' + pct3(y) + '" stop-color="' + c + '" stop-opacity="' + o + '"/>').join('')
+                        + '</linearGradient>'
+                        + '<linearGradient id="spr-d3-taper" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="' + coopTop + '" y2="' + fmt(Math.max(24, taper3EndY)) + '">'
+                        + '<stop offset="0%" stop-color="#986313" stop-opacity="0.76"/><stop offset="' + clamp((100 * (0 - coopTop)) / (Math.max(24, taper3EndY) - coopTop), 0, 45).toFixed(1) + '%" stop-color="#986313" stop-opacity="0.76"/><stop offset="100%" stop-color="#986313" stop-opacity="0"/>'
+                        + '</linearGradient>'
+                        + '<linearGradient id="spr-d3-fill" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="' + coopTop + '" y2="' + fmt(coopH) + '">'
+                        + [[coopTop, '#9a6510', 0.032], [0, '#9a6510', 0.032], [coopH * 0.5, '#9a6510', 0.025], [Math.max(0, coopH - 48), '#9a6510', 0.022], [coopH, '#9a6510', 0]]
+                            .map(([y, c, o]) => '<stop offset="' + pct3(y) + '" stop-color="' + c + '" stop-opacity="' + o + '"/>').join('')
+                        + '</linearGradient>'
+                        + '<mask id="spr-d3-safe" maskUnits="userSpaceOnUse" x="0" y="' + coopTop + '" width="' + fmt(coopW) + '" height="' + fmt(coopFullH) + '"><rect y="' + coopTop + '" width="' + fmt(coopW) + '" height="' + fmt(coopFullH) + '" fill="white"/>' + mask3Rects + '</mask>'
+                        + '</defs>'
+                        + '<g class="spr-dragon-coop__body" fill="none" stroke-linecap="round" stroke-linejoin="round" mask="url(#spr-d3-safe)">'
+                        + '<g class="spr-dragon-rings">' + rings3 + '</g>'
+                        + bodyGlow3
+                        + '<g class="spr-dragon-threads">' + layers3 + '</g>'
+                        + '<g class="spr-dragon-fins">' + fins3 + '</g>'
+                        + '<g class="spr-dragon-scales">' + scales3 + '</g>'
+                        + '</g>';
+
+                    const p3End = pts3[steps3], p3Prev = pts3[Math.max(0, steps3 - 2)];
+                    const t3Len = Math.hypot(p3End.x - p3Prev.x, p3End.y - p3Prev.y) || 1;
+                    coopArt.dataset.sprSeam = JSON.stringify({ x: fmt(startX3), y: fmt(startY3), tx: fmt(tx2), ty: fmt(ty2), r: fmt(r2End) });
+                    coopArt.dataset.sprExit = JSON.stringify({ x: fmt(p3End.x), y: fmt(p3End.y), tx: fmt((p3End.x - p3Prev.x) / t3Len), ty: fmt((p3End.y - p3Prev.y) / t3Len), r: fmt(p3End.r) });
                 }
             }
         }
@@ -1221,7 +1443,7 @@
         }
 
         const ro = window.ResizeObserver ? new ResizeObserver(fitAll) : null;
-        [lead,copy,metrics,story,prodSec,aiSec,root.querySelector('.spr-hero')].filter(Boolean).forEach(el=>ro?.observe(el));
+        [lead,copy,metrics,story,prodSec,aiSec,coopSec,root.querySelector('.spr-hero')].filter(Boolean).forEach(el=>ro?.observe(el));
         window.addEventListener('scroll',()=>{if(limit && !pending) pending=requestAnimationFrame(move)}, {...sig,passive:true});
         window.addEventListener('resize', () => { if (!ro || innerWidth !== previousWidth) fitAll(); }, sig);
         window.addEventListener('pageshow',fitAll,sig);
@@ -1237,6 +1459,7 @@
             dragonArt?.remove();
             servicesArt?.remove();
             aiXray?.remove();
+            coopArt?.remove();
             for (const t of cardTargets) t.xray?.remove();
             delete root.dataset.sprDragon;
             copy.style.transform='';
@@ -1269,6 +1492,7 @@
         let mobileAiMap = null;
         let mobileAiDeep = false;
         let mobileAiTimer = 0;
+        let coopSection = null;
         let rescanScheduled = false;
         let disposed = false;
         let activeRafCount = 0;
@@ -1405,9 +1629,35 @@
                 if (entry.intersectionRatio >= 0.05) { visible.add(target); stateDirty = true; }
                 else { visible.delete(target); stateDirty = true; }
 
+                if (target === coopSection && coopSection.dataset.sprCoopRelay === 'armed') {
+                    if (entry.isIntersecting && entry.intersectionRatio >= 0.05) {
+                        coopSection.dataset.sprCoopPlayed = '1';
+                        if (computeState().reduced || lightDeviceQuery.matches) {
+                            coopSection.dataset.sprCoopRelay = 'done';
+                        } else {
+                            coopSection.dataset.sprCoopRelay = 'in';
+                            const tid = setTimeout(() => {
+                                revealTimers.delete(tid);
+                                if (!disposed && coopSection?.dataset.sprCoopRelay === 'in') {
+                                    coopSection.dataset.sprCoopRelay = 'done';
+                                }
+                            }, 1250);
+                            revealTimers.add(tid);
+                        }
+                    } else if (entry.boundingClientRect && entry.boundingClientRect.bottom <= 0) {
+                        coopSection.dataset.sprCoopPlayed = '1';
+                        coopSection.dataset.sprCoopRelay = 'done';
+                    }
+                }
+
                 if (restZones.includes(target)) {
                     const ratioOfViewport = (entry.intersectionRect?.height || 0) / vh;
-                    if (entry.isIntersecting && ratioOfViewport >= 0.85) restCovered.add(target);
+                    const coopCalm = !lightDeviceQuery.matches
+                        && target.id === 'quy-trinh-hop-tac'
+                        && entry.intersectionRatio >= 0.85
+                        && entry.boundingClientRect.top <= vh * 0.36
+                        && entry.boundingClientRect.bottom >= vh * 0.45;
+                    if (entry.isIntersecting && (ratioOfViewport >= 0.85 || coopCalm)) restCovered.add(target);
                     else restCovered.delete(target);
                     stateDirty = true;
                 }
@@ -1537,14 +1787,31 @@
                 if (mobileAiMap && mobileAiIo) mobileAiIo.observe(mobileAiMap);
             }
 
+            // Reconcile one-shot desktop Cooperation connector relay (never hides steps, runs once, never replays on scroll back)
+            coopSection = root.dataset.sprDragon === 'e04' ? root.querySelector('#quy-trinh-hop-tac') : null;
+            const vh = window.innerHeight || 1;
+            const stNow = computeState();
+            if (coopSection) {
+                if (coopSection.dataset.sprCoopPlayed === '1' || stNow.reduced || !io || lightDeviceQuery.matches) {
+                    coopSection.dataset.sprCoopRelay = 'done';
+                    coopSection.dataset.sprCoopPlayed = '1';
+                } else if (coopSection.dataset.sprCoopRelay !== 'in' && coopSection.dataset.sprCoopRelay !== 'done') {
+                    const cr = coopSection.getBoundingClientRect();
+                    if (cr.bottom <= 0) {
+                        coopSection.dataset.sprCoopPlayed = '1';
+                        coopSection.dataset.sprCoopRelay = 'done';
+                    } else {
+                        coopSection.dataset.sprCoopRelay = 'armed';
+                    }
+                }
+            }
+
             // Reconcile one-shot reveal elements (never hide above-the-fold or under reduced motion)
             reveals = [...root.querySelectorAll('[data-spr-reveal]')];
             const revealSet = new Set(reveals);
             for (const el of [...pendingReveals]) {
                 if (!revealSet.has(el)) pendingReveals.delete(el);
             }
-            const vh = window.innerHeight || 1;
-            const stNow = computeState();
             const siblingCount = new Map();
             for (const el of reveals) {
                 const kind = el.dataset.sprReveal;
@@ -1650,6 +1917,10 @@
             syncMobileAi();
 
             if (st.reduced) {
+                if (coopSection && coopSection.dataset.sprCoopRelay !== 'done') {
+                    coopSection.dataset.sprCoopPlayed = '1';
+                    coopSection.dataset.sprCoopRelay = 'done';
+                }
                 for (const el of reveals) {
                     if (el.dataset.sprRevealState === 'armed' || el.dataset.sprRevealState === 'in') {
                         finishReveal(el);
@@ -1807,6 +2078,8 @@
                 mo?.disconnect();
                 for (const tid of revealTimers) clearTimeout(tid);
                 revealTimers.clear();
+                if (coopSection) coopSection.dataset.sprCoopRelay = 'done';
+                coopSection = null;
                 for (const el of reveals) {
                     el.dataset.sprRevealState = 'done';
                     el.dataset.sprRevealed = '1';

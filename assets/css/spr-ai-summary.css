@@ -205,6 +205,9 @@
     overflow:hidden;
     z-index:var(--spr-z-mid,1);
 }
+.spr-root[data-spr-dragon="e04"] svg.spr-dragon-services[data-spr-seam-bot] {
+    height:calc(100% + 72px);
+}
 .spr-root[data-spr-dragon="e04"] .spr-ai-map {
     isolation:isolate;
     overflow:hidden;

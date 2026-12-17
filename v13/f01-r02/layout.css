@@ -91,3 +91,6 @@
 .spr-root .spr-about__lead .meaning {display:none}
 @media(min-width:56.01rem){.spr-root[data-layout=b] .spr-about__lead .meaning{display:block}}
 @media(max-width:42.5rem){.spr-root .signature::before{background-size:cover,100% 100%;opacity:.48}.study-name strong{white-space:nowrap}}
+
+.spr-root[data-layout=r01] .signature,
+.spr-root:not([data-layout=r01]) :is(#original,.spr-origin__tower) {display:none}

@@ -5,7 +5,7 @@
     }
 
     const STORAGE_KEY = 'sphoton.reduceMotion';
-    const SECTION_SEL = '.spr-ai-map, .spr-about__years, .spr-invite .spr-container, [data-spr-motion]';
+    const SECTION_SEL = '.spr-ai-summary, .spr-about__years, .spr-invite .spr-container, [data-spr-motion]';
     const REST_SEL = '.spr-space-rest, #quy-trinh-hop-tac, .spr-foot, .spr-inline';
     const motionQuery = typeof window.matchMedia === 'function'
         ? window.matchMedia('(prefers-reduced-motion: no-preference)')
@@ -71,6 +71,8 @@
         const prodTitle = prodSec?.querySelector('#spr-products-title');
         const prodGrid = prodSec?.querySelector('.spr-products__grid');
         const prodAll = prodSec?.querySelector('.spr-products__all');
+        const aiSec = root.querySelector('#dich-vu-cong-nghe');
+        const aiMapEl = aiSec?.querySelector('.spr-ai-map');
         let limit = 0, last = 0, pending = 0;
         function move() {
             pending = 0;
@@ -323,7 +325,7 @@
         const joinEl = svg.parentElement;
         const dragonNs = 'http://www.w3.org/2000/svg';
         const mkSvg = tag => document.createElementNS(dragonNs, tag);
-        let dragonArt = null, cardTargets = [], dragonFrame = 0, dragonScrollRaf = 0, dragonSettleTimer = 0, dragonIo = null;
+        let dragonArt = null, servicesArt = null, aiXray = null, cardTargets = [], dragonFrame = 0, dragonScrollRaf = 0, dragonSettleTimer = 0, dragonIo = null;
         let lastDragonY = scrollY, lastDragonT = performance.now();
         const useLockedDragon = Boolean(!isV13Lab && story && prodSec && storyValues && prodGrid && joinEl);
         if (useLockedDragon) {
@@ -332,6 +334,18 @@
             dragonArt.setAttribute('aria-hidden', 'true');
             dragonArt.dataset.sprDragonInview = '1';
             joinEl.append(dragonArt);
+            if (aiSec) {
+                servicesArt = mkSvg('svg');
+                servicesArt.classList.add('spr-dragon-services');
+                servicesArt.setAttribute('aria-hidden', 'true');
+                aiSec.prepend(servicesArt);
+                if (aiMapEl) {
+                    aiXray = mkSvg('svg');
+                    aiXray.classList.add('spr-ai-xray');
+                    aiXray.setAttribute('aria-hidden', 'true');
+                    aiMapEl.prepend(aiXray);
+                }
+            }
             cardTargets = [
                 { key: 'val', el: storyValues },
                 ...[...prodSec.querySelectorAll('.spr-offer__surface')].map((el, i) => ({ key: 'c' + i, el })),
@@ -432,11 +446,32 @@
                 target: t, bounds: unshiftBox(t.el),
                 text: lineRects('h2,h3,dt,dd,p,.spr-offer__name,.spr-offer__cta', t.el)
             }));
+            const hasServices = Boolean(servicesArt && aiSec);
+            const aiH2El = hasServices ? aiSec.querySelector('#spr-summary-title') : null;
+            const aiListEl = hasServices ? aiSec.querySelector('.spr-service-overview__list') : null;
+            const aiItemEls = hasServices ? [...aiSec.querySelectorAll('.spr-service-overview__item')] : [];
+            const aiLinkEls = hasServices ? aiItemEls.map(it => it.querySelector('a.spr-pillar__link')).filter(Boolean) : [];
+            const aiIconEls = hasServices ? aiItemEls.map(it => it.querySelector('svg')).filter(Boolean) : [];
+            const aiFeatureEl = hasServices ? aiSec.querySelector('.spr-service-feature') : null;
+            const aiActionsEl = hasServices ? aiSec.querySelector('.spr-ai-summary__actions') : null;
+            const aiBox = hasServices ? unshiftBox(aiSec) : null;
+            const aiH2Box = aiH2El ? unshiftBox(aiH2El) : null;
+            const aiListBox = aiListEl ? unshiftBox(aiListEl) : null;
+            const aiItemBoxes = aiItemEls.map(unshiftBox);
+            const aiLinkBoxes = aiLinkEls.map(unshiftBox);
+            const aiIconBoxes = aiIconEls.map(unshiftBox);
+            const aiFeatureBox = aiFeatureEl ? unshiftBox(aiFeatureEl) : null;
+            const aiActionsBox = aiActionsEl ? unshiftBox(aiActionsEl) : null;
+            const aiMapBox = aiMapEl ? unshiftBox(aiMapEl) : null;
+            const aiTextLines = hasServices ? lineRects('h2,h3,p,a,.spr-button', aiSec) : [];
+            const aiMapShields = aiMapEl ? [...aiMapEl.querySelectorAll('figcaption,.spr-ai-map__node,.spr-ai-map__circuit')].map(unshiftBox) : [];
             const isLight = lightMotion.matches;
             // Compare document-relative layout, independent of scroll and reveal transforms.
             const layout = JSON.stringify([W, top, H, isLight, oldPath, intro, val, title, one, two,
                 button, introText, introLink, textLines, metricLines,
-                cards.map(c => [c.bounds, c.text])], (_, v) =>
+                cards.map(c => [c.bounds, c.text]),
+                aiBox, aiH2Box, aiListBox, aiItemBoxes, aiLinkBoxes, aiIconBoxes,
+                aiFeatureBox, aiActionsBox, aiMapBox, aiTextLines, aiMapShields], (_, v) =>
                     typeof v === 'number' ? Math.round(v * 16) : v);
             if (layout === previousLayout) return;
             previousLayout = layout;
@@ -687,25 +722,28 @@
                 ...metricLines.map(b => mkRect(b, 3, 'black', 3)),
             ].join('');
 
+            const seamPad = hasServices ? 36 : 0;
+            const artH = H + seamPad;
+            const pctArt = y => clamp((100 * (y - top)) / artH, 0, 100).toFixed(2) + '%';
             dragonArt.style.top = top + 'px';
-            dragonArt.style.height = H + 'px';
-            dragonArt.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+            dragonArt.style.height = artH + 'px';
+            dragonArt.setAttribute('viewBox', '0 0 ' + W + ' ' + artH);
             dragonArt.innerHTML =
                 '<defs>'
-                + '<linearGradient id="spr-d-ink" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="' + fmt(H) + '">'
-                + [[top, '#f5cf74', 0], [top + 48, '#f3cb66', 0.76], [-1, '#ffda7a', 0.96], [0, '#8d5807', 1], [end.Y - 64, '#986313', 0.94], [end.Y, '#986313', 0]]
-                    .map(([y, c, o]) => '<stop offset="' + pct(y) + '" stop-color="' + c + '" stop-opacity="' + o + '"/>').join('')
+                + '<linearGradient id="spr-d-ink" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="' + fmt(artH) + '">'
+                + [[top, '#f5cf74', 0], [top + 48, '#f3cb66', 0.76], [-1, '#ffda7a', 0.96], [0, '#8d5807', 1], [end.Y - 64, '#986313', 0.94], [end.Y, '#986313', hasServices ? 0.90 : 0], ...(hasServices ? [[end.Y + seamPad, '#986313', 0.90]] : [])]
+                    .map(([y, c, o]) => '<stop offset="' + pctArt(y) + '" stop-color="' + c + '" stop-opacity="' + o + '"/>').join('')
                 + '</linearGradient>'
-                + '<linearGradient id="spr-d-pulse" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="' + fmt(H) + '">'
+                + '<linearGradient id="spr-d-pulse" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="' + fmt(artH) + '">'
                 + [[top, '#fff0b8', 0], [top + 44, '#ffe28d', 0.92], [-1, '#ffdf86', 1], [0, '#c98818', 0.96], [end.Y - 64, '#b87612', 0.88], [end.Y, '#b87612', 0]]
-                    .map(([y, c, o]) => '<stop offset="' + pct(y) + '" stop-color="' + c + '" stop-opacity="' + o + '"/>').join('')
+                    .map(([y, c, o]) => '<stop offset="' + pctArt(y) + '" stop-color="' + c + '" stop-opacity="' + o + '"/>').join('')
                 + '</linearGradient>'
-                + '<linearGradient id="spr-d-fill" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="' + fmt(H) + '">'
-                + [[top, '#f5cf74', 0], [-1, '#f5cf74', 0.06], [0, '#9a6510', 0.065], [end.Y - 64, '#9a6510', 0.05], [end.Y, '#9a6510', 0]]
-                    .map(([y, c, o]) => '<stop offset="' + pct(y) + '" stop-color="' + c + '" stop-opacity="' + o + '"/>').join('')
+                + '<linearGradient id="spr-d-fill" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="' + fmt(artH) + '">'
+                + [[top, '#f5cf74', 0], [-1, '#f5cf74', 0.06], [0, '#9a6510', 0.065], [end.Y - 64, '#9a6510', 0.05], [end.Y, '#9a6510', hasServices ? 0.045 : 0], ...(hasServices ? [[end.Y + seamPad, '#9a6510', 0.045]] : [])]
+                    .map(([y, c, o]) => '<stop offset="' + pctArt(y) + '" stop-color="' + c + '" stop-opacity="' + o + '"/>').join('')
                 + '</linearGradient>'
                 + '<radialGradient id="spr-d-pearl"><stop offset="0%" stop-color="#ffea9f" stop-opacity=".95"/><stop offset="44%" stop-color="#c98818" stop-opacity=".56"/><stop offset="100%" stop-color="#986313" stop-opacity="0"/></radialGradient>'
-                + '<mask id="spr-d-safe" maskUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + fmt(H) + '"><rect width="' + W + '" height="' + fmt(H) + '" fill="white"/>' + maskRects + '</mask>'
+                + '<mask id="spr-d-safe" maskUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + fmt(artH) + '"><rect width="' + W + '" height="' + fmt(artH) + '" fill="white"/>' + maskRects + '</mask>'
                 + '</defs>'
                 + '<g fill="none" stroke-linecap="round" stroke-linejoin="round" mask="url(#spr-d-safe)">'
                 + '<g class="spr-dragon-rings">' + rings + '</g>'
@@ -757,6 +795,332 @@
                     + (core ? '<path d="' + core + '" stroke="#e8bd51" stroke-width="22" opacity="0.045"/>' : '')
                     + '<g opacity="0.34">' + strands + cardFins + '</g>'
                     + '</g>';
+            }
+
+            // E05 · Piece 2 tangent-joined dragon spine (11 -> 7 lithe strands) + sparse Services->AI signal bus.
+            if (hasServices && aiBox && aiH2Box && aiListBox && aiFeatureBox && aiMapBox) {
+                const aiW = Math.max(1, aiBox.X - aiBox.x);
+                const aiH = Math.max(1, aiBox.Y - aiBox.y);
+                const L = b => ({ x: b.x - aiBox.x, X: b.X - aiBox.x, y: b.y - aiBox.y, Y: b.Y - aiBox.y });
+                const h2L = L(aiH2Box), listL = L(aiListBox), featL = L(aiFeatureBox), mapL = L(aiMapBox);
+                const actL = aiActionsBox ? L(aiActionsBox) : null;
+                const itemLs = aiItemBoxes.map(L), linkLs = aiLinkBoxes.map(L), iconLs = aiIconBoxes.map(L);
+                const wideSvc = itemLs.length >= 3 && itemLs[1].x > itemLs[0].X - 4;
+                const h2Lines = aiH2El ? lineRects('#spr-summary-title', aiSec).map(L) : [];
+                const h2TextRight = h2Lines.length ? Math.max(...h2Lines.map(b => b.X)) : h2L.x + (h2L.X - h2L.x) * 0.42;
+
+                const pEnd = points[steps], pPrev = points[Math.max(0, steps - 2)];
+                const tLen = Math.hypot(pEnd.x - pPrev.x, pEnd.y - pPrev.y) || 1;
+                const tx0 = (pEnd.x - pPrev.x) / tLen, ty0 = (pEnd.y - pPrev.y) / tLen;
+                const startX = pEnd.x - aiBox.x, startY = pEnd.y - aiBox.y;
+                const r0 = pEnd.r;
+
+                let d2 = 'M' + pt(startX, startY);
+                const C2 = (a, b, c, f, ax, ay) => { d2 += ' C' + pt(a, b) + ' ' + pt(c, f) + ' ' + pt(ax, ay); };
+                let fin2Specs = [], ring2Specs = [];
+
+                if (wideSvc) {
+                    // Preserve Piece 1's ~45-deg rightward momentum into a long-radius arc across the open right flank -> .spr-ai-map corner -> inward exit.
+                    const c1Len = clamp((listL.y - startY) * 0.85, 68, 126);
+                    const p1X = clamp(Math.max(startX + 128, listL.X - 24), h2TextRight + 140, aiW - 32);
+                    const p1Y = clamp(listL.y + (listL.Y - listL.y) * 0.34, startY + 150, listL.Y - 40);
+                    const p2X = clamp(Math.min(aiW - 28, listL.X + Math.min(20, (aiW - listL.X) * 0.42)), mapL.X - 18, aiW - 22);
+                    const p2Y = clamp(featL.y + 36, listL.Y + 20, mapL.y + 44);
+                    const mSkimX = mapL.X - clamp((mapL.X - mapL.x) * 0.065, 20, 38);
+                    const mSkimY = mapL.y + (mapL.Y - mapL.y) * 0.72;
+                    const exit2X = clamp(Math.min(mapL.x + (mapL.X - mapL.x) * 0.36, aiW * 0.58), featL.x + 140, aiW - 140);
+                    C2(startX + tx0 * c1Len, startY + ty0 * c1Len, p1X - 12, p1Y - 92, p1X, p1Y);
+                    C2(p1X + 12, p1Y + 92, p2X + 14, p2Y - 102, p2X, p2Y);
+                    C2(p2X - 12, p2Y + 96, mSkimX + 38, mSkimY - 88, mSkimX, mSkimY);
+                    C2(mSkimX - 36, mSkimY + 82, exit2X + 98, aiH - 48, exit2X, aiH);
+                    fin2Specs = [[Math.min(aiH - 22, mapL.Y + 12), -1, 82]];
+                    const rPocket = startX - h2TextRight;
+                    if (rPocket >= 120) {
+                        const rr = clamp((listL.y - h2L.y) * 0.42, 30, 46);
+                        const rx = clamp(startX - rr - 34, h2TextRight + rr + 36, startX + 30);
+                        const ry = h2L.y + (h2L.Y - h2L.y) * 0.62;
+                        ring2Specs = [[rx, ry, rr, 0.88]];
+                    }
+                } else {
+                    // Organic gentle wave along mobile right open pockets (clears heading & card text naturally, never a stiff straight line).
+                    const c1Len = clamp((h2L.y - startY) * 0.72, 26, 48);
+                    const edgeR2 = aiW - clamp(aiW * 0.04, 12, 18);
+                    const p1X = edgeR2, p1Y = Math.max(startY + 68, h2L.Y + 22);
+                    const midSvcY = itemLs.length >= 2 ? (itemLs[0].Y + itemLs[1].y) * 0.5 : listL.y + (listL.Y - listL.y) * 0.38;
+                    const midSvcX = clamp(edgeR2 - 22, aiW * 0.78, edgeR2 - 14);
+                    const p2X = edgeR2 + 2, p2Y = itemLs.length >= 3 ? itemLs[2].y + 26 : listL.Y - 40;
+                    const divGapY = featL.y + 4;
+                    const divGapX = clamp(edgeR2 - 24, aiW * 0.78, edgeR2 - 14);
+                    const mSkimX = mapL.X - clamp(aiW * 0.055, 14, 24);
+                    const mSkimY = mapL.y + (mapL.Y - mapL.y) * 0.68;
+                    const exit2X = aiW * 0.58;
+                    C2(startX + tx0 * c1Len, startY + ty0 * c1Len, p1X - 18, Math.max(startY + 18, h2L.y - 16), p1X, p1Y);
+                    C2(p1X + 4, p1Y + 56, midSvcX + 16, midSvcY - 46, midSvcX, midSvcY);
+                    C2(midSvcX - 14, midSvcY + 48, p2X + 6, p2Y - 58, p2X, p2Y);
+                    C2(p2X - 4, p2Y + 56, divGapX + 18, divGapY - 48, divGapX, divGapY);
+                    C2(divGapX - 14, divGapY + 56, mSkimX + 34, mSkimY - 76, mSkimX, mSkimY);
+                    C2(mSkimX - 28, mSkimY + 66, exit2X + 64, aiH - 36, exit2X, aiH);
+                    fin2Specs = [[Math.min(aiH - 18, mapL.Y + 10), -1, 46]];
+                    if (aiW - h2TextRight >= 78) {
+                        ring2Specs = [[clamp(aiW - 36, h2TextRight + 36, aiW - 26), h2L.y + (h2L.Y - h2L.y) * 0.48, 20, 2.25]];
+                    }
+                }
+
+                const p2El = mkSvg('path');
+                p2El.setAttribute('d', d2);
+                const len2 = p2El.getTotalLength();
+                const step2 = 3, steps2 = Math.max(8, Math.ceil(len2 / step2));
+                const pts2 = sampleDragon(d2, steps2, 0);
+                const rTarget = small ? 13 : 24;
+                const textGuards2 = [h2L, ...itemLs.slice(0, 2)];
+
+                for (let i = 0; i <= steps2; i++) {
+                    const p = pts2[i];
+                    if (i === 0) {
+                        p.nx = pEnd.nx;
+                        p.ny = pEnd.ny;
+                    } else {
+                        const a = pts2[Math.max(0, i - 2)], b = pts2[Math.min(steps2, i + 2)];
+                        const l = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+                        p.nx = (b.y - a.y) / l;
+                        p.ny = (a.x - b.x) / l;
+                    }
+                    const sDist = i * step2;
+                    const blend = clamp(sDist / 160, 0, 1);
+                    let rad = r0 * (1 - blend) + rTarget * blend;
+                    if (blend > 0) {
+                        let cl = 999;
+                        for (const bx of textGuards2) cl = Math.min(cl, distBox(p.x, p.y, bx));
+                        rad = Math.min(rad, Math.max(small ? 10 : 15, cl * 0.72));
+                        rad = r0 * (1 - blend) + rad * (0.86 + 0.12 * Math.cos(p.y / 78 + 0.4)) * blend;
+                    }
+                    p.r = rad;
+                    p.inMap = inBox(p.x, p.y, mapL, 1.5);
+                }
+
+                const f2XY = (i, n = 0) => {
+                    const p = pts2[clamp(Math.round(i), 0, steps2)];
+                    return [p.x + p.nx * n, p.y + p.ny * n];
+                };
+                const f2 = (i, n = 0) => { const [ax, ay] = f2XY(i, n); return pt(ax, ay); };
+                const y2At = y => { const i = pts2.findIndex(p => p.y >= y); return i < 0 ? steps2 : i; };
+                const paint2 = (dp, w, o, ink = 'url(#spr-d2-ink)') =>
+                    '<path d="' + dp + '" stroke="' + ink + '" stroke-width="' + w + '" opacity="' + o + '"/>';
+                const mkLocalRect = (b, pad, fill, rx = 4, op = 1) =>
+                    '<rect x="' + fmt(b.x - pad) + '" y="' + fmt(b.y - pad) + '" width="' + fmt(b.X - b.x + pad * 2) + '" height="' + fmt(b.Y - b.y + pad * 2) + '" rx="' + rx + '" fill="' + fill + '"' + (op < 1 ? ' opacity="' + op + '"' : '') + '/>';
+
+                const env2L = [], env2R = [];
+                for (let i = 0; i <= steps2; i += 2) {
+                    const p = pts2[i];
+                    env2L.push(pt(p.x - p.nx * p.r * 0.88, p.y - p.ny * p.r * 0.88));
+                    env2R.unshift(pt(p.x + p.nx * p.r * 0.88, p.y + p.ny * p.r * 0.88));
+                }
+                const bodyGlow2 = '<path class="spr-dragon-glow" d="M' + env2L.join(' L') + ' L' + env2R.join(' L') + ' Z" fill="url(#spr-d2-fill)" stroke="none"/>';
+
+                // Bounded overlap indices for T1 Thấm mép inside dark .spr-ai-map
+                let mapFirst = steps2 + 1, mapLast = -1;
+                pts2.forEach((p, i) => {
+                    if (!inBox(p.x, p.y, mapL, -2 * p.r - 24)) return;
+                    mapFirst = Math.min(mapFirst, Math.max(0, i - 1));
+                    mapLast = Math.min(steps2, i + 1);
+                });
+
+                const iTaper = Math.min(steps2, Math.max(8, Math.round(132 / step2)));
+                let layers2 = '', mapStrands = '', mapCore = '';
+                for (let j = -count; j <= count; j++) {
+                    const u = j / count;
+                    const outerFade = Math.abs(j) > 3;
+                    const stopAt = outerFade ? iTaper : steps2;
+                    const coords2 = [];
+                    for (let i = 0; i <= stopAt; i++) {
+                        const p = pts2[i], s2 = i / steps2, tight = fall(p.r - 4, 19);
+                        const phase = PI * 6.2 + s2 * PI * 3.8 + u * 1.9;
+                        let n = p.r * u * (1 - tight * 0.26 * (1 + Math.cos(phase))) + tight * p.r * 0.21 * Math.sin(phase * 1.55) * (1 - u * u);
+                        if (!j) n = 0;
+                        if (p.r < 12 && Math.abs(j) > 1) n += tight * 0.3 * Math.sin((steps + i) / 22);
+                        coords2.push(f2(i, n));
+                    }
+                    const line2 = 'M' + coords2.join('L');
+                    const sw = !j ? 1.56 : Math.abs(j) === 1 ? 1.08 : 0.82;
+                    const op = !j ? 0.50 : fmt(0.64 - Math.abs(u) * 0.34);
+                    layers2 += paint2(line2, sw, op, outerFade ? 'url(#spr-d2-taper)' : 'url(#spr-d2-ink)');
+                    if (!outerFade && mapLast >= mapFirst) {
+                        const seg = 'M' + coords2.slice(mapFirst, mapLast + 1).join('L');
+                        if (!j) mapCore = seg;
+                        const xsw = !j ? 1.64 : Math.abs(j) === 1 ? 1.12 : 0.84;
+                        const xop = !j ? 0.52 : fmt(0.72 - Math.abs(u) * 0.38);
+                        mapStrands += '<path d="' + seg + '" stroke="' + (!j ? '#ffdf86' : '#e8bd51') + '" stroke-width="' + xsw + '" opacity="' + xop + '"/>';
+                    }
+                }
+
+                let fins2 = '', scales2 = '', rings2 = '';
+                for (const [fy, side, size] of fin2Specs) {
+                    const i = y2At(fy), p = pts2[i], l = (size * 1.05) / step2, w = side * size * 0.32;
+                    const [stX, stY] = f2XY(i, side * p.r * 0.22);
+                    const [tipX, tipY] = f2XY(i + l, w);
+                    for (let k = 0; k <= 3; k++) {
+                        const v = k / 3;
+                        const [ax, ay] = f2XY(i + l * 0.24, side * p.r * 0.50 + w * (0.18 + v * 0.66));
+                        const [bx, by] = f2XY(i + l * 0.62, w * (0.54 + v * 0.62));
+                        fins2 += paint2('M' + pt(stX, stY) + ' C' + pt(ax, ay) + ' ' + pt(bx, by) + ' ' + pt(tipX, tipY), k === 0 ? 1.12 : 0.72, k === 0 ? 0.76 : 0.42);
+                    }
+                }
+                for (let i = 10; i < steps2 - 12;) {
+                    const p = pts2[i], r = p.r, side = Math.sin((steps + i) * 0.09) > 0 ? 1 : -1;
+                    if (r > (small ? 14 : 12) && !p.inMap) {
+                        scales2 += paint2('M' + f2(i, -r * 0.88) + ' Q' + f2(i + 1, -r * 0.38) + ' ' + f2(i + 3.2, side * r * 0.08) + ' Q' + f2(i + 1, r * 0.38) + ' ' + f2(i, r * 0.88), 0.76, 0.44);
+                    }
+                    i += Math.round(22 + r * 0.48);
+                }
+                for (const [rx, ry, rr, angle] of ring2Specs) {
+                    let piece = '';
+                    const arc = (a, rad) => pt(rx + Math.cos(a + angle) * rad, ry + Math.sin(a + angle) * rad);
+                    for (const [rad, a, b, w] of [[1, -2.1, 2.3, 0.95], [0.94, -2.25, 2.35, 0.55], [0.74, -1.95, 1.8, 0.82], [0.42, -1.7, 0.9, 0.72]]) {
+                        piece += paint2('M' + arc(a, rr * rad) + ' A' + pt(rr * rad, rr * rad) + ' 0 ' + (b - a > PI ? 1 : 0) + ' 1 ' + arc(b, rr * rad), w, 0.42);
+                    }
+                    for (let k = -11; k <= 11; k++) {
+                        const a = k * 0.155;
+                        piece += paint2('M' + arc(a - 0.058, rr * 0.90) + 'L' + arc(a, rr * 0.78) + 'L' + arc(a + 0.058, rr * 0.90), 0.82, 0.54);
+                        if (k % 3 === 0) piece += paint2('M' + arc(a, rr * 0.98) + 'L' + arc(a, rr * 1.08), 0.82, 0.58);
+                    }
+                    rings2 += '<g opacity=".62">' + piece + '</g>';
+                }
+
+                // Sparse architectural Services -> AI signal bus (1 unified static collector rail for uniform optical weight + 3 desktop pulses).
+                let busStatic = '', busPulses = '', busNodes = '';
+                const portX = Math.round((mapL.x + mapL.X) * 0.5) + 0.5;
+                const portY = Math.round(mapL.y) + 0.5;
+                if (wideSvc && linkLs.length >= 3) {
+                    const dividerY = featL.y;
+                    const busY = Math.round(dividerY - 15) + 0.5;
+                    const ch2 = clamp((portY - busY) * 0.25, 4, 9);
+                    let minBusX = portX, maxBusX = portX;
+                    for (let k = 0; k < 3; k++) {
+                        const lnk = linkLs[k];
+                        const tx = Math.round(lnk.x + 10) + 0.5;
+                        const ty = Math.min(Math.round(lnk.Y + 8) + 0.5, busY - 10);
+                        const dir = portX >= tx ? 1 : -1;
+                        const ch = Math.abs(portX - tx) > 22 ? clamp((busY - ty) * 0.65, 4, 9) : 0;
+                        const joinX = tx + dir * ch;
+                        minBusX = Math.min(minBusX, joinX);
+                        maxBusX = Math.max(maxBusX, joinX);
+                        // Static drop stem from each service link onto the shared collector rail
+                        busStatic += '<path d="M' + pt(tx, ty) + ' L' + pt(tx, busY - ch) + (ch ? ' L' + pt(joinX, busY) : '') + '" stroke="#8d5807" stroke-width="1.05" opacity="0.32"/>';
+                        busNodes += '<circle cx="' + fmt(tx) + '" cy="' + fmt(ty) + '" r="2.6" fill="#faf7f0" stroke="#8d5807" stroke-width="1" opacity="0.72"/>'
+                            + '<circle cx="' + fmt(tx) + '" cy="' + fmt(ty) + '" r="1.15" fill="#986313" opacity="0.78"/>';
+                        if (!isLight) {
+                            const tapD = ch
+                                ? 'M' + pt(tx, ty) + ' L' + pt(tx, busY - ch) + ' L' + pt(joinX, busY)
+                                    + ' L' + pt(portX - dir * ch2, busY) + ' L' + pt(portX, busY + ch2) + ' L' + pt(portX, portY)
+                                : 'M' + pt(tx, ty) + ' L' + pt(tx, busY) + ' L' + pt(portX, portY);
+                            busPulses += '<path class="spr-svc-pulse spr-svc-pulse--' + k + '" pathLength="100" d="' + tapD + '" stroke="#c98818" stroke-width="2.1"/>';
+                        }
+                    }
+                    // Single non-overlapping horizontal rail + chamfered drop into AI port
+                    const mainDir = minBusX < portX ? 1 : -1;
+                    busStatic += '<path d="M' + pt(minBusX, busY) + ' L' + pt(portX - mainDir * ch2, busY) + ' L' + pt(portX, busY + ch2) + ' L' + pt(portX, portY) + '" stroke="#8d5807" stroke-width="1.05" opacity="0.32"/>';
+                    if (maxBusX > portX + ch2) {
+                        busStatic += '<path d="M' + pt(maxBusX, busY) + ' L' + pt(portX + ch2, busY) + ' L' + pt(portX, busY + ch2) + '" stroke="#8d5807" stroke-width="1.05" opacity="0.32"/>';
+                    }
+                    busNodes += '<path d="M' + pt(portX - 8, portY) + ' h16" stroke="#c98818" stroke-width="1.2" opacity="0.52"/>'
+                        + '<circle cx="' + fmt(portX) + '" cy="' + fmt(portY) + '" r="3" fill="#faf7f0" stroke="#986313" stroke-width="1.25" opacity="0.88"/>'
+                        + '<circle cx="' + fmt(portX) + '" cy="' + fmt(portY) + '" r="1.2" fill="#c98818"/>';
+                } else if (iconLs.length >= 3) {
+                    const railX = Math.round((iconLs[0].x + iconLs[0].X) * 0.5) + 0.5;
+                    for (let k = 0; k < 2; k++) {
+                        const yA = Math.round(iconLs[k].Y + 7) + 0.5;
+                        const yB = Math.round(iconLs[k + 1].y - 7) + 0.5;
+                        if (yB - yA > 8) {
+                            busStatic += '<path d="M' + pt(railX, yA) + ' L' + pt(railX, yB) + '" stroke="#8d5807" stroke-width="1.05" opacity="0.34"/>';
+                            busNodes += '<circle cx="' + fmt(railX) + '" cy="' + fmt(yA) + '" r="1.8" fill="#986313" opacity="0.68"/>'
+                                + '<circle cx="' + fmt(railX) + '" cy="' + fmt(yB) + '" r="1.8" fill="#986313" opacity="0.68"/>';
+                        }
+                    }
+                    const yLastStart = Math.round(iconLs[2].Y + 7) + 0.5;
+                    const yDiv = Math.round(featL.y - 3) + 0.5;
+                    if (yDiv - yLastStart > 10) {
+                        busStatic += '<path d="M' + pt(railX, yLastStart) + ' L' + pt(railX, yDiv) + '" stroke="#8d5807" stroke-width="1.05" opacity="0.34"/>';
+                        busNodes += '<circle cx="' + fmt(railX) + '" cy="' + fmt(yLastStart) + '" r="1.8" fill="#986313" opacity="0.68"/>'
+                            + '<path d="M' + pt(railX - 3.5, yDiv - 4.5) + ' L' + pt(railX, yDiv) + ' L' + pt(railX + 3.5, yDiv - 4.5) + '" stroke="#986313" stroke-width="1.15" opacity="0.68"/>';
+                    }
+                    const feedTop = actL ? Math.max(Math.round(actL.Y + 6) + 0.5, portY - 22) : portY - 20;
+                    if (portY - feedTop >= 8) {
+                        busStatic += '<path d="M' + pt(portX, feedTop) + ' L' + pt(portX, portY) + '" stroke="#8d5807" stroke-width="1.05" opacity="0.36"/>';
+                        busNodes += '<circle cx="' + fmt(portX) + '" cy="' + fmt(feedTop) + '" r="1.8" fill="#986313" opacity="0.68"/>'
+                            + '<path d="M' + pt(portX - 7, portY) + ' h14" stroke="#c98818" stroke-width="1.15" opacity="0.52"/>'
+                            + '<circle cx="' + fmt(portX) + '" cy="' + fmt(portY) + '" r="2.8" fill="#faf7f0" stroke="#986313" stroke-width="1.2" opacity="0.88"/>'
+                            + '<circle cx="' + fmt(portX) + '" cy="' + fmt(portY) + '" r="1.1" fill="#c98818"/>';
+                    }
+                }
+
+                const mask2Rects = [
+                    ...aiTextLines.map(b => mkLocalRect(L(b), 4, 'black', 4)),
+                    ...iconLs.map(b => mkLocalRect(b, 4, 'black', 4)),
+                ].join('');
+                const aiTop = -36;
+                const aiFullH = aiH - aiTop;
+                const pct2 = y => clamp((100 * (y - aiTop)) / aiFullH, 0, 100).toFixed(2) + '%';
+                const taperEndY = pts2[iTaper]?.y ?? 126;
+
+                servicesArt.setAttribute('viewBox', '0 ' + aiTop + ' ' + fmt(aiW) + ' ' + fmt(aiFullH));
+                servicesArt.innerHTML =
+                    '<defs>'
+                    + '<linearGradient id="spr-d2-ink" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="' + aiTop + '" y2="' + fmt(aiH) + '">'
+                    + [[aiTop, '#986313', 0.90], [0, '#986313', 0.90], [aiH * 0.45, '#986313', 0.78], [Math.max(0, aiH - 56), '#986313', 0.76], [aiH, '#986313', 0]]
+                        .map(([y, c, o]) => '<stop offset="' + pct2(y) + '" stop-color="' + c + '" stop-opacity="' + o + '"/>').join('')
+                    + '</linearGradient>'
+                    + '<linearGradient id="spr-d2-taper" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="' + aiTop + '" y2="' + fmt(Math.max(24, taperEndY)) + '">'
+                    + '<stop offset="0%" stop-color="#986313" stop-opacity="0.90"/><stop offset="' + clamp((100 * (0 - aiTop)) / (Math.max(24, taperEndY) - aiTop), 0, 45).toFixed(1) + '%" stop-color="#986313" stop-opacity="0.90"/><stop offset="100%" stop-color="#986313" stop-opacity="0"/>'
+                    + '</linearGradient>'
+                    + '<linearGradient id="spr-d2-fill" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="' + aiTop + '" y2="' + fmt(aiH) + '">'
+                    + [[aiTop, '#9a6510', 0.045], [0, '#9a6510', 0.045], [aiH * 0.5, '#9a6510', 0.036], [Math.max(0, aiH - 56), '#9a6510', 0.032], [aiH, '#9a6510', 0]]
+                        .map(([y, c, o]) => '<stop offset="' + pct2(y) + '" stop-color="' + c + '" stop-opacity="' + o + '"/>').join('')
+                    + '</linearGradient>'
+                    + '<mask id="spr-d2-safe" maskUnits="userSpaceOnUse" x="0" y="' + aiTop + '" width="' + fmt(aiW) + '" height="' + fmt(aiFullH) + '"><rect y="' + aiTop + '" width="' + fmt(aiW) + '" height="' + fmt(aiFullH) + '" fill="white"/>' + mask2Rects + '</mask>'
+                    + '</defs>'
+                    + '<g class="spr-dragon-services__body" fill="none" stroke-linecap="round" stroke-linejoin="round" mask="url(#spr-d2-safe)">'
+                    + '<g class="spr-dragon-rings">' + rings2 + '</g>'
+                    + bodyGlow2
+                    + '<g class="spr-dragon-threads">' + layers2 + '</g>'
+                    + '<g class="spr-dragon-fins">' + fins2 + '</g>'
+                    + '<g class="spr-dragon-scales">' + scales2 + '</g>'
+                    + '</g>'
+                    + '<g class="spr-svc-bus" fill="none" stroke-linecap="round" stroke-linejoin="round">'
+                    + busStatic + busPulses + busNodes
+                    + '</g>';
+
+                const p2End = pts2[steps2], p2Prev = pts2[Math.max(0, steps2 - 2)];
+                const t2Len = Math.hypot(p2End.x - p2Prev.x, p2End.y - p2Prev.y) || 1;
+                servicesArt.dataset.sprSeam = JSON.stringify({ x: fmt(startX), y: fmt(startY), tx: fmt(tx0), ty: fmt(ty0), r: fmt(r0) });
+                servicesArt.dataset.sprExit = JSON.stringify({ x: fmt(p2End.x), y: fmt(p2End.y), tx: fmt((p2End.x - p2Prev.x) / t2Len), ty: fmt((p2End.y - p2Prev.y) / t2Len), r: fmt(p2End.r) });
+
+                if (aiXray) {
+                    const mw = Math.max(1, mapL.X - mapL.x), mh = Math.max(1, mapL.Y - mapL.y);
+                    const aiRim = small ? 30 : 42;
+                    aiXray.setAttribute('viewBox', fmt(mapL.x) + ' ' + fmt(mapL.y) + ' ' + fmt(mw) + ' ' + fmt(mh));
+                    aiXray.setAttribute('preserveAspectRatio', 'none');
+                    let fade2 = '';
+                    for (let i = 0; i < 8; i++) {
+                        const inset = aiRim * (0.4 + i * 0.16);
+                        if (2 * inset >= Math.min(mw, mh)) break;
+                        fade2 += mkLocalRect(mapL, -inset, 'black', 14, fmt(1 / (8 - i)));
+                    }
+                    const mapShieldRects = aiMapShields.map(b => {
+                        const bl = L(b);
+                        return mkLocalRect(bl, 10, 'black', 8, 0.36) + mkLocalRect(bl, 5, 'black', 5, 0.92);
+                    }).join('');
+                    aiXray.innerHTML =
+                        '<defs>'
+                        + '<mask id="spr-dm-ai" maskUnits="userSpaceOnUse" x="' + fmt(mapL.x) + '" y="' + fmt(mapL.y) + '" width="' + fmt(mw) + '" height="' + fmt(mh) + '">'
+                        + '<rect x="' + fmt(mapL.x) + '" y="' + fmt(mapL.y) + '" width="' + fmt(mw) + '" height="' + fmt(mh) + '" fill="white"/>'
+                        + fade2 + mapShieldRects
+                        + '</mask>'
+                        + '</defs>'
+                        + '<g fill="none" stroke-linecap="round" stroke-linejoin="round" mask="url(#spr-dm-ai)">'
+                        + (mapCore ? '<path d="' + mapCore + '" stroke="#e8bd51" stroke-width="20" opacity="0.042"/>' : '')
+                        + '<g opacity="0.30">' + mapStrands + '</g>'
+                        + '</g>';
+                }
             }
         }
 
@@ -839,7 +1203,7 @@
         }
 
         const ro = window.ResizeObserver ? new ResizeObserver(fitAll) : null;
-        [lead,copy,metrics,story,prodSec,root.querySelector('.spr-hero')].filter(Boolean).forEach(el=>ro?.observe(el));
+        [lead,copy,metrics,story,prodSec,aiSec,root.querySelector('.spr-hero')].filter(Boolean).forEach(el=>ro?.observe(el));
         window.addEventListener('scroll',()=>{if(limit && !pending) pending=requestAnimationFrame(move)}, {...sig,passive:true});
         window.addEventListener('resize', () => { if (!ro || innerWidth !== previousWidth) fitAll(); }, sig);
         window.addEventListener('pageshow',fitAll,sig);
@@ -853,6 +1217,8 @@
             cancelAnimationFrame(dragonScrollRaf);
             clearTimeout(dragonSettleTimer);
             dragonArt?.remove();
+            servicesArt?.remove();
+            aiXray?.remove();
             for (const t of cardTargets) t.xray?.remove();
             delete root.dataset.sprDragon;
             copy.style.transform='';
@@ -1058,8 +1424,12 @@
             if (disposed) return;
             prevToggleKey = '';
             // Home invitation keeps its responsive arc and resting spark, without a motion observer.
-            sections = [...root.querySelectorAll(SECTION_SEL)].filter(el =>
-                root.dataset.sprDragon !== 'e04' || !el.closest('#tu-van'));
+            // E05 keeps Services->AI pulses and AI chip static on touch/mobile devices (Priority 5 budget).
+            sections = [...root.querySelectorAll(SECTION_SEL)].filter(el => {
+                if (root.dataset.sprDragon === 'e04' && el.closest('#tu-van')) return false;
+                if (root.dataset.sprDragon === 'e04' && lightDeviceQuery.matches && el.matches('.spr-ai-summary')) return false;
+                return true;
+            });
             const explicitZones = [...root.querySelectorAll('[data-spr-space-zone]')];
             const mainEl = root.querySelector('main');
             allowedZones = explicitZones.length ? explicitZones : (mainEl ? [mainEl] : [root]);

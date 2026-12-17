@@ -146,27 +146,30 @@
 }
 .spr-root .spr-ai-map__pulse { opacity:0 }
 @supports (offset-path:path("M0 0 L1 1")) {
+    .spr-root .spr-ai-summary.spr-moving .spr-ai-map__pulse,
     .spr-root .spr-ai-map.spr-moving .spr-ai-map__pulse {
         offset-path:path("M-150 -72V-63Q-150 -48 -135 -48H-120C-87 -48 -99 -18 -66 -18H-42");
         offset-anchor:0 0;
         offset-rotate:0deg;
         animation:spr-ai-transmit 6s ease-in-out infinite paused;
     }
+    .spr-root .spr-ai-summary.spr-moving .spr-ai-map g:nth-child(n+3) > .spr-ai-map__pulse,
     .spr-root .spr-ai-map.spr-moving g:nth-child(n+3) > .spr-ai-map__pulse {
         animation-name:spr-ai-return;
     }
+    .spr-root .spr-ai-summary.spr-running .spr-ai-map__pulse,
     .spr-root .spr-ai-map.spr-running .spr-ai-map__pulse { animation-play-state:running }
 }
-/* Two 1.25s legs and 3.5s at rest. */
+/* Shared 6s E05 cycle: 0-44% sparse Services->AI bus, 45-66% chip transmit, 66-87% chip return, 87-100% rest. */
 @keyframes spr-ai-transmit {
-    from { offset-distance:0%; opacity:0 }
-    3%,18% { opacity:1 }
-    20.83333%,100% { offset-distance:100%; opacity:0 }
+    0%,44.5% { offset-distance:0%; opacity:0 }
+    48%,62.5% { opacity:1 }
+    66%,100% { offset-distance:100%; opacity:0 }
 }
 @keyframes spr-ai-return {
-    0%,20.83333% { offset-distance:100%; opacity:0 }
-    24%,39% { opacity:1 }
-    41.66667%,100% { offset-distance:0%; opacity:0 }
+    0%,66% { offset-distance:100%; opacity:0 }
+    69.5%,83.5% { opacity:1 }
+    87%,100% { offset-distance:0%; opacity:0 }
 }
 @media (max-width:849px) {
     .spr-root .spr-ai-summary .spr-service-feature { grid-template-columns:minmax(0,1fr); gap:2rem }
@@ -177,4 +180,113 @@
     .spr-root .spr-ai-summary .spr-button { width:100% }
     .spr-root .spr-ai-map { padding-block:2.6rem 1.4rem }
     .spr-root .spr-ai-map__node svg { width:1.65rem; height:1.65rem }
+}
+
+/* v1.3 E05 · Piece 2 tangent-joined dragon spine + sparse Services->AI signal bus (strictly scoped to homepage dragon). */
+.spr-root[data-spr-dragon="e04"] .spr-ai-summary {
+    position:relative;
+    isolation:isolate;
+    overflow-x:clip;
+    overflow-y:visible;
+}
+.spr-root[data-spr-dragon="e04"] .spr-ai-summary > .spr-container {
+    position:relative;
+    z-index:var(--spr-z-content,3);
+}
+.spr-root[data-spr-dragon="e04"] svg.spr-dragon-services {
+    position:absolute;
+    top:-36px;
+    left:0;
+    width:100%;
+    height:calc(100% + 36px);
+    display:block;
+    pointer-events:none;
+    user-select:none;
+    overflow:hidden;
+    z-index:var(--spr-z-mid,1);
+}
+.spr-root[data-spr-dragon="e04"] .spr-ai-map {
+    isolation:isolate;
+    overflow:hidden;
+}
+.spr-root[data-spr-dragon="e04"] .spr-ai-map > :not(.spr-ai-xray):not(figcaption) {
+    position:relative;
+    z-index:1;
+}
+.spr-root[data-spr-dragon="e04"] .spr-ai-map > figcaption {
+    z-index:1;
+}
+.spr-root[data-spr-dragon="e04"] svg.spr-ai-xray {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    display:block;
+    pointer-events:none;
+    user-select:none;
+    border-radius:inherit;
+    overflow:hidden;
+    z-index:0;
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active) {
+    .spr-root[data-spr-dragon="e04"] svg.spr-ai-xray { display:none!important }
+}
+@media (forced-colors:active) {
+    .spr-root[data-spr-dragon="e04"] svg.spr-dragon-services { opacity:.45 }
+}
+.spr-root[data-spr-dragon="e04"] .spr-svc-pulse {
+    opacity:0;
+    pointer-events:none;
+}
+@media (prefers-reduced-motion:no-preference) {
+    .spr-root[data-spr-dragon="e04"]:where(:not(.spr-reduced):not([data-spr-static])) .spr-ai-summary.spr-moving .spr-svc-pulse {
+        stroke-dasharray:10 116;
+        stroke-dashoffset:10;
+        animation:spr-svc-flow-0 6s linear infinite paused;
+    }
+    .spr-root[data-spr-dragon="e04"]:where(:not(.spr-reduced):not([data-spr-static])) .spr-ai-summary.spr-moving .spr-svc-pulse--1 {
+        animation-name:spr-svc-flow-1;
+    }
+    .spr-root[data-spr-dragon="e04"]:where(:not(.spr-reduced):not([data-spr-static])) .spr-ai-summary.spr-moving .spr-svc-pulse--2 {
+        animation-name:spr-svc-flow-2;
+    }
+    .spr-root[data-spr-dragon="e04"]:where(:not(.spr-reduced):not([data-spr-static])) .spr-ai-summary.spr-running .spr-svc-pulse {
+        animation-play-state:running;
+    }
+}
+.spr-root[data-spr-dragon="e04"].spr-reduced :is(.spr-svc-pulse,.spr-ai-map__pulse),
+.spr-root[data-spr-dragon="e04"][data-spr-static] :is(.spr-svc-pulse,.spr-ai-map__pulse) {
+    display:none!important;
+    animation:none!important;
+}
+.spr-root[data-spr-dragon="e04"][data-spr-space-state="paused"] :is(.spr-svc-pulse,.spr-ai-map__pulse),
+.spr-root[data-spr-dragon="e04"].spr-drawer-open :is(.spr-svc-pulse,.spr-ai-map__pulse),
+.spr-root[data-spr-dragon="e04"].spr-locked :is(.spr-svc-pulse,.spr-ai-map__pulse) {
+    animation-play-state:paused!important;
+}
+@keyframes spr-svc-flow-0 {
+    0% { stroke-dashoffset:10; opacity:0 }
+    4% { opacity:.76 }
+    37% { opacity:.68 }
+    42%,100% { stroke-dashoffset:-102; opacity:0 }
+}
+@keyframes spr-svc-flow-1 {
+    0%,9% { stroke-dashoffset:10; opacity:0 }
+    13% { opacity:.74 }
+    38% { opacity:.66 }
+    43%,100% { stroke-dashoffset:-102; opacity:0 }
+}
+@keyframes spr-svc-flow-2 {
+    0%,18% { stroke-dashoffset:10; opacity:0 }
+    22% { opacity:.72 }
+    39% { opacity:.64 }
+    44%,100% { stroke-dashoffset:-102; opacity:0 }
+}
+/* Priority 5 Performance Budget: keep E05 signals and AI chip pulses static on phones and touch devices. */
+@media (max-width:900px),(hover:none),(pointer:coarse) {
+    .spr-root[data-spr-dragon="e04"] :is(.spr-svc-pulse,.spr-ai-map__pulse) {
+        display:none!important;
+        animation:none!important;
+        offset-path:none!important;
+    }
 }

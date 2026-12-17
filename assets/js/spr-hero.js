@@ -23,6 +23,129 @@
     }
     readPreference();
 
+    // E06: B's continuous fade, with light separation of the peripheral strands.
+    function applyFlow(svg,key,points,boxes,offset=0){
+        const mask=svg.querySelector('#'+key+'-safe'),defs=svg.querySelector('defs');
+        const rings=svg.querySelector('.spr-dragon-rings');
+        const veil=mask.firstElementChild.cloneNode(false);
+        // Evaluate along arc length, keeping a broad trough through adjacent text lines.
+        // Project back to local SVG y only after merging nearby intersections.
+        function envelope(){
+            const samples=[];
+            let d=0;
+            for(let i=0;i<points.length;i++){
+                const p=points[i];
+                if(i)d+=Math.hypot(p.x-points[i-1].x,p.y-points[i-1].y);
+                if(i!==points.length-1 && samples.length && d-samples.at(-1).d<6)continue;
+                let amount=0;
+                for(const b of boxes){
+                    const dy=Math.max(0,b.y-p.y,p.y-b.Y);
+                    if(dy>p.r+12)continue;
+                    const dx=Math.max(0,b.x-p.x,p.x-b.X);
+                    const dist=Math.hypot(dx,dy);
+                    amount=Math.max(amount,Math.min(1,(p.r+10-dist)/12));
+                }
+                samples.push({d,y:p.y-offset,amount});
+            }
+            const reach=innerWidth<701?52:64;
+            // Two distance passes suppress bright spikes in gaps shorter than a line.
+            for(const direction of [1,-1]){
+                for(let i=direction>0?1:samples.length-2;i>=0&&i<samples.length;i+=direction){
+                    const u=samples[i],v=samples[i-direction];
+                    u.amount=Math.max(u.amount,v.amount-Math.abs(u.d-v.d)/reach);
+                }
+            }
+            const stops=[];
+            for(const s of samples){
+                const strength=s.amount*s.amount*(3-2*s.amount);
+                const prev=stops.at(-1);
+                if(prev&&s.y<=prev.y+0.2){prev.a=Math.max(strength,prev.a);continue}
+                stops.push({y:s.y,a:strength});
+            }
+            // Collapse straight and flat stretches without splitting a single strand.
+            const kept=[stops[0]];
+            function simplify(l,r){
+                let peak=.024,ix=-1;
+                const u=stops[l],v=stops[r];
+                for(let i=l+1;i<r;i++){
+                    const p=stops[i],err=Math.abs(p.a-u.a-(v.a-u.a)*(p.y-u.y)/(v.y-u.y));
+                    if(err>peak){peak=err;ix=i}
+                }
+                if(ix>=0){simplify(l,ix);kept.push(stops[ix]);simplify(ix,r)}
+            }
+            simplify(0,stops.length-1);kept.push(stops.at(-1));return kept;
+        }
+        const ns='http://www.w3.org/2000/svg';
+        function add(tag,props,parent){
+            const el=document.createElementNS(ns,tag);
+            for(const [k,v] of Object.entries(props))el.setAttribute(k,v);
+            parent.append(el);return el;
+        }
+
+        // Preserve the ring's original line masks independently.
+        if(rings.childElementCount){
+            const body=rings.parentNode,wrap=body.cloneNode(false);
+            wrap.removeAttribute('class');
+            wrap.append(rings);
+            body.before(wrap);
+            const next=mask.cloneNode(false);
+            next.id=key+'-flow';
+            defs.append(next);
+            body.setAttribute('mask','url(#'+next.id+')');
+        }
+        const curve=envelope();
+        const target=defs.querySelector('#'+key+'-flow')||mask;
+        const y0=+target.getAttribute('y'),h=+target.getAttribute('height');
+        const gradient=add('linearGradient',{id:key+'-fade',gradientUnits:'userSpaceOnUse',x1:0,x2:0,y1:y0,y2:y0+h},defs);
+        for(const p of curve)add('stop',{offset:Math.min(1,Math.max(0,(p.y-y0)/h)).toFixed(5),'stop-color':'white','stop-opacity':(1-p.a*.72).toFixed(3)},gradient);
+        veil.setAttribute('fill','url(#'+gradient.id+')');
+        target.replaceChildren(veil);
+        const cache=new Map();
+        function depth(y){
+            const i=curve.findIndex(s=>s.y>y);
+            if(i<0)return curve.at(-1).a;
+            if(!i)return curve[0].a;
+            const a=curve[i-1],b=curve[i];return a.a+(b.a-a.a)*(y-a.y)/(b.y-a.y);
+        }
+        function dim(el,factor,name='stroke'){
+            const base=el.getAttribute(name)?.match(/#([\w-]+)/)?.[1];
+            if(!base)return;
+            const gid=base+'-c'+factor;
+            if(!cache.has(gid)){
+                const g=defs.querySelector('#'+base);
+                if(!g)return;
+                const clone=g.cloneNode(false);clone.id=gid;
+                const low=+g.getAttribute('y1'),range=+g.getAttribute('y2')-low;
+                if(range<=0)return;
+                const stops=[...g.children].map(s=>({t:s.offset.baseVal,o:+s.getAttribute('stop-opacity'),c:s.getAttribute('stop-color')}));
+                function emit(t,o,c){add('stop',{offset:t,'stop-color':c,'stop-opacity':(o*(1-depth(low+t*range)*(1-factor/100))).toFixed(4)},clone)}
+                for(let i=0;i<stops.length;i++){
+                    const a=stops[i],b=stops[i+1];emit(a.t,a.o,a.c);
+                    if(!b)break;
+                    for(const p of curve){
+                        const t=(p.y-low)/range;
+                        if(t<=a.t||t>=b.t)continue;
+                        const f=(t-a.t)/(b.t-a.t);
+                        const color=a.c===b.c?a.c:'rgb('+[1,3,5].map(k=>Math.round(parseInt(a.c.slice(k,k+2),16)*(1-f)+parseInt(b.c.slice(k,k+2),16)*f)).join(',')+')';
+                        emit(t,a.o+(b.o-a.o)*f,color);
+                    }
+                }
+                defs.append(clone);cache.set(gid,true);
+            }
+            el.setAttribute(name,'url(#'+gid+')');
+        }
+
+        const threads=svg.querySelectorAll('.spr-dragon-threads path');
+        threads.forEach((p,i)=>{
+            if(Math.abs(i-(threads.length-1)/2)>=2)dim(p,80);
+        });
+        svg.querySelectorAll('.spr-dragon-fins>path,.spr-dragon-scales path').forEach(p=>dim(p,80));
+        svg.querySelectorAll('.spr-dragon-fin-anchor').forEach(g=>{
+            const y=g.transform.baseVal.getItem(0).matrix.f;
+            g.setAttribute('opacity',1-.20*depth(y));
+        });
+    }
+
     // Measure only on resize / mount. The same curve drives both stroke and spark.
     function fitArc(svg) {
         if (!svg || !svg.parentElement) return;
@@ -31,6 +154,36 @@
         const panel = getComputedStyle(svg.parentElement);
         const gutter = parseFloat(panel.paddingRight) || 0;
         const gap = parseFloat(panel.paddingBottom) || 0;
+        // E07: the closing panel follows the measured end of the cooperation spine.
+        // Other templates retain their original arc.
+        if (svg.closest('#tu-van') && svg.dataset.tailX) {
+            const entry = Math.max(24, Math.min(w - 12, Number(svg.dataset.tailX) - svg.getBoundingClientRect().left));
+            const left = Math.min(22, gutter * .43);
+            const y = h - gap * .44, x = w - Math.max(48, Math.min(w * .22, 190));
+            svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+            const trace = svg.querySelector('linearGradient');
+            trace.setAttribute('gradientUnits', 'userSpaceOnUse');
+            trace.setAttribute('x2', w);
+            const stops = trace.querySelectorAll('stop');
+            for (const [i, alpha] of [.78,.52,1,0].entries()) stops[i].setAttribute('stop-opacity', alpha);
+            stops[2].setAttribute('offset', x / w);
+            svg.querySelectorAll('path').forEach((path, i) => {
+                const delta = [0, -1, 1][i] || 0;
+                const edge = left + delta * Math.min(4, gutter * .14);
+                const mid = h * .53, bottom = y + delta * 4;
+                const neck = Math.min(26, (entry - edge) * .32);
+                const turn = Math.min(28, gap * .37);
+                const tilt = Math.min(18, neck * Number(svg.dataset.tailSlope));
+                const shoulder = Math.min(48, h * .18);
+                path.setAttribute('d', 'M' + (entry + delta * 2) + ' 0' +
+                    ' C' + (entry - neck) + ' ' + tilt + ' ' + edge + ' 6 ' + edge + ' ' + shoulder +
+                    ' C' + edge + ' ' + mid + ' ' + edge + ' ' + (bottom - turn - 12) + ' ' + (edge + 8) + ' ' + (bottom - turn) +
+                    ' C' + (edge + 26) + ' ' + (bottom + 9) + ' ' + (x * .67) + ' ' + (bottom + 7) + ' ' + x + ' ' + y +
+                    ' Q' + (w - 16) + ' ' + (y - 4) + ' ' + w + ' ' + (y - 30));
+            });
+            svg.querySelector('.spr-spark').setAttribute('transform', 'translate(' + x + ' ' + y + ')');
+            return;
+        }
         const x = w - gutter * 0.45;
         const y = h - gap * 0.46;
         const bend = Math.min(w * 0.24, gap * 3);
@@ -74,6 +227,41 @@
         const aiSec = root.querySelector('#dich-vu-cong-nghe');
         const aiMapEl = aiSec?.querySelector('.spr-ai-map');
         const coopSec = root.querySelector('#quy-trinh-hop-tac');
+        const tailArc = root.querySelector('#tu-van .spr-photon');
+        let tailY = 0, tailBottom = 0, tailPath = '', tailPlayed = false, previousTailScroll = scrollY;
+        // One small upward glint on the ivory tail after the footer has left the viewport.
+        // The CTA spark remains fixed. Do not mount a continuous animation.
+        function riseFromTail() {
+            if (!tailPath) return;
+            if (tailPlayed) {
+                if (scrollY + innerHeight > tailBottom) coopArt.querySelector('.spr-tail-rise')?.remove();
+                return;
+            }
+            const up = scrollY < previousTailScroll;
+            previousTailScroll = scrollY;
+            const bottom = scrollY + innerHeight;
+            if (!up || bottom < tailY + 6 || bottom > tailBottom || scrollY > tailY ||
+                document.hidden || storedReduced || !motionQuery.matches ||
+                root.matches('.spr-locked,.spr-drawer-open,[data-spr-static]') || root.querySelector('dialog[open]') ||
+                !CSS.supports('offset-path','path("M0 0 L1 1")') || !coopArt.animate) return;
+            tailPlayed = true;
+            const point = mkSvg('circle');
+            point.setAttribute('class','spr-tail-rise');
+            point.setAttribute('r','2.7');
+            point.setAttribute('fill','#bf8017');
+            point.style.offsetPath = 'path("' + tailPath + '")';
+            point.style.offsetAnchor = '0 0';
+            point.style.offsetRotate = '0deg';
+            point.style.opacity = '0';
+            coopArt.append(point);
+            const anim = point.animate([
+                { offsetDistance:'0%', opacity:0 },
+                { offsetDistance:'14%', opacity:.86, offset:.14 },
+                { offsetDistance:'62%', opacity:.58, offset:.62 },
+                { offsetDistance:'100%', opacity:0 }
+            ], { duration:1150, easing:'ease-out' });
+            anim.onfinish = anim.oncancel = () => { point.remove(); tailPath = ""; };
+        }
         let limit = 0, last = 0, pending = 0;
         function move() {
             pending = 0;
@@ -807,6 +995,7 @@
                 + '<g class="spr-dragon-pearl" stroke="none"><circle r="' + (small ? 6.8 : 8.2) + '" fill="url(#spr-d-pearl)"/><circle r="' + (small ? 2.5 : 3.0) + '" fill="#d6951e"/><circle r="' + (small ? 1.2 : 1.5) + '" fill="#fff6d6"/></g>')
                 + '</g>';
 
+            applyFlow(dragonArt,"spr-d",points,[...textLines,...metricLines],top);
             // CSP-safe CSSOM custom properties (skip unused motion properties on static mobile/touch devices)
             if (!isLight) {
                 dragonArt.style.setProperty('--spr-dragon-pearl', 'path("' + pearlPath + '")');
@@ -1152,6 +1341,7 @@
                     + busStatic + busPulses + busNodes
                     + '</g>';
 
+                applyFlow(servicesArt,"spr-d2",pts2,[...aiTextLocal,...iconLs]);
                 const p2End = pts2[steps2], p2Prev = pts2[Math.max(0, steps2 - 2)];
                 const t2Len = Math.hypot(p2End.x - p2Prev.x, p2End.y - p2Prev.y) || 1;
                 const tx2 = (p2End.x - p2Prev.x) / t2Len, ty2 = (p2End.y - p2Prev.y) / t2Len;
@@ -1283,7 +1473,10 @@
                             const outside = Math.max(0, olL3.y - p.y, p.y - olL3.Y);
                             rad = Math.min(rad, Math.max(6, gutter - 3) + outside * 0.26);
                         }
-                        p.r = rad;
+                        // Narrow five strands towards the single light source.
+                        const remaining = (steps3 - i) * step3;
+                        const taper = Math.min(1, remaining / 104);
+                        p.r = 2.4 + (rad - 2.4) * taper * taper * (3 - 2 * taper);
                     }
 
                     const f3XY = (i, n = 0) => {
@@ -1368,7 +1561,7 @@
                     coopArt.innerHTML =
                         '<defs>'
                         + '<linearGradient id="spr-d3-ink" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="' + coopTop + '" y2="' + fmt(coopH) + '">'
-                        + [[coopTop, '#986313', 0.76], [0, '#986313', 0.76], [coopH * 0.48, '#986313', 0.66], [Math.max(0, coopH - 48), '#986313', 0.62], [coopH, '#986313', 0]]
+                        + [[coopTop, '#986313', 0.76], [0, '#986313', 0.76], [coopH * 0.48, '#986313', 0.66], [Math.max(0, coopH - 48), '#986313', 0.62], [coopH, '#986313', 0.75]]
                             .map(([y, c, o]) => '<stop offset="' + pct3(y) + '" stop-color="' + c + '" stop-opacity="' + o + '"/>').join('')
                         + '</linearGradient>'
                         + '<linearGradient id="spr-d3-taper" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="' + coopTop + '" y2="' + fmt(Math.max(24, taper3EndY)) + '">'
@@ -1388,10 +1581,22 @@
                         + '<g class="spr-dragon-scales">' + scales3 + '</g>'
                         + '</g>';
 
+                    applyFlow(coopArt,"spr-d3",pts3,coopTextLocal);
                     const p3End = pts3[steps3], p3Prev = pts3[Math.max(0, steps3 - 2)];
                     const t3Len = Math.hypot(p3End.x - p3Prev.x, p3End.y - p3Prev.y) || 1;
                     coopArt.dataset.sprSeam = JSON.stringify({ x: fmt(startX3), y: fmt(startY3), tx: fmt(tx2), ty: fmt(ty2), r: fmt(r2End) });
                     coopArt.dataset.sprExit = JSON.stringify({ x: fmt(p3End.x), y: fmt(p3End.y), tx: fmt((p3End.x - p3Prev.x) / t3Len), ty: fmt((p3End.y - p3Prev.y) / t3Len), r: fmt(p3End.r) });
+                    if (tailArc) {
+                        tailArc.dataset.tailX = String(coopBox.x + p3End.x);
+                        tailArc.dataset.tailSlope = String(Math.abs((p3End.y - p3Prev.y) / (p3End.x - p3Prev.x || 1)));
+                        fitArc(tailArc);
+                        const arcBounds = tailArc.getBoundingClientRect();
+                        tailY = arcBounds.top + scrollY;
+                        tailBottom = arcBounds.bottom + scrollY;
+                        const length = Math.max(24, Math.min(150, (coopH - olL3.Y) * 2.15));
+                        tailPath = 'M' + pts3.slice(-Math.ceil(length / step3)).reverse()
+                            .map(p => pt(p.x, p.y)).join(' L');
+                    }
                 }
             }
         }
@@ -1433,6 +1638,7 @@
             const resetDrag = () => setDrag('0');
             window.addEventListener('scroll', () => {
                 if (lightMotion.matches) return;
+                riseFromTail();
                 if (root.classList.contains('spr-reduced') || root.hasAttribute('data-spr-static') || document.hidden || dragonArt.dataset.sprDragonInview === '0') {
                     resetDrag();
                     return;
@@ -1913,6 +2119,9 @@
         function update() {
             if (disposed) return;
             const st = computeState();
+            if (st.reduced || st.hidden || st.modalOpen || lightDeviceQuery.matches) {
+                root.querySelector('.spr-tail-rise')?.getAnimations().forEach(anim => anim.cancel());
+            }
             root.classList.toggle('spr-reduced', st.reduced);
             syncCopy?.();
             const nextSpaceState = st.farRunning ? 'running' : 'paused';

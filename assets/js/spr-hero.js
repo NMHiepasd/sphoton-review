@@ -405,7 +405,22 @@
             return samples;
         }
 
-        let previousLayout = '';
+        let previousLayout = '', pieceFrame = 0, pieceTimer = 0;
+        function cancelPiece() {
+            cancelAnimationFrame(pieceFrame);
+            clearTimeout(pieceTimer);
+            pieceFrame = pieceTimer = 0;
+        }
+        // Yield a paint between offscreen SVG builds. Never wait for idle or for scrolling.
+        function nextPiece(build) {
+            pieceFrame = requestAnimationFrame(() => {
+                pieceFrame = 0;
+                pieceTimer = setTimeout(() => {
+                    pieceTimer = 0;
+                    if (!sig.signal.aborted) build();
+                }, 0);
+            });
+        }
         function drawLockedDragon() {
             dragonFrame = 0;
             if (!useLockedDragon || sig.signal.aborted || !dragonArt) return;
@@ -493,7 +508,11 @@
                 coopBox, coopIntroBox, coopLinkBox, coopOlBox, coopItemBoxes, coopTextLines], (_, v) =>
                     typeof v === 'number' ? Math.round(v * 16) : v);
             if (layout === previousLayout) return;
+            cancelPiece();
+            const stage = !previousLayout && aiBox && aiBox.y + seam > innerHeight + 240
+                && !location.hash && !window.matchMedia('print').matches;
             previousLayout = layout;
+            const introLines = coopIntroEl ? lineRects('h2,p', coopIntroEl) : [];
 
             const wide = val.x > intro.X + 16;
             const pair = two.x > one.X + 10;
@@ -831,7 +850,10 @@
             }
 
             // E05 · Piece 2 tangent-joined dragon spine (11 -> 7 lithe strands) + sparse Services->AI signal bus.
-            if (hasServices && aiBox && aiH2Box && aiListBox && aiFeatureBox && aiMapBox) {
+            if (!(hasServices && aiBox && aiH2Box && aiListBox && aiFeatureBox && aiMapBox)) return;
+            if (stage) nextPiece(buildServices);
+            else buildServices();
+            function buildServices() {
                 const aiW = Math.max(1, aiBox.X - aiBox.x);
                 const aiH = Math.max(1, aiBox.Y - aiBox.y);
                 const L = b => ({ x: b.x - aiBox.x, X: b.X - aiBox.x, y: b.y - aiBox.y, Y: b.Y - aiBox.y });
@@ -1165,7 +1187,10 @@
                 }
 
                 // E06 · Piece 3 tangent-joined calm dragon spine (7 -> 5 lithe tail-approach strands, static reading-zone pass).
-                if (coopConnected) {
+                if (!coopConnected) return;
+                if (stage) nextPiece(buildCooperation);
+                else buildCooperation();
+                function buildCooperation() {
                     const coopW = Math.max(1, coopBox.X - coopBox.x);
                     const coopH = Math.max(1, coopBox.Y - coopBox.y);
                     const L3 = b => ({ x: b.x - coopBox.x, X: b.X - coopBox.x, y: b.y - coopBox.y, Y: b.Y - coopBox.y });
@@ -1174,7 +1199,7 @@
                     const olL3 = L3(coopOlBox);
                     const itemL3s = coopItemBoxes.map(L3);
                     const wideCoop = itemL3s.length >= 5 && itemL3s[1].x > itemL3s[0].X - 4;
-                    const introLines3 = coopIntroEl ? lineRects('h2,p', coopIntroEl).map(L3) : [];
+                    const introLines3 = introLines.map(L3);
                     const introTextRight = introLines3.length ? Math.max(...introLines3.map(b => b.X)) : introL3.X;
 
                     const startX3 = p2End.x + aiBox.x - coopBox.x;
@@ -1186,16 +1211,18 @@
                     let fin3Specs = [], ring3Specs = [];
 
                     if (wideCoop) {
-                        const c1Len = clamp((olL3.y - startY3) * 0.62, 42, 92);
-                        const p1X = clamp(startX3 - clamp(coopW * 0.085, 58, 114), Math.max(olL3.x + 160, introL3.x + (introL3.X - introL3.x) * 0.56), startX3 - 18);
-                        const p1Y = clamp(olL3.y - 8, startY3 + 68, olL3.y + 18);
-                        const p2X = clamp(olL3.x + (olL3.X - olL3.x) * 0.30, olL3.x + 76, p1X - 88);
-                        const p2Y = clamp(olL3.y + (olL3.Y - olL3.y) * 0.58, p1Y + 92, coopH - 58);
+                        // Follow the actual gutter, including translated headings and subgrid rows.
+                        const gapX = (itemL3s[1].X + itemL3s[2].x) / 2;
+                        const bendY = (introL3.Y + olL3.y) / 2;
+                        const shoulder = Math.max(24, (startX3 - gapX) * 0.43);
+                        const c1Len = clamp((bendY - startY3) * 0.34, 22, 58);
                         const exit3X = clamp(olL3.x + (olL3.X - olL3.x) * 0.22, 72, coopW * 0.28);
-                        C3(startX3 + tx2 * c1Len, startY3 + ty2 * c1Len, p1X + 46, p1Y - 52, p1X, p1Y);
-                        C3(p1X - 46, p1Y + 52, p2X + 76, p2Y - 54, p2X, p2Y);
-                        C3(p2X - 64, p2Y + 46, exit3X + 26, coopH - 56, exit3X, coopH);
-                        fin3Specs = [[Math.min(coopH - 18, Math.max(olL3.Y - 12, coopH - 48)), 1, 62]];
+                        C3(startX3 + tx2 * c1Len, startY3 + ty2 * c1Len,
+                            startX3 - shoulder * 0.45, bendY - 12, gapX + shoulder, bendY);
+                        C3(gapX + shoulder * 0.4, bendY + 10, gapX - 8, olL3.y, gapX - 4, olL3.y + 42);
+                        C3(gapX, olL3.y + 84, gapX + 12, olL3.Y - 62, gapX, olL3.Y - 16);
+                        C3(gapX - 14, olL3.Y + 38, exit3X + 46, coopH - 40, exit3X, coopH);
+                        fin3Specs = [[olL3.Y + 6, 1, 42]];
                         const pocketW = linkL3.x - introTextRight;
                         if (pocketW >= 150) {
                             const rr = clamp((olL3.y - introL3.y) * 0.28, 24, 36);
@@ -1250,6 +1277,11 @@
                         let rad = r2End * (1 - blend) + rTarget3 * blend;
                         if (blend > 0) {
                             rad = r2End * (1 - blend) + rad * (0.88 + 0.10 * Math.cos(p.y / 84 + 0.3)) * blend;
+                        }
+                        if (wideCoop) {
+                            const gutter = (itemL3s[2].x - itemL3s[1].X) / 2;
+                            const outside = Math.max(0, olL3.y - p.y, p.y - olL3.Y);
+                            rad = Math.min(rad, Math.max(6, gutter - 3) + outside * 0.26);
                         }
                         p.r = rad;
                     }
@@ -1453,6 +1485,7 @@
             dragonIo?.disconnect();
             cancelAnimationFrame(pending);
             clearTimeout(fontTimer);
+            cancelPiece();
             cancelAnimationFrame(dragonFrame);
             cancelAnimationFrame(dragonScrollRaf);
             clearTimeout(dragonSettleTimer);

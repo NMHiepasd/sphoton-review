@@ -75,12 +75,15 @@
     text-wrap:balance;
 }
 .spr-root .spr-cooperation li p { margin-top:.55rem; font-size:.975rem }
+@media (min-width:60rem) and (max-width:63.999rem) {
+    .spr-root .spr-cooperation li h3 { font-size:1rem }
+}
 @supports (grid-template-rows:subgrid) {
-    @media (min-width:64rem) {
+    @media (min-width:60rem) {
         .spr-root .spr-cooperation li { display:grid; grid-row:span 3; grid-template-rows:subgrid; row-gap:0 }
     }
 }
-@media (max-width:63.999rem) {
+@media (max-width:59.999rem) {
     .spr-root .spr-cooperation ol { grid-template-columns:minmax(0,1fr); gap:0 }
     .spr-root .spr-cooperation li { position:relative; padding-left:3.75rem }
     .spr-root .spr-cooperation li:not(:last-child) { padding-bottom:1.75rem }
@@ -124,7 +127,7 @@
 @media (forced-colors:active) {
     .spr-root[data-spr-dragon="e04"] svg.spr-dragon-coop { opacity:.45 }
 }
-@media (min-width:64rem) {
+@media (min-width:60rem) {
     .spr-root[data-spr-design][data-spr-dragon="e04"] .spr-cooperation li div::after {
         height:7px;
         transform-origin:left center;
@@ -138,7 +141,7 @@
             linear-gradient(to right,var(--spr-accent),transparent) 5px 50% / calc(100% - 5px) 1.5px no-repeat;
     }
 }
-@media (max-width:63.999rem) {
+@media (max-width:59.999rem) {
     .spr-root[data-spr-design][data-spr-dragon="e04"] .spr-cooperation li div::after {
         left:calc(1.2rem - 3.5px);
         width:7px;
@@ -148,7 +151,7 @@
     }
 }
 /* Default static; opt in to a single desktop-only compositor line draw once on entry, never hiding steps or replaying on scroll back. */
-@media (min-width:64rem) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+@media (min-width:60rem) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
     .spr-root[data-spr-design][data-spr-dragon="e04"]:where(:not(.spr-reduced):not([data-spr-static])) .spr-cooperation[data-spr-coop-relay="armed"] li div::after {
         transform:scaleX(.14);
         opacity:.48;

@@ -1,0 +1,17 @@
+body[data-trial] #tu-van .spr-photon{visibility:hidden}
+.spr-root .hero-parts{position:absolute;inset:0;pointer-events:none;width:100%;height:100%;overflow:visible;color:var(--spr-gold);z-index:-1}
+[data-trial=r05] .hero-parts,[data-trial=s] :is(.hero-parts,.spr-e01,.spr-e02-energy),
+[data-trial=a] :is(.r6-limbs,.r6-crest),[data-trial=b] :is(.r6-armor,.r6-crest),
+[data-trial]:not([data-trial=r05]) .spr-e01>g:first-of-type>:nth-child(-n+11),
+[data-trial]:not([data-trial=r05]) .spr-e01>g:first-of-type>:nth-child(n+26){display:none!important}
+
+#trial{position:fixed;bottom:calc(.65rem + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:2px;align-items:center;border:1px solid var(--spr-bronze);padding:4px;border-radius:30px;background:var(--spr-dark);box-shadow:0 4px 24px #0004;z-index:9999;max-width:99vw}
+#trial button{display:block;cursor:pointer;border:0;border-radius:24px;color:var(--spr-ivory);font:600 .825rem/1.2 system-ui,sans-serif;white-space:nowrap;background:transparent;min-height:44px;min-width:44px;padding:0 .86rem}
+#trial button[aria-pressed=true]{color:var(--spr-dark);background:var(--spr-gold)}
+#trial button:focus-visible{outline:2px solid var(--spr-ivory);outline-offset:1px}
+#trial button:last-child{font-size:1.25rem;color:var(--spr-gold);padding:0}
+#trial.small{left:10px;transform:none}
+#trial.small [data-mode],body:is(.spr-locked,.spr-drawer-open) #trial,body:has(dialog[open],.spr-head [aria-expanded=true]) #trial{display:none}
+@media(max-width:830px){#trial button{padding:0 .35rem;font-size:.77rem}#trial button:not([aria-pressed=true]) span{display:none}}
+@media(max-width:359px){#trial button span{display:none}}
+@media(max-width:700px){.spr-root .hero-parts{stroke-width:1.45}.hero-parts path{stroke-width:1.65px}}

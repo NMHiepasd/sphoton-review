@@ -1,0 +1,20 @@
+.spr-root [data-level] .spr-ai-pick {
+    position:absolute;inset:0;display:block;width:100%;height:100%;
+    padding:0;margin:0;border:0;background:transparent;color:inherit;
+    cursor:pointer;border-radius:.75rem;touch-action:manipulation;
+}
+.spr-root [data-level] li:not(:last-child) .spr-ai-pick {height:calc(100% - 1.75rem)}
+.spr-root [data-level] .spr-ai-pick:focus-visible {outline:2px solid var(--spr-focus);outline-offset:5px}
+.spr-root .spr-road-ai[data-level] li > span {background:#16130e;color:var(--spr-gold)}
+.spr-root .spr-road-ai[data-level] li:has([aria-pressed=true]) > span {background:var(--spr-gold);color:var(--spr-dark)}
+.spr-root .spr-road-ai[data-level] li:has([aria-pressed=true]) h3 {color:var(--spr-gold)}
+.spr-root .spr-road-ai[data-level] li h3::after {content:"";display:inline-block;width:.4em;height:.4em;vertical-align:.16em;margin-left:.6em;transform:rotate(-45deg);border:solid var(--spr-gold);border-width:0 2px 2px 0}
+@media(hover:hover) {
+    .spr-root [data-level] li:has(.spr-ai-pick:hover) h3 {text-decoration:underline;text-underline-offset:.25em}
+}
+.spr-root .spr-ai-light {position:absolute;inset:0;pointer-events:none}
+.spr-root .spr-ai-light i {position:absolute;top:0;left:0;width:clamp(22px,3vw,44px);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(circle,#fff 0 7%,#fff4b7 9%,#ffcd4dcc 15%,#ffba3a44 36%,transparent 70%)}
+.spr-root [data-level=light] .spr-ai-extra,.spr-root [data-level=static] .spr-ai-extra {display:none}
+.spr-root [data-phase="3"] .spr-ai-light::after {
+    content:"";position:absolute;inset:25% 26% 33%;background:radial-gradient(ellipse,#ffcf6933,transparent 70%);
+}

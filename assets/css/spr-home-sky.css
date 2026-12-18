@@ -1,0 +1,59 @@
+body[data-sky] #tu-van .spr-photon{visibility:hidden}
+.spr-root .sky8,.spr-root .spark8{display:none;pointer-events:none}
+.spr-root[data-sky] .spr-hero{background:none}
+.spr-root[data-sky] .spr-hero__lead{isolation:isolate}
+.spr-root[data-sky] .sky8{display:block;position:absolute;z-index:-1;top:0;bottom:-1px;left:50%;width:100vw;max-width:100vw;transform:translateX(-50%);background-image:linear-gradient(transparent 82%,var(--spr-dark)),var(--sky);background-size:100% 100%;overflow:hidden}
+.spr-root[data-sky] .spr-hero{overflow:clip}
+.spr-root[data-sky=b]{--sky:url(../images/home-sky/e08-r08-d1.webp);--float:9px;--power:.81;--speed:11s}
+.spr-root[data-sky] .spr-hero__art .spr-photon{visibility:hidden}
+.spr-root[data-sky] .spr-orbit{translate:5% -6%}
+.spr-root[data-sky] .spr-orbit::after,.spr-root[data-sky] .spr-tail{animation:none!important;display:none}
+.sky8 i{position:absolute;left:var(--x);top:var(--y);width:4px;height:4px;background:#fff9d9;box-shadow:0 0 4px #ffc257,0 0 14px 3px #f1971d88;border-radius:50%;opacity:.44}
+.sky8 i:nth-child(2n){width:3px;height:3px}
+@media(max-width:700px){
+ .spr-root[data-sky=b]{--sky:url(../images/home-sky/e08-r08-m1.webp);--float:4.5px;--speed:12s}
+ .sky8 i{left:var(--mx);top:var(--my)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .spr-root[data-sky]:not(.spr-reduced,[data-spr-static]) .spr-hero__art.spr-moving .spr-orbit{animation:r8Float var(--speed) ease-in-out infinite paused}
+ .spr-root[data-sky]:not(.spr-reduced,[data-spr-static]) .spr-moving .spark8{display:block;position:absolute;inset:0 18.0556%;background-size:100% 100%;z-index:1;opacity:0;animation:r8Pulse var(--period) ease-in-out var(--phase) infinite paused}
+ .spark8.p0{background-image:url(../images/home-sky/e08-r08-p0.webp);--period:1.58s;--phase:-.3s}
+ .spark8.p1{background-image:url(../images/home-sky/e08-r08-p1.webp);--period:2.27s;--phase:-1.49s}
+ [data-sky=b] .spark8.p2{background-image:url(../images/home-sky/e08-r08-p2.webp);--period:1.87s;--phase:-1.12s}
+ .spr-root[data-sky]:not(.spr-reduced,[data-spr-static]) .sky8 i{animation:r8Star 4.8s ease-in-out var(--lag) infinite paused}
+ .spr-root[data-sky]:not(.spr-reduced,[data-spr-static],[data-spr-space-state=paused],.spr-locked,.spr-drawer-open) .spr-hero__lead:has(.spr-hero__art.spr-running) :is(.spr-orbit,.spark8,.sky8 i){animation-play-state:running!important}
+}
+@keyframes r8Float{
+ 0%,100%{transform:translate3d(0,0,0)}
+ 29%{transform:translate3d(calc(var(--float)*.32),calc(-1 * var(--float)),0)}
+ 57%{transform:translate3d(calc(var(--float)*-.23),calc(var(--float)*-.24),0)}
+ 79%{transform:translate3d(calc(var(--float)*-.32),calc(var(--float)*.87),0)}
+}
+@keyframes r8Pulse{0%,85%,100%{opacity:.015}36%{opacity:var(--power)}}
+@keyframes r8Star{0%,100%{opacity:.12;transform:scale(.55)}38%{opacity:.86;transform:scale(1)}70%{opacity:.24;transform:scale(.64)}}
+@media(min-width:701px){
+ .sky8::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#08090d77 5%,#08090db5 48%,#08090dbd 57%,transparent 67%);mask-image:linear-gradient(transparent,#000 9%,#000 83%,transparent 99%)}
+}
+@media(min-width:701px) and (max-width:1099px){.sky8::after{background:linear-gradient(90deg,#08090d99,#08090dbd 60%,transparent 69%)}}
+
+.sky8 .z0{--x:54%;--y:28%;--mx:15%;--my:73%;--lag:-0.00s}
+.sky8 .z1{--x:93%;--y:65%;--mx:82%;--my:62%;--lag:-0.81s}
+.sky8 .z2{--x:68%;--y:80%;--mx:70%;--my:90%;--lag:-1.62s}
+.sky8 .z3{--x:35%;--y:11%;--mx:93%;--my:21%;--lag:-2.43s}
+
+.light9{position:absolute;inset:0 auto 0 0;width:60%;z-index:1;mix-blend-mode:screen;pointer-events:none;background:var(--dust9) 0 0/100% 100% no-repeat}
+[data-field=b1]{--dust9:url(../images/home-sky/e08-r09-d1.webp)}
+.sky8 .light9 b{display:block;position:absolute;left:var(--x);top:var(--y);width:4px;height:4px;border-radius:50%;background:#fff2bd;box-shadow:0 0 6px 2px #ffcd57b0,0 0 14px 5px #ffba3424;opacity:.5}
+.light9 b:nth-child(1){--x:23%;--y:8.5%;--delay:-.3s}
+.light9 b:nth-child(2){--x:72%;--y:88%;--delay:-2.6s}
+@media(max-width:700px){
+ .light9{width:100%;bottom:auto;height:56%}
+ [data-field=b1]{--dust9:url(../images/home-sky/e08-r09-m1.webp)}
+ .light9 b:nth-child(1){--x:97%;--y:6%}
+ .light9 b:nth-child(2){--x:2%;--y:63%}
+ .sky8 .light9 b:nth-child(n+3),[data-field=b1] .light9 b:nth-child(n+2){display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .spr-root:not(.spr-reduced,[data-spr-static]) .light9 b{animation:r8Star 5.6s ease-in-out var(--delay) infinite paused}
+ .spr-root:not(.spr-reduced,[data-spr-static],[data-spr-space-state=paused],.spr-locked,.spr-drawer-open) .spr-hero__lead:has(.spr-hero__art.spr-running) .light9 b{animation-play-state:running}
+}

@@ -1,0 +1,40 @@
+/* Four fixed facts. The gold marks stay inside each column's top gutter. */
+.spr-root[data-spr-design] .spr-hero .spr-metrics--capacity {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: clamp(1.25rem,3vw,3rem);
+    border: 0;
+    padding-block: 0 clamp(2rem,3vw,3rem);
+}
+.spr-root[data-spr-design] .spr-hero .spr-metrics--capacity > div {
+    position: relative;
+    border-top: 1px solid var(--spr-rule);
+    padding-top: clamp(1.125rem,2vw,1.8rem);
+    justify-content: flex-end;
+    gap: .45rem;
+    overflow-wrap: anywhere;
+}
+.spr-root[data-spr-design] .spr-hero .spr-metrics--capacity > div::before {
+    display: block;
+    position: absolute;
+    content: "";
+    inset: -3px auto auto 0;
+    width: 3.5rem;
+    height: 5px;
+    background: radial-gradient(circle at 2.5px center,var(--spr-gold) 2px,transparent 2.6px),
+                linear-gradient(90deg,var(--spr-gold),transparent) 5px center / calc(100% - 5px) 1px no-repeat;
+}
+.spr-root[data-spr-design] .spr-metrics--capacity dt {
+    position: static;
+    line-height: 1.5;
+    text-wrap: pretty;
+}
+@media(max-width: 899px) {
+    .spr-root[data-spr-design] .spr-hero .spr-metrics--capacity {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 1.35rem 1rem;
+    }
+    .spr-root[data-spr-design] .spr-hero .spr-metrics--capacity > div {
+        padding-top: .875rem;
+        gap: .3rem;
+    }
+}

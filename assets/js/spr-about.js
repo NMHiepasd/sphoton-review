@@ -31,11 +31,69 @@
 (()=>{
 'use strict';
 const mobile=matchMedia('(max-width:52rem)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
+const diagrams = new Map();
+let current, scheduled, wake, settledAt = 0;
+function choose() {
+ scheduled = 0;
+ clearTimeout(wake);
+ let next, best = Infinity;
+ if (!document.hidden && !reduce.matches && !document.body.matches('.spr-reduced,.spr-locked,.spr-drawer-open,[data-spr-static]') &&
+     !document.querySelector('dialog[open],.spr-head [aria-expanded=true]')) {
+  for (const d of diagrams.values()) {
+   if (!d.visible || !d.box.classList.contains('spr-running')) continue;
+   const {top,bottom,height} = d.box.getBoundingClientRect();
+   const shown = Math.min(innerHeight,bottom) - Math.max(0,top);
+   if (shown < Math.min(innerHeight,height)*.25) continue;
+   const distance = Math.abs(top + height/2 - innerHeight/2);
+   if (distance < best) { next = d; best = distance; }
+  }
+ }
+ if (current !== next) {
+  current?.stop();
+  current = next;
+ }
+ if (!current || current.busy()) return;
+ const wait = Math.max(current.ready, settledAt) - performance.now();
+ if (wait > 0) wake = setTimeout(schedule, Math.ceil(wait));
+ else current.start();
+}
+function schedule() {
+ if (!scheduled) scheduled = requestAnimationFrame(choose);
+}
+function suspend() {
+ clearTimeout(wake);
+ cancelAnimationFrame(scheduled);
+ scheduled = 0;
+ current?.stop();
+ current = null;
+}
+const viewport = new IntersectionObserver(entries => {
+ for (const entry of entries) diagrams.get(entry.target).visible = entry.isIntersecting;
+ schedule();
+});
+const state = new MutationObserver(schedule);
+state.observe(document.body,{attributes:true,attributeFilter:['class','data-spr-static']});
+document.querySelectorAll('dialog,.spr-head [aria-expanded]').forEach(el =>
+ state.observe(el,{attributes:true,attributeFilter:['open','aria-expanded']}));
+window.addEventListener('scroll', () => {
+ // Finish the current signal if still in view. Avoid starting one in transit.
+ settledAt = performance.now() + 120;
+ if (current?.busy()) schedule();
+ else if (current || [...diagrams.values()].some(d => d.visible)) {
+  clearTimeout(wake);
+  wake = setTimeout(schedule,120);
+ }
+}, {passive:true});
+window.addEventListener('resize',schedule);
+window.addEventListener('pagehide',suspend);
+window.addEventListener('pageshow',schedule);
+document.addEventListener('visibilitychange',()=>document.hidden ? suspend() : schedule());
+reduce.addEventListener('change',schedule);
 document.querySelectorAll('[data-diagram]').forEach((box,i)=>{
  const mode='b',items=[...box.querySelectorAll(i?'dl>div':'article')];
  box.dataset.mode=mode;
  if(!i)box.dataset.rim='plus';
- let trace,raf,svg,paths=[],hub,frame,played=false,timer,stamp="",active=false,near=false;
+ let trace,raf,svg,paths=[],hub,frame,timer,stamp="",active=false,near=false;
  const stopped=()=>reduce.matches||!!box.closest('.spr-reduced');
  const running=()=>box.classList.contains('spr-running')&&!stopped()&&!document.hidden;
  function reset(){
@@ -120,7 +178,7 @@ document.querySelectorAll('[data-diagram]').forEach((box,i)=>{
 
  function play(id=-1){
   reset();if(!svg||!running())return;
-  played=true;active=true;
+  active=true;
   const speed=id<0?1:.51;
   svg.querySelectorAll('[data-node]').forEach(e=>{if(id<0||+e.dataset.node===id)e.classList.add('active')});
   // One tight, temporary surface keeps the SVG rails and the cards out of the paint loop.
@@ -167,22 +225,29 @@ document.querySelectorAll('[data-diagram]').forEach((box,i)=>{
    t.p.animate([{strokeDashoffset:'10',opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.88},{strokeDashoffset:'-100',opacity:0}],{duration:t.duration,delay:t.delay,easing:'ease-in-out'})
   }
   hub.animate([{opacity:0,transform:'scale(.5)'},{opacity:.82,transform:'scale(1)'},{opacity:0,transform:'scale(.5)'}],{duration:540*speed,delay:i?1340*speed:0});
-  const light=()=>{items.forEach((el,j)=>{if(id<0||id===j)el.classList.add('lit')});timer=setTimeout(reset,(i?1820:550)*speed)};
+  const light=()=>{items.forEach((el,j)=>{if(id<0||id===j)el.classList.add('lit')});timer=setTimeout(()=>{
+   reset();
+   diagram.ready = performance.now()+2500;
+   if (current === diagram) wake = setTimeout(schedule,2500);
+  },(i?1820:550)*speed)};
   timer=setTimeout(light,(i?150:990)*speed)
  }
- function change(){
-  if(!running()){reset();return}
-  if(!played){draw();play()}
- }
+ const diagram = {
+  box, visible:false, ready:0, busy:()=>active, stop:reset,
+  start(){ if (!svg) draw(); play(); }
+ };
+ diagrams.set(box, diagram);
+ viewport.observe(box);
+ state.observe(box,{attributes:true,attributeFilter:['class']});
  const warm=new IntersectionObserver(([entry])=>{
   near=entry.isIntersecting;
-  if(near){draw();change()}
+  if(near){draw();schedule()}
  },{rootMargin:'600px 0px'});
  warm.observe(box);
- const ro=new ResizeObserver(()=>{cancelAnimationFrame(frame);if(near)frame=requestAnimationFrame(()=>{draw();if(!played)change()})});
+ const ro=new ResizeObserver(()=>{
+  cancelAnimationFrame(frame);
+  if(near)frame=requestAnimationFrame(()=>{draw();schedule()});
+ });
  ro.observe(box);items.forEach(e=>ro.observe(e));
- const mo=new MutationObserver(change);mo.observe(box,{attributes:true,attributeFilter:['class']});
- mo.observe(box.closest('.spr-root'),{attributes:true,attributeFilter:['class']});
- reduce.addEventListener('change',change);document.addEventListener('visibilitychange',change);
 });
 })();

@@ -1,0 +1,37 @@
+.spr-root .spr-solutions__jump:hover:not(:focus-visible),
+.spr-root .spr-origin a:hover:not(:focus-visible) {text-decoration:none;color:var(--spr-text)}
+.spr-root .spr-road-ai__actions > div a:hover:not(:focus-visible) {text-decoration:none;color:var(--spr-ivory)}
+.spr-root .spr-road-ai[data-level] li:has(.spr-ai-pick:hover) h3 {text-decoration:none;color:#fff0be}
+.spr-root .spr-flow-switch,.spr-root .spr-flow-field {display:none}
+@media(min-width:1025px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+    .spr-root:not(.spr-reduced) .spr-flow-switch {
+        position:absolute;z-index:5;inset:8px 0 auto auto;display:flex;align-items:center;
+        gap:.65rem;min-height:44px;padding:6px 12px;border:1px solid #63563b;border-radius:10px;
+        color:#e6deca;background:#100f0de6;font:500 .875rem/1.35 var(--spr-body, sans-serif);
+    }
+    .spr-root .spr-flow-switch:hover {border-color:var(--spr-gold)}
+    .spr-root .spr-flow-switch:focus-visible {outline:2px solid var(--spr-gold);outline-offset:3px}
+    .spr-root .spr-flow-switch i {
+        display:block;width:34px;height:18px;border-radius:20px;background:#55514a;position:relative;
+    }
+    .spr-root .spr-flow-switch i::after {
+        content:"";position:absolute;width:12px;height:12px;top:3px;left:3px;border-radius:50%;
+        background:#fff;
+    }
+    .spr-root .spr-flow-switch[aria-checked=true] i {background:var(--spr-gold)}
+    .spr-root .spr-flow-switch[aria-checked=true] i::after {left:19px;background:var(--spr-dark)}
+    .spr-root:not(.spr-reduced) .spr-flow-field {
+        position:absolute;display:block;pointer-events:none;overflow:clip;
+        z-index:4;left:0;right:0;contain:strict;
+    }
+    .spr-root .spr-flow-field i {
+        position:absolute;left:0;top:0;width:72px;height:30px;translate:-15px -15px;
+        background:
+            radial-gradient(circle at 15px 15px,#fff 0 1px,#ffe981 2px,#ffbc3655 5px,transparent 14px),
+            radial-gradient(circle at 28px 13px,#fff6c0 1px,#ffca4577 2px,transparent 6px),
+            radial-gradient(circle at 38px 16px,#ffd879 1px,transparent 3px),
+            radial-gradient(circle at 49px 12px,#ffd879 1px,transparent 2px),
+            radial-gradient(circle at 65px 10px,#ffd87988 1px,transparent 2px);
+        opacity:0;
+    }
+}

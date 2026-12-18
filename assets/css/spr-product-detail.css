@@ -322,3 +322,124 @@
         justify-content: center;
     }
 }
+
+/* WorkdoneERP: keep routes in the gutters, never across the reading surface. */
+.spr-root .spr-erp {
+    --spr-wire: color-mix(in srgb, var(--spr-accent) 55%, transparent);
+    overflow-wrap: anywhere;
+}
+.spr-root .spr-erp .spr-diagram {
+    --spr-wire: color-mix(in srgb, var(--spr-gold) 62%, transparent);
+    border-top-color: var(--spr-wire);
+}
+.spr-root .spr-erp .spr-diagram__grid {
+    gap: 1.5rem;
+    background: linear-gradient(var(--spr-wire),var(--spr-wire)) center / 1px 100% no-repeat;
+}
+.spr-root .spr-erp .spr-diagram__grid li {
+    position: relative;
+    background: var(--spr-dark);
+}
+.spr-root .spr-erp .spr-diagram__grid li::after {
+    content: "";
+    position: absolute;
+    inset: calc(50% - 3px) auto auto calc(100% + 1px);
+    width: .75rem;
+    height: 7px;
+    background: radial-gradient(circle at 3px center,var(--spr-gold) 2px,transparent 3px),
+                linear-gradient(var(--spr-wire),var(--spr-wire)) center / 100% 1px no-repeat;
+}
+.spr-root .spr-erp .spr-diagram__grid li:nth-child(even)::after {
+    left: auto;
+    right: calc(100% + 1px);
+    transform: scaleX(-1);
+}
+.spr-root .spr-erp .spr-diagram__core {
+    position: relative;
+    justify-content: center;
+    margin-top: 1.25rem;
+    background: color-mix(in srgb,var(--spr-gold) 8%,var(--spr-dark));
+}
+.spr-root .spr-erp .spr-diagram__core::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    height: 1.35rem;
+    border-left: 1px solid var(--spr-gold);
+}
+.spr-root .spr-erp :is(.spr-detail-flow,.spr-detail-setup,.spr-detail-invite,.spr-projects .spr-container) {
+    position: relative;
+}
+.spr-root .spr-erp :is(.spr-detail-flow,.spr-detail-setup,.spr-detail-invite,.spr-projects .spr-container)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4.5rem;
+    height: 3px;
+    background: linear-gradient(90deg,var(--spr-accent) 65%,transparent 65% 72%,var(--spr-accent) 72% 85%,transparent 85% 92%,var(--spr-accent) 92%);
+}
+.spr-root .spr-erp .spr-detail-invite::before { left: 2rem }
+.spr-root .spr-erp .spr-detail-flow ol {
+    gap: 1.5rem;
+}
+.spr-root .spr-erp .spr-detail-flow li {
+    position: relative;
+    display: block;
+    grid-row: auto;
+}
+.spr-root .spr-erp .spr-detail-flow li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: calc(100% + 1px);
+    top: 50%;
+    width: 1.5rem;
+    height: .55rem;
+    background: radial-gradient(circle,var(--spr-accent) 2.5px,transparent 3px),
+                linear-gradient(var(--spr-wire),var(--spr-wire)) center / 100% 1px no-repeat;
+}
+.spr-root .spr-erp .spr-erp__stack svg {
+    display: block;
+    margin-top: 2rem;
+    width: min(86%, 21rem);
+    color: var(--spr-accent);
+}
+.spr-root .spr-erp .spr-detail-setup li { position: relative }
+.spr-root .spr-erp .spr-detail-setup li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 2.2rem;
+    bottom: -2.2rem;
+    left: 1.1875rem;
+    border-left: 1px dashed var(--spr-wire);
+}
+.spr-root .spr-erp .spr-detail-setup li + li::after { top: 3.5rem }
+.spr-root .spr-erp .spr-project__actions :is(summary,button):focus-visible {
+    outline: 2px solid var(--spr-gold);
+    outline-offset: 4px;
+}
+@media (max-width:979px) {
+    .spr-root .spr-erp .spr-erp__stack svg { display: none }
+}
+@media (max-width:759px) {
+    .spr-root .spr-erp .spr-detail-flow li { display: grid }
+    .spr-root .spr-erp .spr-detail-flow li:not(:last-child)::after {
+        left: 1.8rem;
+        top: calc(100% + 1px);
+        width: .55rem;
+        height: 1.5rem;
+        background-size: auto, 1px 100%;
+    }
+}
+@media (max-width:560px) {
+    .spr-root .spr-erp .spr-diagram__grid { gap: 1rem; background: none }
+    .spr-root .spr-erp .spr-diagram__grid li:nth-child(n)::after {
+        inset: calc(100% + 1px) auto auto calc(50% - 4px);
+        width: 8px;
+        height: 1rem;
+        background: radial-gradient(circle,var(--spr-gold) 2px,transparent 3px),
+                    linear-gradient(var(--spr-wire),var(--spr-wire)) center / 1px 100% no-repeat;
+    }
+    .spr-root .spr-erp .spr-diagram__grid li:last-child::after { display: none }
+}

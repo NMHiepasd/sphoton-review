@@ -1,0 +1,15 @@
+@import url('/v13/f02-r06/style.css');
+#dong-hanh article {position:relative}
+@keyframes receive {
+ 0%,100% {opacity:0}
+ 24% {opacity:1}
+ 48% {opacity:.82}
+}
+@media(prefers-reduced-motion:no-preference){
+ #dong-hanh[data-rim=plus].spr-running article.lit::after {
+  content:""; position:absolute; inset:-1px; pointer-events:none;
+  border:1px solid var(--spr-gold); border-radius:inherit;
+  box-shadow:0 0 9px color-mix(in srgb,var(--spr-gold) 40%, transparent),inset 0 0 7px color-mix(in srgb,var(--spr-gold) 22%, transparent);
+  animation:receive 530ms ease-out both
+ }
+}

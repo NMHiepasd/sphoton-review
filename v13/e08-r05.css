@@ -1,0 +1,9 @@
+body[data-trial="r05"] #tu-van .spr-photon{visibility:hidden}
+#trial{position:fixed;bottom:calc(.75rem + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:3px;align-items:center;border:1px solid var(--spr-bronze);padding:4px;border-radius:30px;background:var(--spr-dark);box-shadow:0 4px 24px #0003;z-index:9999;max-width:98vw}
+#trial button{display:block;cursor:pointer;border:0;border-radius:24px;color:var(--spr-ivory);font:600 clamp(.75rem,2vw,.875rem)/1.2 system-ui,sans-serif;white-space:nowrap;background:transparent;min-height:44px;min-width:44px;padding:0 clamp(.52rem,2vw,1.05rem)}
+#trial button[aria-pressed=true]{color:var(--spr-dark);background:var(--spr-gold)}
+#trial button:focus-visible{outline:2px solid var(--spr-ivory);outline-offset:1px}
+#trial button:last-child{font-size:1.25rem;color:var(--spr-gold);padding:0}
+#trial.small{left:10px;transform:none}
+#trial.small [data-mode],body:is(.spr-locked,.spr-drawer-open) #trial,body:has(dialog[open],.spr-head [aria-expanded=true]) #trial{display:none}
+@media(max-width:365px){#trial button{font-size:11px;padding:0 7px}}

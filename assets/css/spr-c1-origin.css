@@ -1,0 +1,27 @@
+.spr-root .spr-origin {scroll-margin-top:5rem;overflow-wrap:anywhere}
+.spr-root .spr-origin .spr-container {
+    display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,5rem);
+    align-items:center;border-top:1px solid var(--spr-rule);
+    padding-block:clamp(2.5rem,4.5vw,5rem) clamp(1rem,2vw,2rem);
+}
+.spr-root .spr-origin span {font-weight:600;text-transform:uppercase;letter-spacing:.13em;color:var(--spr-accent);font-size:.86rem}
+.spr-root .spr-origin h2 {margin:.6rem 0 0;font-size:clamp(1.75rem,3vw,3rem);line-height:1.15;letter-spacing:-.04em;text-wrap:balance}
+.spr-root .spr-origin p {margin:1rem 0 .75rem;max-width:54ch;color:var(--spr-muted);line-height:1.65;text-wrap:pretty}
+.spr-root .spr-origin a {display:inline-flex;align-items:center;gap:.55rem;min-height:44px;text-decoration:none;font-weight:600;color:var(--spr-accent)}
+.spr-root .spr-origin a:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:.28em}
+.spr-root .spr-origin__year {
+    background:url(/assets/images/spr-c1-waves.svg) center/100% 100% no-repeat;aspect-ratio:2.18;
+    display:flex;align-items:center;justify-content:center;flex-direction:column;
+    width:100%;max-width:42rem;justify-self:center;pointer-events:none;
+}
+.spr-root .spr-origin__year strong {font:700 clamp(4rem,8.5vw,8.75rem)/1 var(--spr-heading);letter-spacing:-.055em;color:var(--spr-text)}
+.spr-root .spr-origin__year span {margin-top:.45rem;letter-spacing:.26em;padding-left:.26em}
+@media(max-width:800px){
+    .spr-root .spr-origin .spr-container {grid-template-columns:1fr;gap:.75rem}
+    .spr-root .spr-origin__year {max-width:30rem}
+    .spr-root .spr-origin__year strong {font-size:clamp(3.5rem,16vw,6rem)}
+}
+@media(max-width:1024px){
+    .spr-root #quy-trinh-hop-tac *, .spr-root #tu-van *,
+    .spr-root #quy-trinh-hop-tac *::after, .spr-root #tu-van *::after {animation:none!important}
+}

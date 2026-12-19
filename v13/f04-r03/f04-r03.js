@@ -133,6 +133,7 @@
       if ('IntersectionObserver' in window) {
         var ioHero = new IntersectionObserver(function (entries) {
           inView = !!(entries[0] && entries[0].isIntersecting);
+          arch.setAttribute('data-inview', inView ? '1' : '0');
           if (inView && !userPicked) scheduleBreath(3000);
           else clearTimeout(breathTimer);
         }, { threshold: 0.35 });

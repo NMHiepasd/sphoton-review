@@ -559,7 +559,7 @@
 .spr-root .f04-svg-mobnum {
   display: none;
   font-family: var(--spr-heading);
-  font-size: 36px;
+  font-size: 26px;
   font-weight: 700;
   fill: #faf7f0;
   letter-spacing: -0.02em;

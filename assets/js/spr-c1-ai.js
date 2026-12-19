@@ -16,8 +16,9 @@
         layer.className = 'spr-ai-light';
         layer.setAttribute('aria-hidden','true');
         const buttons = [], points = [];
-        let io,ro,mo,seen=false,visible=false,auto=false,timer,level,step=3,width;
+        let io,ro,mo,manual=false,cycle=0,visible=false,auto=false,timer,level,step=3,width;
         function stop() {
+            ++cycle;
             clearTimeout(timer);
             auto=false;
             for (const {dot} of points) dot.getAnimations().forEach(a=>a.cancel());
@@ -40,6 +41,7 @@
                 small.matches || navigator.hardwareConcurrency<=2 ? 'light' : 'full';
         }
         function show(next, move=false) {
+            const motions=[];
             step=next;
             section.dataset.phase=next;
             buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===next)));
@@ -52,9 +54,11 @@
                 if (move && visible && level!=='static' && !hidden()) {
                     const anim=dot.animate(path.map((transform,i)=>({transform,opacity:[.18,1,.95][i]})),
                         {duration:level==='light'?510:600,easing:'ease-in-out'});
+                    if (auto && next===3) motions.push(anim.finished);
                     anim.onfinish=()=>anim.cancel();
                 }
             }
+            return motions;
         }
         function settle() {
             const end=auto;
@@ -65,16 +69,21 @@
         }
         function sync() {
             if (level!==mode() || hidden() || !visible) settle();
-            if (seen || !visible || hidden()) return;
-            seen=true;
+            if (auto || manual || !visible || hidden()) return;
             if (level==='static') return;
             auto=true;
+            const token=++cycle;
             function run(n) {
                 if (!auto || hidden() || !visible || mode()!==level) return settle();
                 try {
-                    show(n,true);
+                    const motions=show(n,true);
                     if (n<3) timer=setTimeout(()=>run(n+1),720);
-                    else timer=setTimeout(()=>{auto=false},620);
+                    else {
+                        // Start the pause only after the last point has arrived.
+                        Promise.all(motions).then(()=>{
+                            if (token===cycle) timer=setTimeout(()=>run(1),2000);
+                        },()=>{ if (token===cycle) settle(); });
+                    }
                 } catch { destroy(); }
             }
             run(1);
@@ -100,7 +109,7 @@
                 button.setAttribute('aria-label',(i+1)+'. '+li.querySelector('h3').textContent);
                 button.setAttribute('aria-controls',fig.id);
                 on(button,'click',()=>{
-                    seen=true; stop();
+                    manual=true; stop();
                     try { show(i+1,true); } catch { destroy(); }
                 });
                 buttons.push(button);
@@ -110,16 +119,18 @@
             settle();
             io=new IntersectionObserver(entries=>{
                 const entry=entries[entries.length-1];
+                if (!entry.isIntersecting) manual=false;
                 visible=entry.isIntersecting && entry.intersectionRatio>=.25;
                 sync();
-            },{threshold:[0,.25]});
+            },{threshold:[0,.001,.25]});
             ro=new ResizeObserver(()=>{
-                if(width!==undefined && width!==layer.clientWidth) settle();
+                if(width!==undefined && width!==layer.clientWidth) { settle(); sync(); }
                 width=layer.clientWidth;
                 if(!auto) show(step);
             });
             mo=new MutationObserver(sync);
             mo.observe(document.body,{attributes:true,attributeFilter:['class','data-spr-static']});
+            document.querySelectorAll('.spr-toggle').forEach(el=>mo.observe(el,{attributes:true,attributeFilter:['aria-expanded']}));
             document.querySelectorAll('dialog').forEach(el=>mo.observe(el,{attributes:true,attributeFilter:['open']}));
             on(document,'visibilitychange',sync);
             on(reduce,'change',sync);

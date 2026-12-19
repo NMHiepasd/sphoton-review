@@ -148,6 +148,44 @@
       });
     }
 
+    /* 1b. Hero Left-Column Sync Slide: travels smoothly down to align bottom with right diagram */
+    var heroGrid = panel.querySelector('.f04-hero__grid');
+    var leftCol = heroGrid && heroGrid.children[0];
+    var rightCol = heroGrid && heroGrid.children[1];
+    if (leftCol && rightCol) {
+      var maxShift = 0;
+      var lastDy = -1;
+      function measureShift() {
+        if (window.innerWidth < 1100 || reduced()) {
+          maxShift = 0;
+          leftCol.style.transform = '';
+          lastDy = 0;
+          return;
+        }
+        maxShift = Math.max(0, Math.round(rightCol.offsetHeight - leftCol.offsetHeight));
+        applyShift();
+      }
+      function applyShift() {
+        if (maxShift <= 0 || window.innerWidth < 1100 || reduced()) {
+          if (lastDy !== 0) { leftCol.style.transform = ''; lastDy = 0; }
+          return;
+        }
+        var dy = Math.max(0, Math.min(maxShift, Math.round(window.scrollY * 0.78)));
+        if (dy !== lastDy) {
+          leftCol.style.transform = 'translate3d(0,' + dy + 'px,0)';
+          lastDy = dy;
+        }
+      }
+      measureShift();
+      window.addEventListener('scroll', applyShift, { passive: true });
+      window.addEventListener('resize', measureShift, { passive: true });
+      activeCleanups.push(function () {
+        window.removeEventListener('scroll', applyShift);
+        window.removeEventListener('resize', measureShift);
+        leftCol.style.transform = '';
+      });
+    }
+
     /* 2. Flow 3 Cards + 2 Optical Connectors — 1-shot slow (3.4s) triggered cleanly in view */
     var flow = panel.querySelector('.f04-flow');
     if (flow && !flow.dataset.flowDone) {

@@ -251,14 +251,14 @@
 .spr-root .f04-arch[data-active="3"] .f04-trace-lit[data-b="3"] { opacity: 1; }
 
 .spr-root .f04-orb { opacity: 0; will-change: transform, opacity; }
-.spr-root .f04-orb.is-fire[data-b="0"]  { animation: f04-b0 1.05s var(--spr-ease-out, ease-out) forwards; }
-.spr-root .f04-orb.is-fire[data-b="1"]  { animation: f04-b1 1.05s var(--spr-ease-out, ease-out) forwards; }
-.spr-root .f04-orb.is-fire[data-b="2"]  { animation: f04-b2 1.05s var(--spr-ease-out, ease-out) forwards; }
-.spr-root .f04-orb.is-fire[data-b="3"]  { animation: f04-b3 1.05s var(--spr-ease-out, ease-out) forwards; }
-.spr-root .f04-orb.is-intro[data-b="0"] { animation: f04-b0 1.25s var(--spr-ease-out, ease-out) 0.05s forwards; }
-.spr-root .f04-orb.is-intro[data-b="1"] { animation: f04-b1 1.25s var(--spr-ease-out, ease-out) 0.22s forwards; }
-.spr-root .f04-orb.is-intro[data-b="2"] { animation: f04-b2 1.25s var(--spr-ease-out, ease-out) 0.36s forwards; }
-.spr-root .f04-orb.is-intro[data-b="3"] { animation: f04-b3 1.25s var(--spr-ease-out, ease-out) 0.50s forwards; }
+.spr-root .f04-orb.is-fire[data-b="0"]  { animation: f04-b0 1.75s cubic-bezier(0.28, 0.08, 0.25, 1) forwards; }
+.spr-root .f04-orb.is-fire[data-b="1"]  { animation: f04-b1 1.75s cubic-bezier(0.28, 0.08, 0.25, 1) forwards; }
+.spr-root .f04-orb.is-fire[data-b="2"]  { animation: f04-b2 1.75s cubic-bezier(0.28, 0.08, 0.25, 1) forwards; }
+.spr-root .f04-orb.is-fire[data-b="3"]  { animation: f04-b3 1.75s cubic-bezier(0.28, 0.08, 0.25, 1) forwards; }
+.spr-root .f04-orb.is-intro[data-b="0"] { animation: f04-b0 1.75s cubic-bezier(0.28, 0.08, 0.25, 1) 0.05s forwards; }
+.spr-root .f04-orb.is-intro[data-b="1"] { animation: f04-b1 1.75s cubic-bezier(0.28, 0.08, 0.25, 1) 0.25s forwards; }
+.spr-root .f04-orb.is-intro[data-b="2"] { animation: f04-b2 1.75s cubic-bezier(0.28, 0.08, 0.25, 1) 0.45s forwards; }
+.spr-root .f04-orb.is-intro[data-b="3"] { animation: f04-b3 1.75s cubic-bezier(0.28, 0.08, 0.25, 1) 0.65s forwards; }
 
 /* Distribution mode (eCom): reverse direction from Core -> Channels */
 .spr-root .f04-arch--out .f04-orb.is-fire,
@@ -321,7 +321,7 @@
   opacity: 0;
   pointer-events: none;
 }
-.spr-root .f04-core.is-pulse::after { animation: f04-core-ring 0.65s var(--spr-ease-out, ease-out) forwards; }
+.spr-root .f04-core.is-pulse::after { animation: f04-core-ring 0.85s var(--spr-ease-out, ease-out) forwards; }
 @keyframes f04-core-ring {
   0%   { opacity: 0; transform: scale3d(0.98, 0.94, 1); }
   35%  { opacity: 0.75; transform: scale3d(1, 1, 1); }
@@ -482,8 +482,8 @@
   box-shadow: 0 0 10px var(--spr-gold);
   opacity: 0;
 }
-.spr-root .f04-conn.is-pulse .f04-conn__carrier { animation: f04-conn-x 0.56s var(--spr-ease-out, ease-out) forwards; }
-.spr-root .f04-conn.is-pulse .f04-conn__dot     { animation: f04-dot-flash 0.56s linear forwards; }
+.spr-root .f04-conn.is-pulse .f04-conn__carrier { animation: f04-conn-x 0.85s var(--spr-ease-out, ease-out) forwards; }
+.spr-root .f04-conn.is-pulse .f04-conn__dot     { animation: f04-dot-flash 0.85s linear forwards; }
 @keyframes f04-conn-x {
   0%   { transform: translate3d(0%, 0, 0); }
   100% { transform: translate3d(100%, 0, 0); }
@@ -620,8 +620,8 @@
   overflow: visible;
 }
 .spr-root .f04-layer { transform: translate3d(0, 0, 0); }
-.spr-root .f04-setup.is-run .f04-layer--top { animation: f04-sep-top 0.9s var(--spr-ease-out, ease-out) forwards; }
-.spr-root .f04-setup.is-run .f04-layer--bot { animation: f04-sep-bot 0.9s var(--spr-ease-out, ease-out) forwards; }
+.spr-root .f04-setup.is-run .f04-layer--top { animation: f04-sep-top 1.35s var(--spr-ease-out, ease-out) forwards; }
+.spr-root .f04-setup.is-run .f04-layer--bot { animation: f04-sep-bot 1.35s var(--spr-ease-out, ease-out) forwards; }
 @keyframes f04-sep-top {
   0%   { transform: translate3d(0, 10px, 0); }
   55%  { transform: translate3d(0, -6px, 0); }
@@ -633,7 +633,7 @@
   100% { transform: translate3d(0, 0, 0); }
 }
 .spr-root .f04-bridge-orb { opacity: 0; }
-.spr-root .f04-setup.is-run .f04-bridge-orb { animation: f04-bridge 0.95s var(--spr-ease-out, ease-out) 0.32s forwards; }
+.spr-root .f04-setup.is-run .f04-bridge-orb { animation: f04-bridge 1.25s cubic-bezier(0.28, 0.08, 0.25, 1) 0.42s forwards; }
 @keyframes f04-bridge {
   0%   { opacity: 0; transform: translate3d(170px, 54px, 0); }
   15%  { opacity: 1; transform: translate3d(210px, 54px, 0); }
@@ -778,7 +778,7 @@
   .spr-root .f04-conn { height: 34px; }
   .spr-root .f04-conn__line { width: 1px; height: 100%; }
   .spr-root .f04-conn__carrier { left: 50%; right: auto; top: 0; bottom: 0; width: 0; height: auto; }
-  .spr-root .f04-conn.is-pulse .f04-conn__carrier { animation: f04-conn-y 0.56s var(--spr-ease-out, ease-out) forwards; }
+  .spr-root .f04-conn.is-pulse .f04-conn__carrier { animation: f04-conn-y 0.85s var(--spr-ease-out, ease-out) forwards; }
 }
 @media (max-width: 720px) {
   .spr-root .f04-subbar__all { display: none; }

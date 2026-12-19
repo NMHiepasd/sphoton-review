@@ -1,4 +1,4 @@
-/* F04-r03 · 4-Product Switcher + Lazy Media + Pure-Compositor 1-Shot Photonic Guide */
+/* F04-r03 · 4-Product Switcher + Lazy Media + Calibrated Slow Photonic Guide */
 (function () {
   'use strict';
   var doc = document;
@@ -9,6 +9,7 @@
   var tabs = doc.querySelectorAll('.f04-tab[data-pick]');
   var panels = {};
   var observers = [];
+  var activeCleanups = [];
 
   for (var p = 0; p < PRODUCTS.length; p++) {
     panels[PRODUCTS[p]] = doc.querySelector('.f04-panel[data-product="' + PRODUCTS[p] + '"]');
@@ -18,12 +19,17 @@
     return (mq && mq.matches) || body.classList.contains('spr-reduced') || root.classList.contains('spr-reduced');
   }
 
-  function clearObservers() {
-    for (var i = 0; i < observers.length; i++) observers[i].disconnect();
-    observers.length = 0;
+  function paused() {
+    return reduced() || doc.hidden || body.classList.contains('spr-drawer-open') || body.classList.contains('spr-locked');
   }
 
-  /* Hydrate lazy images only inside the active product panel */
+  function clearActive() {
+    for (var i = 0; i < observers.length; i++) observers[i].disconnect();
+    observers.length = 0;
+    for (var j = 0; j < activeCleanups.length; j++) activeCleanups[j]();
+    activeCleanups.length = 0;
+  }
+
   function hydrateMedia(panel) {
     var imgs = panel.querySelectorAll('img[data-src]');
     for (var i = 0; i < imgs.length; i++) {
@@ -38,19 +44,24 @@
   }
 
   function initPanelMotion(panel) {
-    /* 1. Hero Optical Architecture */
+    /* 1. Hero Optical Architecture — 1.75s slow pulse + conditional 3s-rest breathing cycle */
     var arch = panel.querySelector('.f04-arch');
-    if (arch && !arch.dataset.bound) {
-      arch.dataset.bound = '1';
+    if (arch) {
       var nodes = arch.querySelectorAll('.f04-node');
       var orbs = arch.querySelectorAll('.f04-orb');
       var core = arch.querySelector('.f04-core');
       var coreTimer = 0;
+      var breathTimer = 0;
+      var introTimer = 0;
+      var userPicked = false;
+      var inView = true;
+      var breathIdx = 1;
 
       function pulseCore(delay) {
-        if (!core || reduced()) return;
+        if (!core || paused()) return;
         clearTimeout(coreTimer);
         coreTimer = setTimeout(function () {
+          if (paused()) return;
           core.classList.remove('is-pulse');
           void core.offsetWidth;
           core.classList.add('is-pulse');
@@ -62,36 +73,81 @@
         for (var i = 0; i < nodes.length; i++) {
           nodes[i].setAttribute('aria-pressed', i === idx ? 'true' : 'false');
         }
-        if (!fire || reduced()) return;
+        if (!fire || paused()) return;
         var orb = orbs[idx];
         if (orb) {
           orb.classList.remove('is-intro', 'is-fire');
           void orb.getBoundingClientRect();
           orb.classList.add('is-fire');
-          pulseCore(820);
+          pulseCore(1350);
         }
       }
 
-      for (var i = 0; i < nodes.length; i++) {
-        (function (idx) {
-          nodes[idx].addEventListener('click', function () { activateBranch(idx, true); });
-          nodes[idx].addEventListener('mouseenter', function () {
-            if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
-              activateBranch(idx, true);
-            }
-          });
-        })(i);
+      function scheduleBreath(waitMs) {
+        clearTimeout(breathTimer);
+        if (userPicked || !inView || reduced()) return;
+        breathTimer = setTimeout(function () {
+          if (userPicked || !inView) return;
+          if (!paused()) {
+            activateBranch(breathIdx, true);
+            breathIdx = (breathIdx + 1) % nodes.length;
+          }
+          scheduleBreath(4750); /* 1.75s travel + 3.0s calm rest */
+        }, waitMs);
       }
-      arch._runIntro = function () {
-        if (arch.dataset.introDone || reduced()) return;
-        arch.dataset.introDone = '1';
-        for (var k = 0; k < orbs.length; k++) orbs[k].classList.add('is-intro');
-        pulseCore(1150);
-      };
-    }
-    if (arch && arch._runIntro) arch._runIntro();
 
-    /* 2. Flow 3 Cards + 2 Optical Connectors (1-shot) */
+      if (!arch.dataset.bound) {
+        arch.dataset.bound = '1';
+        for (var i = 0; i < nodes.length; i++) {
+          (function (idx) {
+            nodes[idx].addEventListener('click', function () {
+              userPicked = true;
+              clearTimeout(breathTimer);
+              activateBranch(idx, true);
+            });
+            nodes[idx].addEventListener('mouseenter', function () {
+              if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+                userPicked = true;
+                clearTimeout(breathTimer);
+                activateBranch(idx, true);
+              }
+            });
+          })(i);
+        }
+      }
+
+      /* Delay 350ms so user's eyes settle before intro convergence */
+      if (!reduced()) {
+        introTimer = setTimeout(function () {
+          if (paused() || userPicked) return;
+          for (var k = 0; k < orbs.length; k++) {
+            orbs[k].classList.remove('is-intro', 'is-fire');
+            void orbs[k].getBoundingClientRect();
+            orbs[k].classList.add('is-intro');
+          }
+          pulseCore(1650);
+          scheduleBreath(4800);
+        }, 350);
+      }
+
+      if ('IntersectionObserver' in window) {
+        var ioHero = new IntersectionObserver(function (entries) {
+          inView = !!(entries[0] && entries[0].isIntersecting);
+          if (inView && !userPicked) scheduleBreath(3000);
+          else clearTimeout(breathTimer);
+        }, { threshold: 0.35 });
+        ioHero.observe(arch);
+        observers.push(ioHero);
+      }
+
+      activeCleanups.push(function () {
+        clearTimeout(coreTimer);
+        clearTimeout(breathTimer);
+        clearTimeout(introTimer);
+      });
+    }
+
+    /* 2. Flow 3 Cards + 2 Optical Connectors — 1-shot slow (3.4s) triggered cleanly in view */
     var flow = panel.querySelector('.f04-flow');
     if (flow && !flow.dataset.flowDone) {
       var steps = flow.querySelectorAll('.f04-step');
@@ -100,53 +156,59 @@
         if (flow.dataset.flowDone) return;
         flow.dataset.flowDone = '1';
         if (reduced()) return;
-        var stepMs = window.innerWidth <= 980 ? 520 : 620;
-        for (var s = 0; s < steps.length; s++) {
-          (function (idx) {
-            setTimeout(function () {
-              if (reduced()) return;
-              steps[idx].classList.add('is-lit');
-              if (conns[idx]) conns[idx].classList.add('is-pulse');
+        setTimeout(function () {
+          if (reduced()) return;
+          var stepMs = window.innerWidth <= 980 ? 760 : 880;
+          for (var s = 0; s < steps.length; s++) {
+            (function (idx) {
               setTimeout(function () {
-                steps[idx].classList.remove('is-lit');
-                if (conns[idx]) conns[idx].classList.remove('is-pulse');
-              }, stepMs + 140);
-            }, idx * stepMs);
-          })(s);
-        }
+                if (reduced()) return;
+                steps[idx].classList.add('is-lit');
+                if (conns[idx]) conns[idx].classList.add('is-pulse');
+                setTimeout(function () {
+                  steps[idx].classList.remove('is-lit');
+                  if (conns[idx]) conns[idx].classList.remove('is-pulse');
+                }, stepMs + 160);
+              }, idx * stepMs);
+            })(s);
+          }
+        }, 260);
       };
       if ('IntersectionObserver' in window) {
         var ioF = new IntersectionObserver(function (entries) {
           if (entries[0] && entries[0].isIntersecting) { runFlow(); ioF.disconnect(); }
-        }, { threshold: 0.25 });
+        }, { threshold: 0.48 });
         ioF.observe(flow);
         observers.push(ioF);
       }
     }
 
-    /* 3. Setup Layer Separation + Bridge Pulse -> Badges (1-shot) */
+    /* 3. Setup Layer Separation + Bridge Pulse -> Badges — 1-shot slow triggered cleanly in view */
     var setup = panel.querySelector('.f04-setup');
     if (setup && !setup.dataset.setupDone) {
       var items = setup.querySelectorAll('.f04-setup__item');
       var runSetup = function () {
         if (setup.dataset.setupDone || reduced()) return;
         setup.dataset.setupDone = '1';
-        setup.classList.add('is-run');
-        var delays = [480, 780, 1080];
-        for (var m = 0; m < items.length; m++) {
-          (function (idx) {
-            setTimeout(function () {
-              if (reduced()) return;
-              items[idx].classList.add('is-lit');
-              setTimeout(function () { items[idx].classList.remove('is-lit'); }, 620);
-            }, delays[idx] || 480);
-          })(m);
-        }
+        setTimeout(function () {
+          if (reduced()) return;
+          setup.classList.add('is-run');
+          var delays = [650, 1130, 1610];
+          for (var m = 0; m < items.length; m++) {
+            (function (idx) {
+              setTimeout(function () {
+                if (reduced()) return;
+                items[idx].classList.add('is-lit');
+                setTimeout(function () { items[idx].classList.remove('is-lit'); }, 780);
+              }, delays[idx] || 650);
+            })(m);
+          }
+        }, 260);
       };
       if ('IntersectionObserver' in window) {
         var ioS = new IntersectionObserver(function (entries) {
           if (entries[0] && entries[0].isIntersecting) { runSetup(); ioS.disconnect(); }
-        }, { threshold: 0.25 });
+        }, { threshold: 0.48 });
         ioS.observe(setup);
         observers.push(ioS);
       }
@@ -155,11 +217,10 @@
 
   function showProduct(key, scrollTop, pushHash) {
     if (!panels[key]) key = 'workdone';
-    clearObservers();
+    clearActive();
     for (var i = 0; i < PRODUCTS.length; i++) {
       var k = PRODUCTS[i];
-      var isCur = k === key;
-      if (panels[k]) panels[k].hidden = !isCur;
+      if (panels[k]) panels[k].hidden = (k !== key);
     }
     for (var t = 0; t < tabs.length; t++) {
       tabs[t].setAttribute('aria-selected', tabs[t].getAttribute('data-pick') === key ? 'true' : 'false');

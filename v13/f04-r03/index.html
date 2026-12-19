@@ -178,7 +178,7 @@
             <p class="f04-sec__sub">Dữ liệu đi liền mạch từ nhu cầu dự án sang nhân sự và báo cáo vị trí trống trên cùng một nền tảng.</p>
           </div>
           <ol class="f04-flow__track">
-          <li class="f04-step">
+          <li class="f04-step"><span class="f04-step__rail" aria-hidden="true"></span>
             <div class="f04-step__top">
               <span class="f04-step__num">01</span>
               <span class="f04-step__role">Trưởng dự án</span>
@@ -188,9 +188,9 @@
           </li>
           <li class="f04-conn" aria-hidden="true">
             <div class="f04-conn__line"></div>
-            <div class="f04-conn__carrier"><span class="f04-conn__dot"></span></div>
+            <div class="f04-conn__carrier"><span class="f04-conn__beam"></span><span class="f04-conn__dot"></span></div>
           </li>
-          <li class="f04-step">
+          <li class="f04-step"><span class="f04-step__rail" aria-hidden="true"></span>
             <div class="f04-step__top">
               <span class="f04-step__num">02</span>
               <span class="f04-step__role">Bộ phận nhân sự</span>
@@ -200,9 +200,9 @@
           </li>
           <li class="f04-conn" aria-hidden="true">
             <div class="f04-conn__line"></div>
-            <div class="f04-conn__carrier"><span class="f04-conn__dot"></span></div>
+            <div class="f04-conn__carrier"><span class="f04-conn__beam"></span><span class="f04-conn__dot"></span></div>
           </li>
-          <li class="f04-step">
+          <li class="f04-step"><span class="f04-step__rail" aria-hidden="true"></span>
             <div class="f04-step__top">
               <span class="f04-step__num">03</span>
               <span class="f04-step__role">Đồng bộ dữ liệu</span>
@@ -211,6 +211,20 @@
             <p>Trưởng dự án cùng nhân sự xem ngay vị trí còn thiếu người để ưu tiên tuyển tiếp.</p>
           </li>
           </ol>
+          <div class="f04-flow__fb" aria-hidden="true">
+            <svg viewBox="0 0 960 32" fill="none" focusable="false">
+              <path class="f04-fb-track" d="M 804 2 V 18 Q 804 24 798 24 H 162 Q 156 24 156 18 V 4" stroke="#855806" stroke-opacity="0.34" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <path d="M 152 8 L 156 3 L 160 8" stroke="#855806" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="804" cy="2" r="2.4" fill="#855806" fill-opacity="0.5"/>
+              <g class="f04-fb-orb">
+                <rect x="0" y="-1.5" width="24" height="3" rx="1.5" fill="rgba(232,189,81,0.42)"/>
+                <circle cx="0" cy="0" r="6.5" fill="rgba(232,189,81,0.32)"/>
+                <circle cx="0" cy="0" r="3" fill="#855806"/>
+                <circle cx="0" cy="0" r="1.4" fill="#fff4d1"/>
+              </g>
+            </svg>
+            <span class="f04-flow__fb-tag">Vòng đồng bộ phản hồi</span>
+          </div>
           <p class="f04-flow__foot">Ví dụ này dựa trên các nhóm dữ liệu của KOS ONE gồm dự án, ứng viên và nhân sự. Các bước cụ thể cần được thống nhất với từng doanh nghiệp.</p>
         </div>
       </section>
@@ -300,25 +314,44 @@
               </g>
             </svg>
           </div>
-          <ol class="f04-setup__list">
-            <li class="f04-setup__item">
+          <ol class="f04-setup__list"><li class="f04-setup__spine" aria-hidden="true"><span class="f04-setup__spine-lit"></span></li>
+            <li class="f04-setup__item" data-step="0">
               <span class="f04-setup__badge">01</span>
-              <div>
-                <h3>Khảo sát nghiệp vụ</h3>
+              <div class="f04-setup__body">
+                <div class="f04-setup__head"><h3>Khảo sát nghiệp vụ</h3><svg class="f04-bp f04-bp--1" viewBox="0 0 64 36" fill="none" aria-hidden="true" focusable="false">
+    <rect x="1" y="1" width="62" height="34" rx="6" stroke="#855806" stroke-opacity="0.22" stroke-width="1"/>
+    <path d="M16 7v22M32 7v22M48 7v22M8 18h48" stroke="#855806" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="2 2"/>
+    <circle class="f04-bp-p1" cx="16" cy="12" r="3" fill="#e8bd51"/>
+    <circle class="f04-bp-p2" cx="32" cy="18" r="3.2" fill="#855806"/>
+    <circle class="f04-bp-p3" cx="48" cy="24" r="3" fill="#e8bd51"/>
+  </svg></div>
                 <p>Cùng xác định phân hệ ưu tiên, vai trò phê duyệt và các đầu mối sử dụng hệ thống.</p>
               </div>
             </li>
-            <li class="f04-setup__item">
+            <li class="f04-setup__item" data-step="1">
               <span class="f04-setup__badge">02</span>
-              <div>
-                <h3>Đánh giá khả năng kết nối</h3>
+              <div class="f04-setup__body">
+                <div class="f04-setup__head"><h3>Đánh giá khả năng kết nối</h3><svg class="f04-bp f04-bp--2" viewBox="0 0 64 36" fill="none" aria-hidden="true" focusable="false">
+    <rect x="1" y="1" width="62" height="34" rx="6" stroke="#855806" stroke-opacity="0.22" stroke-width="1"/>
+    <rect x="8" y="10" width="18" height="16" rx="3" stroke="#855806" stroke-opacity="0.55" stroke-width="1.2"/>
+    <rect x="38" y="10" width="18" height="16" rx="3" stroke="#855806" stroke-opacity="0.55" stroke-width="1.2"/>
+    <path d="M26 18h12" stroke="#855806" stroke-opacity="0.5" stroke-width="1.2"/>
+    <circle cx="32" cy="18" r="2.2" fill="#e8bd51"/>
+    <rect class="f04-bp-scan" x="8" y="6" width="3" height="24" rx="1.5" fill="#e8bd51"/>
+  </svg></div>
                 <p>Thống nhất danh mục, mã dữ liệu và rà soát phần mềm kế toán, nhân sự hoặc kho hiện có.</p>
               </div>
             </li>
-            <li class="f04-setup__item">
+            <li class="f04-setup__item" data-step="2">
               <span class="f04-setup__badge">03</span>
-              <div>
-                <h3>Điều chỉnh và kiểm tra</h3>
+              <div class="f04-setup__body">
+                <div class="f04-setup__head"><h3>Điều chỉnh và kiểm tra</h3><svg class="f04-bp f04-bp--3" viewBox="0 0 64 36" fill="none" aria-hidden="true" focusable="false">
+    <rect x="1" y="1" width="62" height="34" rx="6" stroke="#855806" stroke-opacity="0.22" stroke-width="1"/>
+    <path d="M10 18h12M42 18h12" stroke="#855806" stroke-opacity="0.3" stroke-width="1.1"/>
+    <circle class="f04-bp-ring" cx="32" cy="18" r="10" stroke="#e8bd51" stroke-width="1.4"/>
+    <path d="M32 10l8 8-8 8-8-8z" stroke="#855806" stroke-width="1.3" fill="rgba(232,189,81,0.16)"/>
+    <circle cx="32" cy="18" r="2.6" fill="#855806"/>
+  </svg></div>
                 <p>Các bộ phận chạy thử một quy trình thực tế, góp ý màn hình và báo cáo trước khi vận hành.</p>
               </div>
             </li>
@@ -460,7 +493,7 @@
             <p class="f04-sec__sub">Mọi điểm chạm mua sắm từ ứng dụng di động đến website đều đồng bộ về một hệ quản trị thống nhất.</p>
           </div>
           <ol class="f04-flow__track">
-          <li class="f04-step">
+          <li class="f04-step"><span class="f04-step__rail" aria-hidden="true"></span>
             <div class="f04-step__top">
               <span class="f04-step__num">01</span>
               <span class="f04-step__role">Kênh bán hàng</span>
@@ -470,9 +503,9 @@
           </li>
           <li class="f04-conn" aria-hidden="true">
             <div class="f04-conn__line"></div>
-            <div class="f04-conn__carrier"><span class="f04-conn__dot"></span></div>
+            <div class="f04-conn__carrier"><span class="f04-conn__beam"></span><span class="f04-conn__dot"></span></div>
           </li>
-          <li class="f04-step">
+          <li class="f04-step"><span class="f04-step__rail" aria-hidden="true"></span>
             <div class="f04-step__top">
               <span class="f04-step__num">02</span>
               <span class="f04-step__role">Lõi vận hành</span>
@@ -482,9 +515,9 @@
           </li>
           <li class="f04-conn" aria-hidden="true">
             <div class="f04-conn__line"></div>
-            <div class="f04-conn__carrier"><span class="f04-conn__dot"></span></div>
+            <div class="f04-conn__carrier"><span class="f04-conn__beam"></span><span class="f04-conn__dot"></span></div>
           </li>
-          <li class="f04-step">
+          <li class="f04-step"><span class="f04-step__rail" aria-hidden="true"></span>
             <div class="f04-step__top">
               <span class="f04-step__num">03</span>
               <span class="f04-step__role">Mở rộng AI</span>
@@ -493,6 +526,20 @@
             <p>Hỗ trợ gợi ý sản phẩm phù hợp, chatbot bán hàng và dự báo nhu cầu nhập hàng.</p>
           </li>
           </ol>
+          <div class="f04-flow__fb" aria-hidden="true">
+            <svg viewBox="0 0 960 32" fill="none" focusable="false">
+              <path class="f04-fb-track" d="M 804 2 V 18 Q 804 24 798 24 H 162 Q 156 24 156 18 V 4" stroke="#855806" stroke-opacity="0.34" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <path d="M 152 8 L 156 3 L 160 8" stroke="#855806" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="804" cy="2" r="2.4" fill="#855806" fill-opacity="0.5"/>
+              <g class="f04-fb-orb">
+                <rect x="0" y="-1.5" width="24" height="3" rx="1.5" fill="rgba(232,189,81,0.42)"/>
+                <circle cx="0" cy="0" r="6.5" fill="rgba(232,189,81,0.32)"/>
+                <circle cx="0" cy="0" r="3" fill="#855806"/>
+                <circle cx="0" cy="0" r="1.4" fill="#fff4d1"/>
+              </g>
+            </svg>
+            <span class="f04-flow__fb-tag">Vòng đồng bộ phản hồi</span>
+          </div>
           <p class="f04-flow__foot">Quy trình mẫu tổng hợp từ các triển khai thương mại điện tử đa quốc gia và chuỗi dịch vụ năm 2025–2026.</p>
         </div>
       </section>
@@ -582,25 +629,44 @@
               </g>
             </svg>
           </div>
-          <ol class="f04-setup__list">
-            <li class="f04-setup__item">
+          <ol class="f04-setup__list"><li class="f04-setup__spine" aria-hidden="true"><span class="f04-setup__spine-lit"></span></li>
+            <li class="f04-setup__item" data-step="0">
               <span class="f04-setup__badge">01</span>
-              <div>
-                <h3>Chuẩn hóa danh mục &amp; kênh bán</h3>
+              <div class="f04-setup__body">
+                <div class="f04-setup__head"><h3>Chuẩn hóa danh mục &amp; kênh bán</h3><svg class="f04-bp f04-bp--1" viewBox="0 0 64 36" fill="none" aria-hidden="true" focusable="false">
+    <rect x="1" y="1" width="62" height="34" rx="6" stroke="#855806" stroke-opacity="0.22" stroke-width="1"/>
+    <path d="M16 7v22M32 7v22M48 7v22M8 18h48" stroke="#855806" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="2 2"/>
+    <circle class="f04-bp-p1" cx="16" cy="12" r="3" fill="#e8bd51"/>
+    <circle class="f04-bp-p2" cx="32" cy="18" r="3.2" fill="#855806"/>
+    <circle class="f04-bp-p3" cx="48" cy="24" r="3" fill="#e8bd51"/>
+  </svg></div>
                 <p>Xác định mô hình cửa hàng, thị trường, chính sách giá và hạng thẻ thành viên.</p>
               </div>
             </li>
-            <li class="f04-setup__item">
+            <li class="f04-setup__item" data-step="1">
               <span class="f04-setup__badge">02</span>
-              <div>
-                <h3>Kết nối thanh toán &amp; giao vận</h3>
+              <div class="f04-setup__body">
+                <div class="f04-setup__head"><h3>Kết nối thanh toán &amp; giao vận</h3><svg class="f04-bp f04-bp--2" viewBox="0 0 64 36" fill="none" aria-hidden="true" focusable="false">
+    <rect x="1" y="1" width="62" height="34" rx="6" stroke="#855806" stroke-opacity="0.22" stroke-width="1"/>
+    <rect x="8" y="10" width="18" height="16" rx="3" stroke="#855806" stroke-opacity="0.55" stroke-width="1.2"/>
+    <rect x="38" y="10" width="18" height="16" rx="3" stroke="#855806" stroke-opacity="0.55" stroke-width="1.2"/>
+    <path d="M26 18h12" stroke="#855806" stroke-opacity="0.5" stroke-width="1.2"/>
+    <circle cx="32" cy="18" r="2.2" fill="#e8bd51"/>
+    <rect class="f04-bp-scan" x="8" y="6" width="3" height="24" rx="1.5" fill="#e8bd51"/>
+  </svg></div>
                 <p>Tích hợp cổng thanh toán, đơn vị vận chuyển và đồng bộ tồn kho hiện có.</p>
               </div>
             </li>
-            <li class="f04-setup__item">
+            <li class="f04-setup__item" data-step="2">
               <span class="f04-setup__badge">03</span>
-              <div>
-                <h3>Ra mắt &amp; tối ưu chuyển đổi</h3>
+              <div class="f04-setup__body">
+                <div class="f04-setup__head"><h3>Ra mắt &amp; tối ưu chuyển đổi</h3><svg class="f04-bp f04-bp--3" viewBox="0 0 64 36" fill="none" aria-hidden="true" focusable="false">
+    <rect x="1" y="1" width="62" height="34" rx="6" stroke="#855806" stroke-opacity="0.22" stroke-width="1"/>
+    <path d="M10 18h12M42 18h12" stroke="#855806" stroke-opacity="0.3" stroke-width="1.1"/>
+    <circle class="f04-bp-ring" cx="32" cy="18" r="10" stroke="#e8bd51" stroke-width="1.4"/>
+    <path d="M32 10l8 8-8 8-8-8z" stroke="#855806" stroke-width="1.3" fill="rgba(232,189,81,0.16)"/>
+    <circle cx="32" cy="18" r="2.6" fill="#855806"/>
+  </svg></div>
                 <p>Kiểm thử toàn bộ luồng đặt hàng, thông báo đẩy và báo cáo bán hàng trước khi mở rộng.</p>
               </div>
             </li>
@@ -737,7 +803,7 @@
             <p class="f04-sec__sub">Mọi câu hỏi của nhân sự được xử lý trong phạm vi tài liệu đã phân quyền của chính doanh nghiệp.</p>
           </div>
           <ol class="f04-flow__track">
-          <li class="f04-step">
+          <li class="f04-step"><span class="f04-step__rail" aria-hidden="true"></span>
             <div class="f04-step__top">
               <span class="f04-step__num">01</span>
               <span class="f04-step__role">Nhân sự</span>
@@ -747,9 +813,9 @@
           </li>
           <li class="f04-conn" aria-hidden="true">
             <div class="f04-conn__line"></div>
-            <div class="f04-conn__carrier"><span class="f04-conn__dot"></span></div>
+            <div class="f04-conn__carrier"><span class="f04-conn__beam"></span><span class="f04-conn__dot"></span></div>
           </li>
-          <li class="f04-step">
+          <li class="f04-step"><span class="f04-step__rail" aria-hidden="true"></span>
             <div class="f04-step__top">
               <span class="f04-step__num">02</span>
               <span class="f04-step__role">Lõi AI nội bộ</span>
@@ -759,9 +825,9 @@
           </li>
           <li class="f04-conn" aria-hidden="true">
             <div class="f04-conn__line"></div>
-            <div class="f04-conn__carrier"><span class="f04-conn__dot"></span></div>
+            <div class="f04-conn__carrier"><span class="f04-conn__beam"></span><span class="f04-conn__dot"></span></div>
           </li>
-          <li class="f04-step">
+          <li class="f04-step"><span class="f04-step__rail" aria-hidden="true"></span>
             <div class="f04-step__top">
               <span class="f04-step__num">03</span>
               <span class="f04-step__role">Kết quả tức thời</span>
@@ -770,6 +836,20 @@
             <p>Tổng hợp câu trả lời ngắn gọn kèm nguồn trích dẫn và tùy chọn tạo lịch hoặc giao việc.</p>
           </li>
           </ol>
+          <div class="f04-flow__fb" aria-hidden="true">
+            <svg viewBox="0 0 960 32" fill="none" focusable="false">
+              <path class="f04-fb-track" d="M 804 2 V 18 Q 804 24 798 24 H 162 Q 156 24 156 18 V 4" stroke="#855806" stroke-opacity="0.34" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <path d="M 152 8 L 156 3 L 160 8" stroke="#855806" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="804" cy="2" r="2.4" fill="#855806" fill-opacity="0.5"/>
+              <g class="f04-fb-orb">
+                <rect x="0" y="-1.5" width="24" height="3" rx="1.5" fill="rgba(232,189,81,0.42)"/>
+                <circle cx="0" cy="0" r="6.5" fill="rgba(232,189,81,0.32)"/>
+                <circle cx="0" cy="0" r="3" fill="#855806"/>
+                <circle cx="0" cy="0" r="1.4" fill="#fff4d1"/>
+              </g>
+            </svg>
+            <span class="f04-flow__fb-tag">Vòng đồng bộ phản hồi</span>
+          </div>
           <p class="f04-flow__foot">Phù hợp cho doanh nghiệp cần không gian nhắn tin riêng tư kết hợp trợ lý AI trên tài liệu nội bộ.</p>
         </div>
       </section>
@@ -801,25 +881,44 @@
               </g>
             </svg>
           </div>
-          <ol class="f04-setup__list">
-            <li class="f04-setup__item">
+          <ol class="f04-setup__list"><li class="f04-setup__spine" aria-hidden="true"><span class="f04-setup__spine-lit"></span></li>
+            <li class="f04-setup__item" data-step="0">
               <span class="f04-setup__badge">01</span>
-              <div>
-                <h3>Xác định mô hình hạ tầng</h3>
+              <div class="f04-setup__body">
+                <div class="f04-setup__head"><h3>Xác định mô hình hạ tầng</h3><svg class="f04-bp f04-bp--1" viewBox="0 0 64 36" fill="none" aria-hidden="true" focusable="false">
+    <rect x="1" y="1" width="62" height="34" rx="6" stroke="#855806" stroke-opacity="0.22" stroke-width="1"/>
+    <path d="M16 7v22M32 7v22M48 7v22M8 18h48" stroke="#855806" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="2 2"/>
+    <circle class="f04-bp-p1" cx="16" cy="12" r="3" fill="#e8bd51"/>
+    <circle class="f04-bp-p2" cx="32" cy="18" r="3.2" fill="#855806"/>
+    <circle class="f04-bp-p3" cx="48" cy="24" r="3" fill="#e8bd51"/>
+  </svg></div>
                 <p>Chọn triển khai trên máy chủ riêng hoặc đám mây bảo mật theo tiêu chuẩn của doanh nghiệp.</p>
               </div>
             </li>
-            <li class="f04-setup__item">
+            <li class="f04-setup__item" data-step="1">
               <span class="f04-setup__badge">02</span>
-              <div>
-                <h3>Chuẩn hóa kho tri thức</h3>
+              <div class="f04-setup__body">
+                <div class="f04-setup__head"><h3>Chuẩn hóa kho tri thức</h3><svg class="f04-bp f04-bp--2" viewBox="0 0 64 36" fill="none" aria-hidden="true" focusable="false">
+    <rect x="1" y="1" width="62" height="34" rx="6" stroke="#855806" stroke-opacity="0.22" stroke-width="1"/>
+    <rect x="8" y="10" width="18" height="16" rx="3" stroke="#855806" stroke-opacity="0.55" stroke-width="1.2"/>
+    <rect x="38" y="10" width="18" height="16" rx="3" stroke="#855806" stroke-opacity="0.55" stroke-width="1.2"/>
+    <path d="M26 18h12" stroke="#855806" stroke-opacity="0.5" stroke-width="1.2"/>
+    <circle cx="32" cy="18" r="2.2" fill="#e8bd51"/>
+    <rect class="f04-bp-scan" x="8" y="6" width="3" height="24" rx="1.5" fill="#e8bd51"/>
+  </svg></div>
                 <p>Phân loại quy trình, tài liệu nội bộ và thiết lập quyền truy cập theo từng phòng ban.</p>
               </div>
             </li>
-            <li class="f04-setup__item">
+            <li class="f04-setup__item" data-step="2">
               <span class="f04-setup__badge">03</span>
-              <div>
-                <h3>Chạy thử &amp; tinh chỉnh trợ lý</h3>
+              <div class="f04-setup__body">
+                <div class="f04-setup__head"><h3>Chạy thử &amp; tinh chỉnh trợ lý</h3><svg class="f04-bp f04-bp--3" viewBox="0 0 64 36" fill="none" aria-hidden="true" focusable="false">
+    <rect x="1" y="1" width="62" height="34" rx="6" stroke="#855806" stroke-opacity="0.22" stroke-width="1"/>
+    <path d="M10 18h12M42 18h12" stroke="#855806" stroke-opacity="0.3" stroke-width="1.1"/>
+    <circle class="f04-bp-ring" cx="32" cy="18" r="10" stroke="#e8bd51" stroke-width="1.4"/>
+    <path d="M32 10l8 8-8 8-8-8z" stroke="#855806" stroke-width="1.3" fill="rgba(232,189,81,0.16)"/>
+    <circle cx="32" cy="18" r="2.6" fill="#855806"/>
+  </svg></div>
                 <p>Đánh giá độ chính xác câu trả lời thực tế cùng đội ngũ nội bộ trước khi mở rộng toàn công ty.</p>
               </div>
             </li>
@@ -952,7 +1051,7 @@
             <p class="f04-sec__sub">Giảm thao tác tổng hợp giấy tờ rời rạc giữa phòng nhân sự, cơ sở y tế và người lao động.</p>
           </div>
           <ol class="f04-flow__track">
-          <li class="f04-step">
+          <li class="f04-step"><span class="f04-step__rail" aria-hidden="true"></span>
             <div class="f04-step__top">
               <span class="f04-step__num">01</span>
               <span class="f04-step__role">Phòng nhân sự</span>
@@ -962,9 +1061,9 @@
           </li>
           <li class="f04-conn" aria-hidden="true">
             <div class="f04-conn__line"></div>
-            <div class="f04-conn__carrier"><span class="f04-conn__dot"></span></div>
+            <div class="f04-conn__carrier"><span class="f04-conn__beam"></span><span class="f04-conn__dot"></span></div>
           </li>
-          <li class="f04-step">
+          <li class="f04-step"><span class="f04-step__rail" aria-hidden="true"></span>
             <div class="f04-step__top">
               <span class="f04-step__num">02</span>
               <span class="f04-step__role">Cơ sở y tế</span>
@@ -974,9 +1073,9 @@
           </li>
           <li class="f04-conn" aria-hidden="true">
             <div class="f04-conn__line"></div>
-            <div class="f04-conn__carrier"><span class="f04-conn__dot"></span></div>
+            <div class="f04-conn__carrier"><span class="f04-conn__beam"></span><span class="f04-conn__dot"></span></div>
           </li>
-          <li class="f04-step">
+          <li class="f04-step"><span class="f04-step__rail" aria-hidden="true"></span>
             <div class="f04-step__top">
               <span class="f04-step__num">03</span>
               <span class="f04-step__role">Nhân viên &amp; HR</span>
@@ -985,6 +1084,20 @@
             <p>Nhân viên xem lịch sử sức khỏe bảo mật; HR theo dõi tiến độ hoàn thành toàn doanh nghiệp.</p>
           </li>
           </ol>
+          <div class="f04-flow__fb" aria-hidden="true">
+            <svg viewBox="0 0 960 32" fill="none" focusable="false">
+              <path class="f04-fb-track" d="M 804 2 V 18 Q 804 24 798 24 H 162 Q 156 24 156 18 V 4" stroke="#855806" stroke-opacity="0.34" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <path d="M 152 8 L 156 3 L 160 8" stroke="#855806" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="804" cy="2" r="2.4" fill="#855806" fill-opacity="0.5"/>
+              <g class="f04-fb-orb">
+                <rect x="0" y="-1.5" width="24" height="3" rx="1.5" fill="rgba(232,189,81,0.42)"/>
+                <circle cx="0" cy="0" r="6.5" fill="rgba(232,189,81,0.32)"/>
+                <circle cx="0" cy="0" r="3" fill="#855806"/>
+                <circle cx="0" cy="0" r="1.4" fill="#fff4d1"/>
+              </g>
+            </svg>
+            <span class="f04-flow__fb-tag">Vòng đồng bộ phản hồi</span>
+          </div>
           <p class="f04-flow__foot">Giải pháp SmartClinic thuộc hệ sinh thái sản phẩm sẵn sàng triển khai của sPhoton (Hồ sơ năng lực 2026, Slide 10–11).</p>
         </div>
       </section>
@@ -1016,25 +1129,44 @@
               </g>
             </svg>
           </div>
-          <ol class="f04-setup__list">
-            <li class="f04-setup__item">
+          <ol class="f04-setup__list"><li class="f04-setup__spine" aria-hidden="true"><span class="f04-setup__spine-lit"></span></li>
+            <li class="f04-setup__item" data-step="0">
               <span class="f04-setup__badge">01</span>
-              <div>
-                <h3>Thống nhất danh mục gói khám</h3>
+              <div class="f04-setup__body">
+                <div class="f04-setup__head"><h3>Thống nhất danh mục gói khám</h3><svg class="f04-bp f04-bp--1" viewBox="0 0 64 36" fill="none" aria-hidden="true" focusable="false">
+    <rect x="1" y="1" width="62" height="34" rx="6" stroke="#855806" stroke-opacity="0.22" stroke-width="1"/>
+    <path d="M16 7v22M32 7v22M48 7v22M8 18h48" stroke="#855806" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="2 2"/>
+    <circle class="f04-bp-p1" cx="16" cy="12" r="3" fill="#e8bd51"/>
+    <circle class="f04-bp-p2" cx="32" cy="18" r="3.2" fill="#855806"/>
+    <circle class="f04-bp-p3" cx="48" cy="24" r="3" fill="#e8bd51"/>
+  </svg></div>
                 <p>Cấu hình danh sách nhân sự, gói khám định kỳ và biểu mẫu chỉ số cần theo dõi.</p>
               </div>
             </li>
-            <li class="f04-setup__item">
+            <li class="f04-setup__item" data-step="1">
               <span class="f04-setup__badge">02</span>
-              <div>
-                <h3>Thiết lập phân quyền bảo mật</h3>
+              <div class="f04-setup__body">
+                <div class="f04-setup__head"><h3>Thiết lập phân quyền bảo mật</h3><svg class="f04-bp f04-bp--2" viewBox="0 0 64 36" fill="none" aria-hidden="true" focusable="false">
+    <rect x="1" y="1" width="62" height="34" rx="6" stroke="#855806" stroke-opacity="0.22" stroke-width="1"/>
+    <rect x="8" y="10" width="18" height="16" rx="3" stroke="#855806" stroke-opacity="0.55" stroke-width="1.2"/>
+    <rect x="38" y="10" width="18" height="16" rx="3" stroke="#855806" stroke-opacity="0.55" stroke-width="1.2"/>
+    <path d="M26 18h12" stroke="#855806" stroke-opacity="0.5" stroke-width="1.2"/>
+    <circle cx="32" cy="18" r="2.2" fill="#e8bd51"/>
+    <rect class="f04-bp-scan" x="8" y="6" width="3" height="24" rx="1.5" fill="#e8bd51"/>
+  </svg></div>
                 <p>Tách bạch quyền xem hồ sơ cá nhân của nhân viên và báo cáo tổng hợp của HR.</p>
               </div>
             </li>
-            <li class="f04-setup__item">
+            <li class="f04-setup__item" data-step="2">
               <span class="f04-setup__badge">03</span>
-              <div>
-                <h3>Vận hành đợt khám đầu tiên</h3>
+              <div class="f04-setup__body">
+                <div class="f04-setup__head"><h3>Vận hành đợt khám đầu tiên</h3><svg class="f04-bp f04-bp--3" viewBox="0 0 64 36" fill="none" aria-hidden="true" focusable="false">
+    <rect x="1" y="1" width="62" height="34" rx="6" stroke="#855806" stroke-opacity="0.22" stroke-width="1"/>
+    <path d="M10 18h12M42 18h12" stroke="#855806" stroke-opacity="0.3" stroke-width="1.1"/>
+    <circle class="f04-bp-ring" cx="32" cy="18" r="10" stroke="#e8bd51" stroke-width="1.4"/>
+    <path d="M32 10l8 8-8 8-8-8z" stroke="#855806" stroke-width="1.3" fill="rgba(232,189,81,0.16)"/>
+    <circle cx="32" cy="18" r="2.6" fill="#855806"/>
+  </svg></div>
                 <p>Hỗ trợ đồng bộ dữ liệu, hướng dẫn sử dụng và bàn giao vận hành cho doanh nghiệp.</p>
               </div>
             </li>

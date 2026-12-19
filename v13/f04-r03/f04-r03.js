@@ -202,71 +202,171 @@
       });
     }
 
-    /* 2. Flow 3 Cards + 2 Optical Connectors — 1-shot slow (3.4s) triggered cleanly in view */
+    /* 2. Flow Optical Data Relay — 01 -> 02 -> 03 -> Feedback Loop + Hover/Tap Trigger */
     var flow = panel.querySelector('.f04-flow');
-    if (flow && !flow.dataset.flowDone) {
+    if (flow) {
       var steps = flow.querySelectorAll('.f04-step');
       var conns = flow.querySelectorAll('.f04-conn');
-      var runFlow = function () {
-        if (flow.dataset.flowDone) return;
-        flow.dataset.flowDone = '1';
-        if (reduced()) return;
-        setTimeout(function () {
-          if (reduced()) return;
-          var stepMs = window.innerWidth <= 980 ? 760 : 880;
-          for (var s = 0; s < steps.length; s++) {
-            (function (idx) {
-              setTimeout(function () {
-                if (reduced()) return;
-                steps[idx].classList.add('is-lit');
-                if (conns[idx]) conns[idx].classList.add('is-pulse');
-                setTimeout(function () {
-                  steps[idx].classList.remove('is-lit');
-                  if (conns[idx]) conns[idx].classList.remove('is-pulse');
-                }, stepMs + 160);
-              }, idx * stepMs);
-            })(s);
-          }
-        }, 260);
-      };
+      var fb = flow.querySelector('.f04-flow__fb');
+      var flowTimers = [];
+      var flowInView = false;
+      var flowUserActive = false;
+      var flowStarted = false;
+
+      function clearFlowTimers() {
+        for (var t = 0; t < flowTimers.length; t++) clearTimeout(flowTimers[t]);
+        flowTimers.length = 0;
+      }
+
+      function pulseStep(idx, withConn) {
+        if (paused() || !steps[idx]) return;
+        steps[idx].classList.remove('is-lit');
+        void steps[idx].offsetWidth;
+        steps[idx].classList.add('is-lit');
+        if (withConn && conns[idx]) {
+          conns[idx].classList.remove('is-pulse');
+          void conns[idx].offsetWidth;
+          conns[idx].classList.add('is-pulse');
+        }
+        flowTimers.push(setTimeout(function () {
+          steps[idx].classList.remove('is-lit');
+          if (withConn && conns[idx]) conns[idx].classList.remove('is-pulse');
+        }, 920));
+      }
+
+      function runFlowCycle(isAuto) {
+        if (paused()) return;
+        var stepMs = window.innerWidth <= 980 ? 740 : 820;
+        for (var s = 0; s < steps.length; s++) {
+          (function (idx) {
+            flowTimers.push(setTimeout(function () {
+              if (paused()) return;
+              pulseStep(idx, true);
+            }, idx * stepMs));
+          })(s);
+        }
+        /* Closed-loop feedback pulse 03 -> 01 on desktop */
+        if (fb && window.innerWidth > 980) {
+          flowTimers.push(setTimeout(function () {
+            if (paused()) return;
+            fb.classList.remove('is-fb');
+            void fb.offsetWidth;
+            fb.classList.add('is-fb');
+            flowTimers.push(setTimeout(function () { fb.classList.remove('is-fb'); }, 1400));
+          }, steps.length * stepMs - 140));
+        }
+        /* Gentle desktop-only auto-repeat every ~5.4s while visible and idle */
+        if (isAuto && window.innerWidth > 980) {
+          flowTimers.push(setTimeout(function () {
+            if (flowInView && !flowUserActive && !paused()) runFlowCycle(true);
+          }, steps.length * stepMs + 4200));
+        }
+      }
+
+      if (!flow.dataset.relayBound) {
+        flow.dataset.relayBound = '1';
+        for (var fs = 0; fs < steps.length; fs++) {
+          (function (idx) {
+            var triggerInteractive = function () {
+              flowUserActive = true;
+              clearFlowTimers();
+              if (paused()) return;
+              if (idx > 0 && conns[idx - 1]) {
+                conns[idx - 1].classList.remove('is-pulse');
+                void conns[idx - 1].offsetWidth;
+                conns[idx - 1].classList.add('is-pulse');
+                flowTimers.push(setTimeout(function () { conns[idx - 1].classList.remove('is-pulse'); }, 840));
+              }
+              pulseStep(idx, idx < conns.length);
+            };
+            steps[idx].addEventListener('click', triggerInteractive);
+            steps[idx].addEventListener('mouseenter', function () {
+              if (window.matchMedia && window.matchMedia('(hover: hover)').matches) triggerInteractive();
+            });
+          })(fs);
+        }
+      }
+
       if ('IntersectionObserver' in window) {
         var ioF = new IntersectionObserver(function (entries) {
-          if (entries[0] && entries[0].isIntersecting) { runFlow(); ioF.disconnect(); }
-        }, { threshold: 0.48 });
+          flowInView = !!(entries[0] && entries[0].isIntersecting);
+          if (flowInView && !flowStarted) {
+            flowStarted = true;
+            flowTimers.push(setTimeout(function () { runFlowCycle(true); }, 240));
+          } else if (flowInView && !flowUserActive && window.innerWidth > 980) {
+            clearFlowTimers();
+            flowTimers.push(setTimeout(function () { runFlowCycle(true); }, 2400));
+          } else if (!flowInView) {
+            clearFlowTimers();
+          }
+        }, { threshold: 0.42 });
         ioF.observe(flow);
         observers.push(ioF);
       }
+
+      activeCleanups.push(clearFlowTimers);
     }
 
-    /* 3. Setup Layer Separation + Bridge Pulse -> Badges — 1-shot slow triggered cleanly in view */
+    /* 3. Setup Optical Blueprint Calibration — Sequential Spine + 3 Mini Blueprints + Hover/Tap Replay */
     var setup = panel.querySelector('.f04-setup');
-    if (setup && !setup.dataset.setupDone) {
+    if (setup) {
       var items = setup.querySelectorAll('.f04-setup__item');
-      var runSetup = function () {
-        if (setup.dataset.setupDone || reduced()) return;
-        setup.dataset.setupDone = '1';
-        setTimeout(function () {
-          if (reduced()) return;
-          setup.classList.add('is-run');
-          var delays = [650, 1130, 1610];
-          for (var m = 0; m < items.length; m++) {
-            (function (idx) {
-              setTimeout(function () {
-                if (reduced()) return;
-                items[idx].classList.add('is-lit');
-                setTimeout(function () { items[idx].classList.remove('is-lit'); }, 780);
-              }, delays[idx] || 650);
-            })(m);
-          }
-        }, 260);
-      };
-      if ('IntersectionObserver' in window) {
-        var ioS = new IntersectionObserver(function (entries) {
-          if (entries[0] && entries[0].isIntersecting) { runSetup(); ioS.disconnect(); }
-        }, { threshold: 0.48 });
-        ioS.observe(setup);
-        observers.push(ioS);
+      var setupTimers = [];
+
+      function clearSetupTimers() {
+        for (var t = 0; t < setupTimers.length; t++) clearTimeout(setupTimers[t]);
+        setupTimers.length = 0;
       }
+
+      function pulseSetupItem(idx) {
+        if (paused() || !items[idx]) return;
+        items[idx].classList.remove('is-lit');
+        void items[idx].offsetWidth;
+        items[idx].classList.add('is-lit');
+        setupTimers.push(setTimeout(function () {
+          items[idx].classList.remove('is-lit');
+        }, 1150));
+      }
+
+      if (!setup.dataset.bpBound) {
+        setup.dataset.bpBound = '1';
+        for (var si = 0; si < items.length; si++) {
+          (function (idx) {
+            items[idx].addEventListener('click', function () { pulseSetupItem(idx); });
+            items[idx].addEventListener('mouseenter', function () {
+              if (window.matchMedia && window.matchMedia('(hover: hover)').matches) pulseSetupItem(idx);
+            });
+          })(si);
+        }
+      }
+
+      if (!setup.dataset.setupDone) {
+        var runSetup = function () {
+          if (setup.dataset.setupDone || reduced()) return;
+          setup.dataset.setupDone = '1';
+          setupTimers.push(setTimeout(function () {
+            if (paused()) return;
+            setup.classList.add('is-run');
+            var delays = [520, 1140, 1760];
+            for (var m = 0; m < items.length; m++) {
+              (function (idx) {
+                setupTimers.push(setTimeout(function () {
+                  pulseSetupItem(idx);
+                }, delays[idx] || 520));
+              })(m);
+            }
+          }, 220));
+        };
+        if ('IntersectionObserver' in window) {
+          var ioS = new IntersectionObserver(function (entries) {
+            if (entries[0] && entries[0].isIntersecting) { runSetup(); ioS.disconnect(); }
+          }, { threshold: 0.42 });
+          ioS.observe(setup);
+          observers.push(ioS);
+        }
+      }
+
+      activeCleanups.push(clearSetupTimers);
     }
   }
 

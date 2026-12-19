@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self' data:; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>F04-r03 · Hệ sinh thái 4 sản phẩm sPhoton (Chuẩn UI .spr-*) · sPhoton</title>
+  <meta name="description" content="Bản demo đủ 4 sản phẩm cốt lõi WorkdoneERP, sPhoton eCom, sPhotonChat AI và SmartClinic đồng bộ 100% tiêu chuẩn UI Trang chủ H17.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/assets/css/spr-foundation.css">
+  <link rel="stylesheet" href="/assets/css/spr-navigation.css">
+  <link rel="stylesheet" href="/assets/css/spr-consult.css">
+  <link rel="stylesheet" href="/assets/css/spr-photon.css">
+  <link rel="stylesheet" href="f04-r03.css">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/ibm-plex-sans/ibm-plex-sans-vietnamese-700-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/ibm-plex-sans/ibm-plex-sans-latin-700-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/be-vietnam-pro/be-vietnam-pro-vietnamese-400-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/be-vietnam-pro/be-vietnam-pro-latin-400-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/be-vietnam-pro/be-vietnam-pro-vietnamese-600-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/be-vietnam-pro/be-vietnam-pro-latin-600-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/be-vietnam-pro/be-vietnam-pro-vietnamese-700-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/be-vietnam-pro/be-vietnam-pro-latin-700-normal.woff2">
+  <script defer src="/assets/js/spr-navigation.js"></script>
+  <script defer src="/assets/js/spr-consult.js"></script>
+  <script defer src="f04-r03.js"></script>
+</head>
+<body class="spr-root spr-surface--dark" data-spr-design="plex" data-spr-template="product-detail">
+  <a class="spr-skip" href="#spr-main">Đến nội dung chính</a>
+
+  <header class="spr-head" data-spr-header>
+    <div class="spr-container">
+      <a class="spr-brand" href="/"><img src="/assets/images/sphoton-logo.svg" alt="sPhoton Technology" width="147" height="41" fetchpriority="high"></a>
+      <button type="button" class="spr-toggle" aria-expanded="false" aria-controls="spr-nav" aria-label="Trình đơn" data-spr-open="Trình đơn" data-spr-close="Đóng"></button>
+      <nav id="spr-nav" aria-label="Trình đơn">
+        <a href="/">Trang chủ</a>
+        <a href="/vi-products#san-pham" aria-current="page">Sản phẩm</a>
+        <a href="/vi-services">Dịch vụ</a>
+        <a href="/vi-about#gioi-thieu">Giới thiệu</a>
+        <a href="/vi-blog">Blog</a>
+        <a href="/vi-jobs">Tuyển dụng</a>
+      </nav>
+      <div class="spr-group spr-lang">
+        <button type="button" aria-controls="spr-languages" aria-expanded="false" aria-label="Ngôn ngữ · Tiếng Việt">
+          <svg class="spr-lang__globe" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35"><circle cx="8" cy="8" r="6.5"/><ellipse cx="8" cy="8" rx="3" ry="6.5"/><path d="M1.5 8h13"/></svg>VI
+        </button>
+        <div class="spr-panel" id="spr-languages" hidden>
+          <span lang="vi" aria-current="true">Tiếng Việt</span>
+          <a lang="en" hreflang="en" href="/en-product-workdone#chi-tiet">English</a>
+          <a lang="ja" hreflang="ja" href="/ja-product-workdone#chi-tiet">日本語</a>
+          <a lang="ko" hreflang="ko" href="/ko-product-workdone#chi-tiet">한국어</a>
+          <a lang="zh" hreflang="zh" href="/zh-product-workdone#chi-tiet">中文</a>
+        </div>
+      </div>
+      <a href="#lien-he" class="spr-consult" data-spr-consult data-spr-source="header">
+        <span class="spr-consult__wide">Nhận tư vấn</span>
+        <span class="spr-consult__compact">Tư vấn</span>
+      </a>
+    </div>
+  </header>
+
+  <nav class="f04-subbar spr-surface--dark" aria-label="Chọn nhanh 4 sản phẩm cốt lõi">
+    <div class="spr-container f04-subbar__in">
+      <div class="f04-tabs" role="tablist">
+        <button type="button" class="f04-tab" role="tab" data-pick="workdone" aria-selected="true"><i class="f04-dot" aria-hidden="true"></i>WorkdoneERP</button>
+        <button type="button" class="f04-tab" role="tab" data-pick="ecom" aria-selected="false"><i class="f04-dot" aria-hidden="true"></i>sPhoton eCom</button>
+        <button type="button" class="f04-tab" role="tab" data-pick="chat" aria-selected="false"><i class="f04-dot" aria-hidden="true"></i>sPhotonChat AI</button>
+        <button type="button" class="f04-tab" role="tab" data-pick="smartclinic" aria-selected="false"><i class="f04-dot" aria-hidden="true"></i>SmartClinic</button>
+      </div>
+      <a class="f04-subbar__all" href="/vi-products#san-pham">← Tất cả 4 sản phẩm</a>
+    </div>
+  </nav>
+
+  <main id="spr-main" tabindex="-1">
+    <div class="f04-panel" data-product="workdone">
+      <section class="f04-hero spr-surface--dark" tabindex="-1">
+        <div class="spr-container f04-hero__grid">
+          <div>
+            <p class="spr-eyebrow">Quản trị doanh nghiệp (ERP)</p>
+            <h1>WorkdoneERP</h1>
+            <p class="f04-hero__lead">ERP cho doanh nghiệp vừa và lớn: kết nối tài chính, bán hàng, nhân sự, sản xuất và kho trên một nền tảng; hỗ trợ AI dự báo xu hướng và tự động hóa quy trình.</p>
+            <div class="f04-hero__actions">
+              <a class="spr-button" href="#lien-he" data-spr-consult data-spr-source="detail" data-spr-need="product-workdone">Tư vấn WorkdoneERP</a>
+              <a class="spr-link" href="#f04-proj-workdone">Xem 3 dự án thực tế <span class="spr-arrow" aria-hidden="true">↓</span></a>
+            </div>
+            <div class="f04-hero__meta"><div><strong>600 – 2.000+</strong><span>Nhân sự vận hành thực tế</span></div><div><strong>4 phân hệ lõi</strong><span>Cấu hình theo quy trình riêng</span></div></div>
+          </div>
+
+          <div class="f04-arch" data-active="0">
+            <div class="f04-arch__cap">
+              <span>Kiến trúc hội tụ dữ liệu</span>
+              <span class="f04-arch__tag"><i class="f04-dot" aria-hidden="true"></i>Chọn từng phân hệ</span>
+            </div>
+            <div class="f04-nodes" role="group" aria-label="Bốn thành phần WorkdoneERP">
+            <button type="button" class="f04-node" data-branch="0" aria-pressed="true">
+              <span class="f04-node__top"><span class="f04-node__idx">01</span><i class="f04-node__dot" aria-hidden="true"></i></span>
+              <strong>Bán hàng &amp; dự án</strong>
+              <span>Theo dõi khách hàng, hợp đồng và tiến độ từng dự án theo thời gian thực.</span>
+            </button>
+            <button type="button" class="f04-node" data-branch="1" aria-pressed="false">
+              <span class="f04-node__top"><span class="f04-node__idx">02</span><i class="f04-node__dot" aria-hidden="true"></i></span>
+              <strong>Nhân sự</strong>
+              <span>Quản lý hồ sơ ứng viên, chấm công, bảng lương và đội ngũ vận hành.</span>
+            </button>
+            <button type="button" class="f04-node" data-branch="2" aria-pressed="false">
+              <span class="f04-node__top"><span class="f04-node__idx">03</span><i class="f04-node__dot" aria-hidden="true"></i></span>
+              <strong>Tài chính</strong>
+              <span>Theo dõi thu chi, công nợ và dòng tiền theo từng dự án, phòng ban.</span>
+            </button>
+            <button type="button" class="f04-node" data-branch="3" aria-pressed="false">
+              <span class="f04-node__top"><span class="f04-node__idx">04</span><i class="f04-node__dot" aria-hidden="true"></i></span>
+              <strong>Kho &amp; sản xuất</strong>
+              <span>Kiểm soát tồn kho theo nhà máy, công trường và định mức vật tư.</span>
+            </button>
+            </div>
+
+            <svg class="f04-circuit" viewBox="0 0 600 104" fill="none" aria-hidden="true" focusable="false">
+              <path class="f04-trace-base" d="M140 0 V26 L240 66 V104"/>
+              <path class="f04-trace-base" d="M460 0 V26 L360 66 V104"/>
+              <path class="f04-trace-base" d="M210 0 V42 L284 72 V104"/>
+              <path class="f04-trace-base" d="M390 0 V42 L316 72 V104"/>
+              <path class="f04-trace-lit" data-b="0" d="M140 0 V26 L240 66 V104"/>
+              <path class="f04-trace-lit" data-b="1" d="M460 0 V26 L360 66 V104"/>
+              <path class="f04-trace-lit" data-b="2" d="M210 0 V42 L284 72 V104"/>
+              <path class="f04-trace-lit" data-b="3" d="M390 0 V42 L316 72 V104"/>
+              <g fill="#e8bd51">
+                <circle cx="240" cy="66" r="2" opacity=".75"/>
+                <circle cx="360" cy="66" r="1.8" opacity=".65"/>
+                <circle cx="272" cy="86" r="1.4" opacity=".7"/>
+                <circle cx="329" cy="88" r="1.3" opacity=".55"/>
+                <circle cx="300" cy="79" r="2" opacity=".8"/>
+                <circle cx="255" cy="95" r="1.1" opacity=".48"/>
+                <circle cx="344" cy="94" r="1.4" opacity=".45"/>
+              </g>
+              <g class="f04-orb" data-b="0"><circle r="7.5" fill="rgba(232,189,81,0.28)"/><circle r="3.2" fill="#FFF4D1"/></g>
+              <g class="f04-orb" data-b="1"><circle r="7.5" fill="rgba(232,189,81,0.28)"/><circle r="3.2" fill="#FFF4D1"/></g>
+              <g class="f04-orb" data-b="2"><circle r="7.5" fill="rgba(232,189,81,0.28)"/><circle r="3.2" fill="#FFF4D1"/></g>
+              <g class="f04-orb" data-b="3"><circle r="7.5" fill="rgba(232,189,81,0.28)"/><circle r="3.2" fill="#FFF4D1"/></g>
+            </svg>
+
+            <div class="f04-core">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+              <div><strong>Các bộ phận dùng chung dữ liệu</strong> · <span>1 lõi đồng bộ</span></div>
+            </div>
+            <p class="f04-arch__note">Chọn hoặc chạm từng phân hệ để xem luồng dữ liệu hội tụ về lõi.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="spr-surface--ivory">
+      <section id="f04-flow-workdone" class="f04-sec f04-flow" aria-labelledby="f04-flow-title-workdone">
+        <div class="spr-container">
+          <div class="f04-sec__head">
+            <div>
+              <p class="spr-eyebrow">Luồng nghiệp vụ mẫu</p>
+              <h2 id="f04-flow-title-workdone">Ví dụ về tuyển dụng theo dự án</h2>
+            </div>
+            <p class="f04-sec__sub">Dữ liệu đi liền mạch từ nhu cầu dự án sang nhân sự và báo cáo vị trí trống trên cùng một nền tảng.</p>
+          </div>
+          <ol class="f04-flow__track">
+          <li class="f04-step">
+            <div class="f04-step__top">
+              <span class="f04-step__num">01</span>
+              <span class="f04-step__role">Trưởng dự án</span>
+            </div>
+            <h3>Ghi nhận nhu cầu</h3>
+            <p>Trưởng dự án nêu vị trí cần tuyển và thời điểm cần người trực tiếp trên hồ sơ dự án.</p>
+          </li>
+          <li class="f04-conn" aria-hidden="true">
+            <div class="f04-conn__line"></div>
+            <div class="f04-conn__carrier"><span class="f04-conn__dot"></span></div>
+          </li>
+          <li class="f04-step">
+            <div class="f04-step__top">
+              <span class="f04-step__num">02</span>
+              <span class="f04-step__role">Bộ phận nhân sự</span>
+            </div>
+            <h3>Cập nhật ứng viên</h3>
+            <p>Bộ phận nhân sự cập nhật hồ sơ ứng viên theo từng vị trí của dự án.</p>
+          </li>
+          <li class="f04-conn" aria-hidden="true">
+            <div class="f04-conn__line"></div>
+            <div class="f04-conn__carrier"><span class="f04-conn__dot"></span></div>
+          </li>
+          <li class="f04-step">
+            <div class="f04-step__top">
+              <span class="f04-step__num">03</span>
+              <span class="f04-step__role">Đồng bộ dữ liệu</span>
+            </div>
+            <h3>Rà soát vị trí còn trống</h3>
+            <p>Trưởng dự án cùng nhân sự xem ngay vị trí còn thiếu người để ưu tiên tuyển tiếp.</p>
+          </li>
+          </ol>
+          <p class="f04-flow__foot">Ví dụ này dựa trên các nhóm dữ liệu của KOS ONE gồm dự án, ứng viên và nhân sự. Các bước cụ thể cần được thống nhất với từng doanh nghiệp.</p>
+        </div>
+      </section>
+
+      <section id="f04-proj-workdone" class="f04-sec" tabindex="-1" aria-labelledby="f04-proj-title-workdone">
+        <div class="spr-container">
+          <div class="f04-sec__head">
+            <div>
+              <p class="spr-eyebrow">Dự án tiêu biểu 2025–2026 · ERP</p>
+              <h2 id="f04-proj-title-workdone">Vận hành doanh nghiệp từ 600 đến 2.000+ nhân sự</h2>
+            </div>
+            <p class="f04-sec__sub">Giao diện hệ thống thực tế từ Hồ sơ năng lực sPhoton 2026 (đã làm mờ nhẹ thông tin cá nhân và số liệu nhạy cảm).</p>
+          </div>
+          <div class="f04-proj-grid">
+          <article class="f04-proj">
+            <div class="f04-proj__frame">
+              <div class="f04-proj__chrome"><span class="f04-proj__dots" aria-hidden="true"><i></i><i></i><i></i></span><span>KOS ONE · ERP</span></div>
+              <img src="img/kos-one.webp" srcset="img/kos-one-640.webp 640w, img/kos-one.webp 960w" sizes="(min-width: 981px) 360px, 92vw" width="960" height="478" loading="lazy" decoding="async" alt="Giao diện tổng quan hệ thống ERP KOS ONE của Công ty Nhân Lực Quốc Dân">
+            </div>
+            <div class="f04-proj__body">
+              <div class="f04-proj__top">
+                <h3>KOS ONE</h3>
+                <span class="f04-proj__sector">Nhân lực</span>
+              </div>
+              <p class="f04-proj__scale">2.000+ nhân sự trên hệ thống</p>
+              <p class="f04-proj__desc">ERP quản lý dự án, ứng viên, cộng tác viên, khách hàng, nhân sự và tài chính cho Công ty Nhân Lực Quốc Dân.</p>
+              <a class="spr-button spr-button--outline" href="#lien-he" data-spr-consult data-spr-source="projects" data-spr-project="project-kos-one" data-spr-need="product-workdone"><span>Tư vấn giải pháp tương tự</span><span class="spr-arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="f04-proj">
+            <div class="f04-proj__frame">
+              <div class="f04-proj__chrome"><span class="f04-proj__dots" aria-hidden="true"><i></i><i></i><i></i></span><span>LeeHomes · ERP</span></div>
+              <img src="img/leehomes.webp" srcset="img/leehomes-640.webp 640w, img/leehomes.webp 960w" sizes="(min-width: 981px) 360px, 92vw" width="960" height="509" loading="lazy" decoding="async" alt="Giao diện quản lý bảng hàng và đội kinh doanh bất động sản LeeHomes">
+            </div>
+            <div class="f04-proj__body">
+              <div class="f04-proj__top">
+                <h3>LeeHomes</h3>
+                <span class="f04-proj__sector">Bất động sản</span>
+              </div>
+              <p class="f04-proj__scale">600+ nhân sự môi giới</p>
+              <p class="f04-proj__desc">Quản lý bảng hàng, kho khách hàng, nhân sự, KPI và bảng xếp hạng đội kinh doanh bất động sản.</p>
+              <a class="spr-button spr-button--outline" href="#lien-he" data-spr-consult data-spr-source="projects" data-spr-project="project-leehomes" data-spr-need="product-workdone"><span>Tư vấn giải pháp tương tự</span><span class="spr-arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="f04-proj">
+            <div class="f04-proj__frame">
+              <div class="f04-proj__chrome"><span class="f04-proj__dots" aria-hidden="true"><i></i><i></i><i></i></span><span>WorkdoneERP · Xây dựng</span></div>
+              <img src="img/workdone-kien-truc.webp" srcset="img/workdone-kien-truc-640.webp 640w, img/workdone-kien-truc.webp 960w" sizes="(min-width: 981px) 360px, 92vw" width="960" height="507" loading="lazy" decoding="async" alt="Giao diện quản lý kho và nhân sự WorkdoneERP của CTCP Đầu tư Xây dựng Công trình Kiến trúc">
+            </div>
+            <div class="f04-proj__body">
+              <div class="f04-proj__top">
+                <h3>CTCP ĐTXD Công trình Kiến trúc</h3>
+                <span class="f04-proj__sector">Sản xuất · Xây dựng</span>
+              </div>
+              <p class="f04-proj__scale">30+ năm · 2 nhà máy chế biến gỗ</p>
+              <p class="f04-proj__desc">WorkdoneERP quản lý kho theo nhà máy và công trường, nhân sự, chấm công và bảng lương.</p>
+              <a class="spr-button spr-button--outline" href="#lien-he" data-spr-consult data-spr-source="projects" data-spr-project="project-kien-truc" data-spr-need="product-workdone"><span>Tư vấn giải pháp tương tự</span><span class="spr-arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          </div>
+        </div>
+      </section>
+      <section class="f04-sec f04-setup" aria-labelledby="f04-setup-title-workdone">
+        <div class="spr-container f04-setup__grid">
+          <div>
+            <p class="spr-eyebrow">Lộ trình áp dụng</p>
+            <h2 id="f04-setup-title-workdone">Triển khai theo quy trình của doanh nghiệp</h2>
+            <svg class="f04-setup__svg" viewBox="0 0 380 174" fill="none" stroke="#855806" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path opacity=".22" stroke-dasharray="3 5" d="M6 86h330M170 4v166"/>
+              <path stroke-width="1.2" d="M12 114h44l28-15h48"/>
+              <path stroke-width="1.35" d="M252 54 H374"/>
+              <g class="f04-layer f04-layer--bot" fill="#faf7f0" stroke="#855806" stroke-width="1.2"><path d="m170 75 82 41-82 41-82-41z"/></g>
+              <g class="f04-layer f04-layer--mid" fill="#faf7f0" stroke="#855806" stroke-width="1.2"><path d="m170 45 82 41-82 41-82-41z"/></g>
+              <g class="f04-layer f04-layer--top" fill="#faf7f0" stroke="#855806" stroke-width="1.25">
+                <path d="m170 15 82 41-82 41-82-41z"/>
+                <path stroke-width="1.8" d="m170 33 44 22-44 22-44-22z"/>
+                <path fill="#e8bd51" stroke="none" d="m170 45 22 11-22 11-22-11z"/>
+              </g>
+              <g fill="#e8bd51" stroke="none">
+                <circle cx="12" cy="114" r="3.2"/>
+                <circle cx="372" cy="54" r="3.2"/>
+                <circle cx="364" cy="46" r="1.4"/>
+              </g>
+              <g class="f04-bridge-orb" stroke="none">
+                <circle r="8" fill="rgba(232,189,81,0.3)"/>
+                <circle r="3.6" fill="#e8bd51"/>
+              </g>
+            </svg>
+          </div>
+          <ol class="f04-setup__list">
+            <li class="f04-setup__item">
+              <span class="f04-setup__badge">01</span>
+              <div>
+                <h3>Khảo sát nghiệp vụ</h3>
+                <p>Cùng xác định phân hệ ưu tiên, vai trò phê duyệt và các đầu mối sử dụng hệ thống.</p>
+              </div>
+            </li>
+            <li class="f04-setup__item">
+              <span class="f04-setup__badge">02</span>
+              <div>
+                <h3>Đánh giá khả năng kết nối</h3>
+                <p>Thống nhất danh mục, mã dữ liệu và rà soát phần mềm kế toán, nhân sự hoặc kho hiện có.</p>
+              </div>
+            </li>
+            <li class="f04-setup__item">
+              <span class="f04-setup__badge">03</span>
+              <div>
+                <h3>Điều chỉnh và kiểm tra</h3>
+                <p>Các bộ phận chạy thử một quy trình thực tế, góp ý màn hình và báo cáo trước khi vận hành.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="f04-other" aria-labelledby="f04-other-title-workdone">
+        <div class="spr-container">
+          <div class="f04-other__head">
+            <h2 id="f04-other-title-workdone">Khám phá 3 sản phẩm khác của sPhoton</h2>
+            <a class="spr-link" href="/vi-products#san-pham">Xem tất cả <span class="spr-arrow" aria-hidden="true">→</span></a>
+          </div>
+          <div class="f04-other__grid">
+            <button type="button" class="f04-other__card" data-pick="ecom">
+              <div><strong>sPhoton eCom</strong><span>Bán hàng đa kênh, kho, đại lý &amp; thẻ thành viên</span></div>
+              <span class="spr-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="f04-other__card" data-pick="chat">
+              <div><strong>sPhotonChat AI</strong><span>Nhắn tin nội bộ tự chủ dữ liệu &amp; trợ lý AI</span></div>
+              <span class="spr-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="f04-other__card" data-pick="smartclinic">
+              <div><strong>SmartClinic</strong><span>Khám sức khỏe định kỳ &amp; hồ sơ sức khỏe điện tử</span></div>
+              <span class="spr-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      </div>
+    </div>
+    <div class="f04-panel" data-product="ecom" hidden>
+      <section class="f04-hero spr-surface--dark" tabindex="-1">
+        <div class="spr-container f04-hero__grid">
+          <div>
+            <p class="spr-eyebrow">Thương mại điện tử (eCommerce)</p>
+            <h1>sPhoton eCom</h1>
+            <p class="f04-hero__lead">App và web bán hàng mang thương hiệu riêng: quản lý sản phẩm theo thị trường, đơn hàng, tồn kho, hệ thống đại lý, khách hàng thân thiết và thông báo đẩy.</p>
+            <div class="f04-hero__actions">
+              <a class="spr-button" href="#lien-he" data-spr-consult data-spr-source="detail" data-spr-need="product-ecom">Tư vấn sPhoton eCom</a>
+              <a class="spr-link" href="#f04-proj-ecom">Xem 3 dự án thực tế <span class="spr-arrow" aria-hidden="true">↓</span></a>
+            </div>
+            <div class="f04-hero__meta"><div><strong>100.000+</strong><span>Khách hàng trên ứng dụng</span></div><div><strong>20.000+</strong><span>Mã hàng đa thị trường</span></div></div>
+          </div>
+
+          <div class="f04-arch f04-arch--out" data-active="0">
+            <div class="f04-arch__cap">
+              <span>Kiến trúc phân phối đa kênh</span>
+              <span class="f04-arch__tag"><i class="f04-dot" aria-hidden="true"></i>Chọn từng phân hệ</span>
+            </div>
+            <div class="f04-nodes" role="group" aria-label="Bốn thành phần sPhoton eCom">
+            <button type="button" class="f04-node" data-branch="0" aria-pressed="true">
+              <span class="f04-node__top"><span class="f04-node__idx">01</span><i class="f04-node__dot" aria-hidden="true"></i></span>
+              <strong>App &amp; Web thương hiệu</strong>
+              <span>Bán hàng đa quốc gia, đa cửa hàng với trải nghiệm mua sắm mang bản sắc riêng.</span>
+            </button>
+            <button type="button" class="f04-node" data-branch="1" aria-pressed="false">
+              <span class="f04-node__top"><span class="f04-node__idx">02</span><i class="f04-node__dot" aria-hidden="true"></i></span>
+              <strong>Đơn hàng &amp; tồn kho</strong>
+              <span>Đồng bộ giỏ hàng, lịch giao lắp và tồn kho theo từng cửa hàng, khu vực.</span>
+            </button>
+            <button type="button" class="f04-node" data-branch="2" aria-pressed="false">
+              <span class="f04-node__top"><span class="f04-node__idx">03</span><i class="f04-node__dot" aria-hidden="true"></i></span>
+              <strong>Hệ thống đại lý</strong>
+              <span>Quản lý bảng giá, chiết khấu, thu mua và phân phối đơn cho mạng lưới đại lý.</span>
+            </button>
+            <button type="button" class="f04-node" data-branch="3" aria-pressed="false">
+              <span class="f04-node__top"><span class="f04-node__idx">04</span><i class="f04-node__dot" aria-hidden="true"></i></span>
+              <strong>Thành viên &amp; ưu đãi</strong>
+              <span>Thẻ thành viên nhiều hạng, tích điểm chi tiêu, mã độc quyền và ưu đãi sinh nhật.</span>
+            </button>
+            </div>
+
+            <svg class="f04-circuit" viewBox="0 0 600 104" fill="none" aria-hidden="true" focusable="false">
+              <path class="f04-trace-base" d="M140 0 V26 L240 66 V104"/>
+              <path class="f04-trace-base" d="M460 0 V26 L360 66 V104"/>
+              <path class="f04-trace-base" d="M210 0 V42 L284 72 V104"/>
+              <path class="f04-trace-base" d="M390 0 V42 L316 72 V104"/>
+              <path class="f04-trace-lit" data-b="0" d="M140 0 V26 L240 66 V104"/>
+              <path class="f04-trace-lit" data-b="1" d="M460 0 V26 L360 66 V104"/>
+              <path class="f04-trace-lit" data-b="2" d="M210 0 V42 L284 72 V104"/>
+              <path class="f04-trace-lit" data-b="3" d="M390 0 V42 L316 72 V104"/>
+              <g fill="#e8bd51">
+                <circle cx="240" cy="66" r="2" opacity=".75"/>
+                <circle cx="360" cy="66" r="1.8" opacity=".65"/>
+                <circle cx="272" cy="86" r="1.4" opacity=".7"/>
+                <circle cx="329" cy="88" r="1.3" opacity=".55"/>
+                <circle cx="300" cy="79" r="2" opacity=".8"/>
+                <circle cx="255" cy="95" r="1.1" opacity=".48"/>
+                <circle cx="344" cy="94" r="1.4" opacity=".45"/>
+              </g>
+              <g class="f04-orb" data-b="0"><circle r="7.5" fill="rgba(232,189,81,0.28)"/><circle r="3.2" fill="#FFF4D1"/></g>
+              <g class="f04-orb" data-b="1"><circle r="7.5" fill="rgba(232,189,81,0.28)"/><circle r="3.2" fill="#FFF4D1"/></g>
+              <g class="f04-orb" data-b="2"><circle r="7.5" fill="rgba(232,189,81,0.28)"/><circle r="3.2" fill="#FFF4D1"/></g>
+              <g class="f04-orb" data-b="3"><circle r="7.5" fill="rgba(232,189,81,0.28)"/><circle r="3.2" fill="#FFF4D1"/></g>
+            </svg>
+
+            <div class="f04-core">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+              <div><strong>Lõi sản phẩm, đơn hàng &amp; tồn kho</strong> · <span>Phân phối tức thời</span></div>
+            </div>
+            <p class="f04-arch__note">Chọn hoặc chạm từng kênh để xem tín hiệu phân phối từ lõi bán hàng.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="spr-surface--ivory">
+      <section id="f04-flow-ecom" class="f04-sec f04-flow" aria-labelledby="f04-flow-title-ecom">
+        <div class="spr-container">
+          <div class="f04-sec__head">
+            <div>
+              <p class="spr-eyebrow">Luồng vận hành bán lẻ</p>
+              <h2 id="f04-flow-title-ecom">Từ đơn hàng đa kênh đến giữ chân khách hàng</h2>
+            </div>
+            <p class="f04-sec__sub">Mọi điểm chạm mua sắm từ ứng dụng di động đến website đều đồng bộ về một hệ quản trị thống nhất.</p>
+          </div>
+          <ol class="f04-flow__track">
+          <li class="f04-step">
+            <div class="f04-step__top">
+              <span class="f04-step__num">01</span>
+              <span class="f04-step__role">Kênh bán hàng</span>
+            </div>
+            <h3>Đặt hàng theo thị trường</h3>
+            <p>Khách chọn sản phẩm, lịch giao hoặc lịch lưu trú theo đúng thị trường và cơ sở gần nhất.</p>
+          </li>
+          <li class="f04-conn" aria-hidden="true">
+            <div class="f04-conn__line"></div>
+            <div class="f04-conn__carrier"><span class="f04-conn__dot"></span></div>
+          </li>
+          <li class="f04-step">
+            <div class="f04-step__top">
+              <span class="f04-step__num">02</span>
+              <span class="f04-step__role">Lõi vận hành</span>
+            </div>
+            <h3>Đồng bộ kho &amp; tích điểm</h3>
+            <p>Hệ thống tự cập nhật tồn kho, tính điểm thành viên và áp dụng mã ưu đãi theo hạng thẻ.</p>
+          </li>
+          <li class="f04-conn" aria-hidden="true">
+            <div class="f04-conn__line"></div>
+            <div class="f04-conn__carrier"><span class="f04-conn__dot"></span></div>
+          </li>
+          <li class="f04-step">
+            <div class="f04-step__top">
+              <span class="f04-step__num">03</span>
+              <span class="f04-step__role">Mở rộng AI</span>
+            </div>
+            <h3>Gợi ý &amp; dự báo tồn kho</h3>
+            <p>Hỗ trợ gợi ý sản phẩm phù hợp, chatbot bán hàng và dự báo nhu cầu nhập hàng.</p>
+          </li>
+          </ol>
+          <p class="f04-flow__foot">Quy trình mẫu tổng hợp từ các triển khai thương mại điện tử đa quốc gia và chuỗi dịch vụ năm 2025–2026.</p>
+        </div>
+      </section>
+
+      <section id="f04-proj-ecom" class="f04-sec" tabindex="-1" aria-labelledby="f04-proj-title-ecom">
+        <div class="spr-container">
+          <div class="f04-sec__head">
+            <div>
+              <p class="spr-eyebrow">Dự án tiêu biểu 2025–2026 · eCom &amp; Quốc tế</p>
+              <h2 id="f04-proj-title-ecom">Từ app bán lẻ 100.000+ khách đến hệ thống tại Đức</h2>
+            </div>
+            <p class="f04-sec__sub">Giao diện ứng dụng và website thực tế từ Hồ sơ năng lực sPhoton 2026 (Slide 7 &amp; Slide 9).</p>
+          </div>
+          <div class="f04-proj-grid">
+          <article class="f04-proj">
+            <div class="f04-proj__frame">
+              <div class="f04-proj__chrome"><span class="f04-proj__dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Hoàng Hải · Mobile App</span></div>
+              <img data-src="img/hoang-hai.webp" data-srcset="img/hoang-hai-640.webp 640w, img/hoang-hai.webp 960w" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" sizes="(min-width: 981px) 360px, 92vw" width="960" height="600" loading="lazy" decoding="async" alt="Ba màn hình ứng dụng bán hàng và thẻ thành viên Hoàng Hải">
+            </div>
+            <div class="f04-proj__body">
+              <div class="f04-proj__top">
+                <h3>Hoàng Hải</h3>
+                <span class="f04-proj__sector">Bán lẻ đa quốc gia</span>
+              </div>
+              <p class="f04-proj__scale">100.000+ khách hàng · 20.000 mã hàng</p>
+              <p class="f04-proj__desc">App bán hàng đa quốc gia, đa cửa hàng với thẻ thành viên nhiều hạng, tích điểm, ưu đãi và thu mua.</p>
+              <a class="spr-button spr-button--outline" href="#lien-he" data-spr-consult data-spr-source="projects" data-spr-project="project-hoang-hai" data-spr-need="product-ecom"><span>Tư vấn giải pháp tương tự</span><span class="spr-arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="f04-proj">
+            <div class="f04-proj__frame">
+              <div class="f04-proj__chrome"><span class="f04-proj__dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Lagom · 12+ cơ sở Hà Nội</span></div>
+              <img data-src="img/lagom.webp" data-srcset="img/lagom-640.webp 640w, img/lagom.webp 960w" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" sizes="(min-width: 981px) 360px, 92vw" width="960" height="417" loading="lazy" decoding="async" alt="Giao diện tìm cơ sở và đặt phòng chuỗi homestay Lagom">
+            </div>
+            <div class="f04-proj__body">
+              <div class="f04-proj__top">
+                <h3>Lagom</h3>
+                <span class="f04-proj__sector">Lưu trú · AI</span>
+              </div>
+              <p class="f04-proj__scale">12+ cơ sở tại Hà Nội</p>
+              <p class="f04-proj__desc">Web đặt phòng và quản trị vận hành chuỗi homestay theo cơ sở, hình thức thuê, thời gian lưu trú và trợ lý AI.</p>
+              <a class="spr-button spr-button--outline" href="#lien-he" data-spr-consult data-spr-source="projects" data-spr-project="project-lagom" data-spr-need="product-ecom"><span>Tư vấn giải pháp tương tự</span><span class="spr-arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="f04-proj">
+            <div class="f04-proj__frame">
+              <div class="f04-proj__chrome"><span class="f04-proj__dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Leipzig – Halle · Đức</span></div>
+              <img data-src="img/huepfburgen.webp" data-srcset="img/huepfburgen-640.webp 640w, img/huepfburgen.webp 960w" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" sizes="(min-width: 981px) 360px, 92vw" width="960" height="418" loading="lazy" decoding="async" alt="Giao diện website thương mại điện tử verleih-huepfburgen.de tại Đức">
+            </div>
+            <div class="f04-proj__body">
+              <div class="f04-proj__top">
+                <h3>verleih-huepfburgen.de</h3>
+                <span class="f04-proj__sector">Thương mại điện tử · Đức</span>
+              </div>
+              <p class="f04-proj__scale">Chuẩn &amp; ngôn ngữ châu Âu</p>
+              <p class="f04-proj__desc">Web thương mại điện tử và quản trị bán hàng cho dịch vụ cho thuê nhà bóng: lịch đặt, giỏ hàng, giao lắp linh hoạt.</p>
+              <a class="spr-button spr-button--outline" href="#lien-he" data-spr-consult data-spr-source="projects" data-spr-project="project-huepfburgen" data-spr-need="product-ecom"><span>Tư vấn giải pháp tương tự</span><span class="spr-arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          </div>
+        </div>
+      </section>
+      <section class="f04-sec f04-setup" aria-labelledby="f04-setup-title-ecom">
+        <div class="spr-container f04-setup__grid">
+          <div>
+            <p class="spr-eyebrow">Lộ trình áp dụng</p>
+            <h2 id="f04-setup-title-ecom">Triển khai theo quy trình của doanh nghiệp</h2>
+            <svg class="f04-setup__svg" viewBox="0 0 380 174" fill="none" stroke="#855806" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path opacity=".22" stroke-dasharray="3 5" d="M6 86h330M170 4v166"/>
+              <path stroke-width="1.2" d="M12 114h44l28-15h48"/>
+              <path stroke-width="1.35" d="M252 54 H374"/>
+              <g class="f04-layer f04-layer--bot" fill="#faf7f0" stroke="#855806" stroke-width="1.2"><path d="m170 75 82 41-82 41-82-41z"/></g>
+              <g class="f04-layer f04-layer--mid" fill="#faf7f0" stroke="#855806" stroke-width="1.2"><path d="m170 45 82 41-82 41-82-41z"/></g>
+              <g class="f04-layer f04-layer--top" fill="#faf7f0" stroke="#855806" stroke-width="1.25">
+                <path d="m170 15 82 41-82 41-82-41z"/>
+                <path stroke-width="1.8" d="m170 33 44 22-44 22-44-22z"/>
+                <path fill="#e8bd51" stroke="none" d="m170 45 22 11-22 11-22-11z"/>
+              </g>
+              <g fill="#e8bd51" stroke="none">
+                <circle cx="12" cy="114" r="3.2"/>
+                <circle cx="372" cy="54" r="3.2"/>
+                <circle cx="364" cy="46" r="1.4"/>
+              </g>
+              <g class="f04-bridge-orb" stroke="none">
+                <circle r="8" fill="rgba(232,189,81,0.3)"/>
+                <circle r="3.6" fill="#e8bd51"/>
+              </g>
+            </svg>
+          </div>
+          <ol class="f04-setup__list">
+            <li class="f04-setup__item">
+              <span class="f04-setup__badge">01</span>
+              <div>
+                <h3>Chuẩn hóa danh mục &amp; kênh bán</h3>
+                <p>Xác định mô hình cửa hàng, thị trường, chính sách giá và hạng thẻ thành viên.</p>
+              </div>
+            </li>
+            <li class="f04-setup__item">
+              <span class="f04-setup__badge">02</span>
+              <div>
+                <h3>Kết nối thanh toán &amp; giao vận</h3>
+                <p>Tích hợp cổng thanh toán, đơn vị vận chuyển và đồng bộ tồn kho hiện có.</p>
+              </div>
+            </li>
+            <li class="f04-setup__item">
+              <span class="f04-setup__badge">03</span>
+              <div>
+                <h3>Ra mắt &amp; tối ưu chuyển đổi</h3>
+                <p>Kiểm thử toàn bộ luồng đặt hàng, thông báo đẩy và báo cáo bán hàng trước khi mở rộng.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="f04-other" aria-labelledby="f04-other-title-ecom">
+        <div class="spr-container">
+          <div class="f04-other__head">
+            <h2 id="f04-other-title-ecom">Khám phá 3 sản phẩm khác của sPhoton</h2>
+            <a class="spr-link" href="/vi-products#san-pham">Xem tất cả <span class="spr-arrow" aria-hidden="true">→</span></a>
+          </div>
+          <div class="f04-other__grid">
+            <button type="button" class="f04-other__card" data-pick="workdone">
+              <div><strong>WorkdoneERP</strong><span>Quản trị tài chính, bán hàng, nhân sự, sản xuất &amp; kho</span></div>
+              <span class="spr-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="f04-other__card" data-pick="chat">
+              <div><strong>sPhotonChat AI</strong><span>Nhắn tin nội bộ tự chủ dữ liệu &amp; trợ lý AI</span></div>
+              <span class="spr-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="f04-other__card" data-pick="smartclinic">
+              <div><strong>SmartClinic</strong><span>Khám sức khỏe định kỳ &amp; hồ sơ sức khỏe điện tử</span></div>
+              <span class="spr-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      </div>
+    </div>
+    <div class="f04-panel" data-product="chat" hidden>
+      <section class="f04-hero spr-surface--dark" tabindex="-1">
+        <div class="spr-container f04-hero__grid">
+          <div>
+            <p class="spr-eyebrow">Giao tiếp &amp; Trợ lý AI nội bộ</p>
+            <h1>sPhotonChat AI</h1>
+            <p class="f04-hero__lead">Nhắn tin nội bộ cho doanh nghiệp với dữ liệu do doanh nghiệp hoàn toàn làm chủ; tích hợp trợ lý AI hỗ trợ tra cứu quy trình, tổng hợp báo cáo và lên lịch.</p>
+            <div class="f04-hero__actions">
+              <a class="spr-button" href="#lien-he" data-spr-consult data-spr-source="detail" data-spr-need="product-chat">Tư vấn sPhotonChat AI</a>
+              <a class="spr-link" href="#f04-flow-chat">Xem luồng trợ lý AI <span class="spr-arrow" aria-hidden="true">↓</span></a>
+            </div>
+            <div class="f04-hero__meta"><div><strong>100% tự chủ</strong><span>Hạ tầng &amp; dữ liệu doanh nghiệp</span></div><div><strong>Trợ lý AI</strong><span>Báo cáo, lịch &amp; tri thức nội bộ</span></div></div>
+          </div>
+
+          <div class="f04-arch" data-active="0">
+            <div class="f04-arch__cap">
+              <span>Kiến trúc truy vấn &amp; bảo mật nội bộ</span>
+              <span class="f04-arch__tag"><i class="f04-dot" aria-hidden="true"></i>Chọn từng phân hệ</span>
+            </div>
+            <div class="f04-nodes" role="group" aria-label="Bốn thành phần sPhotonChat AI">
+            <button type="button" class="f04-node" data-branch="0" aria-pressed="true">
+              <span class="f04-node__top"><span class="f04-node__idx">01</span><i class="f04-node__dot" aria-hidden="true"></i></span>
+              <strong>Nhắn tin theo phòng ban</strong>
+              <span>Trao đổi nhóm, dự án và luồng phê duyệt ngay trong không gian làm việc thống nhất.</span>
+            </button>
+            <button type="button" class="f04-node" data-branch="1" aria-pressed="false">
+              <span class="f04-node__top"><span class="f04-node__idx">02</span><i class="f04-node__dot" aria-hidden="true"></i></span>
+              <strong>Dữ liệu doanh nghiệp làm chủ</strong>
+              <span>Lưu trữ trên hạ tầng riêng, phân quyền rõ ràng theo vai trò và bộ phận.</span>
+            </button>
+            <button type="button" class="f04-node" data-branch="2" aria-pressed="false">
+              <span class="f04-node__top"><span class="f04-node__idx">03</span><i class="f04-node__dot" aria-hidden="true"></i></span>
+              <strong>Trợ lý báo cáo &amp; lên lịch</strong>
+              <span>Tóm tắt trao đổi dài, nhắc đầu việc và tự động tổng hợp báo cáo định kỳ.</span>
+            </button>
+            <button type="button" class="f04-node" data-branch="3" aria-pressed="false">
+              <span class="f04-node__top"><span class="f04-node__idx">04</span><i class="f04-node__dot" aria-hidden="true"></i></span>
+              <strong>Tra cứu tri thức tổ chức</strong>
+              <span>Hỏi đáp quy trình, biểu mẫu và tài liệu nội bộ nhanh mà không phải tìm thủ công.</span>
+            </button>
+            </div>
+
+            <svg class="f04-circuit" viewBox="0 0 600 104" fill="none" aria-hidden="true" focusable="false">
+              <path class="f04-trace-base" d="M140 0 V26 L240 66 V104"/>
+              <path class="f04-trace-base" d="M460 0 V26 L360 66 V104"/>
+              <path class="f04-trace-base" d="M210 0 V42 L284 72 V104"/>
+              <path class="f04-trace-base" d="M390 0 V42 L316 72 V104"/>
+              <path class="f04-trace-lit" data-b="0" d="M140 0 V26 L240 66 V104"/>
+              <path class="f04-trace-lit" data-b="1" d="M460 0 V26 L360 66 V104"/>
+              <path class="f04-trace-lit" data-b="2" d="M210 0 V42 L284 72 V104"/>
+              <path class="f04-trace-lit" data-b="3" d="M390 0 V42 L316 72 V104"/>
+              <g fill="#e8bd51">
+                <circle cx="240" cy="66" r="2" opacity=".75"/>
+                <circle cx="360" cy="66" r="1.8" opacity=".65"/>
+                <circle cx="272" cy="86" r="1.4" opacity=".7"/>
+                <circle cx="329" cy="88" r="1.3" opacity=".55"/>
+                <circle cx="300" cy="79" r="2" opacity=".8"/>
+                <circle cx="255" cy="95" r="1.1" opacity=".48"/>
+                <circle cx="344" cy="94" r="1.4" opacity=".45"/>
+              </g>
+              <g class="f04-orb" data-b="0"><circle r="7.5" fill="rgba(232,189,81,0.28)"/><circle r="3.2" fill="#FFF4D1"/></g>
+              <g class="f04-orb" data-b="1"><circle r="7.5" fill="rgba(232,189,81,0.28)"/><circle r="3.2" fill="#FFF4D1"/></g>
+              <g class="f04-orb" data-b="2"><circle r="7.5" fill="rgba(232,189,81,0.28)"/><circle r="3.2" fill="#FFF4D1"/></g>
+              <g class="f04-orb" data-b="3"><circle r="7.5" fill="rgba(232,189,81,0.28)"/><circle r="3.2" fill="#FFF4D1"/></g>
+            </svg>
+
+            <div class="f04-core">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+              <div><strong>Lõi AI nội bộ doanh nghiệp</strong> · <span>Kiểm soát quyền truy cập</span></div>
+            </div>
+            <p class="f04-arch__note">Chọn hoặc chạm từng chức năng để xem luồng xử lý an toàn trong hệ thống.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="spr-surface--ivory">
+      <section id="f04-flow-chat" class="f04-sec f04-flow" aria-labelledby="f04-flow-title-chat">
+        <div class="spr-container">
+          <div class="f04-sec__head">
+            <div>
+              <p class="spr-eyebrow">Luồng trợ lý AI nội bộ</p>
+              <h2 id="f04-flow-title-chat">Hỏi đáp quy trình và tổng hợp báo cáo trong vài giây</h2>
+            </div>
+            <p class="f04-sec__sub">Mọi câu hỏi của nhân sự được xử lý trong phạm vi tài liệu đã phân quyền của chính doanh nghiệp.</p>
+          </div>
+          <ol class="f04-flow__track">
+          <li class="f04-step">
+            <div class="f04-step__top">
+              <span class="f04-step__num">01</span>
+              <span class="f04-step__role">Nhân sự</span>
+            </div>
+            <h3>Đặt câu hỏi bằng ngôn ngữ tự nhiên</h3>
+            <p>Nhân viên hỏi trực tiếp trợ lý AI trong kênh chat về quy trình, số liệu hoặc lịch họp.</p>
+          </li>
+          <li class="f04-conn" aria-hidden="true">
+            <div class="f04-conn__line"></div>
+            <div class="f04-conn__carrier"><span class="f04-conn__dot"></span></div>
+          </li>
+          <li class="f04-step">
+            <div class="f04-step__top">
+              <span class="f04-step__num">02</span>
+              <span class="f04-step__role">Lõi AI nội bộ</span>
+            </div>
+            <h3>Đối chiếu kho tri thức phân quyền</h3>
+            <p>Hệ thống truy xuất đúng tài liệu thuộc quyền hạn người hỏi mà không rò rỉ dữ liệu ra ngoài.</p>
+          </li>
+          <li class="f04-conn" aria-hidden="true">
+            <div class="f04-conn__line"></div>
+            <div class="f04-conn__carrier"><span class="f04-conn__dot"></span></div>
+          </li>
+          <li class="f04-step">
+            <div class="f04-step__top">
+              <span class="f04-step__num">03</span>
+              <span class="f04-step__role">Kết quả tức thời</span>
+            </div>
+            <h3>Trả câu trả lời &amp; tạo đầu việc</h3>
+            <p>Tổng hợp câu trả lời ngắn gọn kèm nguồn trích dẫn và tùy chọn tạo lịch hoặc giao việc.</p>
+          </li>
+          </ol>
+          <p class="f04-flow__foot">Phù hợp cho doanh nghiệp cần không gian nhắn tin riêng tư kết hợp trợ lý AI trên tài liệu nội bộ.</p>
+        </div>
+      </section>
+
+      <section class="f04-sec f04-setup" aria-labelledby="f04-setup-title-chat">
+        <div class="spr-container f04-setup__grid">
+          <div>
+            <p class="spr-eyebrow">Lộ trình áp dụng</p>
+            <h2 id="f04-setup-title-chat">Triển khai theo quy trình của doanh nghiệp</h2>
+            <svg class="f04-setup__svg" viewBox="0 0 380 174" fill="none" stroke="#855806" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path opacity=".22" stroke-dasharray="3 5" d="M6 86h330M170 4v166"/>
+              <path stroke-width="1.2" d="M12 114h44l28-15h48"/>
+              <path stroke-width="1.35" d="M252 54 H374"/>
+              <g class="f04-layer f04-layer--bot" fill="#faf7f0" stroke="#855806" stroke-width="1.2"><path d="m170 75 82 41-82 41-82-41z"/></g>
+              <g class="f04-layer f04-layer--mid" fill="#faf7f0" stroke="#855806" stroke-width="1.2"><path d="m170 45 82 41-82 41-82-41z"/></g>
+              <g class="f04-layer f04-layer--top" fill="#faf7f0" stroke="#855806" stroke-width="1.25">
+                <path d="m170 15 82 41-82 41-82-41z"/>
+                <path stroke-width="1.8" d="m170 33 44 22-44 22-44-22z"/>
+                <path fill="#e8bd51" stroke="none" d="m170 45 22 11-22 11-22-11z"/>
+              </g>
+              <g fill="#e8bd51" stroke="none">
+                <circle cx="12" cy="114" r="3.2"/>
+                <circle cx="372" cy="54" r="3.2"/>
+                <circle cx="364" cy="46" r="1.4"/>
+              </g>
+              <g class="f04-bridge-orb" stroke="none">
+                <circle r="8" fill="rgba(232,189,81,0.3)"/>
+                <circle r="3.6" fill="#e8bd51"/>
+              </g>
+            </svg>
+          </div>
+          <ol class="f04-setup__list">
+            <li class="f04-setup__item">
+              <span class="f04-setup__badge">01</span>
+              <div>
+                <h3>Xác định mô hình hạ tầng</h3>
+                <p>Chọn triển khai trên máy chủ riêng hoặc đám mây bảo mật theo tiêu chuẩn của doanh nghiệp.</p>
+              </div>
+            </li>
+            <li class="f04-setup__item">
+              <span class="f04-setup__badge">02</span>
+              <div>
+                <h3>Chuẩn hóa kho tri thức</h3>
+                <p>Phân loại quy trình, tài liệu nội bộ và thiết lập quyền truy cập theo từng phòng ban.</p>
+              </div>
+            </li>
+            <li class="f04-setup__item">
+              <span class="f04-setup__badge">03</span>
+              <div>
+                <h3>Chạy thử &amp; tinh chỉnh trợ lý</h3>
+                <p>Đánh giá độ chính xác câu trả lời thực tế cùng đội ngũ nội bộ trước khi mở rộng toàn công ty.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="f04-other" aria-labelledby="f04-other-title-chat">
+        <div class="spr-container">
+          <div class="f04-other__head">
+            <h2 id="f04-other-title-chat">Khám phá 3 sản phẩm khác của sPhoton</h2>
+            <a class="spr-link" href="/vi-products#san-pham">Xem tất cả <span class="spr-arrow" aria-hidden="true">→</span></a>
+          </div>
+          <div class="f04-other__grid">
+            <button type="button" class="f04-other__card" data-pick="workdone">
+              <div><strong>WorkdoneERP</strong><span>Quản trị tài chính, bán hàng, nhân sự, sản xuất &amp; kho</span></div>
+              <span class="spr-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="f04-other__card" data-pick="ecom">
+              <div><strong>sPhoton eCom</strong><span>Bán hàng đa kênh, kho, đại lý &amp; thẻ thành viên</span></div>
+              <span class="spr-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="f04-other__card" data-pick="smartclinic">
+              <div><strong>SmartClinic</strong><span>Khám sức khỏe định kỳ &amp; hồ sơ sức khỏe điện tử</span></div>
+              <span class="spr-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      </div>
+    </div>
+    <div class="f04-panel" data-product="smartclinic" hidden>
+      <section class="f04-hero spr-surface--dark" tabindex="-1">
+        <div class="spr-container f04-hero__grid">
+          <div>
+            <p class="spr-eyebrow">Y tế doanh nghiệp</p>
+            <h1>SmartClinic</h1>
+            <p class="f04-hero__lead">Quản lý khám sức khỏe định kỳ cho doanh nghiệp và lưu trữ hồ sơ sức khỏe điện tử tập trung cho toàn bộ nhân viên theo từng năm.</p>
+            <div class="f04-hero__actions">
+              <a class="spr-button" href="#lien-he" data-spr-consult data-spr-source="detail" data-spr-need="product-smartclinic">Tư vấn SmartClinic</a>
+              <a class="spr-link" href="#f04-flow-smartclinic">Xem luồng khám định kỳ <span class="spr-arrow" aria-hidden="true">↓</span></a>
+            </div>
+            <div class="f04-hero__meta"><div><strong>Hồ sơ điện tử</strong><span>Theo dõi xuyên suốt nhiều năm</span></div><div><strong>Đồng bộ HR</strong><span>Quản lý lịch khám toàn công ty</span></div></div>
+          </div>
+
+          <div class="f04-arch" data-active="0">
+            <div class="f04-arch__cap">
+              <span>Kiến trúc hồ sơ sức khỏe đồng bộ</span>
+              <span class="f04-arch__tag"><i class="f04-dot" aria-hidden="true"></i>Chọn từng phân hệ</span>
+            </div>
+            <div class="f04-nodes" role="group" aria-label="Bốn thành phần SmartClinic">
+            <button type="button" class="f04-node" data-branch="0" aria-pressed="true">
+              <span class="f04-node__top"><span class="f04-node__idx">01</span><i class="f04-node__dot" aria-hidden="true"></i></span>
+              <strong>Lập lịch khám đoàn</strong>
+              <span>Sắp xếp khung giờ, địa điểm và danh sách nhân sự tham gia khám định kỳ.</span>
+            </button>
+            <button type="button" class="f04-node" data-branch="1" aria-pressed="false">
+              <span class="f04-node__top"><span class="f04-node__idx">02</span><i class="f04-node__dot" aria-hidden="true"></i></span>
+              <strong>Kết quả cận lâm sàng</strong>
+              <span>Cập nhật tập trung các chỉ số xét nghiệm, chẩn đoán và kết luận bác sĩ.</span>
+            </button>
+            <button type="button" class="f04-node" data-branch="2" aria-pressed="false">
+              <span class="f04-node__top"><span class="f04-node__idx">03</span><i class="f04-node__dot" aria-hidden="true"></i></span>
+              <strong>Hồ sơ sức khỏe nhân viên</strong>
+              <span>Mỗi nhân viên tự tra cứu lịch sử chỉ số sức khỏe cá nhân qua từng năm.</span>
+            </button>
+            <button type="button" class="f04-node" data-branch="3" aria-pressed="false">
+              <span class="f04-node__top"><span class="f04-node__idx">04</span><i class="f04-node__dot" aria-hidden="true"></i></span>
+              <strong>Báo cáo tổng hợp HR</strong>
+              <span>Thống kê tỷ lệ hoàn thành khám và tổng quan sức khỏe định kỳ cho doanh nghiệp.</span>
+            </button>
+            </div>
+
+            <svg class="f04-circuit" viewBox="0 0 600 104" fill="none" aria-hidden="true" focusable="false">
+              <path class="f04-trace-base" d="M140 0 V26 L240 66 V104"/>
+              <path class="f04-trace-base" d="M460 0 V26 L360 66 V104"/>
+              <path class="f04-trace-base" d="M210 0 V42 L284 72 V104"/>
+              <path class="f04-trace-base" d="M390 0 V42 L316 72 V104"/>
+              <path class="f04-trace-lit" data-b="0" d="M140 0 V26 L240 66 V104"/>
+              <path class="f04-trace-lit" data-b="1" d="M460 0 V26 L360 66 V104"/>
+              <path class="f04-trace-lit" data-b="2" d="M210 0 V42 L284 72 V104"/>
+              <path class="f04-trace-lit" data-b="3" d="M390 0 V42 L316 72 V104"/>
+              <g fill="#e8bd51">
+                <circle cx="240" cy="66" r="2" opacity=".75"/>
+                <circle cx="360" cy="66" r="1.8" opacity=".65"/>
+                <circle cx="272" cy="86" r="1.4" opacity=".7"/>
+                <circle cx="329" cy="88" r="1.3" opacity=".55"/>
+                <circle cx="300" cy="79" r="2" opacity=".8"/>
+                <circle cx="255" cy="95" r="1.1" opacity=".48"/>
+                <circle cx="344" cy="94" r="1.4" opacity=".45"/>
+              </g>
+              <g class="f04-orb" data-b="0"><circle r="7.5" fill="rgba(232,189,81,0.28)"/><circle r="3.2" fill="#FFF4D1"/></g>
+              <g class="f04-orb" data-b="1"><circle r="7.5" fill="rgba(232,189,81,0.28)"/><circle r="3.2" fill="#FFF4D1"/></g>
+              <g class="f04-orb" data-b="2"><circle r="7.5" fill="rgba(232,189,81,0.28)"/><circle r="3.2" fill="#FFF4D1"/></g>
+              <g class="f04-orb" data-b="3"><circle r="7.5" fill="rgba(232,189,81,0.28)"/><circle r="3.2" fill="#FFF4D1"/></g>
+            </svg>
+
+            <div class="f04-core">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
+              <div><strong>Lõi hồ sơ sức khỏe điện tử</strong> · <span>Bảo mật theo cá nhân</span></div>
+            </div>
+            <p class="f04-arch__note">Chọn hoặc chạm từng phân hệ để xem dữ liệu khám hội tụ về hồ sơ nhân viên.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="spr-surface--ivory">
+      <section id="f04-flow-smartclinic" class="f04-sec f04-flow" aria-labelledby="f04-flow-title-smartclinic">
+        <div class="spr-container">
+          <div class="f04-sec__head">
+            <div>
+              <p class="spr-eyebrow">Luồng khám sức khỏe định kỳ</p>
+              <h2 id="f04-flow-title-smartclinic">Số hóa trọn vẹn từ lịch khám đến hồ sơ nhân viên</h2>
+            </div>
+            <p class="f04-sec__sub">Giảm thao tác tổng hợp giấy tờ rời rạc giữa phòng nhân sự, cơ sở y tế và người lao động.</p>
+          </div>
+          <ol class="f04-flow__track">
+          <li class="f04-step">
+            <div class="f04-step__top">
+              <span class="f04-step__num">01</span>
+              <span class="f04-step__role">Phòng nhân sự</span>
+            </div>
+            <h3>Phân bổ lịch khám định kỳ</h3>
+            <p>Tạo đợt khám, phân nhóm nhân sự theo khung giờ và gửi thông báo tự động.</p>
+          </li>
+          <li class="f04-conn" aria-hidden="true">
+            <div class="f04-conn__line"></div>
+            <div class="f04-conn__carrier"><span class="f04-conn__dot"></span></div>
+          </li>
+          <li class="f04-step">
+            <div class="f04-step__top">
+              <span class="f04-step__num">02</span>
+              <span class="f04-step__role">Cơ sở y tế</span>
+            </div>
+            <h3>Cập nhật kết quả điện tử</h3>
+            <p>Kết quả khám và chỉ số xét nghiệm được đồng bộ trực tiếp vào hồ sơ từng nhân viên.</p>
+          </li>
+          <li class="f04-conn" aria-hidden="true">
+            <div class="f04-conn__line"></div>
+            <div class="f04-conn__carrier"><span class="f04-conn__dot"></span></div>
+          </li>
+          <li class="f04-step">
+            <div class="f04-step__top">
+              <span class="f04-step__num">03</span>
+              <span class="f04-step__role">Nhân viên &amp; HR</span>
+            </div>
+            <h3>Tra cứu &amp; theo dõi định kỳ</h3>
+            <p>Nhân viên xem lịch sử sức khỏe bảo mật; HR theo dõi tiến độ hoàn thành toàn doanh nghiệp.</p>
+          </li>
+          </ol>
+          <p class="f04-flow__foot">Giải pháp SmartClinic thuộc hệ sinh thái sản phẩm sẵn sàng triển khai của sPhoton (Hồ sơ năng lực 2026, Slide 10–11).</p>
+        </div>
+      </section>
+
+      <section class="f04-sec f04-setup" aria-labelledby="f04-setup-title-smartclinic">
+        <div class="spr-container f04-setup__grid">
+          <div>
+            <p class="spr-eyebrow">Lộ trình áp dụng</p>
+            <h2 id="f04-setup-title-smartclinic">Triển khai theo quy trình của doanh nghiệp</h2>
+            <svg class="f04-setup__svg" viewBox="0 0 380 174" fill="none" stroke="#855806" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path opacity=".22" stroke-dasharray="3 5" d="M6 86h330M170 4v166"/>
+              <path stroke-width="1.2" d="M12 114h44l28-15h48"/>
+              <path stroke-width="1.35" d="M252 54 H374"/>
+              <g class="f04-layer f04-layer--bot" fill="#faf7f0" stroke="#855806" stroke-width="1.2"><path d="m170 75 82 41-82 41-82-41z"/></g>
+              <g class="f04-layer f04-layer--mid" fill="#faf7f0" stroke="#855806" stroke-width="1.2"><path d="m170 45 82 41-82 41-82-41z"/></g>
+              <g class="f04-layer f04-layer--top" fill="#faf7f0" stroke="#855806" stroke-width="1.25">
+                <path d="m170 15 82 41-82 41-82-41z"/>
+                <path stroke-width="1.8" d="m170 33 44 22-44 22-44-22z"/>
+                <path fill="#e8bd51" stroke="none" d="m170 45 22 11-22 11-22-11z"/>
+              </g>
+              <g fill="#e8bd51" stroke="none">
+                <circle cx="12" cy="114" r="3.2"/>
+                <circle cx="372" cy="54" r="3.2"/>
+                <circle cx="364" cy="46" r="1.4"/>
+              </g>
+              <g class="f04-bridge-orb" stroke="none">
+                <circle r="8" fill="rgba(232,189,81,0.3)"/>
+                <circle r="3.6" fill="#e8bd51"/>
+              </g>
+            </svg>
+          </div>
+          <ol class="f04-setup__list">
+            <li class="f04-setup__item">
+              <span class="f04-setup__badge">01</span>
+              <div>
+                <h3>Thống nhất danh mục gói khám</h3>
+                <p>Cấu hình danh sách nhân sự, gói khám định kỳ và biểu mẫu chỉ số cần theo dõi.</p>
+              </div>
+            </li>
+            <li class="f04-setup__item">
+              <span class="f04-setup__badge">02</span>
+              <div>
+                <h3>Thiết lập phân quyền bảo mật</h3>
+                <p>Tách bạch quyền xem hồ sơ cá nhân của nhân viên và báo cáo tổng hợp của HR.</p>
+              </div>
+            </li>
+            <li class="f04-setup__item">
+              <span class="f04-setup__badge">03</span>
+              <div>
+                <h3>Vận hành đợt khám đầu tiên</h3>
+                <p>Hỗ trợ đồng bộ dữ liệu, hướng dẫn sử dụng và bàn giao vận hành cho doanh nghiệp.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="f04-other" aria-labelledby="f04-other-title-smartclinic">
+        <div class="spr-container">
+          <div class="f04-other__head">
+            <h2 id="f04-other-title-smartclinic">Khám phá 3 sản phẩm khác của sPhoton</h2>
+            <a class="spr-link" href="/vi-products#san-pham">Xem tất cả <span class="spr-arrow" aria-hidden="true">→</span></a>
+          </div>
+          <div class="f04-other__grid">
+            <button type="button" class="f04-other__card" data-pick="workdone">
+              <div><strong>WorkdoneERP</strong><span>Quản trị tài chính, bán hàng, nhân sự, sản xuất &amp; kho</span></div>
+              <span class="spr-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="f04-other__card" data-pick="ecom">
+              <div><strong>sPhoton eCom</strong><span>Bán hàng đa kênh, kho, đại lý &amp; thẻ thành viên</span></div>
+              <span class="spr-arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="f04-other__card" data-pick="chat">
+              <div><strong>sPhotonChat AI</strong><span>Nhắn tin nội bộ tự chủ dữ liệu &amp; trợ lý AI</span></div>
+              <span class="spr-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      </div>
+    </div>
+
+    <section class="spr-invite spr-surface--ivory f04-invite-wrap" aria-labelledby="spr-invite-title">
+      <div class="spr-container spr-surface--dark">
+        <svg class="spr-photon" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true" focusable="false" fill="none">
+          <defs>
+            <linearGradient id="spr-light-invite-trace" x1="0" y1="0" x2="1" y2="0">
+              <stop stop-color="currentColor" stop-opacity="0"/>
+              <stop offset=".55" stop-color="currentColor" stop-opacity=".35"/>
+              <stop offset=".8" stop-color="currentColor"/>
+              <stop offset="1" stop-color="currentColor" stop-opacity=".15"/>
+            </linearGradient>
+            <radialGradient id="spr-light-invite-halo">
+              <stop stop-color="currentColor"/>
+              <stop offset=".21" stop-color="currentColor" stop-opacity=".56"/>
+              <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <g stroke="url(#spr-light-invite-trace)">
+            <path d="M0 280 Q550 301 800 264 C994 236 966 210 994 -30" stroke-width="1.6"/>
+            <path d="M0 244 Q550 311 800 264 C975 232 958 207 986 -30" opacity=".38"/>
+            <path d="M0 298 Q550 300 800 264 C1000 235 976 211 1000 -30" opacity=".25"/>
+          </g>
+          <g class="spr-spark" transform="translate(800 264)">
+            <circle r="38" fill="url(#spr-light-invite-halo)"/>
+            <circle r="6" fill="currentColor"/>
+            <circle r="3.6" fill="var(--spr-ivory)"/>
+          </g>
+        </svg>
+        <div>
+          <h2 id="spr-invite-title">Chưa biết giải pháp nào phù hợp?</h2>
+          <p>Chia sẻ quy trình bạn muốn cải thiện để cùng sPhoton tìm hướng triển khai.</p>
+        </div>
+        <a href="#lien-he" class="spr-button" data-spr-consult data-spr-source="products">Trao đổi với sPhoton</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="spr-foot spr-container">
+    <div class="spr-columns">
+      <section id="lien-he" tabindex="-1">
+        <div class="spr-foot__brand spr-brand"><img src="/assets/images/sphoton-logo.svg" alt="sPhoton Technology" width="147" height="41" loading="lazy"></div>
+        <h2>Liên hệ tư vấn</h2>
+        <strong>touch@sphoton.com</strong>
+        <strong data-spr-phone>(+84) 972 784 939</strong>
+        <address lang="vi">
+          Công ty TNHH Công nghệ sPhoton Việt Nam<br>
+          Tòa nhà Sáng Tạo, số 70/27 Đại Cồ Việt, Phường Bạch Mai, Hà Nội, Việt Nam
+        </address>
+        <p>Thông tin mẫu · Chờ xác nhận</p>
+        <a href="#lien-he" data-spr-consult data-spr-source="footer">Nhận tư vấn <b aria-hidden="true">↗</b></a>
+      </section>
+      <section data-spr-foot-group="products">
+        <h2>Sản phẩm</h2>
+        <div class="spr-foot__links">
+          <span aria-current="page">Quản trị doanh nghiệp (ERP)</span>
+          <a href="/vi-product-ecom#chi-tiet">Thương mại điện tử (Ecommerce)</a>
+          <a href="/vi-products#san-pham">Tất cả sản phẩm</a>
+        </div>
+      </section>
+      <section data-spr-foot-group="services">
+        <h2>Dịch vụ</h2>
+        <div class="spr-foot__links">
+          <a href="/vi-services">Tổng quan</a>
+          <a href="/vi-services#thiet-ke-web">Web</a>
+          <a href="/vi-services#ung-dung-di-dong">Di động</a>
+          <a href="/vi-services#chuyen-doi-so">Chuyển đổi số</a>
+          <a href="/vi-services#nghien-cuu">AI &amp; Dữ liệu</a>
+        </div>
+      </section>
+      <section data-spr-foot-group="about">
+        <h2>Giới thiệu</h2>
+        <div class="spr-foot__links">
+          <a href="/vi-about#gioi-thieu">Tổng quan</a>
+          <a href="/vi-about#he-sinh-thai">Hệ sinh thái</a>
+          <a href="/vi-about#hop-tac">Hợp tác</a>
+          <a href="/vi-blog">Blog</a><a href="/vi-jobs">Tuyển dụng</a>
+        </div>
+      </section>
+    </div>
+    <div class="spr-legal">
+      <div>© 2026 sPhoton Technology · sphoton.com</div>
+      <label class="spr-motion-setting" hidden>
+        <input type="checkbox" role="switch" data-spr-reduce data-spr-locked="Chuyển động đã tắt theo cài đặt hiện tại">
+        Giảm chuyển động
+      </label>
+      <a href="/vi-privacy">Chính sách bảo mật</a>
+      <a href="/vi-terms">Điều khoản sử dụng</a>
+    </div>
+  </footer>
+
+  <dialog class="spr-drawer spr-surface--ivory" id="spr-advice" aria-labelledby="spr-advice-title" aria-describedby="spr-demo">
+    <header>
+      <div>
+        <h2 id="spr-advice-title">Đăng ký tư vấn</h2>
+        <p id="spr-demo">Bản demo, chưa gửi thông tin</p>
+      </div>
+      <button type="button" data-spr-close aria-label="Đóng">×</button>
+    </header>
+    <form method="dialog" autocomplete="off" novalidate data-spr-loading="Đang kiểm tra…" data-spr-failed="Mô phỏng lỗi mạng. Hãy thử lại." data-spr-valid="Dữ liệu mẫu hợp lệ. Chưa gửi thông tin.">
+      <input type="hidden" name="source">
+      <input type="hidden" name="lang" value="vi">
+      <input type="hidden" name="project">
+      <input type="hidden" name="type">
+      <p class="spr-drawer__project" hidden data-spr-reference="project-kos-one">Dự án tham khảo: <strong>KOS ONE</strong></p>
+      <p class="spr-drawer__project" hidden data-spr-reference="project-leehomes">Dự án tham khảo: <strong>LeeHomes</strong></p>
+      <p class="spr-drawer__project" hidden data-spr-reference="project-kien-truc">Dự án tham khảo: <strong>CTCP ĐTXD Công trình Kiến trúc</strong></p>
+      <p class="spr-drawer__project" hidden data-spr-reference="project-hoang-hai">Dự án tham khảo: <strong>Hoàng Hải</strong></p>
+      <p class="spr-drawer__project" hidden data-spr-reference="project-lagom">Dự án tham khảo: <strong>Lagom</strong></p>
+      <p class="spr-drawer__project" hidden data-spr-reference="project-huepfburgen">Dự án tham khảo: <strong>verleih-huepfburgen.de</strong></p>
+      <div class="spr-drawer__field">
+        <label for="spr-advice-name">Họ và tên</label>
+        <input id="spr-advice-name" name="name" type="text" required maxlength="100" spellcheck="false" aria-describedby="spr-error-name" autofocus>
+        <p class="spr-drawer__error" id="spr-error-name" hidden>Vui lòng nhập họ tên.</p>
+      </div>
+      <div class="spr-drawer__field">
+        <label for="spr-advice-contact">Email hoặc số điện thoại</label>
+        <input id="spr-advice-contact" name="contact" type="text" required maxlength="254" spellcheck="false" aria-describedby="spr-error-contact" autocapitalize="none">
+        <p class="spr-drawer__error" id="spr-error-contact" hidden>Nhập email hoặc số điện thoại hợp lệ.</p>
+      </div>
+      <div class="spr-drawer__field">
+        <label for="spr-advice-need">Nhu cầu tư vấn</label>
+        <select id="spr-advice-need" name="need" required aria-describedby="spr-error-need">
+          <option value="">Chọn nhu cầu</option>
+          <optgroup label="Sản phẩm">
+            <option value="product-workdone" data-spr-type="product">WorkdoneERP</option>
+            <option value="product-ecom" data-spr-type="product">sPhoton eCom</option>
+            <option value="product-chat" data-spr-type="product">sPhotonChat AI</option>
+            <option value="product-smartclinic" data-spr-type="product">SmartClinic</option>
+          </optgroup>
+          <optgroup label="Dịch vụ">
+            <option value="service-web" data-spr-type="service">Web</option>
+            <option value="service-mobile" data-spr-type="service">Di động</option>
+            <option value="service-digital" data-spr-type="service">Chuyển đổi số</option>
+            <option value="service-ai" data-spr-type="service">AI &amp; Dữ liệu</option>
+          </optgroup>
+          <option value="undecided" data-spr-type="general">Nhu cầu khác</option>
+        </select>
+        <p class="spr-drawer__error" id="spr-error-need" hidden>Vui lòng chọn nhu cầu tư vấn.</p>
+      </div>
+      <div class="spr-drawer__field">
+        <label for="spr-advice-note">Ghi chú (không bắt buộc)</label>
+        <textarea id="spr-advice-note" name="note" rows="2" maxlength="1000" spellcheck="false"></textarea>
+      </div>
+      <div class="spr-drawer__hint">Chỉ nhập dữ liệu giả. <button type="button" aria-haspopup="dialog" data-spr-policy>Cách xử lý dữ liệu</button></div>
+      <button type="submit" class="spr-button">Gửi thử</button>
+      <p role="status" aria-live="polite" aria-atomic="true"></p>
+    </form>
+  </dialog>
+
+  <dialog class="spr-policy spr-surface--ivory" id="spr-data-policy" aria-labelledby="spr-policy-title" aria-describedby="spr-policy-text">
+    <h2 id="spr-policy-title">Cách xử lý dữ liệu</h2>
+    <p id="spr-policy-text">Biểu mẫu chỉ kiểm tra dữ liệu mẫu trong trình duyệt trên thiết bị này. Không có người nhận. Nội dung không được gửi hay lưu vào bộ nhớ lâu dài và sẽ bị xóa khi bạn đóng hộp hoặc rời trang.</p>
+    <button type="button" class="spr-button" data-spr-policy-close autofocus>Đóng</button>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,787 @@
+/* F04-r03 · 4-Product Photonic System UI (100% aligned with spr-foundation + spr-navigation + spr-photon tokens) */
+
+.spr-root .f04-panel[hidden] { display: none; }
+
+/* 1. Compact Core Switcher Bar (aligned with Header .spr-lang button: .55rem radius & 1px solid var(--spr-rule)) */
+.spr-root .f04-subbar {
+  background: var(--spr-dark);
+  border-bottom: 1px solid var(--spr-rule);
+}
+.spr-root .f04-subbar__in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spr-space-2);
+  padding-block: 0.65rem;
+}
+.spr-root .f04-tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--spr-space-1);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.spr-root .f04-tabs::-webkit-scrollbar { display: none; }
+.spr-root .f04-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--spr-rule);
+  border-radius: 0.55rem;
+  background: transparent;
+  color: var(--spr-muted);
+  font: 600 var(--spr-type-small)/1.4 "Be Vietnam Pro", "Segoe UI", Arial, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color var(--spr-dur-hover, 180ms) var(--spr-ease-out, ease-out),
+              color var(--spr-dur-hover, 180ms) var(--spr-ease-out, ease-out),
+              background-color var(--spr-dur-hover, 180ms) var(--spr-ease-out, ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .spr-root .f04-tab:hover:not([aria-selected="true"]) {
+    border-color: var(--spr-gold);
+    color: var(--spr-gold);
+  }
+}
+.spr-root .f04-tab[aria-selected="true"] {
+  border-color: var(--spr-gold);
+  background: color-mix(in srgb, var(--spr-gold) 14%, var(--spr-dark));
+  color: var(--spr-text);
+}
+.spr-root .f04-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--spr-gold);
+  box-shadow: 0 0 8px var(--spr-gold);
+  flex: none;
+  opacity: 0.35;
+  transition: opacity var(--spr-dur-hover, 180ms) var(--spr-ease-out, ease-out);
+}
+.spr-root .f04-tab[aria-selected="true"] .f04-dot { opacity: 1; }
+.spr-root .f04-subbar__all {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--spr-type-small);
+  font-weight: 600;
+  color: var(--spr-muted);
+  white-space: nowrap;
+  transition: color var(--spr-dur-hover, 180ms) var(--spr-ease-out, ease-out);
+}
+.spr-root .f04-subbar__all:hover { color: var(--spr-gold); }
+
+/* 2. Dark Photonic Hero (uses --spr-dark #080808 & exact H1/body/spacing tokens) */
+.spr-root .f04-hero {
+  overflow-x: clip;
+  background:
+    radial-gradient(640px 420px at 74% 52%, color-mix(in srgb, var(--spr-gold) 11%, transparent), transparent 70%),
+    linear-gradient(90deg, #d9ad4108 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(#d9ad4108 1px, transparent 1px) 0 0 / 48px 48px,
+    var(--spr-dark);
+  padding-block: clamp(2.5rem, 5vw, 4.75rem);
+  border-bottom: 1px solid var(--spr-rule);
+}
+.spr-root .f04-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.18fr);
+  gap: clamp(2rem, 4.5vw, 3.75rem);
+  align-items: center;
+}
+.spr-root .f04-hero h1 {
+  margin: 0.85rem 0 1.1rem;
+  font-size: clamp(2rem, 4.3vw, 3.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  color: var(--spr-text);
+}
+.spr-root .f04-hero__lead {
+  margin: 0 0 1.75rem;
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: 1.6;
+  color: var(--spr-muted);
+  max-width: 50ch;
+}
+.spr-root .f04-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spr-space-2) var(--spr-space-3);
+}
+.spr-root .f04-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spr-space-3) var(--spr-space-4);
+  margin-top: var(--spr-space-4);
+  padding-top: var(--spr-space-3);
+  border-top: 1px solid var(--spr-rule);
+}
+.spr-root .f04-hero__meta strong {
+  display: block;
+  font-family: var(--spr-heading);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--spr-text);
+}
+.spr-root .f04-hero__meta span {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: var(--spr-type-small);
+  color: var(--spr-muted);
+}
+
+/* Open Photonic Architecture Diagram (Hero Right) */
+.spr-root .f04-arch { position: relative; }
+.spr-root .f04-arch__cap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spr-space-1);
+  margin-bottom: var(--spr-space-2);
+  font-size: var(--spr-type-small);
+  font-weight: 600;
+  color: var(--spr-muted);
+}
+.spr-root .f04-arch__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--spr-gold);
+  border: 1px solid var(--spr-rule);
+  border-radius: 0.55rem;
+  padding: 0.25rem 0.7rem;
+  background: color-mix(in srgb, var(--spr-gold) 8%, var(--spr-dark));
+}
+.spr-root .f04-nodes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  position: relative;
+  z-index: 2;
+}
+.spr-root .f04-node {
+  appearance: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  padding: var(--spr-space-2) 1.1rem;
+  border-radius: var(--spr-panel-radius, 0.875rem);
+  border: 1px solid var(--spr-rule);
+  background: color-mix(in srgb, var(--spr-text) 3%, var(--spr-dark));
+  color: var(--spr-text);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  transition: border-color var(--spr-dur-hover, 180ms) var(--spr-ease-out, ease-out),
+              background-color var(--spr-dur-hover, 180ms) var(--spr-ease-out, ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .spr-root .f04-node:hover { border-color: var(--spr-gold); }
+}
+.spr-root .f04-node[aria-pressed="true"] {
+  border-color: var(--spr-gold);
+  background: color-mix(in srgb, var(--spr-gold) 12%, var(--spr-dark));
+}
+.spr-root .f04-node__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 0.15rem;
+}
+.spr-root .f04-node__idx {
+  font-family: var(--spr-heading);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--spr-type-small);
+  color: var(--spr-gold);
+}
+.spr-root .f04-node__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--spr-rule);
+  transition: background-color var(--spr-dur-hover, 180ms) var(--spr-ease-out, ease-out);
+}
+.spr-root .f04-node[aria-pressed="true"] .f04-node__dot {
+  background: var(--spr-gold);
+  box-shadow: 0 0 10px var(--spr-gold);
+}
+.spr-root .f04-node strong {
+  font-family: var(--spr-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.3;
+  color: var(--spr-text);
+}
+.spr-root .f04-node span {
+  font-size: var(--spr-type-small);
+  line-height: 1.5;
+  color: var(--spr-muted);
+}
+
+/* SVG Optical Circuit — supports both Convergence (down) & Distribution (up) via pure transform */
+.spr-root .f04-circuit {
+  display: block;
+  width: 100%;
+  height: 98px;
+  margin: -1px 0;
+  overflow: visible;
+}
+.spr-root .f04-trace-base { stroke: var(--spr-rule); stroke-width: 1.3; }
+.spr-root .f04-trace-lit {
+  stroke: var(--spr-gold);
+  stroke-width: 1.85;
+  opacity: 0;
+  transition: opacity var(--spr-dur-hover, 180ms) var(--spr-ease-out, ease-out);
+}
+.spr-root .f04-arch[data-active="0"] .f04-trace-lit[data-b="0"],
+.spr-root .f04-arch[data-active="1"] .f04-trace-lit[data-b="1"],
+.spr-root .f04-arch[data-active="2"] .f04-trace-lit[data-b="2"],
+.spr-root .f04-arch[data-active="3"] .f04-trace-lit[data-b="3"] { opacity: 1; }
+
+.spr-root .f04-orb { opacity: 0; will-change: transform, opacity; }
+.spr-root .f04-orb.is-fire[data-b="0"]  { animation: f04-b0 1.05s var(--spr-ease-out, ease-out) forwards; }
+.spr-root .f04-orb.is-fire[data-b="1"]  { animation: f04-b1 1.05s var(--spr-ease-out, ease-out) forwards; }
+.spr-root .f04-orb.is-fire[data-b="2"]  { animation: f04-b2 1.05s var(--spr-ease-out, ease-out) forwards; }
+.spr-root .f04-orb.is-fire[data-b="3"]  { animation: f04-b3 1.05s var(--spr-ease-out, ease-out) forwards; }
+.spr-root .f04-orb.is-intro[data-b="0"] { animation: f04-b0 1.25s var(--spr-ease-out, ease-out) 0.05s forwards; }
+.spr-root .f04-orb.is-intro[data-b="1"] { animation: f04-b1 1.25s var(--spr-ease-out, ease-out) 0.22s forwards; }
+.spr-root .f04-orb.is-intro[data-b="2"] { animation: f04-b2 1.25s var(--spr-ease-out, ease-out) 0.36s forwards; }
+.spr-root .f04-orb.is-intro[data-b="3"] { animation: f04-b3 1.25s var(--spr-ease-out, ease-out) 0.50s forwards; }
+
+/* Distribution mode (eCom): reverse direction from Core -> Channels */
+.spr-root .f04-arch--out .f04-orb.is-fire,
+.spr-root .f04-arch--out .f04-orb.is-intro { animation-direction: reverse; }
+
+@keyframes f04-b0 {
+  0%   { opacity: 0; transform: translate3d(140px, 0px, 0); }
+  12%  { opacity: 1; transform: translate3d(140px, 10px, 0); }
+  30%  { opacity: 1; transform: translate3d(140px, 26px, 0); }
+  74%  { opacity: 1; transform: translate3d(240px, 66px, 0); }
+  94%  { opacity: 0.9; transform: translate3d(240px, 98px, 0); }
+  100% { opacity: 0; transform: translate3d(240px, 104px, 0); }
+}
+@keyframes f04-b1 {
+  0%   { opacity: 0; transform: translate3d(460px, 0px, 0); }
+  12%  { opacity: 1; transform: translate3d(460px, 10px, 0); }
+  30%  { opacity: 1; transform: translate3d(460px, 26px, 0); }
+  74%  { opacity: 1; transform: translate3d(360px, 66px, 0); }
+  94%  { opacity: 0.9; transform: translate3d(360px, 98px, 0); }
+  100% { opacity: 0; transform: translate3d(360px, 104px, 0); }
+}
+@keyframes f04-b2 {
+  0%   { opacity: 0; transform: translate3d(210px, 0px, 0); }
+  12%  { opacity: 1; transform: translate3d(210px, 14px, 0); }
+  44%  { opacity: 1; transform: translate3d(210px, 42px, 0); }
+  78%  { opacity: 1; transform: translate3d(284px, 72px, 0); }
+  95%  { opacity: 0.9; transform: translate3d(284px, 98px, 0); }
+  100% { opacity: 0; transform: translate3d(284px, 104px, 0); }
+}
+@keyframes f04-b3 {
+  0%   { opacity: 0; transform: translate3d(390px, 0px, 0); }
+  12%  { opacity: 1; transform: translate3d(390px, 14px, 0); }
+  44%  { opacity: 1; transform: translate3d(390px, 42px, 0); }
+  78%  { opacity: 1; transform: translate3d(316px, 72px, 0); }
+  95%  { opacity: 0.9; transform: translate3d(316px, 98px, 0); }
+  100% { opacity: 0; transform: translate3d(316px, 104px, 0); }
+}
+
+.spr-root .f04-core {
+  position: relative;
+  z-index: 2;
+  margin: 0 auto;
+  max-width: 28rem;
+  padding: 0.85rem 1.25rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--spr-gold);
+  background: color-mix(in srgb, var(--spr-gold) 10%, var(--spr-dark));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  text-align: center;
+}
+.spr-root .f04-core::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 0.7rem;
+  border: 1px solid var(--spr-gold);
+  opacity: 0;
+  pointer-events: none;
+}
+.spr-root .f04-core.is-pulse::after { animation: f04-core-ring 0.65s var(--spr-ease-out, ease-out) forwards; }
+@keyframes f04-core-ring {
+  0%   { opacity: 0; transform: scale3d(0.98, 0.94, 1); }
+  35%  { opacity: 0.75; transform: scale3d(1, 1, 1); }
+  100% { opacity: 0; transform: scale3d(1.03, 1.12, 1); }
+}
+.spr-root .f04-core strong { font-size: var(--spr-type-small); font-weight: 700; color: var(--spr-gold); }
+.spr-root .f04-core span { font-size: var(--spr-type-small); color: var(--spr-muted); }
+.spr-root .f04-arch__note {
+  margin: 0.85rem 0 0;
+  text-align: center;
+  font-size: var(--spr-type-small);
+  color: var(--spr-muted);
+}
+
+/* 3. Ivory Sections Shared */
+.spr-root .f04-sec {
+  overflow-x: clip;
+  padding-block: clamp(2.5rem, 5vw, 4.75rem);
+  border-bottom: 1px solid var(--spr-rule);
+}
+.spr-root .f04-sec__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--spr-space-3);
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+.spr-root .f04-sec h2 {
+  margin: 0.6rem 0 0;
+  font-size: clamp(1.6rem, 2.65vw, 2.5rem);
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  color: var(--spr-text);
+}
+.spr-root .f04-sec__sub {
+  margin: 0;
+  font-size: var(--spr-type-body);
+  line-height: 1.6;
+  color: var(--spr-muted);
+  max-width: 44ch;
+}
+
+/* 4. Upgraded Flow Section: 3 Clean White Cards Connected by 2 Optical Bridges (No Extra Top Bar) */
+.spr-root .f04-flow__track {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr) 44px minmax(0, 1fr);
+  align-items: stretch;
+}
+.spr-root .f04-step {
+  background: #ffffff;
+  border: 1px solid var(--spr-rule);
+  border-radius: var(--spr-panel-radius, 0.875rem);
+  padding: clamp(1.25rem, 2vw, 1.6rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: border-color var(--spr-dur-icon, 320ms) var(--spr-ease-out, ease-out),
+              background-color var(--spr-dur-icon, 320ms) var(--spr-ease-out, ease-out);
+}
+.spr-root .f04-step.is-lit {
+  border-color: var(--spr-bronze);
+  background: #fff8e9;
+}
+.spr-root .f04-step__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spr-space-1);
+}
+.spr-root .f04-step__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 0.55rem;
+  border: 1px solid var(--spr-rule);
+  background: var(--spr-ivory);
+  font-family: var(--spr-heading);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--spr-type-small);
+  color: var(--spr-bronze);
+  transition: background-color var(--spr-dur-icon, 320ms) var(--spr-ease-out, ease-out),
+              border-color var(--spr-dur-icon, 320ms) var(--spr-ease-out, ease-out),
+              color var(--spr-dur-icon, 320ms) var(--spr-ease-out, ease-out);
+}
+.spr-root .f04-step.is-lit .f04-step__num {
+  background: var(--spr-bronze);
+  border-color: var(--spr-bronze);
+  color: var(--spr-ivory);
+}
+.spr-root .f04-step__role {
+  font-size: var(--spr-type-small);
+  font-weight: 600;
+  color: var(--spr-bronze);
+}
+.spr-root .f04-step h3 {
+  margin: 0.2rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: var(--spr-text);
+}
+.spr-root .f04-step p {
+  margin: 0;
+  font-size: var(--spr-type-body);
+  line-height: 1.6;
+  color: var(--spr-muted);
+}
+
+/* Short Optical Connectors Between the 3 Flow Cards (H16-inspired pure compositor) */
+.spr-root .f04-conn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+.spr-root .f04-conn__line {
+  width: 100%;
+  height: 1px;
+  background: var(--spr-rule);
+  position: relative;
+}
+.spr-root .f04-conn__line::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  border-radius: 50%;
+  background: var(--spr-bronze);
+  opacity: 0.45;
+}
+.spr-root .f04-conn__carrier {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 0;
+}
+.spr-root .f04-conn__dot {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--spr-gold);
+  box-shadow: 0 0 10px var(--spr-gold);
+  opacity: 0;
+}
+.spr-root .f04-conn.is-pulse .f04-conn__carrier { animation: f04-conn-x 0.56s var(--spr-ease-out, ease-out) forwards; }
+.spr-root .f04-conn.is-pulse .f04-conn__dot     { animation: f04-dot-flash 0.56s linear forwards; }
+@keyframes f04-conn-x {
+  0%   { transform: translate3d(0%, 0, 0); }
+  100% { transform: translate3d(100%, 0, 0); }
+}
+@keyframes f04-conn-y {
+  0%   { transform: translate3d(0, 0%, 0); }
+  100% { transform: translate3d(0, 100%, 0); }
+}
+@keyframes f04-dot-flash {
+  0%   { opacity: 0; }
+  18%  { opacity: 1; }
+  85%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.spr-root .f04-flow__foot {
+  margin: var(--spr-space-3) 0 0;
+  padding: 0.9rem 1.15rem;
+  border-left: 2px solid var(--spr-bronze);
+  background: color-mix(in srgb, var(--spr-bronze) 6%, var(--spr-ivory));
+  font-size: var(--spr-type-small);
+  line-height: 1.55;
+  color: var(--spr-muted);
+  border-radius: 0 0.55rem 0.55rem 0;
+}
+
+/* 5. Real Projects Grid (Slide 7, 8, 9 — 100% Static, Exact .spr-button--outline Hover) */
+.spr-root .f04-proj-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2vw, 1.75rem);
+}
+.spr-root .f04-proj {
+  background: #ffffff;
+  border: 1px solid var(--spr-rule);
+  border-radius: var(--spr-panel-radius, 0.875rem);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.spr-root .f04-proj__frame {
+  background: color-mix(in srgb, var(--spr-rule) 32%, var(--spr-ivory));
+  padding: 0.65rem 0.65rem 0;
+  border-bottom: 1px solid var(--spr-rule);
+}
+.spr-root .f04-proj__chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.25rem 0.5rem;
+  font-size: var(--spr-type-small);
+  font-weight: 600;
+  color: var(--spr-muted);
+}
+.spr-root .f04-proj__dots { display: flex; gap: 5px; }
+.spr-root .f04-proj__dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--spr-rule);
+  display: block;
+}
+.spr-root .f04-proj__frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 0.5rem 0.5rem 0 0;
+  border: 1px solid var(--spr-rule);
+  border-bottom: 0;
+  background: #ffffff;
+}
+.spr-root .f04-proj__body {
+  padding: var(--spr-space-3);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.spr-root .f04-proj__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 0.45rem;
+}
+.spr-root .f04-proj h3 {
+  margin: 0;
+  font-size: clamp(1.15rem, 1.5vw, 1.35rem);
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: var(--spr-text);
+}
+.spr-root .f04-proj__sector {
+  font-size: var(--spr-type-small);
+  font-weight: 600;
+  color: var(--spr-bronze);
+  white-space: nowrap;
+}
+.spr-root .f04-proj__scale {
+  margin: 0 0 0.55rem;
+  font-size: var(--spr-type-body);
+  font-weight: 700;
+  color: var(--spr-text);
+}
+.spr-root .f04-proj__desc {
+  margin: 0 0 1.25rem;
+  font-size: var(--spr-type-body);
+  line-height: 1.6;
+  color: var(--spr-muted);
+  flex: 1;
+}
+.spr-root .f04-proj__body .spr-button--outline {
+  width: 100%;
+  justify-content: space-between;
+  padding-inline: 1.1rem;
+}
+
+/* 6. Setup 3 Steps — Layer Separation + Bridge Photon Pulse -> Content */
+.spr-root .f04-setup { border-bottom: 0; }
+.spr-root .f04-setup__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  gap: clamp(2rem, 4.5vw, 3.5rem);
+  align-items: center;
+}
+.spr-root .f04-setup__svg {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  margin-top: var(--spr-space-3);
+  overflow: visible;
+}
+.spr-root .f04-layer { transform: translate3d(0, 0, 0); }
+.spr-root .f04-setup.is-run .f04-layer--top { animation: f04-sep-top 0.9s var(--spr-ease-out, ease-out) forwards; }
+.spr-root .f04-setup.is-run .f04-layer--bot { animation: f04-sep-bot 0.9s var(--spr-ease-out, ease-out) forwards; }
+@keyframes f04-sep-top {
+  0%   { transform: translate3d(0, 10px, 0); }
+  55%  { transform: translate3d(0, -6px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+@keyframes f04-sep-bot {
+  0%   { transform: translate3d(0, -10px, 0); }
+  55%  { transform: translate3d(0, 5px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+.spr-root .f04-bridge-orb { opacity: 0; }
+.spr-root .f04-setup.is-run .f04-bridge-orb { animation: f04-bridge 0.95s var(--spr-ease-out, ease-out) 0.32s forwards; }
+@keyframes f04-bridge {
+  0%   { opacity: 0; transform: translate3d(170px, 54px, 0); }
+  15%  { opacity: 1; transform: translate3d(210px, 54px, 0); }
+  88%  { opacity: 1; transform: translate3d(356px, 54px, 0); }
+  100% { opacity: 0; transform: translate3d(374px, 54px, 0); }
+}
+.spr-root .f04-setup__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+}
+.spr-root .f04-setup__item {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: var(--spr-space-2);
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--spr-rule);
+}
+.spr-root .f04-setup__item:last-child { border-bottom: 0; padding-bottom: 0; }
+.spr-root .f04-setup__badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 0.55rem;
+  border: 1px solid var(--spr-rule);
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--spr-heading);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--spr-type-small);
+  color: var(--spr-bronze);
+  transition: background-color var(--spr-dur-icon, 320ms) var(--spr-ease-out, ease-out),
+              border-color var(--spr-dur-icon, 320ms) var(--spr-ease-out, ease-out),
+              color var(--spr-dur-icon, 320ms) var(--spr-ease-out, ease-out);
+}
+.spr-root .f04-setup__item.is-lit .f04-setup__badge {
+  background: var(--spr-bronze);
+  border-color: var(--spr-bronze);
+  color: var(--spr-ivory);
+}
+.spr-root .f04-setup__item h3 { margin: 0.1rem 0 0.35rem; font-size: 1.125rem; line-height: 1.3; letter-spacing: -0.025em; color: var(--spr-text); }
+.spr-root .f04-setup__item p { margin: 0; font-size: var(--spr-type-body); line-height: 1.6; color: var(--spr-muted); }
+
+/* 7. Bottom 3-Other-Products Strip (100% aligned with H13 .spr-core-row hover #fff8e9) */
+.spr-root .f04-other {
+  padding-block: clamp(2rem, 4vw, 3rem);
+  background: color-mix(in srgb, var(--spr-rule) 26%, var(--spr-ivory));
+  border-top: 1px solid var(--spr-rule);
+}
+.spr-root .f04-other__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--spr-space-2);
+  margin-bottom: var(--spr-space-2);
+}
+.spr-root .f04-other__head h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: var(--spr-text);
+}
+.spr-root .f04-other__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spr-space-2);
+}
+.spr-root .f04-other__card {
+  appearance: none;
+  font: inherit;
+  text-align: left;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spr-space-2);
+  min-height: 64px;
+  padding: 0.9rem 1.15rem;
+  border-radius: var(--spr-panel-radius, 0.875rem);
+  border: 1px solid var(--spr-rule);
+  background: #ffffff;
+  color: var(--spr-text);
+  cursor: pointer;
+  transition: border-color var(--spr-dur-hover, 180ms) var(--spr-ease-out, ease-out),
+              background-color var(--spr-dur-hover, 180ms) var(--spr-ease-out, ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .spr-root .f04-other__card:hover {
+    border-color: var(--spr-bronze);
+    background: #fff8e9;
+  }
+}
+.spr-root .f04-other__card strong {
+  display: block;
+  font-family: var(--spr-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.spr-root .f04-other__card span {
+  display: block;
+  font-size: var(--spr-type-small);
+  color: var(--spr-muted);
+  margin-top: 0.15rem;
+}
+
+/* 8. Standard Home-aligned Closing Invite Band */
+.spr-root .f04-invite-wrap {
+  padding-block: clamp(2.5rem, 4.5vw, 4rem);
+}
+
+/* Reduced Motion & Static Safety */
+@media (prefers-reduced-motion: reduce) {
+  .spr-root .f04-orb, .spr-root .f04-core::after, .spr-root .f04-conn__carrier, .spr-root .f04-conn__dot, .spr-root .f04-layer, .spr-root .f04-bridge-orb {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.spr-root.spr-reduced .f04-orb,
+.spr-root.spr-reduced .f04-core::after,
+.spr-root.spr-reduced .f04-conn__carrier,
+.spr-root.spr-reduced .f04-conn__dot,
+.spr-root.spr-reduced .f04-layer,
+.spr-root.spr-reduced .f04-bridge-orb {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .spr-root .f04-hero__grid,
+  .spr-root .f04-proj-grid,
+  .spr-root .f04-setup__grid,
+  .spr-root .f04-other__grid { grid-template-columns: 1fr; }
+  .spr-root .f04-sec__head { flex-direction: column; align-items: flex-start; }
+  .spr-root .f04-flow__track { grid-template-columns: 1fr; }
+  .spr-root .f04-conn { height: 34px; }
+  .spr-root .f04-conn__line { width: 1px; height: 100%; }
+  .spr-root .f04-conn__carrier { left: 50%; right: auto; top: 0; bottom: 0; width: 0; height: auto; }
+  .spr-root .f04-conn.is-pulse .f04-conn__carrier { animation: f04-conn-y 0.56s var(--spr-ease-out, ease-out) forwards; }
+}
+@media (max-width: 720px) {
+  .spr-root .f04-subbar__all { display: none; }
+  .spr-root .f04-nodes { grid-template-columns: 1fr; gap: 0.65rem; }
+  .spr-root .f04-circuit { height: 64px; }
+}

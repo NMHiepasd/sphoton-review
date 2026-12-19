@@ -883,21 +883,66 @@
   transition: none !important;
 }
 
+/* Mobile active-node description (shown only < 720px to keep 2x2 grid compact) */
+.spr-root .f04-mobile-desc {
+  display: none;
+  margin: 0.65rem 0 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.55rem;
+  border: 1px solid var(--spr-rule);
+  background: color-mix(in srgb, var(--spr-gold) 8%, var(--spr-dark));
+  font-size: var(--spr-type-small);
+  line-height: 1.5;
+  color: var(--spr-muted);
+}
+.spr-root .f04-mobile-desc strong { color: var(--spr-text); font-weight: 600; }
+
 /* Responsive */
+@media (max-width: 1024px) {
+  .spr-root .f04-subbar__all { display: none; }
+  .spr-root .f04-subbar__in { justify-content: flex-start; }
+  .spr-root .f04-tabs { width: 100%; }
+}
 @media (max-width: 980px) {
   .spr-root .f04-hero__grid,
-  .spr-root .f04-proj-grid,
-  .spr-root .f04-setup__grid,
-  .spr-root .f04-other__grid { grid-template-columns: 1fr; }
+  .spr-root .f04-setup__grid { grid-template-columns: 1fr; }
+  .spr-root .f04-proj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .spr-root .f04-sec__head { flex-direction: column; align-items: flex-start; }
   .spr-root .f04-flow__track { grid-template-columns: 1fr; }
   .spr-root .f04-conn { height: 34px; }
   .spr-root .f04-conn__line { width: 1px; height: 100%; }
   .spr-root .f04-conn__carrier { left: 50%; right: auto; top: 0; bottom: 0; width: 0; height: auto; }
   .spr-root .f04-conn.is-pulse .f04-conn__carrier { animation: f04-conn-y 0.85s var(--spr-ease-out, ease-out) forwards; }
+  .spr-root .f04-circuit { height: auto; aspect-ratio: 600 / 248; max-height: 236px; }
 }
 @media (max-width: 720px) {
-  .spr-root .f04-subbar__all { display: none; }
-  .spr-root .f04-nodes { grid-template-columns: 1fr; gap: 0.65rem; }
-  .spr-root .f04-circuit { height: 196px; }
+  .spr-root .f04-proj-grid,
+  .spr-root .f04-other__grid { grid-template-columns: 1fr; }
+  .spr-root .f04-hero__actions .spr-button { width: 100%; }
+  .spr-root .f04-hero__meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.35rem;
+    padding-top: 1rem;
+  }
+  .spr-root .f04-nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
+  .spr-root .f04-node { padding: 0.68rem 0.75rem; min-height: 68px; }
+  .spr-root .f04-node strong { font-size: 0.92rem; }
+  .spr-root .f04-node > span:last-child { display: none; }
+  .spr-root .f04-mobile-desc { display: block; }
+  .spr-root .f04-circuit { height: auto; aspect-ratio: 600 / 248; max-height: none; }
+}
+@media (max-width: 640px) {
+  .spr-root .f04-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+    overflow: visible;
+  }
+  .spr-root .f04-tab {
+    width: 100%;
+    padding: 0.4rem 0.6rem;
+    justify-content: flex-start;
+  }
 }

@@ -68,11 +68,27 @@
         }, delay);
       }
 
+      var mobDesc = arch.querySelector('.f04-mobile-desc');
+
+      function syncMobileDesc(idx) {
+        if (!mobDesc || !nodes[idx]) return;
+        var title = nodes[idx].querySelector('strong');
+        var desc = nodes[idx].querySelector('span:last-child');
+        if (title && desc) {
+          mobDesc.textContent = '';
+          var b = doc.createElement('strong');
+          b.textContent = title.textContent + ': ';
+          mobDesc.appendChild(b);
+          mobDesc.appendChild(doc.createTextNode(desc.textContent));
+        }
+      }
+
       function activateBranch(idx, fire) {
         arch.setAttribute('data-active', String(idx));
         for (var i = 0; i < nodes.length; i++) {
           nodes[i].setAttribute('aria-pressed', i === idx ? 'true' : 'false');
         }
+        syncMobileDesc(idx);
         if (!fire || paused()) return;
         var orb = orbs[idx];
         if (orb) {

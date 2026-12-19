@@ -230,13 +230,52 @@
   color: var(--spr-muted);
 }
 
-/* SVG Optical Circuit — supports both Convergence (down) & Distribution (up) via pure transform */
+/* SVG Optical Circuit + Photonic Sculpture Core (Pure Compositor) */
 .spr-root .f04-circuit {
   display: block;
   width: 100%;
-  height: 98px;
-  margin: -1px 0;
+  height: 178px;
+  margin: -2px 0 0;
   overflow: visible;
+}
+.spr-root .f04-sculp-aura {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0.36;
+  transition: opacity 0.45s var(--spr-ease-out, ease-out);
+}
+.spr-root .f04-sculp-dust {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+.spr-root .f04-core.is-pulse .f04-sculp-aura { animation: f04-aura-bloom 1.15s var(--spr-ease-out, ease-out) forwards; }
+.spr-root .f04-core.is-pulse .f04-sculp-dust { animation: f04-dust-breathe 1.15s var(--spr-ease-out, ease-out) forwards; }
+.spr-root .f04-core.is-pulse .f04-sculp-ring { animation: f04-ring-expand 1.15s var(--spr-ease-out, ease-out) forwards; }
+@keyframes f04-aura-bloom {
+  0%   { opacity: 0.36; transform: scale3d(1, 1, 1); }
+  38%  { opacity: 0.92; transform: scale3d(1.09, 1.09, 1); }
+  100% { opacity: 0.36; transform: scale3d(1, 1, 1); }
+}
+@keyframes f04-dust-breathe {
+  0%   { opacity: 0.85; transform: scale3d(1, 1, 1); }
+  40%  { opacity: 1; transform: scale3d(1.045, 1.045, 1); }
+  100% { opacity: 0.85; transform: scale3d(1, 1, 1); }
+}
+@keyframes f04-ring-expand {
+  0%   { opacity: 0; transform: scale3d(0.92, 0.92, 1); }
+  35%  { opacity: 0.72; transform: scale3d(1.02, 1.02, 1); }
+  100% { opacity: 0; transform: scale3d(1.14, 1.14, 1); }
+}
+.spr-root .f04-core-cap {
+  margin: -4px 0 0;
+  text-align: center;
+  font-size: var(--spr-type-small);
+  color: var(--spr-muted);
+}
+.spr-root .f04-core-cap strong {
+  color: var(--spr-gold);
+  font-weight: 700;
 }
 .spr-root .f04-trace-base { stroke: var(--spr-rule); stroke-width: 1.3; }
 .spr-root .f04-trace-lit {
@@ -783,5 +822,5 @@
 @media (max-width: 720px) {
   .spr-root .f04-subbar__all { display: none; }
   .spr-root .f04-nodes { grid-template-columns: 1fr; gap: 0.65rem; }
-  .spr-root .f04-circuit { height: 64px; }
+  .spr-root .f04-circuit { height: 138px; }
 }

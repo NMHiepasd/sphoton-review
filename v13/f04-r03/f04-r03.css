@@ -481,13 +481,209 @@
   max-width: 44ch;
 }
 
-/* 4. Upgraded Flow Section: Optical Data Relay (3 Cards + Beam Connectors + Feedback Loop) */
+/* 4. Upgraded Flow Section: Live Photonic Topology Canvas + 3 Interactive Cards */
+.spr-root .f04-topo {
+  background-color: var(--spr-dark);
+  background-image: radial-gradient(rgba(232, 189, 81, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 1px solid rgba(232, 189, 81, 0.24);
+  border-radius: var(--spr-panel-radius, 0.875rem);
+  padding: 0.9rem 1.15rem 1rem;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  color: var(--spr-ivory);
+}
+.spr-root .f04-topo__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.35rem;
+  border-bottom: 1px solid rgba(250, 247, 240, 0.1);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(250, 247, 240, 0.68);
+}
+.spr-root .f04-topo__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--spr-gold);
+  white-space: nowrap;
+}
+.spr-root .f04-topo__status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--spr-gold);
+  box-shadow: 0 0 8px var(--spr-gold);
+  display: block;
+}
+.spr-root .f04-topo__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.spr-root .f04-svg-kicker {
+  font-family: var(--spr-body);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  fill: var(--spr-gold);
+}
+.spr-root .f04-svg-title {
+  font-family: var(--spr-heading);
+  font-size: 13.5px;
+  font-weight: 700;
+  fill: #faf7f0;
+}
+.spr-root .f04-svg-title-sm {
+  font-family: var(--spr-heading);
+  font-size: 11px;
+  font-weight: 700;
+  fill: #fff4d1;
+}
+.spr-root .f04-svg-meta {
+  font-family: var(--spr-body);
+  font-size: 10px;
+  fill: rgba(250, 247, 240, 0.68);
+}
+.spr-root .f04-svg-meta-lt {
+  font-family: var(--spr-body);
+  font-size: 10.5px;
+  fill: rgba(250, 247, 240, 0.84);
+}
+.spr-root .f04-svg-fb {
+  font-family: var(--spr-body);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  fill: var(--spr-gold);
+}
+.spr-root .f04-fiber {
+  stroke: rgba(232, 189, 81, 0.3);
+  stroke-width: 1.25;
+  transition: stroke 320ms ease-out, stroke-width 320ms ease-out;
+}
+.spr-root .f04-fiber--main { stroke: rgba(232, 189, 81, 0.56); stroke-width: 1.7; }
+.spr-root .f04-fiber--fb { stroke: rgba(232, 189, 81, 0.42); stroke-dasharray: 5 5; }
+.spr-root .f04-fiber--fb2 { stroke: rgba(232, 189, 81, 0.18); }
+
+.spr-root .f04-cluster { cursor: pointer; }
+.spr-root .f04-cluster__box {
+  fill: rgba(250, 247, 240, 0.035);
+  stroke: rgba(250, 247, 240, 0.18);
+  stroke-width: 1.25;
+  transition: stroke 320ms ease-out, fill 320ms ease-out;
+}
+.spr-root .f04-cluster--core .f04-cluster__box {
+  fill: rgba(232, 189, 81, 0.06);
+  stroke: rgba(232, 189, 81, 0.36);
+}
+.spr-root .f04-cluster__led {
+  fill: rgba(250, 247, 240, 0.22);
+  transition: fill 320ms ease-out;
+}
+.spr-root .f04-topo[data-active="0"] .f04-cluster[data-c="0"] .f04-cluster__box,
+.spr-root .f04-topo[data-active="1"] .f04-cluster[data-c="1"] .f04-cluster__box,
+.spr-root .f04-topo[data-active="2"] .f04-cluster[data-c="2"] .f04-cluster__box {
+  fill: rgba(232, 189, 81, 0.12);
+  stroke: var(--spr-gold);
+  stroke-width: 1.8;
+}
+.spr-root .f04-topo[data-active="0"] .f04-cluster[data-c="0"] .f04-cluster__led,
+.spr-root .f04-topo[data-active="1"] .f04-cluster[data-c="1"] .f04-cluster__led,
+.spr-root .f04-topo[data-active="2"] .f04-cluster[data-c="2"] .f04-cluster__led {
+  fill: var(--spr-gold);
+}
+.spr-root .f04-topo[data-active="1"] .f04-bus--01 .f04-fiber,
+.spr-root .f04-topo[data-active="2"] .f04-bus--12 .f04-fiber {
+  stroke: rgba(232, 189, 81, 0.85);
+}
+
+/* Pure-Compositor Multi-Lane Photon Pulses (Paused automatically when out of view) */
+.spr-root .f04-topo[data-inview="0"] .f04-tp,
+.spr-root .f04-topo[data-inview="0"] .f04-topo-bar,
+.spr-root .f04-topo[data-inview="0"] .f04-topo-radar,
+.spr-root.spr-reduced .f04-tp,
+.spr-root.spr-drawer-open .f04-tp,
+.spr-root.spr-locked .f04-tp { animation-play-state: paused !important; }
+
+.spr-root .f04-tp { opacity: 0; will-change: transform, opacity; }
+.spr-root .f04-tp--a1 { animation: f04-tp-a1 3.4s cubic-bezier(0.28, 0.08, 0.25, 1) 0s infinite; }
+.spr-root .f04-tp--a2 { animation: f04-tp-a2 3.4s cubic-bezier(0.28, 0.08, 0.25, 1) 0.45s infinite; }
+.spr-root .f04-tp--a3 { animation: f04-tp-a3 3.4s cubic-bezier(0.28, 0.08, 0.25, 1) 0.9s infinite; }
+.spr-root .f04-tp--b1 { animation: f04-tp-b1 3.4s cubic-bezier(0.28, 0.08, 0.25, 1) 1.15s infinite; }
+.spr-root .f04-tp--b2 { animation: f04-tp-b2 3.4s cubic-bezier(0.28, 0.08, 0.25, 1) 1.55s infinite; }
+.spr-root .f04-tp--b3 { animation: f04-tp-b3 3.4s cubic-bezier(0.28, 0.08, 0.25, 1) 1.95s infinite; }
+.spr-root .f04-tp--ret { animation: f04-tp-ret 4.8s cubic-bezier(0.28, 0.08, 0.25, 1) 2.1s infinite; }
+
+@keyframes f04-tp-a1 {
+  0%, 10%  { opacity: 0; transform: translate3d(248px, 90px, 0); }
+  20%      { opacity: 1; transform: translate3d(280px, 88px, 0); }
+  50%      { opacity: 1; transform: translate3d(342px, 83px, 0); }
+  60%, 100%{ opacity: 0; transform: translate3d(366px, 82px, 0); }
+}
+@keyframes f04-tp-a2 {
+  0%, 8%   { opacity: 0; transform: translate3d(248px, 118px, 0); }
+  18%      { opacity: 1; transform: translate3d(282px, 118px, 0); }
+  48%      { opacity: 1; transform: translate3d(344px, 118px, 0); }
+  58%, 100%{ opacity: 0; transform: translate3d(366px, 118px, 0); }
+}
+@keyframes f04-tp-a3 {
+  0%, 10%  { opacity: 0; transform: translate3d(248px, 146px, 0); }
+  20%      { opacity: 1; transform: translate3d(280px, 148px, 0); }
+  50%      { opacity: 1; transform: translate3d(342px, 153px, 0); }
+  60%, 100%{ opacity: 0; transform: translate3d(366px, 154px, 0); }
+}
+@keyframes f04-tp-b1 {
+  0%, 10%  { opacity: 0; transform: translate3d(594px, 82px, 0); }
+  20%      { opacity: 1; transform: translate3d(626px, 84px, 0); }
+  50%      { opacity: 1; transform: translate3d(688px, 89px, 0); }
+  60%, 100%{ opacity: 0; transform: translate3d(712px, 90px, 0); }
+}
+@keyframes f04-tp-b2 {
+  0%, 8%   { opacity: 0; transform: translate3d(594px, 118px, 0); }
+  18%      { opacity: 1; transform: translate3d(628px, 118px, 0); }
+  48%      { opacity: 1; transform: translate3d(690px, 118px, 0); }
+  58%, 100%{ opacity: 0; transform: translate3d(712px, 118px, 0); }
+}
+@keyframes f04-tp-b3 {
+  0%, 10%  { opacity: 0; transform: translate3d(594px, 154px, 0); }
+  20%      { opacity: 1; transform: translate3d(626px, 152px, 0); }
+  50%      { opacity: 1; transform: translate3d(688px, 147px, 0); }
+  60%, 100%{ opacity: 0; transform: translate3d(712px, 146px, 0); }
+}
+@keyframes f04-tp-ret {
+  0%, 6%   { opacity: 0; transform: translate3d(808px, 186px, 0); }
+  16%      { opacity: 1; transform: translate3d(808px, 232px, 0); }
+  64%      { opacity: 1; transform: translate3d(152px, 232px, 0); }
+  76%      { opacity: 0.9; transform: translate3d(152px, 190px, 0); }
+  82%, 100%{ opacity: 0; transform: translate3d(152px, 184px, 0); }
+}
+
+.spr-root .f04-topo-bar { transform-box: fill-box; transform-origin: bottom center; will-change: transform; }
+.spr-root .f04-tb1 { animation: f04-bar-1 4.2s ease-out infinite; }
+.spr-root .f04-tb2 { animation: f04-bar-2 4.2s ease-out infinite; }
+.spr-root .f04-tb3 { animation: f04-bar-3 4.2s ease-out infinite; }
+.spr-root .f04-tb4 { animation: f04-bar-1 4.2s ease-out 0.35s infinite; }
+.spr-root .f04-topo-radar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: f04-bp-live 3.4s ease-out infinite;
+}
+
+/* 3 Interactive Step Cards Beneath Topology */
 .spr-root .f04-flow__track {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr) 48px minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
   align-items: stretch;
 }
 .spr-root .f04-step {
@@ -497,7 +693,7 @@
   background: #ffffff;
   border: 1px solid var(--spr-rule);
   border-radius: var(--spr-panel-radius, 0.875rem);
-  padding: clamp(1.25rem, 2vw, 1.6rem);
+  padding: clamp(1.25rem, 2vw, 1.55rem);
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
@@ -582,121 +778,6 @@
   font-size: var(--spr-type-body);
   line-height: 1.6;
   color: var(--spr-muted);
-}
-
-/* Optical Beam Connectors Between the 3 Flow Cards (Pure Compositor) */
-.spr-root .f04-conn {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  pointer-events: none;
-}
-.spr-root .f04-conn__line {
-  width: 100%;
-  height: 1px;
-  background: var(--spr-rule);
-  position: relative;
-}
-.spr-root .f04-conn__line::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 5px;
-  height: 5px;
-  margin: -2.5px 0 0 -2.5px;
-  border-radius: 50%;
-  background: var(--spr-bronze);
-  opacity: 0.45;
-}
-.spr-root .f04-conn__carrier {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 0;
-  will-change: transform;
-}
-.spr-root .f04-conn__beam {
-  position: absolute;
-  left: -28px;
-  top: -1.5px;
-  width: 28px;
-  height: 3px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, rgba(232, 189, 81, 0), rgba(232, 189, 81, 0.92) 70%, #855806 100%);
-  opacity: 0;
-  will-change: opacity;
-}
-.spr-root .f04-conn__dot {
-  position: absolute;
-  left: -4.5px;
-  top: -4.5px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--spr-gold);
-  box-shadow: 0 0 10px var(--spr-gold);
-  opacity: 0;
-  will-change: opacity;
-}
-.spr-root .f04-conn.is-pulse .f04-conn__carrier { animation: f04-conn-x 0.78s cubic-bezier(0.22, 0.08, 0.25, 1) forwards; }
-.spr-root .f04-conn.is-pulse .f04-conn__beam,
-.spr-root .f04-conn.is-pulse .f04-conn__dot     { animation: f04-dot-flash 0.78s linear forwards; }
-@keyframes f04-conn-x {
-  0%   { transform: translate3d(0%, 0, 0); }
-  100% { transform: translate3d(100%, 0, 0); }
-}
-@keyframes f04-conn-y {
-  0%   { transform: translate3d(0, 0%, 0); }
-  100% { transform: translate3d(0, 100%, 0); }
-}
-@keyframes f04-dot-flash {
-  0%   { opacity: 0; }
-  16%  { opacity: 1; }
-  84%  { opacity: 1; }
-  100% { opacity: 0; }
-}
-
-/* Closed-Loop Optical Feedback Return (03 -> 01, desktop > 980px) */
-.spr-root .f04-flow__fb {
-  position: relative;
-  margin-top: 0.35rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  pointer-events: none;
-}
-.spr-root .f04-flow__fb svg {
-  display: block;
-  width: 100%;
-  height: 32px;
-  overflow: visible;
-}
-.spr-root .f04-fb-orb {
-  opacity: 0;
-  will-change: transform, opacity;
-}
-.spr-root .f04-flow__fb.is-fb .f04-fb-orb {
-  animation: f04-fb-return 1.35s cubic-bezier(0.28, 0.08, 0.25, 1) forwards;
-}
-@keyframes f04-fb-return {
-  0%   { opacity: 0; transform: translate3d(804px, 4px, 0); }
-  12%  { opacity: 1; transform: translate3d(804px, 24px, 0); }
-  86%  { opacity: 1; transform: translate3d(156px, 24px, 0); }
-  96%  { opacity: 0.85; transform: translate3d(156px, 8px, 0); }
-  100% { opacity: 0; transform: translate3d(156px, 4px, 0); }
-}
-.spr-root .f04-flow__fb-tag {
-  margin-top: -0.2rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--spr-bronze);
-  opacity: 0.72;
 }
 
 .spr-root .f04-flow__foot {
@@ -803,59 +884,201 @@
   padding-inline: 1.1rem;
 }
 
-/* 6. Setup 3 Steps — Layer Separation + Bridge Photon Pulse -> Content */
-.spr-root .f04-setup { border-bottom: 0; }
+/* 6. Setup 3 Steps — Full-Width Dark Band + 3-Stage Interactive Optical Stage */
+.spr-root .f04-setup {
+  background: var(--spr-dark);
+  color: var(--spr-ivory);
+  border-bottom: 0;
+}
+.spr-root .f04-setup h2 { color: var(--spr-ivory); }
 .spr-root .f04-setup__grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
-  gap: clamp(2rem, 4.5vw, 3.5rem);
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(2rem, 4.5vw, 3.75rem);
   align-items: center;
 }
-.spr-root .f04-setup__svg {
+.spr-root .f04-stagebox {
+  margin-top: 1.5rem;
+  background-color: #0d0d0b;
+  background-image: radial-gradient(rgba(232, 189, 81, 0.12) 1px, transparent 1px);
+  background-size: 22px 22px;
+  border: 1px solid rgba(232, 189, 81, 0.28);
+  border-radius: var(--spr-panel-radius, 0.875rem);
+  padding: 0.85rem 1rem 0.9rem;
+  overflow: hidden;
+}
+.spr-root .f04-stagebox__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(250, 247, 240, 0.1);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--spr-gold);
+}
+.spr-root .f04-stagebox__label { display: none; }
+.spr-root .f04-stagebox[data-active="0"] .f04-stagebox__label[data-s="0"],
+.spr-root .f04-stagebox[data-active="1"] .f04-stagebox__label[data-s="1"],
+.spr-root .f04-stagebox[data-active="2"] .f04-stagebox__label[data-s="2"] { display: inline; }
+.spr-root .f04-stagebox__led {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: rgba(250, 247, 240, 0.72);
+  white-space: nowrap;
+}
+.spr-root .f04-stagebox__led i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--spr-gold);
+  box-shadow: 0 0 8px var(--spr-gold);
+  display: block;
+}
+.spr-root .f04-stagebox__svg {
   display: block;
   width: 100%;
-  max-width: 380px;
   height: auto;
-  margin-top: var(--spr-space-3);
-  overflow: visible;
+  margin: 0.35rem 0 0.55rem;
 }
-.spr-root .f04-layer { transform: translate3d(0, 0, 0); }
-.spr-root .f04-setup.is-run .f04-layer--top { animation: f04-sep-top 1.35s var(--spr-ease-out, ease-out) forwards; }
-.spr-root .f04-setup.is-run .f04-layer--bot { animation: f04-sep-bot 1.35s var(--spr-ease-out, ease-out) forwards; }
-@keyframes f04-sep-top {
-  0%   { transform: translate3d(0, 10px, 0); }
-  55%  { transform: translate3d(0, -6px, 0); }
-  100% { transform: translate3d(0, 0, 0); }
+.spr-root .f04-stage {
+  opacity: 0;
+  transform: scale3d(0.97, 0.97, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+  pointer-events: none;
+  transition: opacity 380ms ease-out, transform 380ms ease-out;
 }
-@keyframes f04-sep-bot {
-  0%   { transform: translate3d(0, -10px, 0); }
-  55%  { transform: translate3d(0, 5px, 0); }
-  100% { transform: translate3d(0, 0, 0); }
+.spr-root .f04-stagebox[data-active="0"] .f04-stage[data-stage="0"],
+.spr-root .f04-stagebox[data-active="1"] .f04-stage[data-stage="1"],
+.spr-root .f04-stagebox[data-active="2"] .f04-stage[data-stage="2"] {
+  opacity: 1;
+  transform: scale3d(1, 1, 1);
+  pointer-events: auto;
 }
-.spr-root .f04-bridge-orb { opacity: 0; }
-.spr-root .f04-setup.is-run .f04-bridge-orb { animation: f04-bridge 1.25s cubic-bezier(0.28, 0.08, 0.25, 1) 0.42s forwards; }
-@keyframes f04-bridge {
-  0%   { opacity: 0; transform: translate3d(170px, 54px, 0); }
-  15%  { opacity: 1; transform: translate3d(210px, 54px, 0); }
-  88%  { opacity: 1; transform: translate3d(356px, 54px, 0); }
-  100% { opacity: 0; transform: translate3d(374px, 54px, 0); }
+
+/* Pause Stage animations when out of view or reduced motion */
+.spr-root .f04-stagebox[data-inview="0"] .f04-stage *,
+.spr-root.spr-reduced .f04-stage *,
+.spr-root.spr-drawer-open .f04-stage *,
+.spr-root.spr-locked .f04-stage * { animation-play-state: paused !important; }
+
+/* Stage 01: Snap-to-grid nodes */
+.spr-root .f04-stagebox[data-active="0"] .f04-st1-n1 { animation: f04-st1-a 2.6s ease-out infinite; }
+.spr-root .f04-stagebox[data-active="0"] .f04-st1-n3 { animation: f04-st1-b 2.6s ease-out infinite; }
+.spr-root .f04-stagebox[data-active="0"] .f04-st1-n4 { animation: f04-st1-c 2.6s ease-out infinite; }
+.spr-root .f04-stagebox[data-active="0"] .f04-st1-p2 { animation: f04-badge-pop 2.6s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes f04-st1-a {
+  0%, 100% { transform: translate3d(-8px, -6px, 0); opacity: 0.72; }
+  35%, 78% { transform: translate3d(0, 0, 0); opacity: 1; }
 }
+@keyframes f04-st1-b {
+  0%, 100% { transform: translate3d(8px, -4px, 0); opacity: 0.72; }
+  40%, 78% { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+@keyframes f04-st1-c {
+  0%, 100% { transform: translate3d(-6px, 6px, 0); opacity: 0.72; }
+  45%, 78% { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+
+/* Stage 02: Bidirectional Photon Integration + Optical Scan */
+.spr-root .f04-st2-scan { opacity: 0; will-change: transform, opacity; }
+.spr-root .f04-st2-o1,
+.spr-root .f04-st2-o2,
+.spr-root .f04-st2-o3 { opacity: 0; will-change: transform, opacity; }
+.spr-root .f04-stagebox[data-active="1"] .f04-st2-scan { animation: f04-st2-scan 2.6s cubic-bezier(0.28, 0.08, 0.25, 1) infinite; }
+.spr-root .f04-stagebox[data-active="1"] .f04-st2-o1 { animation: f04-st2-o1 2.4s ease-in-out infinite; }
+.spr-root .f04-stagebox[data-active="1"] .f04-st2-o2 { animation: f04-st2-o2 2.4s ease-in-out 0.35s infinite; }
+.spr-root .f04-stagebox[data-active="1"] .f04-st2-o3 { animation: f04-st2-o3 2.4s ease-in-out 0.7s infinite; }
+@keyframes f04-st2-scan {
+  0%   { opacity: 0; transform: translate3d(0px, 0, 0); }
+  15%  { opacity: 0.9; transform: translate3d(12px, 0, 0); }
+  75%  { opacity: 0.9; transform: translate3d(140px, 0, 0); }
+  90%, 100% { opacity: 0; transform: translate3d(148px, 0, 0); }
+}
+@keyframes f04-st2-o1 {
+  0%, 10%  { opacity: 0; transform: translate3d(142px, 66px, 0); }
+  22%      { opacity: 1; transform: translate3d(178px, 74px, 0); }
+  62%      { opacity: 1; transform: translate3d(244px, 108px, 0); }
+  76%, 100%{ opacity: 0; transform: translate3d(266px, 112px, 0); }
+}
+@keyframes f04-st2-o2 {
+  0%, 10%  { opacity: 0; transform: translate3d(266px, 140px, 0); }
+  22%      { opacity: 1; transform: translate3d(226px, 140px, 0); }
+  62%      { opacity: 1; transform: translate3d(164px, 140px, 0); }
+  76%, 100%{ opacity: 0; transform: translate3d(142px, 140px, 0); }
+}
+@keyframes f04-st2-o3 {
+  0%, 10%  { opacity: 0; transform: translate3d(142px, 214px, 0); }
+  22%      { opacity: 1; transform: translate3d(178px, 206px, 0); }
+  62%      { opacity: 1; transform: translate3d(244px, 172px, 0); }
+  76%, 100%{ opacity: 0; transform: translate3d(266px, 168px, 0); }
+}
+
+/* Stage 03: Unified Live System Orbit + Expanding Pulse */
+.spr-root .f04-st3-ring1,
+.spr-root .f04-st3-ring2,
+.spr-root .f04-st3-orbit { transform-box: fill-box; transform-origin: center; will-change: transform, opacity; }
+.spr-root .f04-st3-ring1,
+.spr-root .f04-st3-ring2 { opacity: 0; }
+.spr-root .f04-stagebox[data-active="2"] .f04-st3-ring1 { animation: f04-bp-live 2.8s ease-out infinite; }
+.spr-root .f04-stagebox[data-active="2"] .f04-st3-ring2 { animation: f04-bp-live 2.8s ease-out 0.9s infinite; }
+.spr-root .f04-stagebox[data-active="2"] .f04-st3-orbit { animation: f04-orbit-spin 8s linear infinite; }
+@keyframes f04-orbit-spin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes f04-bp-live {
+  0%   { opacity: 0; transform: scale3d(0.7, 0.7, 1); }
+  28%  { opacity: 0.85; transform: scale3d(1.05, 1.05, 1); }
+  100% { opacity: 0; transform: scale3d(1.55, 1.55, 1); }
+}
+
+.spr-root .f04-stagebox__pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(250, 247, 240, 0.1);
+}
+.spr-root .f04-stage-pill {
+  appearance: none;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.45rem 0.5rem;
+  border-radius: 0.55rem;
+  border: 1px solid rgba(250, 247, 240, 0.16);
+  background: rgba(250, 247, 240, 0.04);
+  color: rgba(250, 247, 240, 0.72);
+  cursor: pointer;
+  transition: border-color 180ms ease-out, background-color 180ms ease-out, color 180ms ease-out;
+}
+.spr-root .f04-stage-pill[aria-pressed="true"] {
+  border-color: var(--spr-gold);
+  background: rgba(232, 189, 81, 0.16);
+  color: var(--spr-gold);
+}
+
+/* Right Column: 3 Interactive Setup Steps on Dark Band */
 .spr-root .f04-setup__list {
   position: relative;
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 1.25rem;
+  gap: 0.9rem;
 }
-/* Vertical Optical Progress Spine connecting 01 -> 02 -> 03 */
 .spr-root .f04-setup__spine {
   position: absolute;
-  left: 18px;
-  top: 22px;
-  bottom: 28px;
+  left: 33px;
+  top: 34px;
+  bottom: 34px;
   width: 2px;
-  background: var(--spr-rule);
+  background: rgba(250, 247, 240, 0.14);
   pointer-events: none;
   z-index: 0;
 }
@@ -863,101 +1086,45 @@
   display: block;
   width: 100%;
   height: 100%;
-  background: linear-gradient(180deg, var(--spr-gold) 0%, var(--spr-bronze) 100%);
+  background: linear-gradient(180deg, var(--spr-gold) 0%, #fff4d1 100%);
   transform-origin: top center;
-  transform: scale3d(1, 0, 1);
+  transform: scale3d(1, 0.18, 1);
+  transition: transform 520ms cubic-bezier(0.28, 0.08, 0.25, 1);
   will-change: transform;
 }
-.spr-root .f04-setup.is-run .f04-setup__spine-lit {
-  animation: f04-spine-fill 1.95s cubic-bezier(0.28, 0.08, 0.25, 1) 0.45s forwards;
-}
-@keyframes f04-spine-fill {
-  0%   { transform: scale3d(1, 0, 1); }
-  100% { transform: scale3d(1, 1, 1); }
-}
+.spr-root .f04-setup[data-active="0"] .f04-setup__spine-lit { transform: scale3d(1, 0.18, 1); }
+.spr-root .f04-setup[data-active="1"] .f04-setup__spine-lit { transform: scale3d(1, 0.56, 1); }
+.spr-root .f04-setup[data-active="2"] .f04-setup__spine-lit { transform: scale3d(1, 1, 1); }
+
 .spr-root .f04-setup__item {
   position: relative;
   z-index: 1;
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr);
   gap: var(--spr-space-2);
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--spr-rule);
+  padding: 1.05rem 1.15rem;
+  border-radius: var(--spr-panel-radius, 0.875rem);
+  border: 1px solid rgba(250, 247, 240, 0.12);
+  background: rgba(250, 247, 240, 0.03);
   cursor: pointer;
+  transition: border-color 240ms ease-out, background-color 240ms ease-out;
 }
-.spr-root .f04-setup__item:last-child { border-bottom: 0; padding-bottom: 0; }
-.spr-root .f04-setup__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.35rem;
+@media (hover: hover) and (pointer: fine) {
+  .spr-root .f04-setup__item:hover {
+    border-color: rgba(232, 189, 81, 0.65);
+    background: rgba(232, 189, 81, 0.07);
+  }
 }
-.spr-root .f04-setup__head h3 { margin: 0; }
-.spr-root .f04-bp {
-  width: 64px;
-  height: 36px;
-  flex: 0 0 auto;
-  display: block;
-  overflow: visible;
-  background: #ffffff;
-  border-radius: 6px;
-  transition: background-color var(--spr-dur-icon, 320ms) var(--spr-ease-out, ease-out);
-}
-.spr-root .f04-setup__item.is-lit .f04-bp { background: #fff8e9; }
-
-/* Mini Blueprint 01: Snap-to-grid */
-.spr-root .f04-bp-p1,
-.spr-root .f04-bp-p2,
-.spr-root .f04-bp-p3 { will-change: transform, opacity; }
-.spr-root .f04-setup__item.is-lit .f04-bp-p1 { animation: f04-bp-snap1 0.85s var(--spr-ease-out, ease-out) forwards; }
-.spr-root .f04-setup__item.is-lit .f04-bp-p2 { animation: f04-bp-snap2 0.85s var(--spr-ease-out, ease-out) 0.1s forwards; }
-.spr-root .f04-setup__item.is-lit .f04-bp-p3 { animation: f04-bp-snap3 0.85s var(--spr-ease-out, ease-out) 0.2s forwards; }
-@keyframes f04-bp-snap1 {
-  0%   { opacity: 0.35; transform: translate3d(-6px, -4px, 0); }
-  65%  { opacity: 1; transform: translate3d(0, 0, 0); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0); }
-}
-@keyframes f04-bp-snap2 {
-  0%   { opacity: 0.35; transform: translate3d(5px, -5px, 0); }
-  65%  { opacity: 1; transform: translate3d(0, 0, 0); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0); }
-}
-@keyframes f04-bp-snap3 {
-  0%   { opacity: 0.35; transform: translate3d(6px, 4px, 0); }
-  65%  { opacity: 1; transform: translate3d(0, 0, 0); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0); }
-}
-
-/* Mini Blueprint 02: Optical Scan */
-.spr-root .f04-bp-scan { opacity: 0; will-change: transform, opacity; }
-.spr-root .f04-setup__item.is-lit .f04-bp-scan { animation: f04-bp-scan 0.95s cubic-bezier(0.28, 0.08, 0.25, 1) forwards; }
-@keyframes f04-bp-scan {
-  0%   { opacity: 0; transform: translate3d(0px, 0, 0); }
-  18%  { opacity: 0.92; transform: translate3d(6px, 0, 0); }
-  82%  { opacity: 0.92; transform: translate3d(42px, 0, 0); }
-  100% { opacity: 0; transform: translate3d(46px, 0, 0); }
-}
-
-/* Mini Blueprint 03: Live System Pulse */
-.spr-root .f04-bp-ring {
-  transform-box: fill-box;
-  transform-origin: center;
-  opacity: 0;
-  will-change: transform, opacity;
-}
-.spr-root .f04-setup__item.is-lit .f04-bp-ring { animation: f04-bp-live 1.05s var(--spr-ease-out, ease-out) forwards; }
-@keyframes f04-bp-live {
-  0%   { opacity: 0; transform: scale3d(0.65, 0.65, 1); }
-  30%  { opacity: 0.9; transform: scale3d(0.95, 0.95, 1); }
-  100% { opacity: 0; transform: scale3d(1.45, 1.45, 1); }
+.spr-root .f04-setup__item.is-lit {
+  border-color: var(--spr-gold);
+  background: rgba(232, 189, 81, 0.11);
 }
 .spr-root .f04-setup__badge {
   width: 38px;
   height: 38px;
   border-radius: 0.55rem;
-  border: 1px solid var(--spr-rule);
-  background: #ffffff;
+  border: 1px solid rgba(250, 247, 240, 0.2);
+  background: var(--spr-dark);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -965,18 +1132,16 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   font-size: var(--spr-type-small);
-  color: var(--spr-bronze);
-  transition: background-color var(--spr-dur-icon, 320ms) var(--spr-ease-out, ease-out),
-              border-color var(--spr-dur-icon, 320ms) var(--spr-ease-out, ease-out),
-              color var(--spr-dur-icon, 320ms) var(--spr-ease-out, ease-out);
+  color: var(--spr-gold);
+  transition: background-color 240ms ease-out, border-color 240ms ease-out, color 240ms ease-out;
 }
 .spr-root .f04-setup__item.is-lit .f04-setup__badge {
-  background: var(--spr-bronze);
-  border-color: var(--spr-bronze);
-  color: var(--spr-ivory);
+  background: var(--spr-gold);
+  border-color: var(--spr-gold);
+  color: var(--spr-dark);
 }
-.spr-root .f04-setup__item h3 { margin: 0.1rem 0 0.35rem; font-size: 1.125rem; line-height: 1.3; letter-spacing: -0.025em; color: var(--spr-text); }
-.spr-root .f04-setup__item p { margin: 0; font-size: var(--spr-type-body); line-height: 1.6; color: var(--spr-muted); }
+.spr-root .f04-setup__item h3 { margin: 0.1rem 0 0.35rem; font-size: 1.125rem; line-height: 1.3; letter-spacing: -0.025em; color: var(--spr-ivory); }
+.spr-root .f04-setup__item p { margin: 0; font-size: var(--spr-type-body); line-height: 1.6; color: rgba(250, 247, 240, 0.74); }
 
 /* 7. Bottom 3-Other-Products Strip (100% aligned with H13 .spr-core-row hover #fff8e9) */
 .spr-root .f04-other {
@@ -990,6 +1155,10 @@
   align-items: baseline;
   gap: var(--spr-space-2);
   margin-bottom: var(--spr-space-2);
+}
+.spr-root .f04-other__head .spr-link {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .spr-root .f04-other__head h2 {
   margin: 0;
@@ -1049,7 +1218,7 @@
 
 /* Reduced Motion & Static Safety */
 @media (prefers-reduced-motion: reduce) {
-  .spr-root .f04-orb, .spr-root .f04-core::after, .spr-root .f04-step__rail, .spr-root .f04-conn__carrier, .spr-root .f04-conn__beam, .spr-root .f04-conn__dot, .spr-root .f04-fb-orb, .spr-root .f04-layer, .spr-root .f04-bridge-orb, .spr-root .f04-setup__spine-lit, .spr-root .f04-bp * {
+  .spr-root .f04-orb, .spr-root .f04-core::after, .spr-root .f04-step__rail, .spr-root .f04-tp, .spr-root .f04-topo-bar, .spr-root .f04-topo-radar, .spr-root .f04-stage *, .spr-root .f04-setup__spine-lit {
     animation: none !important;
     transition: none !important;
   }
@@ -1057,14 +1226,11 @@
 .spr-root.spr-reduced .f04-orb,
 .spr-root.spr-reduced .f04-core::after,
 .spr-root.spr-reduced .f04-step__rail,
-.spr-root.spr-reduced .f04-conn__carrier,
-.spr-root.spr-reduced .f04-conn__beam,
-.spr-root.spr-reduced .f04-conn__dot,
-.spr-root.spr-reduced .f04-fb-orb,
-.spr-root.spr-reduced .f04-layer,
-.spr-root.spr-reduced .f04-bridge-orb,
-.spr-root.spr-reduced .f04-setup__spine-lit,
-.spr-root.spr-reduced .f04-bp * {
+.spr-root.spr-reduced .f04-tp,
+.spr-root.spr-reduced .f04-topo-bar,
+.spr-root.spr-reduced .f04-topo-radar,
+.spr-root.spr-reduced .f04-stage *,
+.spr-root.spr-reduced .f04-setup__spine-lit {
   animation: none !important;
   transition: none !important;
 }
@@ -1095,18 +1261,8 @@
   .spr-root .f04-proj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .spr-root .f04-sec__head { flex-direction: column; align-items: flex-start; }
   .spr-root .f04-flow__track { grid-template-columns: 1fr; }
-  .spr-root .f04-flow__fb { display: none; }
-  .spr-root .f04-conn { height: 38px; }
-  .spr-root .f04-conn__line { width: 1px; height: 100%; }
-  .spr-root .f04-conn__carrier { left: 50%; right: auto; top: 0; bottom: 0; width: 0; height: auto; }
-  .spr-root .f04-conn__beam {
-    left: -1.5px;
-    top: -22px;
-    width: 3px;
-    height: 22px;
-    background: linear-gradient(180deg, rgba(232, 189, 81, 0), rgba(232, 189, 81, 0.92) 70%, #855806 100%);
-  }
-  .spr-root .f04-conn.is-pulse .f04-conn__carrier { animation: f04-conn-y 0.78s cubic-bezier(0.22, 0.08, 0.25, 1) forwards; }
+  .spr-root .f04-topo { padding: 0.75rem 0.75rem 0.85rem; }
+  .spr-root .f04-topo__bar { flex-wrap: wrap; gap: 0.35rem; font-size: 0.66rem; }
   .spr-root .f04-circuit { height: auto; aspect-ratio: 600 / 248; max-height: 236px; }
 }
 @media (max-width: 720px) {
@@ -1128,6 +1284,18 @@
   .spr-root .f04-circuit { height: auto; aspect-ratio: 600 / 248; max-height: none; }
 }
 @media (max-width: 640px) {
+  .spr-root .f04-other__head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+  .spr-root .f04-stagebox__pills {
+    gap: 0.35rem;
+  }
+  .spr-root .f04-stage-pill {
+    font-size: 0.7rem;
+    padding: 0.42rem 0.3rem;
+  }
   .spr-root .f04-tabs {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

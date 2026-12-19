@@ -202,171 +202,162 @@
       });
     }
 
-    /* 2. Flow Optical Data Relay — 01 -> 02 -> 03 -> Feedback Loop + Hover/Tap Trigger */
+    /* 2. Flow Live Photonic Topology — Viewport-gated Canvas + Interactive 3-Card Sync */
     var flow = panel.querySelector('.f04-flow');
     if (flow) {
+      var topo = flow.querySelector('.f04-topo');
       var steps = flow.querySelectorAll('.f04-step');
-      var conns = flow.querySelectorAll('.f04-conn');
-      var fb = flow.querySelector('.f04-flow__fb');
-      var flowTimers = [];
+      var clusters = topo ? topo.querySelectorAll('.f04-cluster') : [];
+      var flowTimer = 0;
       var flowInView = false;
-      var flowUserActive = false;
-      var flowStarted = false;
+      var flowUserPicked = false;
+      var flowIdx = 0;
 
-      function clearFlowTimers() {
-        for (var t = 0; t < flowTimers.length; t++) clearTimeout(flowTimers[t]);
-        flowTimers.length = 0;
-      }
-
-      function pulseStep(idx, withConn) {
-        if (paused() || !steps[idx]) return;
-        steps[idx].classList.remove('is-lit');
-        void steps[idx].offsetWidth;
-        steps[idx].classList.add('is-lit');
-        if (withConn && conns[idx]) {
-          conns[idx].classList.remove('is-pulse');
-          void conns[idx].offsetWidth;
-          conns[idx].classList.add('is-pulse');
-        }
-        flowTimers.push(setTimeout(function () {
-          steps[idx].classList.remove('is-lit');
-          if (withConn && conns[idx]) conns[idx].classList.remove('is-pulse');
-        }, 920));
-      }
-
-      function runFlowCycle(isAuto) {
-        if (paused()) return;
-        var stepMs = window.innerWidth <= 980 ? 740 : 820;
+      function setFlowActive(idx) {
+        flowIdx = idx;
+        if (topo) topo.setAttribute('data-active', String(idx));
         for (var s = 0; s < steps.length; s++) {
-          (function (idx) {
-            flowTimers.push(setTimeout(function () {
-              if (paused()) return;
-              pulseStep(idx, true);
-            }, idx * stepMs));
-          })(s);
-        }
-        /* Closed-loop feedback pulse 03 -> 01 on desktop */
-        if (fb && window.innerWidth > 980) {
-          flowTimers.push(setTimeout(function () {
-            if (paused()) return;
-            fb.classList.remove('is-fb');
-            void fb.offsetWidth;
-            fb.classList.add('is-fb');
-            flowTimers.push(setTimeout(function () { fb.classList.remove('is-fb'); }, 1400));
-          }, steps.length * stepMs - 140));
-        }
-        /* Gentle desktop-only auto-repeat every ~5.4s while visible and idle */
-        if (isAuto && window.innerWidth > 980) {
-          flowTimers.push(setTimeout(function () {
-            if (flowInView && !flowUserActive && !paused()) runFlowCycle(true);
-          }, steps.length * stepMs + 4200));
+          if (s === idx) {
+            steps[s].classList.remove('is-lit');
+            void steps[s].offsetWidth;
+            steps[s].classList.add('is-lit');
+          } else {
+            steps[s].classList.remove('is-lit');
+          }
         }
       }
 
-      if (!flow.dataset.relayBound) {
-        flow.dataset.relayBound = '1';
+      function scheduleFlowAuto(waitMs) {
+        clearTimeout(flowTimer);
+        if (flowUserPicked || !flowInView || reduced()) return;
+        flowTimer = setTimeout(function () {
+          if (flowUserPicked || !flowInView) return;
+          if (!paused()) setFlowActive((flowIdx + 1) % steps.length);
+          scheduleFlowAuto(3200);
+        }, waitMs);
+      }
+
+      setFlowActive(0);
+
+      if (!flow.dataset.topoBound) {
+        flow.dataset.topoBound = '1';
         for (var fs = 0; fs < steps.length; fs++) {
           (function (idx) {
-            var triggerInteractive = function () {
-              flowUserActive = true;
-              clearFlowTimers();
-              if (paused()) return;
-              if (idx > 0 && conns[idx - 1]) {
-                conns[idx - 1].classList.remove('is-pulse');
-                void conns[idx - 1].offsetWidth;
-                conns[idx - 1].classList.add('is-pulse');
-                flowTimers.push(setTimeout(function () { conns[idx - 1].classList.remove('is-pulse'); }, 840));
-              }
-              pulseStep(idx, idx < conns.length);
-            };
-            steps[idx].addEventListener('click', triggerInteractive);
+            steps[idx].addEventListener('click', function () {
+              flowUserPicked = true;
+              clearTimeout(flowTimer);
+              setFlowActive(idx);
+            });
             steps[idx].addEventListener('mouseenter', function () {
-              if (window.matchMedia && window.matchMedia('(hover: hover)').matches) triggerInteractive();
+              if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+                flowUserPicked = true;
+                clearTimeout(flowTimer);
+                setFlowActive(idx);
+              }
             });
           })(fs);
+        }
+        for (var fc = 0; fc < clusters.length; fc++) {
+          (function (idx) {
+            clusters[idx].addEventListener('click', function () {
+              flowUserPicked = true;
+              clearTimeout(flowTimer);
+              setFlowActive(idx);
+            });
+          })(fc);
         }
       }
 
       if ('IntersectionObserver' in window) {
         var ioF = new IntersectionObserver(function (entries) {
           flowInView = !!(entries[0] && entries[0].isIntersecting);
-          if (flowInView && !flowStarted) {
-            flowStarted = true;
-            flowTimers.push(setTimeout(function () { runFlowCycle(true); }, 240));
-          } else if (flowInView && !flowUserActive && window.innerWidth > 980) {
-            clearFlowTimers();
-            flowTimers.push(setTimeout(function () { runFlowCycle(true); }, 2400));
-          } else if (!flowInView) {
-            clearFlowTimers();
-          }
-        }, { threshold: 0.42 });
+          if (topo) topo.setAttribute('data-inview', flowInView ? '1' : '0');
+          if (flowInView && !flowUserPicked) scheduleFlowAuto(2400);
+          else clearTimeout(flowTimer);
+        }, { threshold: 0.25 });
         ioF.observe(flow);
         observers.push(ioF);
       }
 
-      activeCleanups.push(clearFlowTimers);
+      activeCleanups.push(function () { clearTimeout(flowTimer); });
     }
 
-    /* 3. Setup Optical Blueprint Calibration — Sequential Spine + 3 Mini Blueprints + Hover/Tap Replay */
+    /* 3. Setup Dark Band 3-Stage Interactive Optical Stage — 1-to-1 Synced with 01/02/03 */
     var setup = panel.querySelector('.f04-setup');
     if (setup) {
+      var stagebox = setup.querySelector('.f04-stagebox');
       var items = setup.querySelectorAll('.f04-setup__item');
-      var setupTimers = [];
+      var pills = setup.querySelectorAll('.f04-stage-pill');
+      var setupTimer = 0;
+      var setupInView = false;
+      var setupUserPicked = false;
+      var setupIdx = 0;
 
-      function clearSetupTimers() {
-        for (var t = 0; t < setupTimers.length; t++) clearTimeout(setupTimers[t]);
-        setupTimers.length = 0;
+      function setSetupStage(idx) {
+        setupIdx = idx;
+        setup.setAttribute('data-active', String(idx));
+        if (stagebox) stagebox.setAttribute('data-active', String(idx));
+        for (var m = 0; m < items.length; m++) {
+          items[m].classList.toggle('is-lit', m === idx);
+        }
+        for (var p = 0; p < pills.length; p++) {
+          pills[p].setAttribute('aria-pressed', p === idx ? 'true' : 'false');
+        }
       }
 
-      function pulseSetupItem(idx) {
-        if (paused() || !items[idx]) return;
-        items[idx].classList.remove('is-lit');
-        void items[idx].offsetWidth;
-        items[idx].classList.add('is-lit');
-        setupTimers.push(setTimeout(function () {
-          items[idx].classList.remove('is-lit');
-        }, 1150));
+      function scheduleSetupAuto(waitMs) {
+        clearTimeout(setupTimer);
+        if (setupUserPicked || !setupInView || reduced()) return;
+        setupTimer = setTimeout(function () {
+          if (setupUserPicked || !setupInView) return;
+          if (!paused()) setSetupStage((setupIdx + 1) % items.length);
+          scheduleSetupAuto(3400);
+        }, waitMs);
       }
 
-      if (!setup.dataset.bpBound) {
-        setup.dataset.bpBound = '1';
+      setSetupStage(0);
+
+      if (!setup.dataset.stageBound) {
+        setup.dataset.stageBound = '1';
         for (var si = 0; si < items.length; si++) {
           (function (idx) {
-            items[idx].addEventListener('click', function () { pulseSetupItem(idx); });
+            items[idx].addEventListener('click', function () {
+              setupUserPicked = true;
+              clearTimeout(setupTimer);
+              setSetupStage(idx);
+            });
             items[idx].addEventListener('mouseenter', function () {
-              if (window.matchMedia && window.matchMedia('(hover: hover)').matches) pulseSetupItem(idx);
+              if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+                setupUserPicked = true;
+                clearTimeout(setupTimer);
+                setSetupStage(idx);
+              }
             });
           })(si);
         }
-      }
-
-      if (!setup.dataset.setupDone) {
-        var runSetup = function () {
-          if (setup.dataset.setupDone || reduced()) return;
-          setup.dataset.setupDone = '1';
-          setupTimers.push(setTimeout(function () {
-            if (paused()) return;
-            setup.classList.add('is-run');
-            var delays = [520, 1140, 1760];
-            for (var m = 0; m < items.length; m++) {
-              (function (idx) {
-                setupTimers.push(setTimeout(function () {
-                  pulseSetupItem(idx);
-                }, delays[idx] || 520));
-              })(m);
-            }
-          }, 220));
-        };
-        if ('IntersectionObserver' in window) {
-          var ioS = new IntersectionObserver(function (entries) {
-            if (entries[0] && entries[0].isIntersecting) { runSetup(); ioS.disconnect(); }
-          }, { threshold: 0.42 });
-          ioS.observe(setup);
-          observers.push(ioS);
+        for (var sp = 0; sp < pills.length; sp++) {
+          (function (idx) {
+            pills[idx].addEventListener('click', function () {
+              setupUserPicked = true;
+              clearTimeout(setupTimer);
+              setSetupStage(idx);
+            });
+          })(sp);
         }
       }
 
-      activeCleanups.push(clearSetupTimers);
+      if ('IntersectionObserver' in window) {
+        var ioS = new IntersectionObserver(function (entries) {
+          setupInView = !!(entries[0] && entries[0].isIntersecting);
+          if (stagebox) stagebox.setAttribute('data-inview', setupInView ? '1' : '0');
+          if (setupInView && !setupUserPicked) scheduleSetupAuto(2600);
+          else clearTimeout(setupTimer);
+        }, { threshold: 0.25 });
+        ioS.observe(setup);
+        observers.push(ioS);
+      }
+
+      activeCleanups.push(function () { clearTimeout(setupTimer); });
     }
   }
 

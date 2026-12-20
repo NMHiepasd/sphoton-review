@@ -78,6 +78,8 @@
 
 /* 2. Dark Photonic Hero (uses --spr-dark #080808 & exact H1/body/spacing tokens) */
 .spr-root .f04-hero {
+  position: relative;
+  overflow: hidden;
   overflow-x: clip;
   background:
     radial-gradient(640px 420px at 74% 52%, color-mix(in srgb, var(--spr-gold) 11%, transparent), transparent 70%),
@@ -895,10 +897,49 @@
 
 /* 6. Setup 3 Steps — Full-Width Dark Band + 3-Stage Interactive Optical Stage */
 .spr-root .f04-setup {
+  position: relative;
+  overflow: hidden;
   background: var(--spr-dark);
   color: var(--spr-ivory);
   border-bottom: 0;
 }
+.spr-root .f04-hero > .spr-container,
+.spr-root .f04-setup > .spr-container {
+  position: relative;
+  z-index: 1;
+}
+/* Layer 1: Ambient Photon Field on Dark Bands (static on mobile, 3 ultra-slow drifting photons on desktop) */
+.spr-root .f04-ambient {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.spr-root .f04-amb-d1,
+.spr-root .f04-amb-d2,
+.spr-root .f04-amb-d3 { will-change: transform, opacity; }
+@media (min-width: 981px) {
+  .spr-root .f04-amb-d1 { animation: f04-amb-float1 19s ease-in-out infinite; }
+  .spr-root .f04-amb-d2 { animation: f04-amb-float2 23s ease-in-out infinite; }
+  .spr-root .f04-amb-d3 { animation: f04-amb-float3 17s ease-in-out infinite; }
+}
+@keyframes f04-amb-float1 {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.72; }
+  50%      { transform: translate3d(14px, -22px, 0); opacity: 1; }
+}
+@keyframes f04-amb-float2 {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.65; }
+  50%      { transform: translate3d(-18px, -16px, 0); opacity: 0.96; }
+}
+@keyframes f04-amb-float3 {
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.6; }
+  50%      { transform: translate3d(12px, -20px, 0); opacity: 0.92; }
+}
+.spr-root.spr-reduced .f04-ambient *,
+.spr-root.spr-drawer-open .f04-ambient *,
+.spr-root.spr-locked .f04-ambient * { animation-play-state: paused !important; }
 .spr-root .f04-setup h2 { color: var(--spr-ivory); }
 .spr-root .f04-setup__grid {
   display: grid;
@@ -1227,7 +1268,7 @@
 
 /* Reduced Motion & Static Safety */
 @media (prefers-reduced-motion: reduce) {
-  .spr-root .f04-orb, .spr-root .f04-core::after, .spr-root .f04-step__rail, .spr-root .f04-tp, .spr-root .f04-topo-bar, .spr-root .f04-topo-radar, .spr-root .f04-stage *, .spr-root .f04-setup__spine-lit {
+  .spr-root .f04-ambient *, .spr-root .f04-orb, .spr-root .f04-core::after, .spr-root .f04-step__rail, .spr-root .f04-tp, .spr-root .f04-topo-bar, .spr-root .f04-topo-radar, .spr-root .f04-stage *, .spr-root .f04-setup__spine-lit {
     animation: none !important;
     transition: none !important;
   }

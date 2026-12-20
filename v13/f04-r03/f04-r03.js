@@ -202,12 +202,12 @@
       });
     }
 
-    /* 2. Flow Live Photonic Topology — Viewport-gated Canvas + Interactive 3-Card Sync */
+    /* 2. Flow Borderless Open Photonic Flow (H14 DNA) — Viewport-gated + Interactive 3-Column Sync */
     var flow = panel.querySelector('.f04-flow');
     if (flow) {
-      var topo = flow.querySelector('.f04-topo');
+      var topo = flow.querySelector('.f04-openflow');
       var steps = flow.querySelectorAll('.f04-step');
-      var clusters = topo ? topo.querySelectorAll('.f04-cluster') : [];
+      var clusters = topo ? topo.querySelectorAll('.f04-of-node') : [];
       var flowTimer = 0;
       var flowInView = false;
       var flowUserPicked = false;

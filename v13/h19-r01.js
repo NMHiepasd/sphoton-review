@@ -367,7 +367,17 @@
    const next=figs.find(el=>visible.has(el)&&!seen.has(el));
    if(next&&timer===null&&active.size<(mobile.matches?1:2)){
     show(next);
-    if(!mobile.matches)timer=setTimeout(()=>{timer=null;sync()},940);
+    if(!mobile.matches){
+     // Anchor the hand-off to the first rendered frame, even on cold navigation.
+     const jobs=active.get(next),clock=jobs[0];
+     const release=()=>{timer=null;sync()};
+     timer=setTimeout(release,1120);
+     clock.ready.then(()=>{
+      if(active.get(next)!==jobs||disposed||mobile.matches)return;
+      clearTimeout(timer);
+      timer=setTimeout(release,Math.max(0,940-(clock.currentTime||0)));
+     },()=>{});
+    }
    }
    notify();
   }

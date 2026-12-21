@@ -166,3 +166,7 @@
     outline-offset: 4px;
 }
 .spr-root :is(main, section)[tabindex="-1"]:focus-visible { outline-offset: -4px; }
+
+/* Original: only the S and AI diagram move. */
+*, *::before, *::after { transition:none !important; scroll-behavior:auto !important }
+.spr-root .spr-hero__art .spr-spark, .spr-root .spr-drawer[open] { animation:none !important }

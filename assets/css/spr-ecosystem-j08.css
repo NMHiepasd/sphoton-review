@@ -1,0 +1,139 @@
+.spr-root #nang-luc.spr-skill::before,.spr-root #he-sinh-thai::before{display:none}
+.spr-root .spr-network{scroll-margin-top:5rem}
+.spr-root .spr-about .spr-network>p,.spr-root #he-sinh-thai .spr-about__block>p{max-width:74ch}
+.spr-root #he-sinh-thai .spr-about__ventures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.spr-root #he-sinh-thai article{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:clamp(1rem,1.5vw,1.45rem);border:1px solid var(--spr-rule);border-radius:1rem}
+.spr-root .spr-venture-mark{display:grid;place-items:center;background:white;height:5.5rem;border-radius:.65rem;padding:1rem}
+.spr-root .spr-venture-mark img{width:auto;height:auto;max-height:3.25rem;max-width:100%;object-fit:contain}
+.spr-root .spr-about .spr-about__ventures article h3{margin-top:1.35rem;color:var(--spr-text)}
+.spr-root #he-sinh-thai article p{margin:.6rem 0 1rem;font-size:1rem;line-height:1.6}
+.spr-root .spr-venture-mark-links{display:flex;flex-wrap:wrap;align-items:end;gap:0 1rem;margin-top:auto;padding-top:.4rem;border-top:1px solid var(--spr-rule)}
+.spr-root .spr-venture-mark-links a{display:inline-flex;gap:.25rem;align-items:center;min-height:44px;color:var(--spr-gold);font-weight:600;font-size:.9rem}
+.spr-root .spr-venture-mark-links a:hover{color:var(--spr-ivory)}
+.spr-root .spr-venture-mark-links a:focus-visible{outline:2px solid var(--spr-focus);outline-offset:2px}
+@media(max-width:70rem){
+ .spr-root #he-sinh-thai .spr-about__ventures{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:38rem){
+ .spr-root #he-sinh-thai .spr-about__ventures{grid-template-columns:minmax(0,1fr)}
+}
+.spr-root .spr-venture-mark{grid-template-columns:minmax(0,1fr)}
+.spr-root .spr-venture-mark img{width:100%;height:100%;max-width:14rem}
+@supports (grid-template-rows:subgrid){
+ @media(min-width:38.01rem){
+  .spr-root #he-sinh-thai .spr-about__ventures article{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0}
+  .spr-root .spr-venture-mark-links{margin:0;align-content:start}
+ }
+}
+ .spr-root .spr-team-links{display:flex;align-items:center;flex-wrap:wrap;gap:0 1.25rem;margin-top:.9rem}
+.spr-root .spr-people #nang-luc>p+p{margin-top:.7rem}
+.spr-root .spr-team-links a{display:inline-flex;align-items:center;min-height:44px;gap:.38rem;font-size:.95rem;color:var(--spr-bronze);font-weight:600;line-height:1.4;text-decoration:none}
+.spr-root .spr-team-links a span{font:1.1rem/1 Arial,sans-serif}
+.spr-root .spr-team-links a:hover{color:var(--spr-text)}
+.spr-root .spr-team-links a:focus-visible{outline:2px solid var(--spr-bronze);outline-offset:2px}
+.spr-root .spr-about #tri-thuc,.spr-root .spr-about #nang-luc{scroll-margin-top:calc(var(--spr-bar) + 16px)}
+.spr-root .spr-people #nang-luc::before{content:none}
+@media(max-width:42.5rem){
+ .spr-root .spr-team-links{gap:0 1rem}
+ .spr-root .spr-team-links a{font-size:.875rem;gap:.24rem}
+}
+.spr-root .spr-about .spr-signature h1{color:var(--spr-gold);font-size:clamp(1.25rem,2vw,1.875rem);line-height:1.35;letter-spacing:-.015em;word-spacing:normal;margin:0 auto .5rem;text-wrap:balance}
+.spr-root .spr-signature figcaption{font-size:clamp(.95rem,1.15vw,1.1rem);max-width:100%}
+.spr-root .spr-signature figcaption span{display:block;text-wrap:balance}
+.spr-root .spr-signature h1:is(:lang(ko),:lang(ja),:lang(zh)){letter-spacing:0;line-height:1.5}
+.spr-root .spr-signature h1:lang(ko){word-break:keep-all}
+.spr-root #su-menh.spr-purpose{border-top:none}
+@media(max-width:42.5rem){
+ .spr-root .spr-about .spr-signature h1{font-size:clamp(1.06rem,4.9vw,1.3rem)}
+ .spr-root .spr-signature figcaption{padding-inline:0;font-size:.9rem}
+}
+
+.spr-root .spr-about #spr-purpose-title{
+ font-size:1.25rem;letter-spacing:.085em;line-height:1.4
+}
+.spr-root .spr-about #spr-purpose-title:is(:lang(ja),:lang(ko),:lang(zh)){letter-spacing:0}
+.spr-root .spr-signature figcaption{padding-bottom:clamp(1.6rem,3vw,2.75rem)}
+.spr-root .spr-market-note{display:block;margin-top:.75rem}
+.spr-root #hop-tac :is(p,dd,dt){overflow-wrap:anywhere;text-wrap:pretty}
+.spr-root #hop-tac :lang(ko){word-break:keep-all}
+@media(max-width:50rem){
+ .spr-root .spr-about #spr-purpose-title{font-size:1.125rem}
+ .spr-root .spr-signature figcaption{padding-bottom:1.25rem}
+}
+
+.spr-root #su-menh.spr-purpose p {
+  font-weight:600;
+  font-size:clamp(1.5625rem,2.54vw,2.25rem);
+  line-height:1.4;
+  letter-spacing:0;
+  text-wrap:balance;
+}
+.spr-root #su-menh.spr-purpose p:is(:lang(vi),:lang(en)){
+  font-family:"Be Vietnam Pro",sans-serif;
+  letter-spacing:-.024em;
+}
+.spr-root #su-menh.spr-purpose em{font-weight:700}
+.spr-root #su-menh.spr-purpose p:is(:lang(ja),:lang(ko),:lang(zh)){line-height:1.45}
+@media(max-width:800px){
+  .spr-root #su-menh.spr-purpose p{font-size:clamp(1.4375rem,6.2vw,1.5rem);line-height:1.45}
+}
+.spr-root #su-menh.spr-purpose p:lang(vi){max-width:15em}
+.spr-root #su-menh.spr-purpose p:lang(vi) span{display:inline-block;max-width:100%;white-space:normal;text-wrap:wrap}
+.spr-root #su-menh.spr-purpose p:lang(en) span{display:inline-block;max-width:100%}
+.spr-root #su-menh.spr-purpose p:lang(ja) span{display:inline-block;max-width:100%}
+
+.spr-root #spr-about-contact>.spr-container{background:var(--spr-dark);box-shadow:none}
+.spr-root #spr-about-contact>.spr-container::after{content:none;background:none}
+.spr-root #spr-about-contact>.spr-container{padding-bottom:clamp(1.75rem,4.5vw,4.5rem)}
+
+.spr-root #tri-thuc .spr-network-grid{
+ display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);
+ column-gap:clamp(1.5rem,2.4vw,2.25rem);row-gap:0;margin-top:2.25rem
+}
+.spr-root #tri-thuc .spr-network-grid>div{display:flex;flex-direction:column;min-width:0}
+.spr-root #tri-thuc h3{
+ font:600 clamp(1.125rem,1.4vw,1.25rem)/1.4 "Be Vietnam Pro",var(--spr-local,sans-serif),sans-serif;
+ letter-spacing:0;text-wrap:balance;color:var(--spr-bronze);margin:0 0 1rem
+}
+.spr-root #tri-thuc ul{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;
+ gap:1rem;list-style:none;padding:0;margin:0;flex:1
+}
+.spr-root #tri-thuc .spr-network-grid>div+div ul{grid-template-columns:minmax(0,1fr)}
+.spr-root #tri-thuc li{
+ display:grid;grid-template-columns:clamp(4rem,5.8vw,5rem) minmax(0,1fr);
+ align-items:center;gap:clamp(.75rem,1.2vw,1.125rem);padding:clamp(.875rem,1.2vw,1.25rem);
+ border:1px solid var(--spr-rule);border-radius:1rem;background:color-mix(in srgb,white 70%,var(--spr-ivory));
+ font-size:clamp(.9375rem,1.15vw,1rem);font-weight:600;line-height:1.45;text-align:left;text-wrap:pretty;overflow-wrap:anywhere
+}
+.spr-root #tri-thuc li>span{
+ display:grid;place-items:center;grid-template-columns:minmax(0,1fr);background:white;
+ border-radius:.625rem;height:4.25rem;width:100%;padding:.5rem
+}
+.spr-root #tri-thuc li img{width:100%;height:3.25rem;object-fit:contain}
+.spr-root #tri-thuc .spr-network-grid>div+div li{background:var(--spr-dark);border-color:var(--spr-dark);color:var(--spr-ivory)}
+.spr-root #tri-thuc .spr-network-grid>div+div li>span{height:auto;aspect-ratio:1}
+.spr-root #tri-thuc .spr-network-grid>div+div img{height:auto;aspect-ratio:1}
+.spr-root #tri-thuc li small{display:block;font-size:.875rem;color:var(--spr-ivory);font-weight:400;margin-top:.25rem}
+@supports(grid-template-rows:subgrid){
+ @media(min-width:62rem){
+  .spr-root #tri-thuc .spr-network-grid>div{display:grid;grid-template-rows:subgrid;grid-row:span 2}
+ }
+}
+@media(max-width:61.999rem){
+ .spr-root #tri-thuc .spr-network-grid{grid-template-columns:minmax(0,1fr);row-gap:2rem}
+ .spr-root #tri-thuc .spr-network-grid>div+div ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:40rem){
+ .spr-root #tri-thuc h3{font-size:1.0625rem}
+ .spr-root #tri-thuc ul{gap:.7rem}
+ .spr-root #tri-thuc li{font-size:.9rem}
+ .spr-root #tri-thuc .spr-network-grid>div:first-child li{
+  display:flex;flex-direction:column;justify-content:center;text-align:center;text-wrap:balance;
+  padding:1rem .5rem;min-height:10rem;gap:.75rem
+ }
+ .spr-root #tri-thuc .spr-network-grid>div:first-child li>span{max-width:6rem}
+ .spr-root #tri-thuc .spr-network-grid>div+div ul{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
+ .spr-root #tri-thuc .spr-network-grid>div+div li{min-height:6.5rem;padding:1rem}
+}

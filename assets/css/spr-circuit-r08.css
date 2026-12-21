@@ -1,0 +1,78 @@
+
+.spr-root #hop-tac .spr-circuit article,.spr-root #hop-tac .spr-circuit h2,.spr-root #hop-tac .spr-circuit h3,.spr-root #hop-tac .spr-circuit p,.spr-root #hop-tac .spr-circuit dl,.spr-root #hop-tac .spr-circuit dd,.spr-root #hop-tac .spr-circuit dt{margin:0;padding:0}
+.spr-root #hop-tac .spr-circuit{position:relative;isolation:isolate;padding:clamp(44px,5vw,72px) 0}
+.spr-root #hop-tac .spr-circuit h2,.spr-root #hop-tac .spr-circuit h3,.spr-root #hop-tac .spr-circuit dt{color:var(--spr-text);font:700 40px/1.19 "IBM Plex Sans",sans-serif;letter-spacing:-.027em;text-wrap:balance}
+.spr-root #hop-tac .spr-circuit h3,.spr-root #hop-tac .spr-circuit dt{font-size:23px;line-height:1.3;letter-spacing:-.015em}
+.spr-root #hop-tac .spr-circuit b{display:grid;place-items:center;font:600 14px "Be Vietnam Pro",sans-serif;color:#77500a;letter-spacing:0;width:42px;height:32px;border:1px solid #dcb968;background:#fff6dd;border-radius:8px;font-variant-numeric:tabular-nums}
+.spr-root #hop-tac .spr-circuit p,.spr-root #hop-tac .spr-circuit dd{font-size:1rem;line-height:1.62;color:#504c44;text-wrap:pretty;margin-top:10px}
+.spr-root #hop-tac [data-circuit=models] h2{width:fit-content}
+.spr-root #hop-tac .spr-circuit .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:104px}
+.spr-root #hop-tac .spr-circuit article{position:relative;padding:35px 26px 25px;background:linear-gradient(155deg,#fff9ea,#fffdf9 65%);border:1px solid #dfc486;border-radius:18px}
+.spr-root #hop-tac .spr-circuit article b{position:absolute;top:-17px;left:calc(50% - 21px);background:#f7d67f;color:#382605}
+.spr-root #hop-tac .spr-circuit article h3{text-align:center}
+.spr-root #hop-tac [data-circuit=partners]{border-top:1px solid #dcd4c4;display:grid;grid-template-columns:48% 48%;gap:4%;align-items:center}
+.spr-root #hop-tac .spr-circuit .visual h2{max-width:480px}
+.spr-root #hop-tac .spr-circuit .world{width:min(78%,460px);margin:20px auto 0 0}
+.spr-root #hop-tac .spr-circuit .world img{display:block;width:100%;height:auto;mix-blend-mode:multiply;opacity:.82}
+.spr-root #hop-tac .spr-circuit .ports{display:none}
+.spr-root #hop-tac .spr-circuit .entry{padding-left:62px}
+.spr-root #hop-tac .spr-circuit .entry+.entry{border-top:1px solid #ded6c6;margin-top:23px;padding-top:23px}
+.spr-root #hop-tac .spr-circuit dt{position:relative;color:#704904}
+.spr-root #hop-tac .spr-circuit dt b{position:absolute;left:-62px;top:0;background:var(--spr-ivory)}
+.spr-root #hop-tac .spr-circuit .spr-market-note{display:block;margin-top:10px}
+.spr-root #hop-tac .spr-circuit svg{position:absolute;pointer-events:none;inset:0;width:100%;height:100%;overflow:visible}
+@media(max-width:1100px){
+
+.spr-root #hop-tac .spr-circuit p,.spr-root #hop-tac .spr-circuit dd{font-size:15px}
+.spr-root #hop-tac .spr-circuit h2{font-size:34px}
+.spr-root #hop-tac .spr-circuit h3,.spr-root #hop-tac .spr-circuit dt{font-size:21px}
+.spr-root #hop-tac .spr-circuit .cards{gap:16px}
+.spr-root #hop-tac .spr-circuit article{padding:32px 18px 20px}
+.spr-root #hop-tac .spr-circuit .world{width:90%}}
+@media(max-width:850px){
+
+.spr-root #hop-tac .spr-circuit{padding:44px 0}
+.spr-root #hop-tac .spr-circuit h2{font-size:clamp(26px,7vw,32px)}
+.spr-root #hop-tac .spr-circuit h3,.spr-root #hop-tac .spr-circuit dt{font-size:20px}
+.spr-root #hop-tac .spr-circuit .cards{display:grid;grid-template-columns:1fr;margin:64px 0 0 28px;gap:18px}
+.spr-root #hop-tac .spr-circuit article{padding:18px 16px 18px 25px;border-radius:15px}
+.spr-root #hop-tac .spr-circuit article h3{text-align:left;margin-left:6px}
+.spr-root #hop-tac .spr-circuit article b{top:16px;left:-14px;width:34px;height:28px;font-size:12px}
+.spr-root #hop-tac .spr-circuit p,.spr-root #hop-tac .spr-circuit dd{margin-top:9px;line-height:1.63}
+.spr-root #hop-tac [data-circuit=partners]{display:block}
+.spr-root #hop-tac .spr-circuit .visual h2{max-width:430px;text-wrap:pretty}
+.spr-root #hop-tac .spr-circuit .world{width:78%;max-width:300px;margin:14px auto 0}
+.spr-root #hop-tac .spr-circuit .ports{display:flex;justify-content:space-between;margin:17px 6% 30px}
+.spr-root #hop-tac .spr-circuit .ports b,.spr-root #hop-tac .spr-circuit dt b{font-size:12px;width:34px;height:27px}
+.spr-root #hop-tac .spr-circuit .entry{padding-left:0}
+.spr-root #hop-tac .spr-circuit dt{padding-left:44px}
+.spr-root #hop-tac .spr-circuit dt b{left:0}
+.spr-root #hop-tac .spr-circuit .entry+.entry{margin-top:20px;padding-top:19px}
+}
+.spr-root #hop-tac .spr-circuit{background:var(--spr-ivory)}
+.spr-root #hop-tac .spr-circuit .world img{mask-image:radial-gradient(circle closest-side,#000 89%,transparent 100%)}
+@media(max-width:850px){
+
+.spr-root #hop-tac .spr-circuit .cards{margin-left:34px}}
+@media(min-width:851px){
+
+.spr-root #hop-tac .spr-circuit .visual h2{width:74%}
+.spr-root #hop-tac .spr-circuit .visual{align-self:start}}
+
+.spr-root #hop-tac .spr-circuit :is(h2,h3){color:#111}
+.spr-root #hop-tac .spr-circuit :is(h2,h3,dt):is(:lang(ja),:lang(ko),:lang(zh)){letter-spacing:0;line-height:1.4}
+.spr-root #hop-tac .spr-circuit article::after{content:"";position:absolute;inset:-1px;pointer-events:none;border-radius:inherit;border:2px solid var(--spr-gold);opacity:0}
+.spr-root #hop-tac .spr-circuit .world img{max-width:100%}
+@media(prefers-reduced-motion:no-preference){
+.spr-root #hop-tac .spr-circuit article::after{transition:opacity .35s}
+.spr-root #hop-tac .spr-circuit article.lit::after{opacity:1}
+.spr-root #hop-tac .spr-circuit b{transition:background-color .3s}
+.spr-root #hop-tac .spr-circuit b.lit{background:var(--spr-gold)}
+}
+.spr-root #hop-tac .spr-circuit dt{min-height:32px;padding-bottom:2px}
+.spr-root #hop-tac .spr-circuit h2{padding-bottom:3px}
+@media(max-width:850px){.spr-root #hop-tac .spr-circuit dt{min-height:27px}}
+
+/* Keep the numbered terminal above the animated card rim. */
+.spr-root #dong-hanh.spr-circuit article { isolation:isolate }
+.spr-root #dong-hanh.spr-circuit article::after { z-index:-1 }

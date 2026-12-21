@@ -1,0 +1,67 @@
+.spr-root #nang-luc.spr-skill::before,.spr-root #he-sinh-thai::before{display:none}
+.spr-root .spr-network{scroll-margin-top:5rem}
+.spr-root .spr-about .spr-network>p,.spr-root #he-sinh-thai .spr-about__block>p{max-width:74ch}
+.spr-root .spr-network-grid{display:grid;grid-template-columns:3fr 1fr;gap:1rem;margin-top:2.25rem}
+.spr-root .spr-network-grid>div{display:flex;flex-direction:column}
+.spr-root .spr-network-grid h3{color:var(--spr-bronze);font-size:1.05rem;margin-bottom:1rem}
+.spr-root .spr-network ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;list-style:none;margin:auto 0 0;padding:0}
+.spr-root .spr-network-grid>div+div ul{grid-template-columns:1fr}
+.spr-root .spr-network li{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.75rem;padding:.75rem 1rem;height:11.5rem;background:white;border:1px solid var(--spr-rule);border-radius:1rem;font-size:.94rem;font-weight:600;text-align:center;line-height:1.45;text-wrap:balance}
+.spr-root .spr-network li>span{height:4.5rem;display:grid;place-items:center}
+.spr-root .spr-network li img{max-height:4.5rem;max-width:7.5rem;width:auto;height:auto}
+.spr-root .spr-network li small{display:block;font-size:.8rem;font-weight:400;margin-top:.25rem}
+.spr-root #he-sinh-thai .spr-about__ventures{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.spr-root #he-sinh-thai article{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:clamp(1rem,1.5vw,1.45rem);border:1px solid var(--spr-rule);border-radius:1rem}
+.spr-root .spr-venture-mark{display:grid;place-items:center;background:white;height:5.5rem;border-radius:.65rem;padding:1rem}
+.spr-root .spr-venture-mark img{width:auto;height:auto;max-height:3.25rem;max-width:100%;object-fit:contain}
+.spr-root .spr-about .spr-about__ventures article h3{margin-top:1.35rem;color:var(--spr-text)}
+.spr-root #he-sinh-thai article p{margin:.6rem 0 1rem;font-size:1rem;line-height:1.6}
+.spr-root .spr-venture-mark-links{display:flex;flex-wrap:wrap;align-items:end;gap:0 1rem;margin-top:auto;padding-top:.4rem;border-top:1px solid var(--spr-rule)}
+.spr-root .spr-venture-mark-links a{display:inline-flex;gap:.25rem;align-items:center;min-height:44px;color:var(--spr-gold);font-weight:600;font-size:.9rem}
+.spr-root .spr-venture-mark-links a:hover{color:var(--spr-ivory)}
+.spr-root .spr-venture-mark-links a:focus-visible{outline:2px solid var(--spr-focus);outline-offset:2px}
+@media(max-width:70rem){
+ .spr-root .spr-network-grid{grid-template-columns:1fr;gap:2rem}
+ .spr-root .spr-network-grid>div+div ul,.spr-root #he-sinh-thai .spr-about__ventures{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .spr-root .spr-network li{height:auto;min-height:10rem}
+}
+@media(max-width:48rem){
+ .spr-root .spr-network ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+ .spr-root .spr-network li{padding:1rem .55rem;font-size:.9rem}
+ .spr-root .spr-network li img{max-width:6rem;max-height:3.8rem}
+}
+@media(max-width:38rem){
+ .spr-root #he-sinh-thai .spr-about__ventures,.spr-root .spr-network-grid>div+div ul{grid-template-columns:minmax(0,1fr)}
+ .spr-root .spr-network-grid>div+div li{display:grid;grid-template-columns:4.5rem 1fr;min-height:6rem;text-align:left;padding:1rem;text-wrap:pretty}
+ .spr-root .spr-network-grid>div+div li img{max-width:4rem}
+}
+.spr-root .spr-venture-mark{grid-template-columns:minmax(0,1fr)}
+.spr-root .spr-venture-mark img{width:100%;height:100%;max-width:14rem}
+@supports (grid-template-rows:subgrid){
+ @media(min-width:38.01rem){
+  .spr-root #he-sinh-thai .spr-about__ventures article{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0}
+  .spr-root .spr-venture-mark-links{margin:0;align-content:start}
+ }
+}
+ .spr-root .spr-team-links{display:flex;align-items:center;flex-wrap:wrap;gap:0 1.25rem;margin-top:.9rem}
+.spr-root .spr-people #nang-luc>p+p{margin-top:.7rem}
+.spr-root .spr-team-links a{display:inline-flex;align-items:center;min-height:44px;gap:.38rem;font-size:.95rem;color:var(--spr-bronze);font-weight:600;line-height:1.4;text-decoration:none}
+.spr-root .spr-team-links a span{font:1.1rem/1 Arial,sans-serif}
+.spr-root .spr-team-links a:hover{color:var(--spr-text)}
+.spr-root .spr-team-links a:focus-visible{outline:2px solid var(--spr-bronze);outline-offset:2px}
+.spr-root .spr-about #tri-thuc,.spr-root .spr-about #nang-luc{scroll-margin-top:calc(var(--spr-bar) + 16px)}
+.spr-root .spr-people #nang-luc::before{content:none}
+@media(max-width:42.5rem){
+ .spr-root .spr-team-links{gap:0 1rem}
+ .spr-root .spr-team-links a{font-size:.875rem;gap:.24rem}
+}
+.spr-root .spr-about .spr-signature h1{color:var(--spr-gold);font-size:clamp(1.25rem,2vw,1.875rem);line-height:1.35;letter-spacing:-.015em;word-spacing:normal;margin:0 auto .5rem;text-wrap:balance}
+.spr-root .spr-signature figcaption{font-size:clamp(.95rem,1.15vw,1.1rem);max-width:100%}
+.spr-root .spr-signature figcaption span{display:block;text-wrap:balance}
+.spr-root .spr-signature h1:is(:lang(ko),:lang(ja),:lang(zh)){letter-spacing:0;line-height:1.5}
+.spr-root .spr-signature h1:lang(ko){word-break:keep-all}
+.spr-root #su-menh.spr-purpose{border-top:none}
+@media(max-width:42.5rem){
+ .spr-root .spr-about .spr-signature h1{font-size:clamp(1.06rem,4.9vw,1.3rem)}
+ .spr-root .spr-signature figcaption{padding-inline:0;font-size:.9rem}
+}

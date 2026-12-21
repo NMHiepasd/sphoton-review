@@ -1,0 +1,9 @@
+.spr-root .spr-founder {display:flex;align-items:center;gap:clamp(1rem,2vw,1.6rem);overflow-wrap:anywhere}
+.spr-root .spr-founder img {width:min(128px,36%);flex:none}
+.spr-root .spr-people {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;gap:clamp(2rem,5vw,5rem);scroll-margin-top:5rem}
+.spr-root .spr-people img {width:100%}
+.spr-root :is(.spr-founder,.spr-people) img {display:block;height:auto;border-radius:1rem}
+.spr-root .spr-about .spr-people .spr-eyebrow {color:var(--spr-accent);margin:0 0 .8rem}
+.spr-root .spr-about .spr-people h2 {text-wrap:balance;overflow-wrap:anywhere}
+@media(max-width:50rem){.spr-root .spr-people {grid-template-columns:minmax(0,1fr);gap:1.5rem}}
+@media(max-width:30rem){.spr-root .spr-founder img {width:min(88px,35%)}}

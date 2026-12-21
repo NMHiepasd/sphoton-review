@@ -211,7 +211,7 @@ function productSignals(panel){
 function adaptLinks(key){
  const hash=location.hash.slice(1);
  const anchor=hash?doc.getElementById(hash):null;
- const frag=anchor?.closest('.f04-panel')===panels[key]&&(['chat','ecom'].includes(key)||anchor.matches('.spr-portfolio'))?hash:key;
+ const frag=anchor?.closest('.f04-panel')===panels[key]&&(['chat','ecom','smartclinic'].includes(key)||anchor.matches('.spr-portfolio'))?hash:key;
  doc.querySelectorAll('a[hreflang]').forEach(a=>a.hash=frag);
  doc.querySelector('.f04-invite-wrap [data-spr-consult]').dataset.sprNeed='product-'+key;
 }
@@ -603,7 +603,7 @@ function initPanelMotion(panel) {
     hydrateMedia(cur);
     initPanelMotion(cur);
     const tab=doc.querySelector('.f04-tab[data-pick="'+key+'"]');
-    doc.title=tab.textContent.trim()+' · sPhoton | F05-r11';
+    doc.title=tab.textContent.trim()+' · sPhoton';
     if(pushHash && location.hash!=='#'+key) history.pushState(null,'','#'+key);
     adaptLinks(key);
     if (scrollTop) {

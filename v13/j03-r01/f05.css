@@ -1373,133 +1373,133 @@
 100%{transform:translate(191.67%,141.67%);opacity:0}
 }
 
-.spr-root :is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone){padding-block:68px 56px;background:#faf7f0;color:#151515}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .f04-sec__head{margin-bottom:32px!important}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .route{padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5%}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .image{height:clamp(200px,18vw,252px);display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:22px}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .scene{width:94%;height:100%;overflow:visible}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .link{position:absolute;top:calc(50% - 18px);left:91%;width:34.66%;height:36px;overflow:visible}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .who{display:flex;align-items:center;gap:14px;color:#855806;font-size:15px;font-weight:600;border-top:1px solid #d9cebb;padding-top:20px}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .who b{display:grid;place-items:center;min-width:38px;height:38px;border-radius:50%;background:#faf7f0;border:1px solid #b58836;box-shadow:inset 0 0 0 3px #faf7f0,inset 0 0 0 4px #e8cf9a;color:#644308;font-size:14px;font-weight:700}
-.spr-root :is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) h3{font:700 clamp(21px,1.78vw,26px)/1.25 "IBM Plex Sans",sans-serif;letter-spacing:-.02em;margin:16px 0 10px}
-.spr-root :is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) li p{margin:0;font:400 16px/1.68 'Be Vietnam Pro',sans-serif;color:#454341}
-.spr-root :is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .source{margin:38px 0 0;padding:18px 0 0;border-top:1px solid #d9cebb;font-size:14px;line-height:1.65;color:#61594e}
+.spr-root :is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone){padding-block:68px 56px;background:#faf7f0;color:#151515}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .f04-sec__head{margin-bottom:32px!important}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .route{padding:0;margin:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5%}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .image{height:clamp(200px,18vw,252px);display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:22px}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .scene{width:94%;height:100%;overflow:visible}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .link{position:absolute;top:calc(50% - 18px);left:91%;width:34.66%;height:36px;overflow:visible}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .who{display:flex;align-items:center;gap:14px;color:#855806;font-size:15px;font-weight:600;border-top:1px solid #d9cebb;padding-top:20px}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .who b{display:grid;place-items:center;min-width:38px;height:38px;border-radius:50%;background:#faf7f0;border:1px solid #b58836;box-shadow:inset 0 0 0 3px #faf7f0,inset 0 0 0 4px #e8cf9a;color:#644308;font-size:14px;font-weight:700}
+.spr-root :is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) h3{font:700 clamp(21px,1.78vw,26px)/1.25 "IBM Plex Sans",sans-serif;letter-spacing:-.02em;margin:16px 0 10px}
+.spr-root :is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) li p{margin:0;font:400 16px/1.68 'Be Vietnam Pro',sans-serif;color:#454341}
+.spr-root :is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .source{margin:38px 0 0;padding:18px 0 0;border-top:1px solid #d9cebb;font-size:14px;line-height:1.65;color:#61594e}
 @media(max-width:850px){
-.spr-root :is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone){padding-block:40px 34px}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .route{display:block}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .image{height:auto;margin:12px 0}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .scene{width:min(83%,252px);height:auto}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .link{display:none}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .route li{display:flex;flex-direction:column;position:relative;padding-left:51px}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .route li:not(:last-child){padding-bottom:34px}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .route li:not(:last-child):before{content:"";position:absolute;left:18px;width:1px;background:linear-gradient(#e8bd51,#b98931,#e8bd51);top:26px;bottom:-18px}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .route li:not(:last-child):after{content:"";position:absolute;left:15px;top:46%;width:7px;height:7px;border-radius:50%;background:#fff7c0;border:1px solid #ac7208;box-shadow:0 0 8px 3px #ffbf37aa}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .who{order:-2;border:0;min-height:38px;padding:0}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .who b{position:absolute;left:0;top:0;z-index:1}
-.spr-root :is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) h3{order:-1;margin:4px 0 0;font-size:22px}
-.spr-root :is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .source{margin-top:24px}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .f04-sec__head{margin-bottom:22px!important}
+.spr-root :is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone){padding-block:40px 34px}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .route{display:block}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .image{height:auto;margin:12px 0}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .scene{width:min(83%,252px);height:auto}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .link{display:none}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .route li{display:flex;flex-direction:column;position:relative;padding-left:51px}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .route li:not(:last-child){padding-bottom:34px}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .route li:not(:last-child):before{content:"";position:absolute;left:18px;width:1px;background:linear-gradient(#e8bd51,#b98931,#e8bd51);top:26px;bottom:-18px}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .route li:not(:last-child):after{content:"";position:absolute;left:15px;top:46%;width:7px;height:7px;border-radius:50%;background:#fff7c0;border:1px solid #ac7208;box-shadow:0 0 8px 3px #ffbf37aa}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .who{order:-2;border:0;min-height:38px;padding:0}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .who b{position:absolute;left:0;top:0;z-index:1}
+.spr-root :is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) h3{order:-1;margin:4px 0 0;font-size:22px}
+.spr-root :is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .source{margin-top:24px}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .f04-sec__head{margin-bottom:22px!important}
 }
 
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .link{left:81%;width:54.666%;z-index:0}:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .scene{position:relative;z-index:1}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .link{left:81%;width:54.666%;z-index:0}:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .scene{position:relative;z-index:1}
 
 
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .route{position:relative}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .plane{position:absolute;top:0;left:0;width:100%;height:clamp(200px,21vw,300px)}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .image{height:clamp(200px,21vw,300px);margin-bottom:15px}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .scene{width:95%;top:14px}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) li:nth-child(2) .scene{width:110%;flex-shrink:0;top:-10px}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .who{padding:0;border:none}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .who b{box-shadow:none;position:relative}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .who b:after{content:"";position:absolute;right:2px;top:4px;width:6px;height:6px;background:#fff5d2;border-radius:50%;border:1px solid #ce920d;box-shadow:0 0 6px #ffbf40}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .source:before{content:"MINH HỌA";font:bold 11px 'IBM Plex Sans';color:#885906;letter-spacing:.12em;margin-right:18px}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .route{position:relative}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .plane{position:absolute;top:0;left:0;width:100%;height:clamp(200px,21vw,300px)}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .image{height:clamp(200px,21vw,300px);margin-bottom:15px}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .scene{width:95%;top:14px}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) li:nth-child(2) .scene{width:110%;flex-shrink:0;top:-10px}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .who{padding:0;border:none}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .who b{box-shadow:none;position:relative}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .who b:after{content:"";position:absolute;right:2px;top:4px;width:6px;height:6px;background:#fff5d2;border-radius:50%;border:1px solid #ce920d;box-shadow:0 0 6px #ffbf40}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .source:before{content:"MINH HỌA";font:bold 11px 'IBM Plex Sans';color:#885906;letter-spacing:.12em;margin-right:18px}
 @media(max-width:850px){
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .plane,:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .route li:not(:last-child):after{display:none}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .image{height:148px;margin:6px 0}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .route li .image .scene{width:100%;height:100%;top:0}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .route li{padding-left:46px}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .route li:not(:last-child){padding-bottom:22px}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .route li:nth-child(3):before{content:"";position:absolute;left:18px;width:1px;height:calc(100% - 1px);max-height:150px;background:#dbaf59}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .image:before,:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .image:after{content:"";position:absolute;left:-28px;top:50%;width:50%;height:1px;background:linear-gradient(90deg,#bd8315,transparent)}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .image:after{left:-31px;margin-top:-3px;width:7px;height:7px;border-radius:50%;background:#fff8c2;border:1px solid #bf850d;box-shadow:0 0 8px #ffc23a}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .source:before{display:block;margin-bottom:5px}
-.spr-root :is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) li p{line-height:1.55}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .plane,:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .route li:not(:last-child):after{display:none}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .image{height:148px;margin:6px 0}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .route li .image .scene{width:100%;height:100%;top:0}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .route li{padding-left:46px}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .route li:not(:last-child){padding-bottom:22px}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .route li:nth-child(3):before{content:"";position:absolute;left:18px;width:1px;height:calc(100% - 1px);max-height:150px;background:#dbaf59}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .image:before,:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .image:after{content:"";position:absolute;left:-28px;top:50%;width:50%;height:1px;background:linear-gradient(90deg,#bd8315,transparent)}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .image:after{left:-31px;margin-top:-3px;width:7px;height:7px;border-radius:50%;background:#fff8c2;border:1px solid #bf850d;box-shadow:0 0 8px #ffc23a}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .source:before{display:block;margin-bottom:5px}
+.spr-root :is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) li p{line-height:1.55}
 }
 
-.spr-root :is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone){border:0;box-shadow:none}
+.spr-root :is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone){border:0;box-shadow:none}
 @media(max-width:850px){
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .route .who b{position:absolute;left:0;top:0}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .route li:nth-child(3):before{height:150px;bottom:auto}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .route li:not(:last-child):before{bottom:-18px;height:auto}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .route .who b{position:absolute;left:0;top:0}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .route li:nth-child(3):before{height:150px;bottom:auto}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .route li:not(:last-child):before{bottom:-18px;height:auto}
 }
 
 
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .route{list-style:none}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .source{position:relative;padding-right:0}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .wf-pause{position:absolute;right:0;top:10px;width:44px;height:44px;border-radius:50%;background:transparent;border:1px solid #cbb887;color:#704700;cursor:pointer}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .wf-pause:focus-visible{outline:2px solid #825900;outline-offset:2px}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .wf-pause[hidden]{display:none}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .flash,:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .packet{opacity:0;pointer-events:none}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .route{list-style:none}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .source{position:relative;padding-right:0}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .wf-pause{position:absolute;right:0;top:10px;width:44px;height:44px;border-radius:50%;background:transparent;border:1px solid #cbb887;color:#704700;cursor:pointer}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .wf-pause:focus-visible{outline:2px solid #825900;outline-offset:2px}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .wf-pause[hidden]{display:none}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .flash,:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .packet{opacity:0;pointer-events:none}
 @keyframes wf-glint{0%,15%,100%{opacity:0}5%,10%{opacity:1}}
 @keyframes wf-send{0%,15%,25%,100%{opacity:0}15%{transform:translate(0,0)}16%,24%{opacity:1}25%,100%{transform:translate(var(--dx),var(--dy))}}
 @media(prefers-reduced-motion:no-preference){
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone)[data-play] .image[data-seen] .flash{animation:wf-glint 10s ease-in-out infinite}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone)[data-play] .image[data-seen] .flash{animation:wf-glint 10s ease-in-out infinite}
 @media(min-width:851px){
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone)[data-play] .route li:nth-child(2) .flash{animation-delay:2.5s}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone)[data-play] .route li:nth-child(3) .flash{animation-delay:5s}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone)[data-play] .packet{animation:wf-send 10s linear infinite;--dx:194px;--dy:-42px}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone)[data-play] .packet.end{animation-delay:2.5s;--dx:192px;--dy:43px}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone)[data-play] .route li:nth-child(2) .flash{animation-delay:2.5s}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone)[data-play] .route li:nth-child(3) .flash{animation-delay:5s}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone)[data-play] .packet{animation:wf-send 10s linear infinite;--dx:194px;--dy:-42px}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone)[data-play] .packet.end{animation-delay:2.5s;--dx:192px;--dy:43px}
 }
 @media(max-width:850px){
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone)[data-play] .image[data-seen] .flash{animation-duration:10s}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone)[data-play] li:nth-child(2) .image[data-seen] .flash{animation-delay:.45s}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone)[data-play] li:nth-child(3) .image[data-seen] .flash{animation-delay:.9s}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone)[data-play] .image[data-seen] .flash{animation-duration:10s}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone)[data-play] li:nth-child(2) .image[data-seen] .flash{animation-delay:.45s}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone)[data-play] li:nth-child(3) .image[data-seen] .flash{animation-delay:.9s}
 }}
 
 
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .wf-wrap{position:relative}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .wf-pause{z-index:2;top:0}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .wf-circuit{pointer-events:none;position:absolute;inset:0;z-index:0}
-:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .image .scene{z-index:1}
-@media(max-width:850px){:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-workdone) .route li:first-child .who{padding-right:45px}}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .wf-wrap{position:relative}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .wf-pause{z-index:2;top:0}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .wf-circuit{pointer-events:none;position:absolute;inset:0;z-index:0}
+:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .image .scene{z-index:1}
+@media(max-width:850px){:is(#f04-flow-ecom,#f04-flow-smartclinic,#f04-flow-chat,#f04-flow-workdone) .route li:first-child .who{padding-right:45px}}
 
-@font-face{font-family:'IBM Plex Sans';src:url(/assets/fonts/ibm-plex-sans/ibm-plex-sans-latin-700-normal.woff2);font-weight:700}@font-face{font-family:'IBM Plex Sans';src:url(/assets/fonts/ibm-plex-sans/ibm-plex-sans-vietnamese-700-normal.woff2);font-weight:700;unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+1EA0-1EF9}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) .spr-roadmap-grid{max-width:1280px;width:calc(100% - 100px);margin:auto;padding:76px 0;display:grid;grid-template-columns:53% 42%;gap:5%;align-items:center}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) p,:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) h2,:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) h3,:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) ol{margin:0;padding:0}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) h2,:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) h3{font-family:'IBM Plex Sans';font-weight:700;letter-spacing:-.025em;text-wrap:balance}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) h2{font-size:clamp(32px,3.25vw,48px);line-height:1.13;max-width:610px;margin-top:15px}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) small,:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) figcaption{font-size:13px;letter-spacing:.115em;font-weight:700;color:var(--spr-gold);text-transform:uppercase}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) svg{display:block;width:100%}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) figcaption{font-size:11px;color:var(--spr-muted);text-align:center;letter-spacing:.14em}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) figcaption strong{color:var(--spr-gold);margin-right:12px}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) li{display:grid;grid-template-columns:42px auto;column-gap:22px;position:relative;align-items:center}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) li+li{margin-top:42px}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) li:not(:last-child):before{position:absolute;top:36px;bottom:-52px;left:20px;content:"";background:var(--spr-rule);width:1px}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) b{position:relative;display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--spr-bronze);border-radius:100%;background:var(--spr-dark);color:var(--spr-gold);font:600 15px 'Be Vietnam Pro'}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) h3{font-size:clamp(22px,1.85vw,28px);line-height:1.2}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) p{grid-column:2;color:var(--spr-muted);margin-top:6px}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) .on h3{color:var(--spr-focus)}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) .on b{border-color:var(--spr-gold);color:var(--spr-focus)}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) .on b:after{position:absolute;right:3px;top:3px;width:7px;height:7px;background:var(--spr-ivory);box-shadow:0 0 10px 2px var(--spr-gold);border-radius:50%;content:""}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) .on:before{background:linear-gradient(var(--spr-gold),var(--spr-rule))!important}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) li svg,:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) li figcaption{display:none}@media(max-width:900px){:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) .spr-roadmap-grid{width:calc(100% - 32px);max-width:590px;display:block;padding:44px 0}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) li svg,:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) li figcaption{display:block;grid-column:2}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) li svg{max-width:320px;justify-self:center}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) li figcaption{font-size:10px}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) li figcaption strong{margin:0}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) h2{font-size:clamp(27px,7vw,34px);margin:10px 0 32px}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) li{grid-template-columns:36px auto;column-gap:12px}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) li+li{margin-top:30px}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) li:not(:last-child):before{left:17px;top:29px;bottom:-40px}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) b{width:36px;height:36px;font-size:14px}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) h3{font-size:21px}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) p{margin-top:12px;line-height:1.55}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) small{font-size:11px}}
-:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat){position:relative;scroll-margin-top:86px}
-:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) .spr-roadmap-deck{display:grid;position:relative}
-:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) figure{margin:0;pointer-events:none}
-:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) .spr-roadmap-deck figure{grid-area:1/1;opacity:0}
-:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) .spr-roadmap-deck .active{opacity:1}
-:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) li figure{display:none}
-:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) button{background:none;border:0;font:inherit;color:inherit;letter-spacing:inherit;padding:0;text-align:left;cursor:pointer}
-:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) h3 button{min-height:44px;width:100%}
-:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) button:focus-visible{outline:2px solid var(--spr-focus);outline-offset:3px}
-:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) .spr-roadmap-stop{position:absolute;bottom:0;right:0;width:44px;height:44px;text-align:center;border:1px solid var(--spr-bronze);color:var(--spr-gold);border-radius:50%}
-:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) .spr-roadmap-stop[hidden]{display:none}
-:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) .spr-roadmap-copy{position:relative}
-:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) .spr-roadmap-deck figcaption{padding-inline:48px}
-:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) .spr-roadmap-defs{position:absolute;width:0;height:0}
-:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) .spr-roadmap-light{opacity:0}
+@font-face{font-family:'IBM Plex Sans';src:url(/assets/fonts/ibm-plex-sans/ibm-plex-sans-latin-700-normal.woff2);font-weight:700}@font-face{font-family:'IBM Plex Sans';src:url(/assets/fonts/ibm-plex-sans/ibm-plex-sans-vietnamese-700-normal.woff2);font-weight:700;unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+1EA0-1EF9}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) .spr-roadmap-grid{max-width:1280px;width:calc(100% - 100px);margin:auto;padding:76px 0;display:grid;grid-template-columns:53% 42%;gap:5%;align-items:center}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) p,:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) h2,:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) h3,:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) ol{margin:0;padding:0}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) h2,:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) h3{font-family:'IBM Plex Sans';font-weight:700;letter-spacing:-.025em;text-wrap:balance}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) h2{font-size:clamp(32px,3.25vw,48px);line-height:1.13;max-width:610px;margin-top:15px}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) small,:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) figcaption{font-size:13px;letter-spacing:.115em;font-weight:700;color:var(--spr-gold);text-transform:uppercase}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) svg{display:block;width:100%}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) figcaption{font-size:11px;color:var(--spr-muted);text-align:center;letter-spacing:.14em}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) figcaption strong{color:var(--spr-gold);margin-right:12px}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) li{display:grid;grid-template-columns:42px auto;column-gap:22px;position:relative;align-items:center}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) li+li{margin-top:42px}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) li:not(:last-child):before{position:absolute;top:36px;bottom:-52px;left:20px;content:"";background:var(--spr-rule);width:1px}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) b{position:relative;display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--spr-bronze);border-radius:100%;background:var(--spr-dark);color:var(--spr-gold);font:600 15px 'Be Vietnam Pro'}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) h3{font-size:clamp(22px,1.85vw,28px);line-height:1.2}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) p{grid-column:2;color:var(--spr-muted);margin-top:6px}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) .on h3{color:var(--spr-focus)}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) .on b{border-color:var(--spr-gold);color:var(--spr-focus)}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) .on b:after{position:absolute;right:3px;top:3px;width:7px;height:7px;background:var(--spr-ivory);box-shadow:0 0 10px 2px var(--spr-gold);border-radius:50%;content:""}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) .on:before{background:linear-gradient(var(--spr-gold),var(--spr-rule))!important}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) li svg,:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) li figcaption{display:none}@media(max-width:900px){:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) .spr-roadmap-grid{width:calc(100% - 32px);max-width:590px;display:block;padding:44px 0}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) li svg,:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) li figcaption{display:block;grid-column:2}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) li svg{max-width:320px;justify-self:center}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) li figcaption{font-size:10px}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) li figcaption strong{margin:0}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) h2{font-size:clamp(27px,7vw,34px);margin:10px 0 32px}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) li{grid-template-columns:36px auto;column-gap:12px}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) li+li{margin-top:30px}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) li:not(:last-child):before{left:17px;top:29px;bottom:-40px}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) b{width:36px;height:36px;font-size:14px}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) h3{font-size:21px}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) p{margin-top:12px;line-height:1.55}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) small{font-size:11px}}
+:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic){position:relative;scroll-margin-top:86px}
+:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) .spr-roadmap-deck{display:grid;position:relative}
+:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) figure{margin:0;pointer-events:none}
+:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) .spr-roadmap-deck figure{grid-area:1/1;opacity:0}
+:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) .spr-roadmap-deck .active{opacity:1}
+:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) li figure{display:none}
+:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) button{background:none;border:0;font:inherit;color:inherit;letter-spacing:inherit;padding:0;text-align:left;cursor:pointer}
+:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) h3 button{min-height:44px;width:100%}
+:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) button:focus-visible{outline:2px solid var(--spr-focus);outline-offset:3px}
+:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) .spr-roadmap-stop{position:absolute;bottom:0;right:0;width:44px;height:44px;text-align:center;border:1px solid var(--spr-bronze);color:var(--spr-gold);border-radius:50%}
+:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) .spr-roadmap-stop[hidden]{display:none}
+:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) .spr-roadmap-copy{position:relative}
+:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) .spr-roadmap-deck figcaption{padding-inline:48px}
+:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) .spr-roadmap-defs{position:absolute;width:0;height:0}
+:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) .spr-roadmap-light{opacity:0}
 @media(max-width:900px){
-:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) li figure{display:block;grid-column:2;margin:auto;width:min(100%,320px)}
-:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) li figure svg{width:100%}
-:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) .spr-roadmap-deck{display:none}
-:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) .spr-roadmap-stop{top:-10px}
-:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) h3 button{cursor:default;opacity:1;min-height:36px}
-:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) .spr-roadmap-copy small{display:block;padding-right:46px}
-:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) .spr-roadmap-label{display:none}
+:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) li figure{display:block;grid-column:2;margin:auto;width:min(100%,320px)}
+:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) li figure svg{width:100%}
+:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) .spr-roadmap-deck{display:none}
+:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) .spr-roadmap-stop{top:-10px}
+:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) h3 button{cursor:default;opacity:1;min-height:36px}
+:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) .spr-roadmap-copy small{display:block;padding-right:46px}
+:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) .spr-roadmap-label{display:none}
 }
 @keyframes spr-roadmap-beam{0%,100%{opacity:0}10%,80%{opacity:1}0%{transform:translate(0,0)}100%{transform:translate(var(--x),var(--y))}}
 @media(prefers-reduced-motion:no-preference){
-:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat)[data-play] .spr-roadmap-deck figure{transition:opacity .8s ease}
-:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat)[data-play] .active .spr-roadmap-light{animation:spr-roadmap-beam var(--time,2.45s) var(--wait,.3s) ease-in-out both}
-@media(max-width:900px){:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat)[data-play] li .active .spr-roadmap-light{animation-delay:var(--lag,0s)}}
+:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic)[data-play] .spr-roadmap-deck figure{transition:opacity .8s ease}
+:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic)[data-play] .active .spr-roadmap-light{animation:spr-roadmap-beam var(--time,2.45s) var(--wait,.3s) ease-in-out both}
+@media(max-width:900px){:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic)[data-play] li .active .spr-roadmap-light{animation-delay:var(--lag,0s)}}
 }
 
-:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) .spr-roadmap-deck text{fill:var(--spr-ivory);font:600 15px 'Be Vietnam Pro'}
-:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) .spr-roadmap-light{--time:2s}
-:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) .spr-roadmap-deck figure:first-child .spr-roadmap-light{--time:2.45s}
+:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) .spr-roadmap-deck text{fill:var(--spr-ivory);font:600 15px 'Be Vietnam Pro'}
+:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) .spr-roadmap-light{--time:2s}
+:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) .spr-roadmap-deck figure:first-child .spr-roadmap-light{--time:2.45s}
 
-:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) [data-ink="0"]{--x:510px;--y:0px;--lag:0s;--wait:0.42s}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) [data-ink="1"]{--x:77px;--y:37px;--lag:0.0s;--wait:0.42s}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) [data-ink="2"]{--x:42px;--y:0px;--lag:1.0s;--wait:1.42s}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) [data-ink="3"]{--x:-77px;--y:37px;--lag:0.11s;--wait:0.53s}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) [data-ink="4"]{--x:-42px;--y:0px;--lag:1.11s;--wait:1.53s}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) [data-ink="5"]{--x:77px;--y:-37px;--lag:0.22s;--wait:0.64s}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) [data-ink="6"]{--x:42px;--y:0px;--lag:1.22s;--wait:1.64s}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) [data-ink="7"]{--x:-77px;--y:-37px;--lag:0.33s;--wait:0.75s}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) [data-ink="8"]{--x:-42px;--y:0px;--lag:1.33s;--wait:1.75s}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) [data-ink="9"]{--x:114px;--y:-55px;--lag:0s;--wait:0.42s}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) [data-ink="10"]{--x:41px;--y:0px;--lag:0.25s;--wait:0.6699999999999999s}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat) [data-ink="11"]{--x:40px;--y:0px;--lag:0.9s;--wait:1.32s}
+:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) [data-ink="0"]{--x:510px;--y:0px;--lag:0s;--wait:0.42s}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) [data-ink="1"]{--x:77px;--y:37px;--lag:0.0s;--wait:0.42s}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) [data-ink="2"]{--x:42px;--y:0px;--lag:1.0s;--wait:1.42s}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) [data-ink="3"]{--x:-77px;--y:37px;--lag:0.11s;--wait:0.53s}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) [data-ink="4"]{--x:-42px;--y:0px;--lag:1.11s;--wait:1.53s}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) [data-ink="5"]{--x:77px;--y:-37px;--lag:0.22s;--wait:0.64s}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) [data-ink="6"]{--x:42px;--y:0px;--lag:1.22s;--wait:1.64s}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) [data-ink="7"]{--x:-77px;--y:-37px;--lag:0.33s;--wait:0.75s}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) [data-ink="8"]{--x:-42px;--y:0px;--lag:1.33s;--wait:1.75s}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) [data-ink="9"]{--x:114px;--y:-55px;--lag:0s;--wait:0.42s}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) [data-ink="10"]{--x:41px;--y:0px;--lag:0.25s;--wait:0.6699999999999999s}:is(#wd-road,#spr-roadmap-ecom,#spr-roadmap-chat,#spr-roadmap-smartclinic) [data-ink="11"]{--x:40px;--y:0px;--lag:0.9s;--wait:1.32s}
 
 .spr-f5-def{position:absolute}
 .spr-f5 :is(h1,h2,h3,p,ol,figure){margin:0}
@@ -1627,9 +1627,9 @@
 .spr-chat-track-3-0{--path:spr-chat-track-3-0;--period:5.92s;--delay:-2.85s}
 @keyframes spr-chat-track-3-1{0%{transform:translate(3050.0%,1320.0%);opacity:0}6.25%{transform:translate(2885.8%,1173.8%);opacity:0.72}12.5%{transform:translate(2729.8%,1066.6%);opacity:0.72}18.75%{transform:translate(2581.2%,992.3%);opacity:0.72}25%{transform:translate(2438.7%,945.2%);opacity:0.72}31.25%{transform:translate(2301.3%,919.2%);opacity:0.72}37.5%{transform:translate(2168.0%,908.8%);opacity:0.72}43.75%{transform:translate(2037.7%,908.4%);opacity:0.72}50%{transform:translate(1909.4%,912.5%);opacity:0.72}56.25%{transform:translate(1781.9%,916.0%);opacity:0.72}62.5%{transform:translate(1654.2%,913.9%);opacity:0.72}68.75%{transform:translate(1525.3%,901.2%);opacity:0.72}75%{transform:translate(1394.1%,873.3%);opacity:0.72}81.25%{transform:translate(1259.6%,825.6%);opacity:0.72}87.5%{transform:translate(1120.6%,753.7%);opacity:0.72}93.75%{transform:translate(976.1%,653.2%);opacity:0.72}100%{transform:translate(825.0%,520.0%);opacity:0}}
 .spr-chat-track-3-1{--path:spr-chat-track-3-1;--period:5.92s;--delay:-4.97s}
-:is(#f04-flow-ecom,#f04-flow-chat) .route li .image .scene{overflow:visible}:is(#f04-flow-ecom,#f04-flow-chat) .route li{min-width:0}
-@media(min-width:851px){:is(#f04-flow-ecom,#f04-flow-chat) .route li .who{margin-top:12px}}
-@media(max-width:850px){:is(#f04-flow-ecom,#f04-flow-chat) .route li .image{height:154px}:is(#f04-flow-ecom,#f04-flow-chat) .route li:nth-child(3):before{height:154px}}
+:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-smartclinic) .route li .image .scene{overflow:visible}:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-smartclinic) .route li{min-width:0}
+@media(min-width:851px){:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-smartclinic) .route li .who{margin-top:12px}}
+@media(max-width:850px){:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-smartclinic) .route li .image{height:154px}:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-smartclinic) .route li:nth-child(3):before{height:154px}}
 
 #f04-flow-chat :is(.sweep,.match,.gather){opacity:0}
 @keyframes doc-scan{0%,15%,100%{opacity:0}0%{transform:translateY(0)}1%,13%{opacity:1}13%,100%{transform:translateY(92px)}}
@@ -1642,12 +1642,12 @@
 #f04-flow-chat[data-play] .image[data-seen] .m1{animation-delay:calc(var(--lag) + .8s)}
 #f04-flow-chat[data-play] .image[data-seen] .gather{transform-origin:192px 88px;animation:doc-merge 10s ease var(--lag) infinite}
 @media(min-width:851px){
-:is(#f04-flow-ecom,#f04-flow-chat)[data-play] .packet{--dx:284px;--dy:-38px}
+:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-smartclinic)[data-play] .packet{--dx:284px;--dy:-38px}
 #f04-flow-ecom[data-play] .packet.end{--dx:255px;--dy:-10px}
 #f04-flow-chat[data-play] .packet.end{--dx:265px;--dy:39px}}
 @media(max-width:850px){
 #f04-flow-chat[data-play] .image[data-seen]{--lag:.45s}
-:is(#f04-flow-ecom,#f04-flow-chat)[data-play] .route li .image[data-seen] .flash{animation-delay:.45s}
+:is(#f04-flow-ecom,#f04-flow-chat,#f04-flow-smartclinic)[data-play] .route li .image[data-seen] .flash{animation-delay:.45s}
 }}
 
 
@@ -1743,3 +1743,13 @@ html:has(#spr-project-view[open]){overflow:hidden}
 .spr-root .spr-portfolio .cta svg{width:21px;height:20px}.spr-root .spr-portfolio .zoom svg{width:18px;height:18px}.spr-root .spr-portfolio article .cta{white-space:normal;overflow-wrap:anywhere}
 .spr-root .spr-portfolio .meta em{font:700 19px/1.32 var(--spr-heading);color:#ffcb56;overflow-wrap:anywhere;text-wrap:balance}
 .spr-root .spr-portfolio .meta{background:linear-gradient(90deg,#0a0a0b 10%,transparent);width:fit-content;max-width:100%}
+
+@media (scripting:none){
+.spr-root .f04-panel[data-product=smartclinic][hidden]{display:block!important}
+[data-product=smartclinic] .wd-map>picture{display:none}
+[data-product=smartclinic] noscript{display:block}
+}
+[data-product=smartclinic] .spr-core-star{top:50%!important}
+#f04-flow-smartclinic[data-play] .packet.end{--dx:265px;--dy:39px}
+@media(max-width:850px){#f04-flow-smartclinic .packet{display:none}}
+@media(prefers-reduced-motion:reduce){.spr-root [data-product=smartclinic] *{animation:none!important;transition:none!important}}

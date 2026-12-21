@@ -1743,6 +1743,3 @@ html:has(#spr-project-view[open]){overflow:hidden}
 .spr-root .spr-portfolio .cta svg{width:21px;height:20px}.spr-root .spr-portfolio .zoom svg{width:18px;height:18px}.spr-root .spr-portfolio article .cta{white-space:normal;overflow-wrap:anywhere}
 .spr-root .spr-portfolio .meta em{font:700 19px/1.32 var(--spr-heading);color:#ffcb56;overflow-wrap:anywhere;text-wrap:balance}
 .spr-root .spr-portfolio .meta{background:linear-gradient(90deg,#0a0a0b 10%,transparent);width:fit-content;max-width:100%}
-
-.spr-root .spr-portfolio .spr-ai-next{display:block;margin-top:.65rem}
-.spr-root .spr-portfolio .spr-ai-next strong{display:block;font:inherit;font-weight:700;color:#855806}

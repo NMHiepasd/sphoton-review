@@ -49,3 +49,11 @@
 @media(max-width:860px){.spr-root .spr-caseflow>.spr-container{max-width:620px}}
 .spr-caseray svg :is(rect,circle,path){transform-box:fill-box;transform-origin:center}
 .spr-caseray svg rect[width="8"]{transform-origin:center bottom}
+.spr-caseray .spr-case-light{
+ position:absolute;inset:0;pointer-events:none;opacity:0;
+ background:radial-gradient(ellipse 38% 48% at center,rgba(255,197,63,.20),rgba(255,175,23,.09) 56%,transparent 100%);
+}
+.spr-casecopy .spr-incoming{filter:none}
+@media(max-width:860px){
+ .spr-casecopy .spr-incoming{width:18px;height:20px;top:-51px;margin-left:-9px}
+}

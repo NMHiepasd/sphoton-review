@@ -80,4 +80,70 @@
   document.addEventListener('visibilitychange',play);
   window.addEventListener('pagehide',()=>{observer.disconnect();ready.clear();for(const a of running.values()) a.cancel()});
   window.addEventListener('pageshow',e=>{if(e.persisted)for(const el of cards)if(!seen.has(el))observer.observe(el)});
+  // Fixed highlights on the 340 x 178 artwork. Independent of the one-shot trace.
+  const phone = matchMedia('(max-width:579px)');
+  const lights = {
+    booking:[[185,86.2],[226,123.8],[184,44.4]],
+    shop:[[163,81.9],[197.6,122.4],[236.3,114.1]],
+    console:[[189.3,64.5],[246,126.9],[190,43.4]],
+    phone:[[177.6,58.3],[168.8,125.6],[215.5,115.1]],
+    network:[[191,77],[171,150],[231.6,109.2]],
+    team:[[104,46],[165,65],[228,47],[245,140]],
+    blocks:[[117,86.9],[170,77.9],[223,86.9],[170,151]],
+    data:[[95,98.8],[165,50.8],[235,98.8],[170,151]],
+    chip:[[170,77],[207,95],[133,95]],
+    chat:[[184,105.8],[202,103],[220,100.1]],
+    book:[[209,95],[243,133],[132,56]],
+    scan:[[98,89],[219,89],[242,89]],
+    plot:[[137,82.8],[164,92],[237,22.8]],
+    eye:[[166,86],[200.6,99.5],[128,66]],
+    sensor:[[170,65],[120.6,52.2],[219.4,52.2],[170,134]]
+  };
+  const glowing = new Map();
+  const pulses = new IntersectionObserver(entries => {
+    for (const {target,intersectionRatio} of entries) {
+      if (intersectionRatio < .35) { clearLight(target); continue; }
+      const img = target.querySelector('img');
+      if (!img.naturalWidth || glowing.has(target) || !phone.matches || blocked() || !target.offsetWidth) continue;
+      const points = lights[target.dataset.icon];
+      if (!points) continue;
+      const phase = cards.indexOf(target) * .73;
+      const nodes = points.map(([x,y],index) => {
+        const spot = document.createElement('span');
+        spot.className = 'spr-cap-pulse';
+        spot.style.left = (x / 340 * 100) + '%';
+        spot.style.top = (y / 178 * 100) + '%';
+        spot.style.animationDelay = -(phase + index * 3.6 / points.length) + 's';
+        return spot;
+      });
+      target.append(...nodes);
+      glowing.set(target,nodes);
+    }
+  },{threshold:.35,rootMargin:'-69px 0px 0px'});
+  function clearLight(el){
+    glowing.get(el)?.forEach(node=>node.remove());
+    glowing.delete(el);
+  }
+  function clearAll(){
+    pulses.disconnect();
+    for (const el of glowing.keys()) clearLight(el);
+  }
+  function syncLights(){
+    clearAll();
+    if (phone.matches && !blocked()) {
+      for (const el of cards) if (el.querySelector('img').naturalWidth) pulses.observe(el);
+    }
+  }
+  for(const el of cards) el.querySelector('img').addEventListener('load',()=>{
+    if (phone.matches && !blocked()) pulses.observe(el);
+  },{once:true});
+  const pulseState = new MutationObserver(syncLights);
+  pulseState.observe(document.body,{attributes:true,attributeFilter:['class']});
+  if(modal) pulseState.observe(modal,{attributes:true,attributeFilter:['open']});
+  phone.addEventListener('change',syncLights);
+  motion.addEventListener('change',syncLights);
+  document.addEventListener('visibilitychange',syncLights);
+  window.addEventListener('pagehide',clearAll);
+  window.addEventListener('pageshow',syncLights);
+  syncLights();
 })();

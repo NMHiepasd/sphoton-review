@@ -51,3 +51,19 @@
     background: radial-gradient(circle, #fff 0 25%, #fff8cf 34%, var(--spr-gold) 55%, transparent 73%);
   }
 }
+@keyframes spr-cap-breathe {
+  0%, 78%, 100% {opacity:0}
+  37% {opacity:.94}
+}
+@media (max-width:579px) and (prefers-reduced-motion:no-preference) {
+  .spr-cap-art .spr-cap-pulse {
+    position:absolute;
+    width:10%;
+    aspect-ratio:1;
+    transform:translate(-50%,-50%);
+    pointer-events:none;
+    border-radius:50%;
+    background:radial-gradient(circle, #fffff1 0 11%, #fffab4 15%, #ffbf22b5 25%, #ffae004a 42%, transparent 70%);
+    animation:spr-cap-breathe 3.6s ease-in-out infinite;
+  }
+}

@@ -22,7 +22,7 @@
 .spr-caseray{margin:0}
 .spr-caseray svg{height:160px}
 .spr-casecopy{
- position:relative;margin-top:16px;text-align:left;
+ position:relative;margin-top:28px;text-align:left;
  padding:18px;border-radius:14px;border:1px solid var(--spr-rule);
  background:var(--spr-dark);background:color-mix(in srgb,var(--spr-dark),var(--spr-ivory) 5%);
 }
@@ -30,22 +30,22 @@
  content:"";position:absolute;left:50%;pointer-events:none;
 }
 .spr-casecopy::before{
- top:-27px;width:1px;height:26px;background:linear-gradient(transparent,var(--spr-gold));opacity:.8;
+ top:-41px;margin-left:-1px;width:2px;height:40px;background:linear-gradient(transparent,var(--spr-gold) 35%,var(--spr-gold));opacity:.88;
 }
 .spr-casecopy::after{
  top:-4px;margin-left:-3px;width:7px;height:7px;border-radius:50%;background:var(--spr-gold);opacity:.82;
 }
 .spr-casesteps article+article{margin-top:24px}
-@media(prefers-reduced-motion:no-preference){
- .spr-casecopy.spr-case-arrive::after{animation:spr-case-transfer 820ms ease-out var(--spr-transfer-start)}
+.spr-casecopy .spr-incoming,.spr-casecopy .spr-spread{
+ position:absolute;pointer-events:none;opacity:0;left:50%;
 }
-@keyframes spr-case-transfer{
- 0%{transform:translateY(-26px) scale(.55);opacity:0}
- 18%{opacity:1}
- 48%{transform:translateY(0) scale(1.35);opacity:1}
- 100%{transform:translateY(0) scale(1);opacity:.82}
-}
+.spr-casecopy .spr-incoming{top:-49px;margin-left:-7px;width:14px;height:16px;
+ background:radial-gradient(ellipse,var(--spr-ivory) 12%,var(--spr-gold) 26%,transparent 70%)}
+.spr-casecopy .spr-spread{top:-2px;margin-left:-31%;height:3px;width:62%;
+ background:linear-gradient(90deg,transparent,var(--spr-gold),var(--spr-ivory),var(--spr-gold),transparent)}
 .spr-root .spr-caseflow h3{margin:4px 0 8px}
 .spr-root .spr-caseflow p{line-height:1.55;max-width:none}
 }
 @media(max-width:860px){.spr-root .spr-caseflow>.spr-container{max-width:620px}}
+.spr-caseray svg :is(rect,circle,path){transform-box:fill-box;transform-origin:center}
+.spr-caseray svg rect[width="8"]{transform-origin:center bottom}

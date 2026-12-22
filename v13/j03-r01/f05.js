@@ -160,7 +160,7 @@
     stop.addEventListener('click',()=>{
       const hold=el.toggleAttribute('data-hold');
       stop.textContent=hold?'▶':'Ⅱ';
-      stop.title=hold?'Tiếp tục dòng photon':'Tạm dừng dòng photon';
+      stop.title=hold?(stop.dataset.resume||'Tiếp tục dòng photon'):(stop.dataset.pause||'Tạm dừng dòng photon');
       stop.setAttribute('aria-label',stop.title);
       sync();
     },{signal});

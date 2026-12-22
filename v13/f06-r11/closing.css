@@ -4,14 +4,11 @@
 .spr-root .spr-close h2,.spr-root .spr-end h2{font:700 clamp(32px,3.45vw,52px)/1.13 "IBM Plex Sans",sans-serif;letter-spacing:-.027em;color:var(--spr-text);text-wrap:balance;margin:14px 0 18px}
 .spr-root .spr-close p,.spr-root .spr-end p{font:400 16px/1.65 "Be Vietnam Pro",sans-serif;color:var(--spr-muted);text-wrap:pretty;max-width:55ch;margin:0}
 .spr-root .spr-close .intro p{font-size:18px;max-width:39ch}
-.spr-close .intro>a{font-size:16px;display:inline-flex;align-items:center;min-height:44px;gap:12px;color:var(--spr-bronze);font-weight:600;text-decoration:none;margin-top:18px}
-.spr-close .intro>a:hover{text-decoration:underline}
 .spr-close article{display:grid;grid-template-columns:64px 1fr;gap:24px;align-items:start;padding:26px 0;border-top:1px solid var(--spr-rule)}
 .spr-close article:first-child{border:0;padding-top:0}
 .spr-close article:last-child{padding-bottom:0}
 .spr-root .spr-close h3{font:700 clamp(22px,1.8vw,27px)/1.24 "IBM Plex Sans",sans-serif;letter-spacing:-.018em;margin:0 0 8px;color:var(--spr-text)}
 .spr-root .spr-end{padding-block:clamp(44px,5vw,80px);margin:0}
-.spr-close .intro p a{font-weight:600;color:var(--spr-bronze);text-underline-offset:.18em;text-decoration:underline}
 
 .spr-end>.spr-container{display:flex;align-items:center;justify-content:space-between;gap:36px;padding:clamp(36px,4vw,64px);border-radius:var(--spr-panel-radius,16px)}
 .spr-root .spr-end h2{font-size:clamp(30px,2.9vw,44px);margin:0 0 14px}
@@ -22,7 +19,6 @@
 .spr-root .spr-close{grid-template-columns:1fr;gap:32px;padding-block:44px;max-width:620px}
 .spr-close .intro{padding:0}
 .spr-root .spr-close .intro p{font-size:16px}
-.spr-close .intro>a{margin-top:8px}
 .spr-close article{grid-template-columns:46px 1fr;gap:14px;padding:22px 0}
 .spr-close article svg{width:46px;height:46px}
 .spr-root .spr-close h3{text-wrap:pretty}
@@ -35,3 +31,25 @@
 .spr-root :is(.spr-close,.spr-end):lang(ko){word-break:keep-all;overflow-wrap:anywhere}
 .spr-root .spr-end .spr-button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 @media(min-width:861px){.spr-end .spr-button{max-width:36%!important}}
+/* Cooperation: direct links and a separate route to partnership models. */
+.spr-root #spr-close-title{scroll-margin-top:calc(var(--spr-bar) + 64px)}
+.spr-root .spr-close-products{display:flex;align-items:center;flex-wrap:wrap;gap:0 clamp(20px,2vw,32px);margin-top:14px}
+.spr-root .spr-close .intro a{
+ display:inline-flex;align-items:center;gap:8px;min-height:44px;
+ font-size:16px;line-height:1.5;font-weight:600;
+ color:var(--spr-bronze);text-decoration:none;border-radius:4px;
+}
+.spr-root .spr-close .intro .spr-close-products a{white-space:nowrap}
+.spr-root .spr-close .intro>a{margin-top:8px;gap:12px;color:var(--spr-text)}
+.spr-root .spr-close .intro a :is(svg,span){flex:none;color:var(--spr-bronze)}
+.spr-root .spr-close .intro a:focus-visible{outline:2px solid var(--spr-focus);outline-offset:4px}
+.spr-root .spr-close .intro a:is(:hover,:focus-visible,:active){text-decoration:none;color:var(--spr-text)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .spr-root:not(.spr-reduced) .spr-close .intro a :is(svg,span){transition:transform .18s ease}
+ .spr-root:not(.spr-reduced) .spr-close .intro a:hover svg{transform:translate(2px,-2px)}
+ .spr-root:not(.spr-reduced) .spr-close .intro a:hover span{transform:translateX(3px)}
+}
+@media(max-width:380px){
+ .spr-root .spr-close-products{column-gap:16px}
+ .spr-root .spr-close .intro .spr-close-products a{font-size:15px;gap:5px}
+}

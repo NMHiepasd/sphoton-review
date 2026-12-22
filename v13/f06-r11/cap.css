@@ -37,3 +37,17 @@
 .spr-reduced .spr-cap-art i{display:none}
 .spr-cap-art img[hidden]{display:none}
 .spr-cap-art{aspect-ratio:340/178}
+/* Translation uses the original 2% box. Grow only the visible light. */
+@media (max-width: 579px) {
+  .spr-cap-art i {
+    background: none;
+    box-shadow: 0 0 8.8px 2.2px #ffb000ac;
+  }
+  .spr-cap-art i::before {
+    content: "";
+    position: absolute;
+    inset: -11%;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 0 25%, #fff8cf 34%, var(--spr-gold) 55%, transparent 73%);
+  }
+}

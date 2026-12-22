@@ -1,0 +1,28 @@
+.spr-root .spr-options>.spr-capabilities:has(.spr-caseflow){padding-bottom:0}
+.spr-root .spr-caseflow{padding:clamp(56px,5.5vw,90px) 0}
+.spr-root .spr-casecaption{display:flex;justify-content:space-between;align-items:center;gap:4px 12px;flex-wrap:wrap}
+.spr-root .spr-caseflow :is(b,small){font:600 13px/1.5 "Be Vietnam Pro",sans-serif;color:var(--spr-gold)}
+.spr-root .spr-caseflow b{text-transform:uppercase;letter-spacing:.09em}
+.spr-root .spr-caseflow small{color:var(--spr-muted)}
+.spr-root .spr-caseflow :is(h2,h3){font:700 clamp(32px,3.45vw,52px)/1.13 "IBM Plex Sans",sans-serif;letter-spacing:-.027em;text-wrap:balance;margin:12px 0 0;color:var(--spr-text);max-width:none}
+.spr-root .spr-caseflow h3{font-size:clamp(22px,1.9vw,28px);line-height:1.23;letter-spacing:-.015em;margin:7px 0 12px}
+.spr-root .spr-caseflow p{font:400 16px/1.65 "Be Vietnam Pro",sans-serif;color:var(--spr-muted);text-wrap:pretty;max-width:41ch;margin:0}
+.spr-root .spr-caseflow:is(:lang(ja),:lang(ko),:lang(zh)) :is(h2,h3,b,p,small){letter-spacing:normal;font-family:inherit;line-height:1.5}
+.spr-root .spr-caseflow:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
+.spr-casesteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:32px -1.5vw 0}
+.spr-caseray{position:relative;overflow:hidden;margin-bottom:20px}
+.spr-caseray svg{display:block;width:100%;height:auto}
+.spr-caseray i{position:absolute;left:0;top:calc(50% - 13px);width:100%;height:26px;opacity:0;background:radial-gradient(ellipse 24px 13px at center,var(--spr-ivory) 8%,var(--spr-gold) 15%,transparent 100%)}
+.spr-casecopy{padding:0 1.5vw}
+@media(max-width:860px){
+.spr-root .spr-caseflow{padding:44px 0}
+.spr-root .spr-caseflow :is(b,small){font-size:11px}
+.spr-casesteps{display:block;margin:12px 0 0}
+.spr-casesteps article+article{margin-top:16px}
+.spr-caseray{margin:0}
+.spr-caseray svg{height:160px}
+.spr-casecopy{padding:0;text-align:left}
+.spr-root .spr-caseflow h3{margin:4px 0 8px}
+.spr-root .spr-caseflow p{line-height:1.55;max-width:none}
+}
+@media(max-width:860px){.spr-root .spr-caseflow>.spr-container{max-width:620px}}

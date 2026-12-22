@@ -134,12 +134,14 @@
   font:600 12px/1.35 "Be Vietnam Pro",sans-serif;
   letter-spacing:.08em;text-transform:uppercase;color:var(--spr-bronze);
 }
-.spr-root .spr-j09__num{
-  font:600 12px/1 "IBM Plex Sans",sans-serif;
-  font-variant-numeric:tabular-nums;
-  letter-spacing:.08em;
-  color:var(--spr-muted);
+.spr-root .spr-j09__glyph{
+  width:22px;height:22px;
+  display:inline-flex;align-items:center;justify-content:center;
+  color:#8f7a56;
   flex:none;
+}
+.spr-root .spr-j09__glyph svg{
+  width:20px;height:20px;display:block;
 }
 
 .spr-root .spr-j09__item h3{

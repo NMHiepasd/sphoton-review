@@ -1,0 +1,39 @@
+.spr-root .spr-cap {grid-column:1/-1;min-width:0;color:var(--spr-text);margin-bottom:36px}
+.spr-root .spr-cap-intro{display:grid;grid-template-columns:55% 42%;gap:3%;align-items:end;padding-bottom:34px;border-bottom:1px solid var(--spr-rule)}
+.spr-root .spr-cap :is(b,small){display:block;font:600 13px/1.5 "Be Vietnam Pro",sans-serif;color:var(--spr-bronze)}
+.spr-root .spr-cap b{text-transform:uppercase;letter-spacing:.09em}
+.spr-root .spr-cap :is(h2,h3){color:inherit;font:700 clamp(32px,3.45vw,52px)/1.13 "IBM Plex Sans",sans-serif;letter-spacing:-.027em;text-wrap:balance;margin:12px 0 0}
+.spr-root .spr-cap li h3{font-size:clamp(22px,1.9vw,28px);line-height:1.23;letter-spacing:-.015em;margin:0 0 12px}
+.spr-root .spr-cap-copy b{margin-bottom:7px}
+.spr-root .spr-cap p{margin:0;max-width:none;color:var(--spr-muted);font-size:16px;line-height:1.65;text-wrap:pretty}
+.spr-root .spr-cap-intro p{font-size:18px;max-width:46ch}
+.spr-root .spr-cap .spr-cap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 0;margin:0 max(-24px,-1.6vw);padding:0;list-style:none}
+.spr-root .spr-cap .spr-cap-grid>li:is(li,:hover){background:none;border-radius:0;transition:none;grid-row:auto;grid-template-rows:none}
+.spr-root .spr-cap-grid>li>div{display:block;color:inherit;font-weight:400}
+.spr-root .spr-cap-grid>li>.spr-cap-copy{margin-bottom:0}
+.spr-root .spr-cap-grid>li{display:block;padding:0;min-width:0;overflow-wrap:anywhere}
+.spr-root .spr-cap-copy{padding:0 min(24px,1.6vw)}
+.spr-root .spr-cap li>.spr-cap-art{margin:20px 0 12px;position:relative;isolation:isolate}
+.spr-cap-art img{display:block;width:100%;height:auto;aspect-ratio:340/178}
+.spr-root .spr-cap small{color:var(--spr-muted);margin-top:36px;border-top:1px solid var(--spr-rule);padding-top:16px}
+.spr-root .spr-cap:is(:lang(ja),:lang(ko),:lang(zh)) :is(h2,h3,b){letter-spacing:0;line-height:1.4}
+.spr-root .spr-cap:lang(ko){word-break:keep-all}
+@media(min-width:861px){.spr-root .spr-cap[data-cap=ai] li:nth-child(-n+3) h3{min-height:2.46em}}
+@media(max-width:860px){
+ .spr-root .spr-cap{max-width:620px;width:100%;margin-inline:auto}
+ .spr-root .spr-cap .spr-cap-grid,.spr-root .spr-cap-intro{display:block;margin:0}
+ .spr-root .spr-cap-intro{padding-bottom:24px}
+ .spr-root .spr-cap-intro p{font-size:16px;margin-top:14px}
+ .spr-root .spr-cap-grid>li{padding:20px 0 26px;border-bottom:1px solid var(--spr-rule)}
+ .spr-root .spr-cap li>.spr-cap-art{width:min(92%,280px);margin:0 auto 12px}
+ .spr-root .spr-cap-copy{padding:0}
+ .spr-root .spr-cap small{margin-top:16px;border:0;padding:0}
+ .spr-root .spr-cap h2{font-size:clamp(30px,8.3vw,40px)}
+ .spr-root .spr-cap li h3{font-size:24px}
+}
+@media(min-width:580px) and (max-width:860px){.spr-root .spr-cap-grid>li{display:grid;grid-template-columns:35% 62%;gap:3%;align-items:center}.spr-root .spr-cap li>.spr-cap-art{width:100%}}
+.spr-cap-art i{pointer-events:none;position:absolute;width:2%;aspect-ratio:1;top:0;left:0;opacity:0;border-radius:50%;background:radial-gradient(circle,#fff 0 22%,#fff4b9 30%,var(--spr-gold) 55%,transparent 73%);box-shadow:0 0 8px 2px #ffb000ac}
+@media(prefers-reduced-motion:reduce){.spr-cap-art i{display:none}}
+.spr-reduced .spr-cap-art i{display:none}
+.spr-cap-art img[hidden]{display:none}
+.spr-cap-art{aspect-ratio:340/178}

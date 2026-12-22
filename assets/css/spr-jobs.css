@@ -71,15 +71,16 @@
     border-color:var(--spr-gold);
     color:var(--spr-gold);
 }
-.spr-root .spr-jobs__hero-media {
+/* F08-r03 · Architectural Department Quick-Nav Panel (replaces AI illustration in Hero) */
+.spr-root .spr-jobs__hero-panel {
     position:relative;
-    padding:.55rem;
+    padding:clamp(1.15rem,2.2vw,1.5rem);
     border:1px solid var(--spr-rule);
-    border-radius:1.1rem;
-    background:rgb(255 255 255 / .03);
+    border-radius:1rem;
+    background:rgb(255 255 255 / .028);
 }
-.spr-root .spr-jobs__hero-media::before,
-.spr-root .spr-jobs__hero-media::after {
+.spr-root .spr-jobs__hero-panel::before,
+.spr-root .spr-jobs__hero-panel::after {
     content:"";
     position:absolute;
     width:14px;
@@ -89,9 +90,79 @@
     pointer-events:none;
     opacity:.75;
 }
-.spr-root .spr-jobs__hero-media::before { top:-1px; left:-1px; border-width:2px 0 0 2px; border-top-left-radius:.45rem }
-.spr-root .spr-jobs__hero-media::after { bottom:-1px; right:-1px; border-width:0 2px 2px 0; border-bottom-right-radius:.45rem }
-.spr-root .spr-jobs__hero img { display:block; width:100%; height:auto; border-radius:.75rem; aspect-ratio:3/2; object-fit:cover }
+.spr-root .spr-jobs__hero-panel::before { top:-1px; left:-1px; border-width:2px 0 0 2px; border-top-left-radius:.45rem }
+.spr-root .spr-jobs__hero-panel::after { bottom:-1px; right:-1px; border-width:0 2px 2px 0; border-bottom-right-radius:.45rem }
+.spr-root .spr-jobs__hero-panel-head {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:.75rem;
+    padding-bottom:.8rem;
+    border-bottom:1px solid var(--spr-rule);
+    font-size:.78rem;
+    font-weight:700;
+    letter-spacing:.09em;
+    text-transform:uppercase;
+    color:var(--spr-muted);
+}
+.spr-root .spr-jobs__hero-panel-head strong { color:var(--spr-gold); font-weight:700 }
+.spr-root .spr-jobs__hero-list { display:grid; margin:0; padding:0; list-style:none }
+.spr-root #spr-main.spr-jobs .spr-jobs__hero-row {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    width:100%;
+    min-height:52px;
+    padding:.7rem .45rem;
+    border-bottom:1px solid rgb(255 255 255 / .08);
+    color:var(--spr-text);
+    font-size:1rem;
+    font-weight:600;
+    text-align:start;
+    transition:color 180ms ease-out, background-color 180ms ease-out;
+}
+.spr-root .spr-jobs__hero-list li:last-child .spr-jobs__hero-row { border-bottom:0 }
+.spr-root .spr-jobs__hero-row-meta {
+    display:inline-flex;
+    align-items:center;
+    gap:.55rem;
+    flex:0 0 auto;
+    color:var(--spr-gold);
+    font-size:.94rem;
+    font-weight:600;
+}
+.spr-root .spr-jobs__hero-row-arrow { transition:transform 180ms ease-out }
+@media (hover: hover) and (pointer: fine) {
+    .spr-root #spr-main.spr-jobs .spr-jobs__hero-row:is(:hover,:focus-visible) {
+        color:var(--spr-gold);
+        background:rgb(232 189 81 / .06);
+        border-radius:.45rem;
+    }
+    .spr-root #spr-main.spr-jobs .spr-jobs__hero-row:is(:hover,:focus-visible) .spr-jobs__hero-row-arrow {
+        transform:translateX(3px);
+    }
+}
+.spr-root .spr-jobs__hero-panel-foot {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:.35rem .85rem;
+    margin-top:.5rem;
+    padding-top:.8rem;
+    border-top:1px solid var(--spr-rule);
+    font-size:.86rem;
+    color:var(--spr-muted);
+}
+.spr-root #spr-main.spr-jobs .spr-jobs__hero-mode {
+    min-height:36px;
+    color:var(--spr-muted);
+    font-weight:500;
+    text-decoration:underline;
+    text-decoration-color:rgb(232 189 81 / .45);
+    text-underline-offset:3px;
+}
+.spr-root #spr-main.spr-jobs .spr-jobs__hero-mode:is(:hover,:focus-visible) { color:var(--spr-gold) }
 
 /* F08 · Band 2: Openings & Combined Filters on Ivory */
 .spr-root .spr-jobs__section { margin-top:var(--spr-jobs-gap); padding-block:clamp(2.25rem,4.5vw,3.75rem); border-top:1px solid var(--spr-rule); scroll-margin-top:6rem }
@@ -276,7 +347,7 @@
     border:1px solid var(--spr-rule);
     border-radius:1.1rem;
 }
-.spr-root .spr-jobs__culture img { display:block; width:100%; height:auto; border-radius:.75rem; aspect-ratio:1/1; object-fit:cover }
+.spr-root .spr-jobs__culture img { display:block; width:100%; height:auto; border-radius:.75rem }
 .spr-root .spr-jobs__culture h2 { margin:.55rem 0 .5rem }
 .spr-root .spr-jobs__value { display:grid; grid-template-columns:44px minmax(0,1fr); gap:1rem; padding-top:1.15rem; align-items:start }
 .spr-root .spr-jobs__value + .spr-jobs__value { border-top:1px solid var(--spr-rule); margin-top:1.15rem }
@@ -351,7 +422,10 @@
     .spr-root .spr-jobs__grid .spr-jobs__card::before,
     .spr-root .spr-jobs__grid .spr-jobs__card::after,
     .spr-root .spr-jobs__filters a,
-    .spr-root #spr-main.spr-jobs .spr-jobs__hero-ghost { transition:none }
+    .spr-root #spr-main.spr-jobs .spr-jobs__hero-ghost,
+    .spr-root #spr-main.spr-jobs .spr-jobs__hero-row,
+    .spr-root .spr-jobs__hero-row-arrow { transition:none }
+    .spr-root #spr-main.spr-jobs .spr-jobs__hero-row:is(:hover,:focus-visible) .spr-jobs__hero-row-arrow { transform:none }
 }
 @media(forced-colors:active) {
     .spr-root .spr-jobs__dialog :is(input,textarea):focus { outline-color:Highlight }

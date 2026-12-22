@@ -1,4 +1,4 @@
-/* J09 · Cross-industry projects (Slide 10) — Technical Schematic Modules */
+/* J09 · Cross-industry projects (Slide 10) — Technical Schematic Modules + 60px Icons */
 .spr-root .spr-j09{
   padding-block:clamp(56px,6vw,92px) 0;
   scroll-margin-top:calc(var(--spr-bar,72px) + 24px);
@@ -36,15 +36,16 @@
   gap:clamp(18px,2.2vw,24px) clamp(20px,2.8vw,32px);
 }
 
-/* Subtle 4-side hairline frame + warm golden-bronze L-corner brackets */
+/* Subtle 4-side hairline frame + warm golden-bronze L-corner brackets + right 64px schematic art */
 .spr-root .spr-j09__item{
   position:relative;
-  padding:22px 24px 24px;
+  padding:22px 24px;
   background:rgba(255,255,255,.46);
   border:1px solid rgba(17,17,17,.09);
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 64px;
+  gap:0 20px;
+  align-items:center;
   isolation:isolate;
   --j09-d:0ms;
 }
@@ -110,19 +111,12 @@
     0 0, 0 0, 0 0, 0 0;
 }
 
+.spr-root .spr-j09__body{min-width:0}
 .spr-root .spr-j09__meta{
-  width:100%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  margin-bottom:12px;
-}
-.spr-root .spr-j09__meta-left{
   display:inline-flex;
   align-items:center;
   gap:8px;
-  min-width:0;
+  margin-bottom:8px;
 }
 .spr-root .spr-j09__node{
   width:6px;height:6px;border-radius:50%;
@@ -134,23 +128,29 @@
   font:600 12px/1.35 "Be Vietnam Pro",sans-serif;
   letter-spacing:.08em;text-transform:uppercase;color:var(--spr-bronze);
 }
-.spr-root .spr-j09__glyph{
-  width:22px;height:22px;
-  display:inline-flex;align-items:center;justify-content:center;
-  color:#8f7a56;
-  flex:none;
-}
-.spr-root .spr-j09__glyph svg{
-  width:20px;height:20px;display:block;
-}
 
 .spr-root .spr-j09__item h3{
   font:700 clamp(20px,1.65vw,23px)/1.28 "IBM Plex Sans",sans-serif;
-  letter-spacing:-.016em;color:var(--spr-text);margin:0 0 6px;
+  letter-spacing:-.016em;color:var(--spr-text);margin:0 0 5px;
 }
 .spr-root .spr-j09__item p{
-  font:400 16px/1.6 "Be Vietnam Pro",sans-serif;
-  color:var(--spr-muted);text-wrap:pretty;max-width:46ch;margin:0;
+  font:400 15.5px/1.58 "Be Vietnam Pro",sans-serif;
+  color:var(--spr-muted);text-wrap:pretty;max-width:42ch;margin:0;
+}
+
+/* Right-column 60px technical schematic icon with golden photon focal node */
+.spr-root .spr-j09__art{
+  width:64px;height:64px;
+  display:grid;place-items:center;
+  color:var(--spr-text);
+  flex:none;
+}
+.spr-root .spr-j09__art svg{
+  width:60px;height:60px;display:block;overflow:visible;
+}
+.spr-root .spr-j09__halo{
+  transform-box:fill-box;transform-origin:center;
+  opacity:.85;
 }
 
 /* Simple inline text for 6 additional project names (Slide 10 style) */
@@ -176,8 +176,13 @@
 /* 1-shot GPU-only golden ignition (transform + opacity only) */
 @keyframes spr-j09-node-ignite{
   0%{transform:scale(.85);opacity:.7}
-  40%{transform:scale(1.65);opacity:1}
+  40%{transform:scale(1.6);opacity:1}
   100%{transform:scale(1);opacity:1}
+}
+@keyframes spr-j09-halo-ignite{
+  0%{transform:scale(.85);opacity:.65}
+  42%{transform:scale(1.55);opacity:1}
+  100%{transform:scale(1);opacity:.85}
 }
 @keyframes spr-j09-corners-glow{
   0%{opacity:0}
@@ -187,6 +192,9 @@
 @media(prefers-reduced-motion:no-preference){
   .spr-root:not(.spr-reduced) .spr-j09__item.is-ignited .spr-j09__node{
     animation:spr-j09-node-ignite 620ms cubic-bezier(.22,1,.36,1) var(--j09-d,0ms) 1 both;
+  }
+  .spr-root:not(.spr-reduced) .spr-j09__item.is-ignited .spr-j09__halo{
+    animation:spr-j09-halo-ignite 680ms cubic-bezier(.22,1,.36,1) var(--j09-d,0ms) 1 both;
   }
   .spr-root:not(.spr-reduced) .spr-j09__item.is-ignited::after{
     animation:spr-j09-corners-glow 740ms cubic-bezier(.22,1,.36,1) var(--j09-d,0ms) 1 both;
@@ -202,13 +210,18 @@
 @media(max-width:860px){
   .spr-root .spr-j09__head{grid-template-columns:1fr;gap:12px;margin-bottom:28px}
   .spr-root .spr-j09__lead{font-size:16px}
-  .spr-root .spr-j09__item{padding:18px 18px 20px}
+  .spr-root .spr-j09__item{padding:18px 18px;grid-template-columns:minmax(0,1fr) 52px;gap:0 14px}
+  .spr-root .spr-j09__art{width:52px;height:52px}
+  .spr-root .spr-j09__art svg{width:50px;height:50px}
 }
 @media(max-width:720px){
   .spr-root .spr-j09{padding-block:44px 0}
   .spr-root .spr-j09__inner{padding-bottom:40px;max-width:620px;margin-inline:auto}
   .spr-root .spr-j09__grid{grid-template-columns:1fr;gap:16px}
+  .spr-root .spr-j09__item{padding:18px 16px;grid-template-columns:minmax(0,1fr) 48px;gap:0 12px}
   .spr-root .spr-j09__item:nth-child(even){--j09-d:0ms}
+  .spr-root .spr-j09__art{width:48px;height:48px}
+  .spr-root .spr-j09__art svg{width:46px;height:46px}
   .spr-root .spr-j09__more{font-size:15px}
   .spr-root .spr-j09 + .spr-close{padding-top:40px}
 }

@@ -1,0 +1,37 @@
+.spr-root .spr-close{display:grid;grid-template-columns:40% 54%;gap:6%;padding-block:clamp(64px,6vw,96px)}
+.spr-close .intro{padding-top:6px}
+.spr-close .intro b{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--spr-bronze);font-weight:600}
+.spr-root .spr-close h2,.spr-root .spr-end h2{font:700 clamp(32px,3.45vw,52px)/1.13 "IBM Plex Sans",sans-serif;letter-spacing:-.027em;color:var(--spr-text);text-wrap:balance;margin:14px 0 18px}
+.spr-root .spr-close p,.spr-root .spr-end p{font:400 16px/1.65 "Be Vietnam Pro",sans-serif;color:var(--spr-muted);text-wrap:pretty;max-width:55ch;margin:0}
+.spr-root .spr-close .intro p{font-size:18px;max-width:39ch}
+.spr-close .intro>a{font-size:16px;display:inline-flex;align-items:center;min-height:44px;gap:12px;color:var(--spr-bronze);font-weight:600;text-decoration:none;margin-top:18px}
+.spr-close .intro>a:hover{text-decoration:underline}
+.spr-close article{display:grid;grid-template-columns:64px 1fr;gap:24px;align-items:start;padding:26px 0;border-top:1px solid var(--spr-rule)}
+.spr-close article:first-child{border:0;padding-top:0}
+.spr-close article:last-child{padding-bottom:0}
+.spr-root .spr-close h3{font:700 clamp(22px,1.8vw,27px)/1.24 "IBM Plex Sans",sans-serif;letter-spacing:-.018em;margin:0 0 8px;color:var(--spr-text)}
+.spr-root .spr-end{padding-block:clamp(44px,5vw,80px);margin:0}
+.spr-close .intro p a{font-weight:600;color:var(--spr-bronze);text-underline-offset:.18em;text-decoration:underline}
+
+.spr-end>.spr-container{display:flex;align-items:center;justify-content:space-between;gap:36px;padding:clamp(36px,4vw,64px);border-radius:var(--spr-panel-radius,16px)}
+.spr-root .spr-end h2{font-size:clamp(30px,2.9vw,44px);margin:0 0 14px}
+.spr-end .spr-button{flex:none;white-space:normal;text-align:center}
+.spr-root .spr-end p{max-width:65ch}
+
+@media(max-width:860px){
+.spr-root .spr-close{grid-template-columns:1fr;gap:32px;padding-block:44px;max-width:620px}
+.spr-close .intro{padding:0}
+.spr-root .spr-close .intro p{font-size:16px}
+.spr-close .intro>a{margin-top:8px}
+.spr-close article{grid-template-columns:46px 1fr;gap:14px;padding:22px 0}
+.spr-close article svg{width:46px;height:46px}
+.spr-root .spr-close h3{text-wrap:pretty}
+.spr-end>.spr-container{flex-direction:column;align-items:flex-start;gap:24px;padding:32px 22px}
+.spr-end .spr-button{width:100%}
+}
+
+.spr-end{scroll-margin-top:calc(var(--spr-bar) + 12px)}
+.spr-root :is(.spr-close,.spr-end):is(:lang(ja),:lang(ko),:lang(zh)) :is(h2,h3,p,b){font-family:inherit;letter-spacing:normal;line-height:1.5}
+.spr-root :is(.spr-close,.spr-end):lang(ko){word-break:keep-all;overflow-wrap:anywhere}
+.spr-root .spr-end .spr-button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(min-width:861px){.spr-end .spr-button{max-width:36%!important}}

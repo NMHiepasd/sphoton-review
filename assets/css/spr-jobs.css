@@ -1,54 +1,311 @@
 .spr-root .spr-jobs { --spr-jobs-gap:clamp(1.25rem,3vw,2.5rem); padding-block:var(--spr-jobs-gap); overflow-wrap:anywhere }
+.spr-root .spr-jobs.spr-jobs--list { padding-top:0 }
 .spr-root .spr-jobs :is(h1,h2,h3,p,dl,dd) { margin:0 }
 .spr-root .spr-jobs :is(h1,h2,h3) { line-height:1.25; text-wrap:balance; letter-spacing:-.025em }
-.spr-root .spr-jobs h1 { font-size:clamp(2rem,4vw,4rem); margin-block:.65rem 1rem }
+.spr-root .spr-jobs h1 { font-size:clamp(2rem,4vw,3.35rem); margin-block:.65rem 1rem }
 .spr-root .spr-jobs h2 { font-size:clamp(1.45rem,2.35vw,2.1rem) }
-.spr-root .spr-jobs h3 { font-size:clamp(1.22rem,1.6vw,1.5rem) }
+.spr-root .spr-jobs h3 { font-size:clamp(1.18rem,1.5vw,1.38rem) }
 .spr-root #spr-main.spr-jobs a { color:var(--spr-text); text-decoration:none; font-weight:600 }
 .spr-root .spr-jobs :is(button,a,input,textarea) { min-height:44px; min-width:0; max-width:100%; overflow-wrap:anywhere; white-space:normal }
 .spr-root .spr-jobs :is(button,a) { display:inline-flex; align-items:center; justify-content:center; text-align:center }
 .spr-root .spr-jobs button:not(.spr-button) { background:transparent; border:0; color:var(--spr-accent); font:inherit; font-weight:600; cursor:pointer }
-.spr-root .spr-jobs .spr-button,.spr-root #spr-main.spr-jobs a.spr-button { color:var(--spr-dark); padding-inline:1.1rem }
-.spr-root .spr-jobs__hero,.spr-root .spr-jobs__detail { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:var(--spr-jobs-gap); align-items:center }
-.spr-root .spr-jobs__hero img { display:block; width:100%; height:auto; border-radius:1.1rem }
-.spr-root .spr-jobs__hero p:not(.spr-eyebrow) { font-size:1.1rem; max-width:48ch; color:var(--spr-muted) }
-.spr-root .spr-jobs__hero .spr-button,.spr-root .spr-jobs__section .spr-jobs__link { margin-top:1.5rem }
-.spr-root .spr-jobs__section { margin-top:var(--spr-jobs-gap); padding-block:var(--spr-jobs-gap); border-top:1px solid var(--spr-rule); scroll-margin-top:6rem }
-.spr-root .spr-jobs__section + .spr-jobs__section { margin-top:0 }
-.spr-root .spr-jobs .spr-jobs__notice { margin-top:.75rem; color:var(--spr-muted) }
-.spr-root .spr-jobs__filters { display:grid; gap:.75rem; margin-block:1.5rem }
-.spr-root .spr-jobs__filters nav,.spr-root .spr-jobs__actions { display:flex; gap:.5rem; flex-wrap:wrap; align-items:center }
-.spr-root .spr-jobs__filters strong { flex:0 0 11rem }
-.spr-root .spr-jobs__filters a { border:1px solid var(--spr-rule); padding:.45rem .95rem; font-size:.94rem; border-radius:2rem }
-.spr-root #spr-main.spr-jobs .spr-jobs__filters a:is(:hover,[aria-current]) { color:var(--spr-ivory); background:var(--spr-dark) }
-.spr-root .spr-jobs__grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-top:1.6rem }
-.spr-root .spr-jobs__card { display:flex; flex-direction:column; align-items:flex-start; gap:.6rem; padding:clamp(1.15rem,2vw,1.75rem); border-radius:1.1rem; border:1px solid var(--spr-rule); color:var(--spr-text); background:var(--spr-dark) }
-.spr-root .spr-jobs__badge { color:var(--spr-gold); font-size:.94rem; font-weight:600 }
-.spr-root .spr-jobs__card :is(p,dt) { color:var(--spr-muted); font-size:.96rem }
-.spr-root .spr-jobs__card h3 a { text-align:start }
-.spr-root .spr-jobs__actions { width:100%; justify-content:space-between; padding-top:.95rem; margin-top:auto; border-top:1px solid var(--spr-rule); font-size:.92rem }
-.spr-root #spr-main.spr-jobs :is(.spr-jobs__card a,.spr-jobs__link):is(:hover,:focus-visible) { color:var(--spr-accent) }
-.spr-root .spr-jobs__culture {
-    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center;
-    gap:clamp(2rem,5vw,5rem);
+.spr-root .spr-jobs .spr-button,.spr-root #spr-main.spr-jobs a.spr-button { color:var(--spr-dark); padding-inline:1.25rem }
+
+/* F08 · Band 1: Full-bleed dark Hero (Dong Son open arc + restrained static photons, people-first) */
+.spr-root .spr-jobs__hero-band {
+    position:relative;
+    overflow:hidden;
+    padding-block:clamp(2.5rem,5.5vw,4.75rem);
+    border-bottom:1px solid var(--spr-rule);
 }
-.spr-root .spr-jobs__culture img { display:block; width:100%; height:auto; border-radius:1.1rem }
+.spr-root .spr-jobs__hero-motif {
+    position:absolute;
+    top:-110px;
+    right:-110px;
+    width:520px;
+    height:520px;
+    pointer-events:none;
+    user-select:none;
+    opacity:.24;
+    z-index:0;
+}
+.spr-root .spr-jobs__hero-band .spr-container { position:relative; z-index:1 }
+.spr-root .spr-jobs__hero,.spr-root .spr-jobs__detail {
+    display:grid;
+    grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+    gap:clamp(1.75rem,4vw,3.5rem);
+    align-items:center;
+}
+.spr-root .spr-jobs__hero .spr-eyebrow {
+    display:inline-flex;
+    align-items:center;
+    gap:.55rem;
+}
+.spr-root .spr-jobs__hero .spr-eyebrow::before {
+    content:"";
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--spr-gold);
+    box-shadow:0 0 0 3px rgb(232 189 81 / .2);
+    flex:0 0 auto;
+}
+.spr-root .spr-jobs__hero p:not(.spr-eyebrow) { font-size:1.08rem; max-width:50ch; color:var(--spr-muted) }
+.spr-root .spr-jobs__hero-actions {
+    display:flex;
+    flex-wrap:wrap;
+    gap:.75rem 1rem;
+    align-items:center;
+    margin-top:1.65rem;
+}
+.spr-root .spr-jobs__hero-actions .spr-button { margin-top:0 }
+.spr-root #spr-main.spr-jobs .spr-jobs__hero-ghost {
+    padding:.72rem 1.25rem;
+    border:1px solid var(--spr-rule);
+    border-radius:.55rem;
+    color:var(--spr-text);
+    font-size:var(--spr-type-small);
+    transition:border-color 180ms ease-out, color 180ms ease-out;
+}
+.spr-root #spr-main.spr-jobs .spr-jobs__hero-ghost:is(:hover,:focus-visible) {
+    border-color:var(--spr-gold);
+    color:var(--spr-gold);
+}
+.spr-root .spr-jobs__hero-media {
+    position:relative;
+    padding:.55rem;
+    border:1px solid var(--spr-rule);
+    border-radius:1.1rem;
+    background:rgb(255 255 255 / .03);
+}
+.spr-root .spr-jobs__hero-media::before,
+.spr-root .spr-jobs__hero-media::after {
+    content:"";
+    position:absolute;
+    width:14px;
+    height:14px;
+    border-color:var(--spr-gold);
+    border-style:solid;
+    pointer-events:none;
+    opacity:.75;
+}
+.spr-root .spr-jobs__hero-media::before { top:-1px; left:-1px; border-width:2px 0 0 2px; border-top-left-radius:.45rem }
+.spr-root .spr-jobs__hero-media::after { bottom:-1px; right:-1px; border-width:0 2px 2px 0; border-bottom-right-radius:.45rem }
+.spr-root .spr-jobs__hero img { display:block; width:100%; height:auto; border-radius:.75rem; aspect-ratio:3/2; object-fit:cover }
+
+/* F08 · Band 2: Openings & Combined Filters on Ivory */
+.spr-root .spr-jobs__section { margin-top:var(--spr-jobs-gap); padding-block:clamp(2.25rem,4.5vw,3.75rem); border-top:1px solid var(--spr-rule); scroll-margin-top:6rem }
+.spr-root .spr-jobs--list #spr-openings.spr-jobs__section { margin-top:0; border-top:0 }
+.spr-root .spr-jobs__section + .spr-jobs__section { margin-top:0 }
+.spr-root .spr-jobs .spr-jobs__notice {
+    margin-top:1rem;
+    padding:.75rem 1rem;
+    background:rgb(133 88 6 / .07);
+    border-left:3px solid var(--spr-bronze);
+    border-radius:0 .5rem .5rem 0;
+    color:var(--spr-muted);
+    font-size:.95rem;
+}
+.spr-root .spr-jobs__filters {
+    display:grid;
+    gap:1rem 1.75rem;
+    margin-block:1.5rem 1.75rem;
+    padding:1.15rem 1.25rem;
+    background:#fff;
+    border:1px solid var(--spr-rule);
+    border-radius:1rem;
+}
+@media(min-width:60rem) {
+    .spr-root .spr-jobs__filters { grid-template-columns:1.35fr 1fr; align-items:start }
+}
+.spr-root .spr-jobs__filters nav { display:flex; gap:.5rem; flex-wrap:wrap; align-items:center }
+.spr-root .spr-jobs__filters strong {
+    flex:0 0 100%;
+    font-size:.78rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--spr-muted);
+    margin-bottom:.15rem;
+}
+.spr-root .spr-jobs__filters a {
+    border:1px solid var(--spr-rule);
+    background:var(--spr-ivory);
+    padding:.45rem .95rem;
+    font-size:.92rem;
+    border-radius:2rem;
+    transition:background-color 180ms ease-out, color 180ms ease-out, border-color 180ms ease-out;
+}
+.spr-root #spr-main.spr-jobs .spr-jobs__filters a:is(:hover,:focus-visible) {
+    border-color:var(--spr-bronze);
+    color:var(--spr-text);
+    background:#fff;
+}
+.spr-root #spr-main.spr-jobs .spr-jobs__filters a[aria-current] {
+    color:var(--spr-ivory);
+    background:var(--spr-dark);
+    border-color:var(--spr-dark);
+}
+
+/* F08 · 2-column light architectural job cards (>720px: 2 cols, <=720px: 1 col) */
+.spr-root .spr-jobs__grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:1.15rem;
+    margin-top:1.25rem;
+}
+.spr-root .spr-jobs__card {
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:.55rem;
+    padding:clamp(1.2rem,2vw,1.6rem);
+    border-radius:1rem;
+    border:1px solid var(--spr-rule);
+    color:var(--spr-text);
+    background:var(--spr-dark);
+}
+.spr-root .spr-jobs__grid .spr-jobs__card {
+    background:#fff;
+    color:var(--spr-text);
+    border:1px solid var(--spr-rule);
+    transition:border-color 180ms ease-out, box-shadow 180ms ease-out;
+}
+.spr-root .spr-jobs__grid .spr-jobs__card::before,
+.spr-root .spr-jobs__grid .spr-jobs__card::after {
+    content:"";
+    position:absolute;
+    width:10px;
+    height:10px;
+    border-color:rgb(133 88 6 / .28);
+    border-style:solid;
+    pointer-events:none;
+    transition:border-color 180ms ease-out;
+}
+.spr-root .spr-jobs__grid .spr-jobs__card::before { top:-1px; left:-1px; border-width:2px 0 0 2px; border-top-left-radius:.45rem }
+.spr-root .spr-jobs__grid .spr-jobs__card::after { bottom:-1px; right:-1px; border-width:0 2px 2px 0; border-bottom-right-radius:.45rem }
+@media (hover: hover) and (pointer: fine) {
+    .spr-root .spr-jobs__grid .spr-jobs__card:hover {
+        border-color:rgb(133 88 6 / .55);
+        box-shadow:0 8px 24px rgb(8 8 8 / .06);
+    }
+    .spr-root .spr-jobs__grid .spr-jobs__card:hover::before,
+    .spr-root .spr-jobs__grid .spr-jobs__card:hover::after { border-color:var(--spr-bronze) }
+}
+.spr-root .spr-jobs__badge {
+    display:inline-flex;
+    align-items:center;
+    gap:.45rem;
+    color:var(--spr-gold);
+    font-size:.88rem;
+    font-weight:600;
+}
+.spr-root .spr-jobs__grid .spr-jobs__badge { color:var(--spr-bronze) }
+.spr-root .spr-jobs__grid .spr-jobs__badge::before {
+    content:"";
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--spr-bronze);
+    flex:0 0 auto;
+}
+.spr-root .spr-jobs__card :is(p,dt) { color:var(--spr-muted); font-size:.94rem }
+.spr-root .spr-jobs__card h3 a { text-align:start }
+.spr-root .spr-jobs__actions {
+    display:flex;
+    gap:.5rem;
+    flex-wrap:wrap;
+    align-items:center;
+    width:100%;
+    justify-content:space-between;
+    padding-top:.9rem;
+    margin-top:auto;
+    border-top:1px solid var(--spr-rule);
+    font-size:.92rem;
+}
+.spr-root .spr-jobs__grid .spr-jobs__actions .spr-button {
+    background:var(--spr-ivory);
+    color:var(--spr-dark);
+    border:1px solid var(--spr-rule);
+    padding:.55rem 1.05rem;
+}
+.spr-root .spr-jobs__grid .spr-jobs__actions .spr-button:is(:hover,:focus-visible) {
+    background:var(--spr-dark);
+    color:var(--spr-ivory);
+    border-color:var(--spr-dark);
+    box-shadow:none;
+}
+.spr-root #spr-main.spr-jobs :is(.spr-jobs__card a,.spr-jobs__link):is(:hover,:focus-visible) { color:var(--spr-accent) }
+
+/* F08 · Empty state card */
+.spr-root .spr-jobs__empty {
+    margin-top:1.25rem;
+    padding:clamp(2rem,4vw,3rem) 1.5rem;
+    background:#fff;
+    border:1px solid var(--spr-rule);
+    border-radius:1rem;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:.9rem;
+}
+.spr-root .spr-jobs__empty-icon {
+    width:44px;
+    height:44px;
+    display:grid;
+    place-items:center;
+    border:1px solid var(--spr-rule);
+    border-radius:.65rem;
+    background:var(--spr-ivory);
+    color:var(--spr-bronze);
+}
+.spr-root .spr-jobs__empty p { color:var(--spr-muted); max-width:46ch; font-size:1rem }
+.spr-root .spr-jobs__empty .spr-button { margin-top:.35rem }
+
+/* F08 · Band 3: Culture (people-first) */
+.spr-root .spr-jobs__culture {
+    display:grid;
+    grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+    align-items:center;
+    gap:clamp(2rem,5vw,4.5rem);
+}
+.spr-root .spr-jobs__culture-media {
+    padding:.55rem;
+    background:#fff;
+    border:1px solid var(--spr-rule);
+    border-radius:1.1rem;
+}
+.spr-root .spr-jobs__culture img { display:block; width:100%; height:auto; border-radius:.75rem; aspect-ratio:1/1; object-fit:cover }
 .spr-root .spr-jobs__culture h2 { margin:.55rem 0 .5rem }
-.spr-root .spr-jobs__value { display:grid; grid-template-columns:auto minmax(0,1fr); gap:1rem; padding-top:1.2rem }
-.spr-root .spr-jobs__value + .spr-jobs__value { border-top:1px solid var(--spr-rule); margin-top:1.2rem }
-.spr-root .spr-jobs__value svg { color:var(--spr-accent) }
-.spr-root .spr-jobs__value h3 { font-size:1.2rem }
-.spr-root .spr-jobs__value p { margin-top:.35rem; color:var(--spr-muted) }
+.spr-root .spr-jobs__value { display:grid; grid-template-columns:44px minmax(0,1fr); gap:1rem; padding-top:1.15rem; align-items:start }
+.spr-root .spr-jobs__value + .spr-jobs__value { border-top:1px solid var(--spr-rule); margin-top:1.15rem }
+.spr-root .spr-jobs__value-icon {
+    width:44px;
+    height:44px;
+    display:grid;
+    place-items:center;
+    background:#fff;
+    border:1px solid var(--spr-rule);
+    border-radius:.65rem;
+    color:var(--spr-bronze);
+}
+.spr-root .spr-jobs__value svg { color:var(--spr-bronze); width:22px; height:22px }
+.spr-root .spr-jobs__value h3 { font-size:1.15rem }
+.spr-root .spr-jobs__value p { margin-top:.3rem; color:var(--spr-muted); font-size:.96rem }
 .spr-root .spr-jobs__culture .spr-jobs__link {
-    gap:.75rem; padding:.6rem 1.15rem; border:1px solid currentColor; border-radius:2rem; font-size:.94rem;
+    margin-top:1.5rem;
+    gap:.65rem;
+    padding:.6rem 1.2rem;
+    border:1px solid var(--spr-dark);
+    border-radius:2rem;
+    font-size:.94rem;
 }
 .spr-root #spr-main.spr-jobs .spr-jobs__culture .spr-jobs__link:is(:hover,:focus-visible) {
     background:var(--spr-dark); color:var(--spr-ivory); border-color:var(--spr-dark);
 }
-@media(max-width:54rem) {
-    .spr-root .spr-jobs__culture { grid-template-columns:minmax(0,1fr); gap:1.5rem }
-    .spr-root .spr-jobs__culture img { aspect-ratio:3/2; object-fit:cover }
-}
+
+/* F09 · Detail layout (kept intact) */
 .spr-root .spr-jobs__detail { align-items:start; margin-block:1.75rem }
 .spr-root .spr-jobs__detail article h2 { margin:1.8rem 0 .7rem; font-size:1.4rem }
 .spr-root .spr-jobs__detail ul { padding-left:1.35rem; margin:0 }
@@ -59,6 +316,8 @@
 .spr-root .spr-jobs__detail .spr-button { margin-top:.6rem }
 .spr-root .spr-jobs__card [role=status]:empty { display:none }
 .spr-root .spr-jobs:not([data-spr-ready]) :is([data-spr-share],[data-spr-apply]) { visibility:hidden }
+
+/* Apply Demo Dialog */
 .spr-root .spr-jobs__dialog { width:min(36rem,100% - 1.5rem); max-width:none; max-height:90dvh; border:0; padding:0 1.5rem 1.5rem; border-radius:1rem; overscroll-behavior:contain; scroll-padding-block:5rem 1rem }
 .spr-root .spr-jobs__dialog::backdrop { background:rgb(0 0 0 / .65) }
 .spr-root:has(.spr-jobs__dialog[open]) { overflow:hidden }
@@ -75,23 +334,25 @@
 .spr-root .spr-jobs__dialog .spr-button { width:100%; margin-top:1rem }
 .spr-root .spr-jobs__dialog [role=status]:not(:empty) { margin-top:1rem; font-weight:600; color:var(--spr-accent) }
 .spr-root .spr-jobs__pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem }
-@media(max-width:68rem) {
-    .spr-root .spr-jobs__grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
-    .spr-root .spr-jobs__filters strong { flex-basis:100% }
-}
-@media(max-width:48rem) {
-    .spr-root .spr-jobs__hero,.spr-root .spr-jobs__detail { grid-template-columns:minmax(0,1fr) }
-    .spr-root .spr-jobs__hero img { aspect-ratio:2/1; object-fit:cover }
-    .spr-root .spr-jobs__dialog { padding-inline:1rem }
-}
-@media(max-width:40rem) {
-    .spr-root .spr-jobs__grid,.spr-root .spr-jobs__pair { grid-template-columns:minmax(0,1fr); gap:1rem }
-    .spr-root .spr-jobs__pair { gap:0 }
-}
-
 .spr-root .spr-jobs__dialog .spr-jobs__error { display:none }
 .spr-root .spr-jobs__dialog [aria-invalid] + .spr-jobs__error { display:block; color:var(--spr-accent); font-weight:600 }
 .spr-root .spr-jobs__dialog button[data-spr-fill] { border-radius:1.5rem; padding-inline:.75rem; margin-top:.4rem; background:var(--spr-dark); color:var(--spr-ivory); font-size:.94rem }
+
+@media(max-width:54rem) {
+    .spr-root .spr-jobs__hero,.spr-root .spr-jobs__detail,.spr-root .spr-jobs__culture { grid-template-columns:minmax(0,1fr); gap:1.5rem }
+    .spr-root .spr-jobs__dialog { padding-inline:1rem }
+}
+@media(max-width:45rem) {
+    .spr-root .spr-jobs__grid,.spr-root .spr-jobs__pair { grid-template-columns:minmax(0,1fr); gap:1rem }
+    .spr-root .spr-jobs__pair { gap:0 }
+}
+@media(prefers-reduced-motion:reduce) {
+    .spr-root .spr-jobs__grid .spr-jobs__card,
+    .spr-root .spr-jobs__grid .spr-jobs__card::before,
+    .spr-root .spr-jobs__grid .spr-jobs__card::after,
+    .spr-root .spr-jobs__filters a,
+    .spr-root #spr-main.spr-jobs .spr-jobs__hero-ghost { transition:none }
+}
 @media(forced-colors:active) {
     .spr-root .spr-jobs__dialog :is(input,textarea):focus { outline-color:Highlight }
 }

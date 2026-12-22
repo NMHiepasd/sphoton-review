@@ -23,7 +23,7 @@
     <script defer src="assets/js/spr-hero.js"></script>
 <script defer src="offline.js"></script><link rel="stylesheet" href="/assets/css/spr-i02.css">
 </head>
-<body class="spr-root spr-surface--dark" data-spr-design="plex" data-spr-template="jobs" data-spr-space-motif="hanoi-lake" data-spr-space-density="low" data-spr-space-scroll="sync">
+<body class="spr-root spr-surface--dark" data-spr-design="plex" data-spr-template="jobs" data-spr-space-motif="dong-son" data-spr-space-density="low" data-spr-space-scroll="sync">
     <a class="spr-skip" href="#spr-main">本文へ</a>
     <header class="spr-head" data-spr-header>
     <div class="spr-container">
@@ -53,17 +53,22 @@
         </a>
     </div>
 </header>
-        <main id="spr-main" class="spr-jobs spr-surface--ivory" tabindex="-1">
-<div class="spr-container">
+        <main id="spr-main" class="spr-jobs spr-jobs--list spr-surface--ivory" tabindex="-1">
+<section class="spr-jobs__hero-band spr-surface--dark">
+    <svg class="spr-jobs__hero-motif" viewBox="0 0 560 560" fill="none" aria-hidden="true" focusable="false"><circle cx="380" cy="180" r="210" stroke="#e8bd51" stroke-width="1" stroke-dasharray="6 10"/><path d="M 190 180 A 190 190 0 0 0 380 370" stroke="#e8bd51" stroke-width="1.2" opacity="0.72"/><path d="M 240 180 A 140 140 0 0 0 380 320" stroke="#e8bd51" stroke-width="1" opacity="0.5"/><circle cx="190" cy="180" r="3" fill="#e8bd51"/><circle cx="246" cy="314" r="2.5" fill="#e8bd51"/><circle cx="380" cy="370" r="3" fill="#e8bd51"/><circle cx="290" cy="240" r="2" fill="#e8bd51" opacity="0.75"/><circle cx="460" cy="260" r="2" fill="#e8bd51" opacity="0.65"/></svg>
+    <div class="spr-container">
     <header class="spr-jobs__hero">
         <div>
             <p class="spr-eyebrow">求人サンプル</p>
             <h1>sPhotonで働く</h1>
             <p>技術からビジネスまで、チームでお客様の日々の課題に取り組みます。</p>
-            <a class="spr-button" href="#spr-openings">募集職種 (12) ↓</a>
+            <div class="spr-jobs__hero-actions"><a class="spr-button" href="#spr-openings">募集職種 (12) ↓</a><a class="spr-jobs__hero-ghost" href="#spr-culture">カルチャーを見る →</a></div>
         </div>
-        <img src="assets/images/spr-story-5-504.webp" width="504" height="336" alt="">
+        <div class="spr-jobs__hero-media"><img src="assets/images/spr-story-5-504.webp" width="504" height="336" alt=""></div>
     </header>
+    </div>
+</section>
+<div class="spr-container">
     <section id="spr-openings" tabindex="-1" class="spr-jobs__section">
         <h2>募集職種 (3)</h2>
         <p class="spr-jobs__notice">職種と勤務形態は例です。このデモでは応募を受け付けません。</p>
@@ -90,7 +95,7 @@
                             </nav>
                 </div>
             <div class="spr-jobs__grid">
-            <article class="spr-jobs__card spr-surface--dark">
+            <article class="spr-jobs__card">
             <span class="spr-jobs__badge">技術</span>
             <h3><a href="/ja-jobs-backend-senior-developer?dept=tech&amp;mode=hybrid">Backend Senior Developer</a></h3>
             <p>ハノイ · ハイブリッド · フルタイム</p>
@@ -101,7 +106,7 @@
         data-spr-title="Backend Senior Developer" aria-label="応募を試す · Backend Senior Developer">応募を試す</button>
             </div>
         </article>
-            <article class="spr-jobs__card spr-surface--dark">
+            <article class="spr-jobs__card">
             <span class="spr-jobs__badge">技術</span>
             <h3><a href="/ja-jobs-front-end-developer?dept=tech&amp;mode=hybrid">Front-end Developer</a></h3>
             <p>ハノイ · ハイブリッド · フルタイム</p>
@@ -112,7 +117,7 @@
         data-spr-title="Front-end Developer" aria-label="応募を試す · Front-end Developer">応募を試す</button>
             </div>
         </article>
-            <article class="spr-jobs__card spr-surface--dark">
+            <article class="spr-jobs__card">
             <span class="spr-jobs__badge">技術</span>
             <h3><a href="/ja-jobs-react-native-developer?dept=tech&amp;mode=hybrid">React Native Developer</a></h3>
             <p>ハノイ · ハイブリッド · フルタイム</p>
@@ -126,32 +131,32 @@
         </div>
     </section>
     <section class="spr-jobs__section spr-jobs__culture" id="spr-culture" aria-labelledby="spr-culture-title">
-        <img src="assets/images/spr-jobs-team.webp" width="960" height="960" loading="lazy" decoding="async" alt="">
+        <div class="spr-jobs__culture-media"><img src="assets/images/spr-jobs-team.webp" width="960" height="960" loading="lazy" decoding="async" alt=""></div>
         <div>
             <p class="spr-eyebrow">sPhotonのカルチャー</p>
             <h2 id="spr-culture-title">私たちの働き方</h2>
                             <div class="spr-jobs__value">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <span class="spr-jobs__value-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                         <path d="M9 18h6M10 22h4M9 15c0-2-4-3-4-7a7 7 0 0 1 14 0c0 4-4 5-4 7H9Zm3 0v-5m-2-2 2 2 2-2"/>
-                    </svg>
+                    </svg></span>
                     <div>
                         <h3>創造性</h3>
                         <p>アイデアを提案し、小さな試作品を作ってチームで効果を確かめます。</p>
                     </div>
                 </div>
                             <div class="spr-jobs__value">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <span class="spr-jobs__value-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                         <path d="M12 22a8 8 0 0 0 8-8c0-5-3-8-8-12 0 5-1 7-4 9L6 7c-1 2-2 4-2 7a8 8 0 0 0 8 8Zm0 0a3 3 0 0 1-3-3c0-2 2-4 3-6 1 2 3 4 3 6a3 3 0 0 1-3 3Z"/>
-                    </svg>
+                    </svg></span>
                     <div>
                         <h3>情熱</h3>
                         <p>難しい課題に一緒に取り組み、学んだことを仲間に共有します。</p>
                     </div>
                 </div>
                             <div class="spr-jobs__value">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <span class="spr-jobs__value-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                         <path d="M12 21 3.7 12.4A5.8 5.8 0 0 1 12 4.3a5.8 5.8 0 0 1 8.3 8.1L12 21ZM8.5 11l2.5 2.5L16 8.5"/>
-                    </svg>
+                    </svg></span>
                     <div>
                         <h3>誠実さ</h3>
                         <p>仲間を積極的に支え、自分の担当する仕事の品質に責任を持ちます。</p>

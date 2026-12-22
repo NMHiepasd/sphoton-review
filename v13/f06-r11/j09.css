@@ -1,0 +1,212 @@
+/* J09 · Cross-industry projects (Slide 10) — Technical Schematic Modules */
+.spr-root .spr-j09{
+  padding-block:clamp(56px,6vw,92px) 0;
+  scroll-margin-top:calc(var(--spr-bar,72px) + 24px);
+}
+.spr-root .spr-j09__inner{
+  padding-bottom:clamp(48px,5vw,76px);
+  border-bottom:1px solid var(--spr-rule);
+}
+.spr-root .spr-j09__head{
+  display:grid;
+  grid-template-columns:minmax(0,52fr) minmax(0,42fr);
+  gap:16px 6%;
+  align-items:end;
+  margin-bottom:clamp(32px,4vw,48px);
+}
+.spr-root .spr-j09__eyebrow{
+  display:block;
+  font:600 13px/1.4 "Be Vietnam Pro",sans-serif;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--spr-bronze);
+}
+.spr-root .spr-j09__head h2{
+  font:700 clamp(32px,3.45vw,52px)/1.13 "IBM Plex Sans",sans-serif;
+  letter-spacing:-.027em;color:var(--spr-text);text-wrap:balance;margin:12px 0 0;
+}
+.spr-root .spr-j09__lead{
+  font:400 17px/1.65 "Be Vietnam Pro",sans-serif;
+  color:var(--spr-muted);text-wrap:pretty;max-width:44ch;margin:0;
+}
+
+/* 2 columns on desktop & tablet (>720px), 1 column on mobile (<=720px) */
+.spr-root .spr-j09__grid{
+  list-style:none;margin:0;padding:0;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(18px,2.2vw,24px) clamp(20px,2.8vw,32px);
+}
+
+/* Subtle 4-side hairline frame + warm golden-bronze L-corner brackets */
+.spr-root .spr-j09__item{
+  position:relative;
+  padding:22px 24px 24px;
+  background:rgba(255,255,255,.46);
+  border:1px solid rgba(17,17,17,.09);
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  isolation:isolate;
+  --j09-d:0ms;
+}
+.spr-root .spr-j09__item:nth-child(even){--j09-d:90ms}
+
+.spr-root .spr-j09__item::before,
+.spr-root .spr-j09__item::after{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  pointer-events:none;
+  background-repeat:no-repeat;
+}
+.spr-root .spr-j09__item::before{
+  background-image:
+    linear-gradient(#b58529,#b58529),
+    linear-gradient(#b58529,#b58529),
+    linear-gradient(#b58529,#b58529),
+    linear-gradient(#b58529,#b58529),
+    linear-gradient(#b58529,#b58529),
+    linear-gradient(#b58529,#b58529),
+    linear-gradient(#b58529,#b58529),
+    linear-gradient(#b58529,#b58529);
+  background-size:
+    11px 1.5px, 1.5px 11px,
+    11px 1.5px, 1.5px 11px,
+    11px 1.5px, 1.5px 11px,
+    11px 1.5px, 1.5px 11px;
+  background-position:
+    left top, left top,
+    right top, right top,
+    left bottom, left bottom,
+    right bottom, right bottom;
+}
+
+/* 1-shot golden champagne glow overlay on corners (GPU opacity only) */
+.spr-root .spr-j09__item::after{
+  opacity:0;
+  background-image:
+    linear-gradient(#f5be3b,#f5be3b),
+    linear-gradient(#f5be3b,#f5be3b),
+    linear-gradient(#f5be3b,#f5be3b),
+    linear-gradient(#f5be3b,#f5be3b),
+    linear-gradient(#f5be3b,#f5be3b),
+    linear-gradient(#f5be3b,#f5be3b),
+    linear-gradient(#f5be3b,#f5be3b),
+    linear-gradient(#f5be3b,#f5be3b),
+    radial-gradient(circle 16px at 0% 0%,rgba(245,190,59,.42),transparent 72%),
+    radial-gradient(circle 16px at 100% 0%,rgba(245,190,59,.42),transparent 72%),
+    radial-gradient(circle 16px at 0% 100%,rgba(245,190,59,.35),transparent 72%),
+    radial-gradient(circle 16px at 100% 100%,rgba(245,190,59,.35),transparent 72%);
+  background-size:
+    12px 2px, 2px 12px,
+    12px 2px, 2px 12px,
+    12px 2px, 2px 12px,
+    12px 2px, 2px 12px,
+    100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  background-position:
+    left top, left top,
+    right top, right top,
+    left bottom, left bottom,
+    right bottom, right bottom,
+    0 0, 0 0, 0 0, 0 0;
+}
+
+.spr-root .spr-j09__meta{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:12px;
+}
+.spr-root .spr-j09__meta-left{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+}
+.spr-root .spr-j09__node{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--spr-gold);
+  box-shadow:0 0 0 3px rgba(212,162,56,.22);
+  flex:none;
+}
+.spr-root .spr-j09__domain{
+  font:600 12px/1.35 "Be Vietnam Pro",sans-serif;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--spr-bronze);
+}
+.spr-root .spr-j09__num{
+  font:600 12px/1 "IBM Plex Sans",sans-serif;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.08em;
+  color:var(--spr-muted);
+  flex:none;
+}
+
+.spr-root .spr-j09__item h3{
+  font:700 clamp(20px,1.65vw,23px)/1.28 "IBM Plex Sans",sans-serif;
+  letter-spacing:-.016em;color:var(--spr-text);margin:0 0 6px;
+}
+.spr-root .spr-j09__item p{
+  font:400 16px/1.6 "Be Vietnam Pro",sans-serif;
+  color:var(--spr-muted);text-wrap:pretty;max-width:46ch;margin:0;
+}
+
+/* Simple inline text for 6 additional project names (Slide 10 style) */
+.spr-root .spr-j09__more{
+  margin-top:clamp(24px,2.8vw,34px);
+  font:400 15.5px/1.7 "Be Vietnam Pro",sans-serif;
+  color:var(--spr-muted);
+  text-wrap:pretty;
+}
+.spr-root .spr-j09__more strong{
+  font-weight:600;
+  color:var(--spr-text);
+}
+.spr-root .spr-j09__sep{
+  color:var(--spr-bronze);
+  margin-inline:6px;
+  font-weight:600;
+}
+
+/* Balanced vertical rhythm with Cooperation section below */
+.spr-root .spr-j09 + .spr-close{padding-top:clamp(48px,5vw,76px)}
+
+/* 1-shot GPU-only golden ignition (transform + opacity only) */
+@keyframes spr-j09-node-ignite{
+  0%{transform:scale(.85);opacity:.7}
+  40%{transform:scale(1.65);opacity:1}
+  100%{transform:scale(1);opacity:1}
+}
+@keyframes spr-j09-corners-glow{
+  0%{opacity:0}
+  38%{opacity:1}
+  100%{opacity:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .spr-root:not(.spr-reduced) .spr-j09__item.is-ignited .spr-j09__node{
+    animation:spr-j09-node-ignite 620ms cubic-bezier(.22,1,.36,1) var(--j09-d,0ms) 1 both;
+  }
+  .spr-root:not(.spr-reduced) .spr-j09__item.is-ignited::after{
+    animation:spr-j09-corners-glow 740ms cubic-bezier(.22,1,.36,1) var(--j09-d,0ms) 1 both;
+  }
+}
+
+/* CJK typography resilience (I02) */
+.spr-root .spr-j09:is(:lang(ja),:lang(ko),:lang(zh)) :is(h2,h3,p,span,strong){
+  font-family:inherit;letter-spacing:normal;line-height:1.55;
+}
+.spr-root .spr-j09:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
+
+@media(max-width:860px){
+  .spr-root .spr-j09__head{grid-template-columns:1fr;gap:12px;margin-bottom:28px}
+  .spr-root .spr-j09__lead{font-size:16px}
+  .spr-root .spr-j09__item{padding:18px 18px 20px}
+}
+@media(max-width:720px){
+  .spr-root .spr-j09{padding-block:44px 0}
+  .spr-root .spr-j09__inner{padding-bottom:40px;max-width:620px;margin-inline:auto}
+  .spr-root .spr-j09__grid{grid-template-columns:1fr;gap:16px}
+  .spr-root .spr-j09__item:nth-child(even){--j09-d:0ms}
+  .spr-root .spr-j09__more{font-size:15px}
+  .spr-root .spr-j09 + .spr-close{padding-top:40px}
+}

@@ -13,75 +13,11 @@
   for (const panel of panels) changes.observe(panel,{attributes:true,attributeFilter:['hidden']});
   loadActive();
   if (!window.IntersectionObserver || !Element.prototype.animate) return;
-  const paths = {
-    booking:[[98,146],[143,138],[199,129],[226,124]],
-    shop:[[115,83],[139,79],[134,95],[195,121]],
-    console:[[140,98],[157,74],[170,79],[187,55]],
-    phone:[[128,110],[128,147],[190,136],[213,114]],
-    network:[[126,117],[126,132],[171,150],[227,138]],
-    team:[[126,138],[162,155],[247,140],[212,124]],
-    blocks:[[118,97],[118,128],[170,151],[222,128],[222,97]],
-    data:[[106,121],[106,126],[170,147],[170,108],[170,76]],
-    chip:[[87,50],[118,65],[145,77],[170,77]],
-    chat:[[103,53],[190,38],[202,55],[183,107],[220,101]],
-    book:[[142,142],[211,132],[197,95],[244,134]],
-    scan:[[98,89],[170,89],[242,89]],
-    plot:[[105,110],[137,83],[164,92],[193,61],[237,23]],
-    eye:[[204,90],[194,114],[170,124],[146,114],[136,90],[146,66],[170,56],[194,66],[204,90]],
-    sensor:[[170,137],[170,65],[170,137]]
-  };
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const modal = document.querySelector('#spr-advice');
   const allCards = [...document.querySelectorAll('.spr-cap-art')];
-  const cards = [...document.querySelectorAll('.spr-cap:not([data-cap=web]) .spr-cap-art')];
-  const seen = new WeakSet(), ready = new Set(), running = new Map();
   const blocked = () => motion.matches || document.hidden || modal?.open ||
     document.body.classList.contains('spr-reduced');
-  const observer = new IntersectionObserver(entries => {
-    for (const e of entries) {
-      const el = e.target;
-      if (e.intersectionRatio >= .74 && e.isIntersecting) ready.add(el);
-      else ready.delete(el);
-      if (!e.isIntersecting) {running.get(el)?.cancel();running.delete(el);}
-    }
-    play();
-  }, {threshold:[0,.74]});
-  function play(){
-    if (blocked()) { for(const a of running.values()) a.cancel(); return; }
-    let delay = Math.max(0, ...Array.from(running.values(),a => a.effect.getTiming().delay - 1540 + 620 - (a.currentTime || 0)));
-    for (const el of cards){
-      if (!ready.has(el) || seen.has(el) || !el.offsetWidth) continue;
-      const image = el.querySelector('img');
-      if (!image.complete || !image.naturalWidth) continue;
-      seen.add(el);
-      const dot = document.createElement('i');
-      el.append(dot);
-      const frames = p => p.map(([x,y],i)=>({
-        transform:'translate('+((x/6.8-0.5)*100)+'%,'+((y/6.8-0.5)*100)+'%)',
-        opacity:i===0||i===p.length-1?0:1
-      }));
-      const timing = {duration:1740,delay,easing:'ease-in-out'};
-      const a = dot.animate(frames([[0,96],[52,96],[73,115],[107,115]]),timing);
-      const b = dot.animate(frames(paths[el.dataset.icon]),{...timing,delay:delay+1540,duration:1500});
-      running.set(el,b);
-      b.oncancel = b.onfinish = () => {
-        a.cancel(); dot.remove(); running.delete(el); observer.unobserve(el);
-      };
-      delay += 620;
-    }
-  }
-  for(const el of cards){
-    el.querySelector('img').addEventListener('load',play,{once:true});
-    observer.observe(el);
-  }
-  const mo = new MutationObserver(play);
-  mo.observe(document.body,{attributes:true,attributeFilter:['class']});
-  if(modal) mo.observe(modal,{attributes:true,attributeFilter:['open']});
-  motion.addEventListener('change',play);
-  document.addEventListener('visibilitychange',play);
-  window.addEventListener('pagehide',()=>{observer.disconnect();ready.clear();for(const a of running.values()) a.cancel()});
-  window.addEventListener('pageshow',e=>{if(e.persisted)for(const el of cards)if(!seen.has(el))observer.observe(el)});
-  // Fixed highlights on the 340 x 178 artwork. Independent of the one-shot trace.
   const phone = matchMedia('(max-width:579px)');
   const lights = {
     booking:[[185,86.2],[226,123.8],[184,44.4]],
@@ -105,7 +41,7 @@
     for (const {target,intersectionRatio} of entries) {
       if (intersectionRatio < .35) { clearLight(target); continue; }
       const img = target.querySelector('img');
-      if (!img.naturalWidth || glowing.has(target) || !phone.matches || blocked() || !target.offsetWidth) continue;
+      if (!finished.has(target)||jobs.has(target)||hidden(target)||!img.naturalWidth || glowing.has(target) || !phone.matches || blocked() || !target.offsetWidth) continue;
       const points = lights[target.dataset.icon];
       if (!points) continue;
       const phase = allCards.indexOf(target) * .73;
@@ -125,33 +61,10 @@
     glowing.get(el)?.forEach(node=>node.remove());
     glowing.delete(el);
   }
-  function clearAll(){
-    pulses.disconnect();
-    for (const el of glowing.keys()) clearLight(el);
-  }
-  function syncLights(){
-    clearAll();
-    if (phone.matches && !blocked()) {
-      for (const el of cards) if (el.querySelector('img').naturalWidth) pulses.observe(el);
-    }
-  }
-  for(const el of cards) el.querySelector('img').addEventListener('load',()=>{
-    if (phone.matches && !blocked()) pulses.observe(el);
-  },{once:true});
-  const pulseState = new MutationObserver(syncLights);
-  pulseState.observe(document.body,{attributes:true,attributeFilter:['class']});
-  if(modal) pulseState.observe(modal,{attributes:true,attributeFilter:['open']});
-  phone.addEventListener('change',syncLights);
-  motion.addEventListener('change',syncLights);
-  document.addEventListener('visibilitychange',syncLights);
-  window.addEventListener('pagehide',clearAll);
-  window.addEventListener('pageshow',syncLights);
-  syncLights();
-  // Web capabilities: one local construction per illustration. Base images never fade.
-  const web=[...document.querySelectorAll('[data-cap="web"] .spr-cap-art')];
+
   const narrow=matchMedia('(max-width:860px)');
   const head=document.querySelector('.spr-head');
-  const panel=document.getElementById('thiet-ke-web');
+  const hidden=el=>el.closest('.spr-capabilities').hidden;
   const finished=new WeakSet(),jobs=new Map();
   const details={
     booking:[
@@ -170,11 +83,69 @@
       ['M219 112l35 6 M219 123l35 6 M219 133l35 6',1530,430]
     ]
   };
+  // Coordinates use the same 340 x 178 canvas as the approved illustrations.
+  const cube=(x,y)=>'M'+x+' '+y+'l-21 -10 21 -10 21 10 -21 10v21l21 -10v-21m-42 0v21l21 10';
+  const ring=(x,y,r,h=r)=>'M'+(x-r)+' '+y+'a'+r+' '+h+' 0 1 1 '+2*r+' 0a'+r+' '+h+' 0 1 1 '+(-2*r)+' 0';
+  const motifs={
+    phone:[
+      'M128 147V46Q128 38 137 36L185 26Q193 25 193 34V133Q193 143 184 145L137 155Q128 156 128 147',
+      'M137 97V54L183 45V90Z M144 59l5 -1 6 20 18 -4 M151 64l26 -5 -3 10 -20 4',
+      'M139 127l39 -8M141 134l36 -7',
+      'M193 103l22 -10 26 11 -25 12Z M216 116v29l25 -13v-28'],
+    network:[
+      'M81 121V53L176 39V109Z M207 131V47L256 38V124L207 134Z',
+      'M92 72l6 -1 6 21 19 -4 M100 77l27 -5 -3 11 -21 4 M215 64h5l5 17 16 -3 M222 69l24 -4 -3 9 -19 3',
+      'M176 77h15V65h16 M126 117v15l45 18 57 -13',
+      'M136 72l27 -5 M136 80l27 -5 M217 112l32 -6'],
+    team:[
+      'M127 135V81L212 68V122Z M127 135l31 20 87 -15 -33 -18',
+      'M104 47l53 -18M174 29l54 18 M165 49v16',
+      'M158 93l-15 12 15 10 M178 87l-12 32 M183 88l15 10 -15 14',
+      ring(104,67,8,10)+ring(165,29,8,10)+ring(228,67,8,10)],
+    blocks:[
+      cube(170,123)+cube(170,77),cube(117,87)+cube(222,87),
+      'M117 108v20l53 23 52 -23v-20',cube(170,32)],
+    data:[
+      ring(100,77,26,8)+ring(240,77,26,8),
+      'M100 125v8l70 18 70 -18v-8 M170 151V74',
+      ring(170,28,26,8)+ring(170,47,26,8)+ring(170,66,26,8),
+      ring(100,96,26,8)+ring(240,96,26,8)],
+    chip:[
+      'M100 109l70 35 70 -35 -70 -34Z','M100 94l70 35 70 -35 -70 -34Z',
+      'M100 78l70 35 70 -35 -70 -35Z','M130 78l40 20 40 -20 -40 -20Z'],
+    chat:[
+      'M92 110V63Q92 55 101 54L184 39Q193 38 193 48V78 M92 110v9l63 -10',
+      'M107 69l74 -13 M107 81l61 -10 M107 93l48 -8',
+      'M158 135V96Q158 88 167 86L239 73Q248 72 248 80V119L158 135',
+      'M184 106l36 -6'],
+    book:[
+      'M102 136V37L162 27V41L179 38V50 M117 147V48l60 -10',
+      'M131 157V57L192 47L211 64V71 M211 119v25l-80 13',
+      'M144 72l32 -5 M144 87l28 -5 M144 108l28 -5 M144 128l41 -8',
+      ring(197,95,24)+' M214 113l30 21'],
+    scan:[
+      'M128 146V44L190 34L210 51V131Z',
+      'M106 51V37h16 M218 37h15v14 M106 123v14h16 M218 137h15v-14',
+      'M142 59l43 -7 M142 74l53 -8 M142 84l48 -7 M142 104l32 -5 M142 123l42 -7',
+      'M190 34v20l20 -3'],
+    plot:[
+      'M100 49v99l141 -20','M106 110l31 -27 27 7 29 -29 44 -38',
+      'M199 134V69l13 -2v65 M221 130V53l13 -2v77','M222 23h15v15'],
+    eye:[
+      'M111 65Q111 51 123 51H221Q232 51 232 63V119Q232 129 222 129H120Q111 129 111 119Z',
+      ring(170,90,33)+ring(170,90,26),
+      'M96 55V40h21 M223 40h21v15 M96 126v14h21 M223 140h21v-14',
+      ring(170,90,12)],
+    sensor:[
+      ring(170,137,41,11)+' M163 137l7 -72 8 72',ring(170,65,9),
+      'M154 49q-14 16 0 32 M186 49q14 16 0 32 M144 40q-22 25 0 50 M196 40q22 25 0 50',
+      'M133 30q-28 35 0 70 M207 30q28 35 0 70']
+  };
   function construct(el){
     const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
     svg.setAttribute('viewBox','0 0 340 178');
     svg.setAttribute('aria-hidden','true');
-    svg.classList.add('spr-web-build');
+    svg.classList.add('spr-cap-build');
     const key=el.dataset.icon;
     const effects=[];
     const shape=(tag,attrs)=>{
@@ -186,7 +157,6 @@
       effects.push(node.animate(frames,{duration,delay,easing:'ease-in-out',fill:'both'}));
     };
     el.append(svg);
-    const edge='M98 146V56Q98 49 105 48L243 24V'+({booking:102,shop:102,console:106})[key]+' M98 146L'+({booking:'200 129',shop:'176 133',console:'210 127'})[key]+' M99 68L242 44';
     const trace=(d,t,ms,w=2)=>{
       const node=shape('path',{d,pathLength:1,'stroke-dasharray':'1 1','stroke-width':w});
       animate(node,[{strokeDashoffset:1,opacity:0},{strokeDashoffset:.94,opacity:1,offset:.14},{strokeDashoffset:0,opacity:1,offset:.76},{strokeDashoffset:0,opacity:0}],t,ms*1.26);
@@ -195,6 +165,31 @@
       const node=shape('circle',{cx:x,cy:y,r,fill:'var(--spr-gold)',stroke:'none'});
       animate(node,{transform:['scale(.12)','scale(1)','scale(.32)'],opacity:[0,.86,0]},t,680);
     };
+    if(motifs[key]){
+      const [a,b,c,d]=motifs[key];
+      const [x,y]=lights[key][0];
+      pulse(x,y,0,9);
+      trace(a,175,930,2.5);
+      trace(b,550,805,2.2);
+      trace(c,895,789,2.25);
+      trace(d,1340,666,2.5);
+      if(key==='scan'){
+        const beam=shape('path',{d:'M102 89h137',stroke:'var(--spr-gold)','stroke-width':4});
+        animate(beam,{transform:['translateY(-42px)','translateY(42px)'],opacity:[0,1,1,0]},750,1220);
+      }
+      if(key==='plot'){
+        for(const [i,[bx,by,h]] of [[111,125,20],[133,103,41],[155,108,32],[177,85,51]].entries()){
+          const bar=shape('rect',{x:bx,y:by,width:12,height:h,rx:1,fill:'var(--spr-gold)',stroke:'none'});
+          animate(bar,{transform:['scaleY(.04)','scaleY(1)','scaleY(1)'],opacity:[0,.95,0]},465+i*155,810);
+        }
+      }
+      if(key==='eye'||key==='chip'||key==='sensor'){
+        const iris=shape('circle',{cx:key==="eye"?170:x,cy:key==="eye"?90:y,r:key==='eye'?23:12,'stroke-width':3});
+        animate(iris,{transform:['scale(1.55)','scale(.45)','scale(1)'],opacity:[0,1,0]},810,1160);
+      }
+      if(key==='chat')pulse(202,103,1310,7);
+    }else{
+    const edge='M98 146V56Q98 49 105 48L243 24V'+({booking:102,shop:102,console:106})[key]+' M98 146L'+({booking:'200 129',shop:'176 133',console:'210 127'})[key]+' M99 68L242 44';
     pulse(98,146,0,9);pulse(243,24,95,8);
     trace(edge,235,1030,2.4);
     trace('M109 57l18 -3 M155 49l52 -9',420,645,3);
@@ -205,17 +200,18 @@
         animate(bar,{transform:['scaleY(.03)','scaleY(1)','scaleY(1)'],opacity:[0,.95,0]},820+i*138,810);
       });
     }
+    }
     for(const [i,[x,y]] of lights[key].slice(0,2).entries())pulse(x,y,1160+i*550,8);
     const final=shape('circle',{cx:lights[key][1][0],cy:lights[key][1][1],r:5});
     animate(final,{transform:['scale(.4)','scale(2.1)'],opacity:[1,0]},1870,530);
     const job={svg,effects};jobs.set(el,job);
-    effects.at(-1).onfinish=()=>{if(jobs.get(el)===job)release(el,true)};
+    effects.at(-1).onfinish=()=>{if(jobs.get(el)===job){release(el,true);check()}};
   }
   function release(el,rest){
     const job=jobs.get(el);
     if(!job)return;
     jobs.delete(el);job.effects.forEach(a=>a.cancel());job.svg.remove();
-    if(rest&&phone.matches&&!blocked()&&!panel.hidden)pulses.observe(el);
+    if(rest&&phone.matches&&!blocked()&&!hidden(el))pulses.observe(el);
   }
   let timer=0,frame=0,near=false,oldY=scrollY,reverse=false,lastStart=-Infinity;
   const wait=()=>narrow.matches?230:180;
@@ -225,9 +221,13 @@
     return b.height>0&&b.width>0?Math.max(0,Math.min(innerHeight,b.bottom)-Math.max(cut,b.top))/b.height:0;
   }
   function check(){
-    if(blocked()||panel.hidden)return;
-    for(const el of web){
-      if(finished.has(el)||reverse)continue;
+    clearTimeout(timer);
+    if(!near||blocked())return;
+    const remain=wait()-(performance.now()-lastScroll);
+    if(remain>1){timer=setTimeout(check,Math.ceil(remain));return}
+    for(const el of allCards){
+      if(jobs.size>=3)return;
+      if(hidden(el)||finished.has(el)||reverse)continue;
       const image=el.querySelector('img');
       if(!image.complete||!image.naturalWidth||visible(el)<(narrow.matches ? .9 : .8))continue;
       const gap=narrow.matches?0:300;
@@ -238,10 +238,12 @@
   }
   function schedule(){
     clearTimeout(timer);
-    if(!near||panel.hidden||blocked())return;
+    if(!near||blocked())return;
     timer=setTimeout(check,wait());
   }
+  let lastScroll=-Infinity;
   function scroll(){
+    lastScroll=performance.now();
     if(oldY!==scrollY)reverse=scrollY<oldY;
     oldY=scrollY;
     if(!near)return;
@@ -255,27 +257,29 @@
     clearTimeout(timer);
     const disabled=motion.matches||document.body.classList.contains('spr-reduced');
     for(const [el,job] of jobs){
-      if(panel.hidden||disabled||visible(el)<.1)release(el,false);
+      if(hidden(el)||disabled||visible(el)<.1)release(el,false);
       else for(const a of job.effects){
         if(blocked())a.pause();
         else if(a.playState==='paused')a.play();
       }
     }
-    for(const el of web){
-      if(panel.hidden||blocked()){pulses.unobserve(el);clearLight(el)}
+    for(const el of allCards){
+      if(hidden(el)||blocked()){pulses.unobserve(el);clearLight(el)}
       else if(finished.has(el)&&phone.matches&&!jobs.has(el))pulses.observe(el);
     }
     schedule();
   }
   const vicinity=new IntersectionObserver(entries=>{
-    near=entries.at(-1).isIntersecting;
+    for(const e of entries){if(e.isIntersecting)inView.add(e.target);else inView.delete(e.target)}
+    near=inView.size>0;
     if(!near)for(const el of jobs.keys())release(el,true);
     schedule();
   });
-  vicinity.observe(panel.querySelector('.spr-cap-grid'));
-  for(const el of web)el.querySelector('img').addEventListener('load',schedule,{once:true});
-  const stateWatch=new MutationObserver(state);
-  stateWatch.observe(panel,{attributes:true,attributeFilter:['hidden']});
+  const inView=new Set();
+  for(const panel of panels)vicinity.observe(panel.querySelector('.spr-cap-grid'));
+  for(const el of allCards)el.querySelector('img').addEventListener('load',schedule,{once:true});
+  const stateWatch=new MutationObserver(entries=>{if(entries.some(e=>e.attributeName==="hidden")){reverse=false;lastStart=-Infinity}state()});
+  for(const panel of panels)stateWatch.observe(panel,{attributes:true,attributeFilter:['hidden']});
   stateWatch.observe(document.body,{attributes:true,attributeFilter:['class']});
   if(modal)stateWatch.observe(modal,{attributes:true,attributeFilter:['open']});
   motion.addEventListener('change',state);

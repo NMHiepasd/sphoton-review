@@ -67,11 +67,11 @@
     animation:spr-cap-breathe 3.6s ease-in-out infinite;
   }
 }
-.spr-root .spr-cap-art .spr-web-build{
+.spr-root .spr-cap-art .spr-cap-build{
   position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;
   fill:none;stroke:#ffac00;stroke-linecap:round;stroke-linejoin:round;
 }
-.spr-web-build circle,.spr-web-build rect{transform-box:fill-box;transform-origin:center}
-.spr-web-build rect{transform-origin:bottom center}
-.spr-web-build circle[fill="none"]{stroke-width:2px}
-@media(prefers-reduced-motion:reduce){.spr-web-build{display:none!important}}
+.spr-cap-build circle,.spr-cap-build rect{transform-box:fill-box;transform-origin:center}
+.spr-cap-build rect{transform-origin:bottom center}
+.spr-cap-build circle[fill="none"]{stroke-width:2px}
+@media(prefers-reduced-motion:reduce){.spr-cap-build{display:none!important}}

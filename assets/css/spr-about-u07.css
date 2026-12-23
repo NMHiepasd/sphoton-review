@@ -1,19 +1,17 @@
-/* sPhoton v1.4 · U07-r04 About Mission Editorial Statement (replaces AI illustration) */
+/* sPhoton v1.4 · U07-r05 About Mission Crisp 1-Column Editorial Statement */
 
 .spr-root section#su-menh.spr-purpose--u07 {
-  display: grid;
-  grid-template-columns: minmax(0, .34fr) minmax(0, .66fr);
-  gap: clamp(1.5rem, 4vw, 4rem);
-  align-items: start;
-  padding-block: clamp(3.5rem, 6.5vw, 5.5rem);
+  display: block;
+  padding-block: clamp(2.4rem, 4.2vw, 3.5rem);
   border-bottom: 1px solid rgba(21, 20, 18, .12);
 }
 
 .spr-root section#su-menh.spr-purpose--u07 .spr-purpose__meta {
   display: flex;
-  flex-direction: column;
-  gap: .65rem;
-  padding-top: .35rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1rem;
+  margin-bottom: 1.15rem;
 }
 
 .spr-root section#su-menh.spr-purpose--u07 h2 {
@@ -36,36 +34,30 @@
 
 .spr-root section#su-menh.spr-purpose--u07 .spr-purpose__sub {
   margin: 0;
-  font: 600 .76rem/1.5 "IBM Plex Sans", "Be Vietnam Pro", sans-serif;
-  letter-spacing: .08em;
+  font: 600 .74rem/1.4 "IBM Plex Sans", "Be Vietnam Pro", sans-serif;
+  letter-spacing: .09em;
   text-transform: uppercase;
   color: var(--spr-muted, #5d584e);
   max-width: none;
+}
+.spr-root section#su-menh.spr-purpose--u07 .spr-purpose__sub::before {
+  content: "· ";
+  color: rgba(153, 101, 11, .55);
 }
 
 .spr-root section#su-menh.spr-purpose--u07 .spr-purpose__quote {
   position: relative;
   margin: 0;
-  padding-left: clamp(1.25rem, 2.5vw, 2rem);
-  border-left: 2px solid var(--spr-bronze, #99650b);
-  font: 600 clamp(1.45rem, 2.45vw, 2.15rem)/1.4 "IBM Plex Sans", "Be Vietnam Pro", sans-serif;
+  padding-left: clamp(1.15rem, 2.2vw, 1.75rem);
+  border-left: 2.5px solid var(--spr-bronze, #99650b);
+  font: 600 clamp(1.4rem, 2.35vw, 2.05rem)/1.38 "IBM Plex Sans", "Be Vietnam Pro", sans-serif;
   letter-spacing: -.022em;
   color: var(--spr-text, #151412);
-  max-width: 34ch;
+  max-width: 44ch;
   text-wrap: balance;
 }
 
 .spr-root section#su-menh.spr-purpose--u07 .spr-purpose__quote em {
   font-style: normal;
   color: var(--spr-bronze, #99650b);
-}
-
-@media (max-width: 54rem) {
-  .spr-root section#su-menh.spr-purpose--u07 {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.25rem;
-  }
-  .spr-root section#su-menh.spr-purpose--u07 .spr-purpose__quote {
-    padding-left: 1.15rem;
-  }
 }

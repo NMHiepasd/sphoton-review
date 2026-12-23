@@ -62,47 +62,9 @@
   top: 21px;
   left: 21px;
   right: 21px;
-  height: 7px;
-  margin-top: -3px;
-  pointer-events: none;
-  overflow: hidden;
-}
-.spr-root .spr-u05-rail::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 3px;
   height: 1px;
+  pointer-events: none;
   background: linear-gradient(90deg, rgba(153, 101, 11, .35) 0%, rgba(232, 189, 81, .7) 50%, rgba(153, 101, 11, .35) 100%);
-}
-
-/* Single slow GPU-only traveling photon pulse (transform: translate3d + opacity ONLY) */
-.spr-root .spr-u05-photon {
-  position: absolute;
-  inset: 0;
-  will-change: transform, opacity;
-  animation: sprU05Photon 4.8s ease-in-out infinite;
-}
-.spr-root .spr-u05-photon::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 52px;
-  height: 7px;
-  border-radius: 999px;
-  background: radial-gradient(circle at 75% 50%, #fff7d1 0%, #e8bd51 44%, rgba(232, 189, 81, 0) 100%);
-}
-@keyframes sprU05Photon {
-  0% { opacity: 0; transform: translate3d(-4%, 0, 0); }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { opacity: 0; transform: translate3d(96%, 0, 0); }
-}
-
-.spr-root section.spr-u05-flow[data-paused="true"] .spr-u05-photon {
-  animation-play-state: paused;
 }
 
 .spr-root .spr-u05-steps {
@@ -232,12 +194,7 @@
     right: auto;
     width: 1px;
     height: auto;
-    margin-top: 0;
     background: rgba(153, 101, 11, .32);
-  }
-  .spr-root .spr-u05-rail::before,
-  .spr-root .spr-u05-photon {
-    display: none;
   }
   .spr-root .spr-u05-steps {
     grid-template-columns: minmax(0, 1fr);
@@ -255,18 +212,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .spr-root .spr-u05-photon {
-    animation: none;
-    opacity: 0;
-  }
   .spr-root .spr-u05-step,
   .spr-root .spr-u05-badge,
   .spr-root .spr-u05-card,
   .spr-root .spr-u05-card::before {
     transition: none;
   }
-}
-.spr-root.spr-reduced .spr-u05-photon {
-  animation: none;
-  opacity: 0;
 }

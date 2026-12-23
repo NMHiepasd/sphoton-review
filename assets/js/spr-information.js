@@ -64,6 +64,19 @@
         measure();
     }
 
+    toc.addEventListener('click', event => {
+        if (!narrow.matches || event.defaultPrevented || event.button ||
+            event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        if (event.target.closest('a[href^="#"]')) toc.open = false;
+    });
+    side.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        const group = event.target.closest('details[open]');
+        if (!group) return;
+        group.open = false;
+        group.querySelector('summary').focus();
+    });
+
     notes.addEventListener('toggle', fit);
     layout();
     if ('IntersectionObserver' in window) {

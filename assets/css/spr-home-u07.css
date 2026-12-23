@@ -201,8 +201,12 @@
   .spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-link span,
   .spr-root #dich-vu-cong-nghe.spr-u07-svc .spr-u07-svc-row,
   .spr-root #dich-vu-cong-nghe.spr-u07-svc .spr-u07-svc-row::before,
+  .spr-root #dich-vu-cong-nghe.spr-u07-svc .spr-u07-svc-row::after,
   .spr-root #dich-vu-cong-nghe.spr-u07-svc .spr-u07-svc-cta span {
     transition: none;
+  }
+  .spr-root #dich-vu-cong-nghe.spr-u07-svc .spr-u07-svc-row::after {
+    transform: scaleX(1);
   }
 }
 
@@ -294,6 +298,23 @@
   transform: scaleY(0);
   transform-origin: top center;
   transition: transform 240ms cubic-bezier(.22, 1, .36, 1);
+}
+.spr-root #dich-vu-cong-nghe.spr-u07-svc .spr-u07-svc-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--spr-bronze, #99650b) 0%, rgba(153, 101, 11, .08) 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 540ms cubic-bezier(.22, 1, .36, 1);
+  transition-delay: var(--spr-d, 0ms);
+  pointer-events: none;
+}
+.spr-root #dich-vu-cong-nghe.spr-u07-svc .spr-u07-svc-row.is-in::after {
+  transform: scaleX(1);
 }
 .spr-root #dich-vu-cong-nghe.spr-u07-svc .spr-u07-svc-list:hover .spr-u07-svc-row {
   opacity: .52;

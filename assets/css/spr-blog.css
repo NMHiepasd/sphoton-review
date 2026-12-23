@@ -355,41 +355,72 @@
 }
 .spr-root .spr-blog--post .spr-blog__hero { padding-top:.25rem; padding-bottom:1.75rem }
 .spr-root .spr-blog--post .spr-blog__hero h1 { font-size:clamp(1.85rem,3.3vw,2.85rem); margin-top:.35rem }
-.spr-root .spr-blog--post .spr-blog__hero button[data-spr-copy] {
-    border-radius:.55rem;
-    background:#fff;
-    border:1px solid var(--spr-rule);
-    color:var(--spr-text);
-    padding:.55rem 1.05rem;
-    transition:border-color 180ms ease-out, color 180ms ease-out;
-}
-.spr-root .spr-blog--post .spr-blog__hero button[data-spr-copy]:is(:hover,:focus-visible) {
-    border-color:var(--spr-bronze);
-    color:var(--spr-bronze);
-}
-.spr-root .spr-blog--post .spr-blog__hero [role=status]:not(:empty) {
-    display:inline-block;
-    font-size:.9rem;
-    font-weight:600;
-    color:var(--spr-bronze);
-}
 .spr-root .spr-blog--post .spr-blog__hero img {
     margin-top:.5rem;
     border:1px solid var(--spr-rule);
     border-radius:1rem;
 }
 .spr-root .spr-blog--post article { column-gap:clamp(1.75rem,3.8vw,3.25rem) }
-.spr-root .spr-blog--post .spr-blog__reading nav {
-    background:#fff;
-    border:1px solid var(--spr-rule);
-    border-radius:1rem;
-    padding:1.2rem 1.25rem;
+.spr-root .spr-blog--post .spr-blog__rail { align-self:stretch; min-width:0 }
+.spr-root .spr-blog--post .spr-toc { position:sticky; top:6.25rem }
+.spr-root .spr-blog--post .spr-toc nav { display:block; margin:0 }
+.spr-root .spr-toc summary,.spr-root .spr-toc__title {
+    align-items:center; gap:.75rem; font-weight:700; line-height:1.4;
+    display:flex; list-style:none; min-height:3rem;
 }
-.spr-root .spr-blog--post .spr-blog__reading nav { position:sticky; top:6.25rem }
-.spr-root .spr-blog--post .spr-blog__reading nav strong { margin-top:0 }
+.spr-root .spr-toc summary { cursor:pointer }
+.spr-root .spr-toc summary::-webkit-details-marker { display:none }
+.spr-root .spr-toc summary::after {
+    content:""; width:.5rem; height:.5rem; border:solid currentColor; border-width:0 2px 2px 0;
+    transform:rotate(45deg); margin-inline:auto .3rem;
+}
+.spr-root .spr-toc details[open] summary::after { transform:rotate(225deg) }
+.spr-root .spr-toc__title { display:none }
+.spr-root .spr-toc[data-wide] summary { display:none }
+.spr-root .spr-toc[data-wide] .spr-toc__title { display:flex }
+.spr-root .spr-toc__links { position:relative; margin:.35rem 0 1rem }
+.spr-root .spr-toc__links::before {
+    content:""; position:absolute; left:8px; top:1.375rem; bottom:1.375rem;
+    width:1px; background:var(--spr-rule); pointer-events:none;
+}
+.spr-root .spr-blog--post .spr-toc nav a {
+    position:relative; min-height:2.75rem; padding:.45rem 0 .45rem 1.9rem; border:0;
+}
+.spr-root .spr-toc nav a::before {
+    content:""; position:absolute; left:5px; width:7px; height:7px; box-sizing:border-box;
+    border:1px solid var(--spr-muted); background:var(--spr-ivory); border-radius:50%;
+}
+.spr-root .spr-toc__photon {
+    position:absolute; left:3px; top:0; width:11px; height:11px; border-radius:50%;
+    pointer-events:none; background:var(--spr-gold); border:1px solid var(--spr-bronze);
+    box-sizing:border-box; box-shadow:0 0 0 4px color-mix(in srgb,var(--spr-gold) 20%,transparent);
+}
+.spr-root .spr-toc__photon::after {
+    content:""; position:absolute; inset:3px; background:var(--spr-ivory); border-radius:50%;
+}
+.spr-root .spr-toc__copy { border-top:1px solid var(--spr-rule); padding-block:.75rem }
+.spr-root .spr-toc__copy:has([data-spr-copy][hidden]) { display:none }
+.spr-root .spr-blog--post .spr-toc__copy button:not([hidden]) {
+    display:inline-flex; align-items:center; gap:.65rem; padding:.5rem .25rem;
+    border:0; border-radius:.25rem; color:var(--spr-accent); text-align:start;
+}
+.spr-root .spr-toc__copy [role=status]:not(:empty) { display:block; font-size:.9rem; margin:.4rem 0 }
+.spr-root .spr-toc__copy input { width:100% }
+.spr-root .spr-toc :is(a,summary,button):focus-visible {
+    outline:2px solid var(--spr-accent); outline-offset:2px;
+}
+@media (prefers-reduced-motion:no-preference) {
+    .spr-root:not(.spr-reduced) .spr-toc[data-wide] .spr-toc__photon { transition:transform 210ms ease-out }
+}
+@media (max-height:30rem) {
+    .spr-root .spr-blog--post .spr-toc { position:static }
+}
+@media (max-width:60rem) {
+    .spr-root .spr-blog--post .spr-toc { display:contents; position:static }
+    .spr-root .spr-blog--post .spr-toc nav { padding-inline:.9rem; border:1px solid var(--spr-rule); border-radius:.7rem; margin-bottom:1.25rem }
+    .spr-root .spr-toc__copy { order:1; border:0; padding:.4rem 0 1rem }
+}
 
-/* F11-r02: let the TOC follow the article and stop before the topics. */
-.spr-root .spr-blog--post .spr-blog__rail { align-self:stretch }
 .spr-root .spr-blog--post .spr-blog__topics {
     display:flex;
     align-items:baseline;

@@ -48,31 +48,74 @@
                 fallback.select();
             }
         });
-        const links = [...root.querySelectorAll('.spr-blog__reading nav a')];
+        const toc = root.querySelector('.spr-toc');
+        if (!toc) continue;
+        const details = toc.querySelector('details');
+        const links = [...toc.querySelectorAll('nav a')];
         const sections = links.map(link => root.querySelector(link.hash));
-        let frame;
-        const update = () => {
-            frame = null;
-            const top = parseFloat(getComputedStyle(sections[0]).scrollMarginTop) + 4;
-            const current = Math.max(0, sections.findLastIndex(section => section.getBoundingClientRect().top <= top));
-            links.forEach((link,i) => {
-                if (i === current) link.setAttribute('aria-current','location');
-                else link.removeAttribute('aria-current');
-            });
-        };
-        const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+        if (!links.length || sections.some(section => !section)) continue;
+        const photon = toc.querySelector('.spr-toc__photon');
+        const compact = matchMedia('(max-width:60rem)');
         const controller = new AbortController();
-        for (const type of ['scroll','resize','load','pageshow']) {
-            window.addEventListener(type,schedule,{passive:true,signal:controller.signal});
+        const {signal} = controller;
+        let frame, active = -1;
+        function update() {
+            frame = 0;
+            if (!details.open) return;
+            const top = parseFloat(getComputedStyle(sections[0]).scrollMarginTop) + 4;
+            let index = 0;
+            for (let i = 1; i < sections.length; i++) {
+                if (sections[i].getBoundingClientRect().top <= top) index = i;
+            }
+            if (active !== index) {
+                if (active >= 0) links[active].removeAttribute('aria-current');
+                active = index;
+                links[index].setAttribute('aria-current','location');
+            }
+            const item = links[index];
+            const y = item.offsetTop + (item.offsetHeight - 11) / 2;
+            const position = 'translateY(' + y + 'px)';
+            if (photon.style.transform !== position) photon.style.transform = position;
+            photon.hidden = false;
         }
+        function schedule() {
+            if (!frame && details.open) frame = requestAnimationFrame(update);
+        }
+        function layout() {
+            const tools = root.querySelector('.spr-toc__copy');
+            if (compact.matches) root.querySelector('article').append(tools);
+            else toc.append(tools);
+            toc.toggleAttribute('data-wide', !compact.matches);
+            details.open = !compact.matches;
+            schedule();
+        }
+        compact.addEventListener('change', layout, {signal});
+        details.addEventListener('toggle', schedule, {signal});
+        details.addEventListener('click', event => {
+            if (compact.matches && event.target.closest('a') && !event.defaultPrevented &&
+                !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) details.open = false;
+        }, {signal});
+        details.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && compact.matches && details.open) {
+                details.open = false;
+                details.querySelector('summary').focus({preventScroll:true});
+            }
+        }, {signal});
+        layout();
+        for (const type of ['scroll','resize','load','pageshow']) {
+            window.addEventListener(type, schedule, {passive:true, signal});
+        }
+        const size = window.ResizeObserver && new ResizeObserver(schedule);
+        size?.observe(toc.querySelector('.spr-toc__links'));
         const observer = new MutationObserver(() => {
             if (!root.isConnected) {
                 controller.abort();
                 cancelAnimationFrame(frame);
+                size?.disconnect();
                 observer.disconnect();
             }
         });
         observer.observe(document.body,{childList:true,subtree:true});
-        schedule();
+
     }
 })();

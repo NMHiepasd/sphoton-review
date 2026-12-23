@@ -379,8 +379,7 @@
     border-radius:1rem;
 }
 .spr-root .spr-blog--post article { column-gap:clamp(1.75rem,3.8vw,3.25rem) }
-.spr-root .spr-blog--post .spr-blog__reading nav,
-.spr-root .spr-blog--post .spr-blog__aside {
+.spr-root .spr-blog--post .spr-blog__reading nav {
     background:#fff;
     border:1px solid var(--spr-rule);
     border-radius:1rem;
@@ -388,9 +387,31 @@
 }
 .spr-root .spr-blog--post .spr-blog__reading nav { position:sticky; top:6.25rem }
 .spr-root .spr-blog--post .spr-blog__reading nav strong { margin-top:0 }
-.spr-root .spr-blog--post .spr-blog__aside { margin-top:1.25rem }
-.spr-root .spr-blog--post .spr-blog__aside .spr-blog__heading:first-child { margin-top:0 }
-.spr-root .spr-blog--post .spr-blog__tags a { background:var(--spr-ivory) }
+
+/* F11-r02: let the TOC follow the article and stop before the topics. */
+.spr-root .spr-blog--post .spr-blog__rail { align-self:stretch }
+.spr-root .spr-blog--post .spr-blog__topics {
+    display:flex;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:.75rem 1.25rem;
+    border-top:1px solid var(--spr-rule);
+    padding-block:1.4rem;
+}
+.spr-root .spr-blog--post .spr-blog__topics h2 {
+    font-size:1.125rem;
+    line-height:1.5;
+    margin:0;
+}
+.spr-root .spr-blog--post .spr-blog__tags { margin:0; gap:.5rem; min-width:0 }
+.spr-root .spr-blog--post .spr-blog__tags a { min-height:2.75rem; background:var(--spr-ivory) }
+.spr-root .spr-blog--post .spr-blog__tags a.spr-blog__topic-current {
+    border-color:var(--spr-bronze);
+    font-weight:700;
+}
+@media(max-height:28rem) {
+    .spr-root .spr-blog--post .spr-blog__reading nav { position:static }
+}
 .spr-root .spr-blog--post .spr-blog__reading section { margin-bottom:1.6rem }
 .spr-root .spr-blog--post .spr-blog__reading section + section {
     padding-top:1.4rem;

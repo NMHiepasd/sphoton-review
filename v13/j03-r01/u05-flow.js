@@ -15,8 +15,12 @@
     panel.classList.remove('spr-panel-enter');
     void panel.offsetWidth;
     panel.classList.add('spr-panel-enter');
+    if (window.scrollY > 80) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
     if (window.sprMotionV14) {
       requestAnimationFrame(function () {
+        if (window.scrollY > 80) window.scrollTo({ top: 0, behavior: 'instant' });
         panel.querySelectorAll('[data-spr-reveal].is-in').forEach(function (el) {
           el.classList.remove('is-in');
         });

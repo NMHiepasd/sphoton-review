@@ -246,30 +246,46 @@
   transition: transform 140ms ease-out;
 }
 
-/* Desktop Soft-Pinned (~28vh/step) for 3-item tabs + Cushioned Scroll-Spy for 6-item AI tab */
+/* Desktop Soft-Pinned (~42vh/step) for 3-item tabs + Cushioned Scroll-Spy for 6-item AI tab */
 @media (min-width: 54.01rem) {
   .spr-root .spr-cap[data-mode="pinned"] {
     padding-block: 0;
   }
   .spr-root .spr-cap[data-mode="pinned"] .spr-pin-runway {
     position: relative;
-    height: 184vh;
+    height: 226vh;
   }
   .spr-root .spr-cap[data-mode="pinned"] .spr-pin-stage {
     position: sticky;
     top: calc(var(--spr-bar, 72px) + 4px);
-    min-height: calc(100vh - var(--spr-bar, 72px) - 4px);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-block: 2rem;
+    padding-block: 1.5rem 1.75rem;
+  }
+  .spr-root .spr-cap[data-mode="pinned"] .spr-cap-intro {
+    padding-bottom: 1.1rem;
+    margin-bottom: 1.35rem;
+  }
+  .spr-root .spr-cap[data-mode="pinned"] .spr-cap-intro h2 {
+    font-size: clamp(26px, 2.75vw, 38px);
+    margin-top: 6px;
+  }
+  .spr-root .spr-cap[data-mode="pinned"] .spr-arch-item {
+    padding-block: .95rem;
+  }
+  .spr-root .spr-cap[data-mode="pinned"] .spr-arch-item p {
+    font-size: .9rem;
+    line-height: 1.52;
   }
   .spr-root .spr-cap[data-mode="pinned"] .spr-blueprint {
     position: relative;
     top: auto;
   }
+  .spr-root .spr-cap[data-mode="pinned"] .spr-blueprint__canvas {
+    min-height: 255px;
+    padding: 1rem 1.15rem;
+  }
   .spr-root .spr-cap[data-mode="pinned"] .spr-pin-prog {
     display: flex;
+    margin-top: .95rem;
   }
   .spr-root .spr-cap[data-mode="scrollspy"] .spr-arch-list {
     padding-bottom: 16rem;

@@ -94,11 +94,18 @@
 
       var mode = cap.dataset.mode;
       if (mode === 'pinned' && runway) {
+        var stage = cap.querySelector('.spr-pin-stage');
+        var stickyTop = stage ? (parseFloat(getComputedStyle(stage).top) || 76) : 76;
         var rect = runway.getBoundingClientRect();
-        var maxScroll = Math.max(1, rect.height - window.innerHeight);
-        var progress = Math.max(0, Math.min(1, (-rect.top) / maxScroll));
+        var stageH = stage ? stage.offsetHeight : window.innerHeight;
+        var maxScroll = Math.max(1, runway.offsetHeight - stageH);
+        var scrolled = stickyTop - rect.top;
+        // Stay locked on 01 until the stage has cleanly settled into sticky position
+        var progress = Math.max(0, Math.min(1, scrolled / maxScroll));
         if (pinFill) pinFill.style.transform = 'scaleX(' + Math.max(0.08, progress) + ')';
-        var idx = Math.min(items.length - 1, Math.floor(progress * items.length));
+        var idx = 0;
+        if (progress >= 0.66) idx = Math.min(items.length - 1, 2);
+        else if (progress >= 0.30) idx = Math.min(items.length - 1, 1);
         select(idx, true);
         return;
       }

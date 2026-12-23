@@ -266,8 +266,21 @@
     var pinFill = cap.querySelector('.spr-pin-prog__fill');
     var pinLabel = cap.querySelector('.spr-pin-prog__label');
     var blueprint = cap.querySelector('.spr-blueprint');
+    var splitEl = cap.querySelector('.spr-arch-split');
     var section = cap.closest('section.spr-capabilities');
     if (!items.length || !canvas) return;
+
+    function placeBlueprint(idx) {
+      if (!blueprint || !splitEl) return;
+      if (desktopMq.matches) {
+        if (blueprint.parentElement !== splitEl) splitEl.appendChild(blueprint);
+      } else {
+        var btn = items[idx];
+        if (btn && btn.nextElementSibling !== blueprint) {
+          btn.insertAdjacentElement('afterend', blueprint);
+        }
+      }
+    }
 
     if (pauseObserver) pauseObserver.observe(cap);
 
@@ -281,6 +294,7 @@
     };
 
     state.measure = function () {
+      placeBlueprint(state.current >= 0 ? state.current : 0);
       if (!desktopMq.matches || (section && section.hidden)) return;
       if (cap.dataset.mode === 'pinned' && runway && stage) {
         state.stickyTop = parseFloat(getComputedStyle(stage).top) || 76;
@@ -306,6 +320,7 @@
       if (pinLabel) pinLabel.textContent = 'TIẾN ĐỘ · ' + num + ' / ' + total;
       var svgKey = btn.dataset.bpSvg;
       canvas.innerHTML = DIAGRAMS[svgKey] || '';
+      placeBlueprint(idx);
       if (animate) {
         canvas.classList.remove('spr-panel-enter');
         void canvas.offsetWidth;

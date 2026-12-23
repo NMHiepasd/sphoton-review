@@ -1,0 +1,235 @@
+/* sPhoton v1.4 · U07 Home Editorial Manifesto (#cau-chuyen · 2014 Photon Dot-Matrix + 3 Vertical-Ruled Columns) */
+
+.spr-root section#cau-chuyen.spr-u07-manifesto {
+  background: var(--spr-ivory, #faf8f3);
+  color: var(--spr-text, #151412);
+  padding-block: clamp(3.75rem, 7vw, 5.75rem) clamp(2.75rem, 5vw, 4.25rem);
+  contain: layout style paint;
+}
+
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-top {
+  display: grid;
+  grid-template-columns: minmax(0, .36fr) minmax(0, .64fr);
+  gap: clamp(1.75rem, 4vw, 4.25rem);
+  align-items: end;
+  padding-bottom: clamp(2.25rem, 4.5vw, 3.35rem);
+  border-bottom: 1px solid rgba(21, 20, 18, .12);
+}
+
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-sig {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-dot2014 {
+  display: block;
+  width: 100%;
+  max-width: 248px;
+  height: auto;
+  overflow: visible;
+}
+
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-origin {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  font: 700 .74rem/1.4 "Be Vietnam Pro", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--spr-bronze, #99650b);
+}
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-origin::before {
+  content: "";
+  width: 22px;
+  height: 1px;
+  background: var(--spr-bronze, #99650b);
+}
+
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-eyebrow {
+  margin: 0 0 .65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font: 700 .76rem/1.4 "Be Vietnam Pro", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: var(--spr-bronze, #99650b);
+}
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--spr-bronze, #99650b);
+}
+
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-story h2 {
+  margin: 0 0 .95rem;
+  font: 700 clamp(1.95rem, 3.1vw, 2.85rem)/1.14 "IBM Plex Sans", "Be Vietnam Pro", sans-serif;
+  letter-spacing: -.028em;
+  color: var(--spr-text, #151412);
+  text-wrap: balance;
+}
+
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-story-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-story p {
+  margin: 0;
+  color: var(--spr-muted, #5d584e);
+  font-size: 1rem;
+  line-height: 1.68;
+  max-width: 50ch;
+}
+
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font: 700 .93rem/1 "Be Vietnam Pro", sans-serif;
+  color: var(--spr-text, #151412);
+  text-decoration: none;
+  padding: .78rem 1.25rem;
+  border: 1px solid rgba(21, 20, 18, .22);
+  border-radius: .55rem;
+  background: transparent;
+  white-space: nowrap;
+  min-height: 44px;
+  transition: border-color .2s ease, background-color .2s ease, color .2s ease;
+}
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-link span {
+  transition: transform .2s ease;
+}
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-link:hover {
+  border-color: var(--spr-bronze, #99650b);
+  background: rgba(153, 101, 11, .06);
+  color: var(--spr-bronze, #99650b);
+}
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-link:hover span {
+  transform: translateX(3px);
+}
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-link:focus-visible {
+  outline: 2px solid var(--spr-focus, #99650b);
+  outline-offset: 2px;
+}
+
+/* Lower Manifesto Values: 3 clean editorial columns with vertical hairlines */
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-values {
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-values-label {
+  margin: 0 0 1.65rem;
+  font: 700 .76rem/1.4 "Be Vietnam Pro", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .11em;
+  color: var(--spr-bronze, #99650b);
+}
+
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-cols {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-col {
+  padding: .35rem clamp(1.25rem, 2.8vw, 2.5rem) .5rem;
+  border-left: 1px solid rgba(21, 20, 18, .12);
+  transition: opacity 220ms ease;
+}
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-col:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-col:last-child {
+  padding-right: 0;
+}
+
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-cols:hover .spr-u07-col {
+  opacity: .54;
+}
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-cols:hover .spr-u07-col:hover,
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-col:focus-within {
+  opacity: 1;
+}
+
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin-bottom: 1.05rem;
+}
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-dot i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--spr-bronze, #99650b);
+  transition: background-color .2s ease, transform .2s ease;
+}
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-dot::after {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: rgba(153, 101, 11, .38);
+  transition: width .24s ease, background-color .24s ease;
+}
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-col:hover .spr-u07-dot i {
+  background: var(--spr-gold, #e8bd51);
+  transform: scale(1.25);
+}
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-col:hover .spr-u07-dot::after {
+  width: 44px;
+  background: var(--spr-gold, #e8bd51);
+}
+
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-col h4 {
+  margin: 0 0 .6rem;
+  font: 700 clamp(1.3rem, 1.9vw, 1.65rem)/1.22 "IBM Plex Sans", "Be Vietnam Pro", sans-serif;
+  letter-spacing: -.02em;
+  color: var(--spr-text, #151412);
+}
+
+.spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-col p {
+  margin: 0;
+  color: var(--spr-muted, #5d584e);
+  font-size: .97rem;
+  line-height: 1.66;
+  max-width: 34ch;
+}
+
+@media (max-width: 54rem) {
+  .spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-top,
+  .spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-col {
+    padding: 1.45rem 0;
+    border-left: 0;
+    border-top: 1px solid rgba(21, 20, 18, .12);
+  }
+  .spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-col:first-child {
+    padding-top: .25rem;
+    border-top: 0;
+  }
+  .spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-cols:hover .spr-u07-col {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-col,
+  .spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-dot i,
+  .spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-dot::after,
+  .spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-link,
+  .spr-root #cau-chuyen.spr-u07-manifesto .spr-u07-link span {
+    transition: none;
+  }
+}

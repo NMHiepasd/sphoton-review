@@ -684,6 +684,7 @@ function mount(root){
  if(!window.IntersectionObserver||!window.MutationObserver||!Element.prototype.animate){sprLoadService(root);return}
  const controller=new AbortController(),on=(el,type,fn)=>el?.addEventListener(type,fn,{signal:controller.signal});
  const scene=root.querySelector('.spr-h21-scene'),steps=document.querySelector('.spr-h16-coop');
+ if(!scene)return;
  const tracks=new Map(),visible=new Set(),active=new Map();
  const tau=Math.PI;
  for(const box of scene.querySelectorAll('.spr-flux')){

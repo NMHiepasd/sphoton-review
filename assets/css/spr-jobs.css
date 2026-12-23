@@ -203,7 +203,7 @@
     background:var(--spr-ivory);
     padding:.45rem .95rem;
     font-size:.92rem;
-    border-radius:2rem;
+    border-radius:.55rem;
     transition:background-color 180ms ease-out, color 180ms ease-out, border-color 180ms ease-out;
 }
 .spr-root #spr-main.spr-jobs .spr-jobs__filters a:is(:hover,:focus-visible) {
@@ -355,7 +355,7 @@
     gap:.65rem;
     padding:.6rem 1.2rem;
     border:1px solid var(--spr-dark);
-    border-radius:2rem;
+    border-radius:.55rem;
     font-size:.94rem;
 }
 .spr-root #spr-main.spr-jobs .spr-jobs__culture .spr-jobs__link:is(:hover,:focus-visible) {
@@ -553,6 +553,10 @@
         border-bottom-color:var(--spr-bronze);
         font-weight:700;
     }
+}
+@media(max-width:34rem) {
+    .spr-root .spr-jobs__hero-actions { flex-direction:column; align-items:stretch }
+    .spr-root .spr-jobs__hero-actions > a { width:100% }
 }
 @media(prefers-reduced-motion:reduce) {
     .spr-root .spr-jobs__grid .spr-jobs__card,

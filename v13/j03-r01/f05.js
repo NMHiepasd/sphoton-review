@@ -87,6 +87,7 @@
 }
 
   function adoption(el){
+ if(!el || !el.querySelector('.spr-roadmap-deck')) return;
  const ctl=new AbortController(),signal=ctl.signal, mobile=matchMedia('(max-width:900px)');
  const all=s=>[...el.querySelectorAll(s)], items=all('li'), scenes=all('figure'), stop=el.querySelector('.spr-roadmap-stop'), deck=el.querySelector('.spr-roadmap-deck');
  let idx=0,hold=false,pick=false,stage=0,hover=0,scroll=0,fast=false,last=scrollY,visible=new Map();

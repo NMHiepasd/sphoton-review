@@ -377,25 +377,21 @@
 .spr-root .spr-toc[data-wide] summary { display:none }
 .spr-root .spr-toc[data-wide] .spr-toc__title { display:flex }
 .spr-root .spr-toc__links { position:relative; margin:.35rem 0 1rem }
-.spr-root .spr-toc__links::before {
-    content:""; position:absolute; left:8px; top:1.375rem; bottom:1.375rem;
-    width:1px; background:var(--spr-rule); pointer-events:none;
-}
 .spr-root .spr-blog--post .spr-toc nav a {
-    position:relative; min-height:2.75rem; padding:.45rem 0 .45rem 1.9rem; border:0;
+    position:relative;
+    min-height:2.75rem;
+    padding:.45rem .85rem;
+    border:0;
+    border-inline-start:2px solid var(--spr-rule);
+    line-height:1.45;
 }
-.spr-root .spr-toc nav a::before {
-    content:""; position:absolute; left:5px; width:7px; height:7px; box-sizing:border-box;
-    border:1px solid var(--spr-muted); background:var(--spr-ivory); border-radius:50%;
+.spr-root #spr-main .spr-blog--post .spr-toc nav a[aria-current="location"] {
+    background:linear-gradient(90deg,rgb(232 189 81 / .13),transparent);
+    border-inline-start-color:var(--spr-bronze);
+    color:var(--spr-accent);
+    font-weight:700;
 }
-.spr-root .spr-toc__photon {
-    position:absolute; left:3px; top:0; width:11px; height:11px; border-radius:50%;
-    pointer-events:none; background:var(--spr-gold); border:1px solid var(--spr-bronze);
-    box-sizing:border-box; box-shadow:0 0 0 4px color-mix(in srgb,var(--spr-gold) 20%,transparent);
-}
-.spr-root .spr-toc__photon::after {
-    content:""; position:absolute; inset:3px; background:var(--spr-ivory); border-radius:50%;
-}
+.spr-root .spr-toc__photon { display:none !important }
 .spr-root .spr-toc__copy { border-top:1px solid var(--spr-rule); padding-block:.75rem }
 .spr-root .spr-toc__copy:has([data-spr-copy][hidden]) { display:none }
 .spr-root .spr-blog--post .spr-toc__copy button:not([hidden]) {
@@ -406,9 +402,6 @@
 .spr-root .spr-toc__copy input { width:100% }
 .spr-root .spr-toc :is(a,summary,button):focus-visible {
     outline:2px solid var(--spr-accent); outline-offset:2px;
-}
-@media (prefers-reduced-motion:no-preference) {
-    .spr-root:not(.spr-reduced) .spr-toc[data-wide] .spr-toc__photon { transition:transform 210ms ease-out }
 }
 @media (max-height:30rem) {
     .spr-root .spr-blog--post .spr-toc { position:static }

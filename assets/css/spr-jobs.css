@@ -240,28 +240,14 @@
     background:#fff;
     color:var(--spr-text);
     border:1px solid var(--spr-rule);
-    transition:border-color 180ms ease-out, box-shadow 180ms ease-out;
+    transition:border-color 180ms ease-out, box-shadow 180ms ease-out, transform 180ms ease-out;
 }
-.spr-root .spr-jobs__grid .spr-jobs__card::before,
-.spr-root .spr-jobs__grid .spr-jobs__card::after {
-    content:"";
-    position:absolute;
-    width:10px;
-    height:10px;
-    border-color:rgb(133 88 6 / .28);
-    border-style:solid;
-    pointer-events:none;
-    transition:border-color 180ms ease-out;
-}
-.spr-root .spr-jobs__grid .spr-jobs__card::before { top:-1px; left:-1px; border-width:2px 0 0 2px; border-top-left-radius:.45rem }
-.spr-root .spr-jobs__grid .spr-jobs__card::after { bottom:-1px; right:-1px; border-width:0 2px 2px 0; border-bottom-right-radius:.45rem }
 @media (hover: hover) and (pointer: fine) {
     .spr-root .spr-jobs__grid .spr-jobs__card:hover {
         border-color:rgb(133 88 6 / .55);
         box-shadow:0 8px 24px rgb(8 8 8 / .06);
+        transform:translateY(-2px);
     }
-    .spr-root .spr-jobs__grid .spr-jobs__card:hover::before,
-    .spr-root .spr-jobs__grid .spr-jobs__card:hover::after { border-color:var(--spr-bronze) }
 }
 .spr-root .spr-jobs__badge {
     display:inline-flex;
@@ -382,16 +368,15 @@
     display:inline-flex;
     align-items:center;
     gap:.45rem;
-    padding:.45rem 1rem;
-    border:1px solid var(--spr-rule);
-    border-radius:2rem;
-    background:#fff;
-    font-size:.92rem;
+    padding:.45rem 0;
+    border:0;
+    border-radius:0;
+    background:transparent;
+    font-size:.9375rem;
     color:var(--spr-text);
-    transition:border-color 180ms ease-out, color 180ms ease-out;
+    transition:color 180ms ease-out;
 }
 .spr-root #spr-main.spr-jobs .spr-jobs__back:is(:hover,:focus-visible) {
-    border-color:var(--spr-bronze);
     color:var(--spr-bronze);
 }
 .spr-root .spr-jobs__detail {
@@ -432,18 +417,6 @@
     border-radius:1rem;
     padding:clamp(1.25rem,2.2vw,1.75rem);
 }
-.spr-root .spr-jobs__detail aside.spr-jobs__summary::before,
-.spr-root .spr-jobs__detail aside.spr-jobs__summary::after {
-    content:"";
-    position:absolute;
-    width:12px;
-    height:12px;
-    border-color:rgb(133 88 6 / .45);
-    border-style:solid;
-    pointer-events:none;
-}
-.spr-root .spr-jobs__detail aside.spr-jobs__summary::before { top:-1px; left:-1px; border-width:2px 0 0 2px; border-top-left-radius:.45rem }
-.spr-root .spr-jobs__detail aside.spr-jobs__summary::after { bottom:-1px; right:-1px; border-width:0 2px 2px 0; border-bottom-right-radius:.45rem }
 .spr-root .spr-jobs__detail aside.spr-jobs__summary h2 {
     font-size:1.2rem;
     padding-bottom:.65rem;
@@ -555,15 +528,39 @@
 @media(max-width:45rem) {
     .spr-root .spr-jobs__grid,.spr-root .spr-jobs__pair { grid-template-columns:minmax(0,1fr); gap:1rem }
     .spr-root .spr-jobs__pair { gap:0 }
+    .spr-root .spr-jobs__filters nav { gap:.25rem 1.2rem }
+    .spr-root .spr-jobs__filters nav + nav { padding-top:.85rem; border-top:1px solid var(--spr-rule) }
+    .spr-root .spr-jobs__filters a {
+        min-width:44px;
+        min-height:44px;
+        padding:.45rem 0;
+        border:0;
+        border-bottom:2px solid transparent;
+        border-radius:0;
+        background:transparent;
+        font-size:.9375rem;
+        font-weight:500;
+        color:var(--spr-text);
+    }
+    .spr-root #spr-main.spr-jobs .spr-jobs__filters a:is(:hover,:focus-visible) {
+        background:transparent;
+        color:var(--spr-bronze);
+        border-bottom-color:rgb(133 88 6 / .45);
+    }
+    .spr-root #spr-main.spr-jobs .spr-jobs__filters a[aria-current] {
+        background:transparent;
+        color:var(--spr-text);
+        border-bottom-color:var(--spr-bronze);
+        font-weight:700;
+    }
 }
 @media(prefers-reduced-motion:reduce) {
     .spr-root .spr-jobs__grid .spr-jobs__card,
-    .spr-root .spr-jobs__grid .spr-jobs__card::before,
-    .spr-root .spr-jobs__grid .spr-jobs__card::after,
     .spr-root .spr-jobs__filters a,
     .spr-root #spr-main.spr-jobs .spr-jobs__hero-ghost,
     .spr-root #spr-main.spr-jobs .spr-jobs__hero-row,
     .spr-root .spr-jobs__hero-row-arrow { transition:none }
+    .spr-root .spr-jobs__grid .spr-jobs__card:hover { transform:none }
     .spr-root #spr-main.spr-jobs .spr-jobs__hero-row:is(:hover,:focus-visible) .spr-jobs__hero-row-arrow { transform:none }
 }
 @media(forced-colors:active) {

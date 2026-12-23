@@ -30,8 +30,13 @@
       '<circle cx="364" cy="96" r="1" opacity=".55"/><circle cx="144" cy="108" r=".9" opacity=".45"/>' +
     '</g>';
 
-  function wrapSpace(inner) {
-    return '<svg viewBox="0 0 520 300" fill="none" xmlns="http://www.w3.org/2000/svg">' + SPACE_BACKDROP + inner + '</svg>';
+  function spark(cls) {
+    return '<g class="spr-bp-spark spr-bp-spark--' + cls + '"><circle r="11" fill="url(#sprBpNode)"/><circle r="2.4" fill="#fff9db"/></g>';
+  }
+
+  function wrapSpace(inner, sparks) {
+    var sparkMarkup = (sparks || []).map(spark).join('');
+    return '<svg viewBox="0 0 520 300" fill="none" xmlns="http://www.w3.org/2000/svg">' + SPACE_BACKDROP + inner + sparkMarkup + '</svg>';
   }
 
   var DIAGRAMS = {
@@ -52,7 +57,8 @@
       '<rect x="286" y="132" width="104" height="36" rx="5" fill="#e8bd51" fill-opacity=".2" stroke="#fff3c4" stroke-width="1.8" class="spr-bp-core"/>' +
       '<circle cx="308" cy="150" r="18" fill="url(#sprBpNode)" class="spr-bp-pulse"/>' +
       '<circle cx="308" cy="150" r="3" fill="#fff9db"/>' +
-      '<line x1="320" y1="150" x2="374" y2="150" stroke="#ffe8a2" stroke-width="1.8" stroke-linecap="round"/>'
+      '<line x1="320" y1="150" x2="374" y2="150" stroke="#ffe8a2" stroke-width="1.8" stroke-linecap="round"/>',
+      ['hx']
     ),
     'web-shop': wrapSpace(
       '<g transform="translate(114,150)">' +
@@ -68,7 +74,8 @@
       '<rect x="396" y="78" width="66" height="52" rx="6" fill="#151410" stroke="#e8bd51" stroke-opacity=".45"/>' +
       '<path d="M416 104h24m-7-7 7 7-7 7" stroke="#ffe8a2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>' +
       '<rect x="396" y="170" width="66" height="52" rx="6" fill="#151410" stroke="#e8bd51" stroke-opacity=".45"/>' +
-      '<path d="M418 196l8 8 15-16" stroke="#ffe8a2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+      '<path d="M418 196l8 8 15-16" stroke="#ffe8a2" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+      ['hx', 'hx2']
     ),
     'web-console': wrapSpace(
       '<circle cx="260" cy="144" r="96" stroke="#e8bd51" stroke-opacity=".14" stroke-dasharray="3 6"/>' +
@@ -82,7 +89,8 @@
       '<circle cx="96" cy="201" r="3" fill="#ffe8a2"/><circle cx="424" cy="201" r="3" fill="#ffe8a2"/>' +
       '<polygon points="260,108 292,126 292,162 260,180 228,162 228,126" fill="#1b170e" stroke="#fff3c4" stroke-width="1.9" class="spr-bp-core"/>' +
       '<circle cx="260" cy="144" r="24" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="260" cy="144" r="4" fill="#fff9db"/>' +
-      '<path d="M72 252H180L196 238L212 262L228 246L244 252H448" stroke="#e8bd51" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
+      '<path d="M72 252H180L196 238L212 262L228 246L244 252H448" stroke="#e8bd51" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+      ['diag1', 'diag2']
     ),
     'mob-app': wrapSpace(
       '<circle cx="260" cy="150" r="122" stroke="#e8bd51" stroke-opacity=".14" stroke-dasharray="4 7"/>' +
@@ -96,7 +104,8 @@
       '<rect x="220" y="216" width="80" height="28" rx="6" fill="#e8bd51" fill-opacity=".2" stroke="#e8bd51"/>' +
       '<path d="M126 150H206 M314 150H394" stroke="#e8bd51" stroke-width="1.6" class="spr-bp-flow"/>' +
       '<circle cx="126" cy="150" r="14" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="126" cy="150" r="3" fill="#fff9db"/>' +
-      '<circle cx="394" cy="150" r="14" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="394" cy="150" r="3" fill="#fff9db"/>'
+      '<circle cx="394" cy="150" r="14" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="394" cy="150" r="3" fill="#fff9db"/>',
+      ['hx', 'hx2']
     ),
     'mob-omni': wrapSpace(
       '<rect x="222" y="68" width="76" height="164" rx="14" fill="#17150f" stroke="#fff3c4" stroke-width="1.9" class="spr-bp-core"/>' +
@@ -105,7 +114,8 @@
       '<rect x="54" y="58" width="66" height="48" rx="6" fill="#14130f" stroke="#e8bd51" stroke-opacity=".35"/><line x1="54" y1="72" x2="120" y2="72" stroke="#fff" stroke-opacity=".15"/>' +
       '<rect x="54" y="190" width="66" height="48" rx="6" fill="#14130f" stroke="#e8bd51" stroke-opacity=".35"/><circle cx="87" cy="214" r="8" stroke="#e8bd51"/>' +
       '<circle cx="432" cy="82" r="26" fill="#14130f" stroke="#e8bd51" stroke-opacity=".35"/><ellipse cx="432" cy="82" rx="11" ry="26" stroke="#e8bd51" stroke-opacity=".6"/><line x1="406" y1="82" x2="458" y2="82" stroke="#e8bd51" stroke-opacity=".6"/>' +
-      '<rect x="400" y="190" width="66" height="48" rx="6" fill="#14130f" stroke="#e8bd51" stroke-opacity=".35"/><path d="M416 220v-14m17 14v-20m17 20v-10" stroke="#e8bd51" stroke-width="2" stroke-linecap="round"/>'
+      '<rect x="400" y="190" width="66" height="48" rx="6" fill="#14130f" stroke="#e8bd51" stroke-opacity=".35"/><path d="M416 220v-14m17 14v-20m17 20v-10" stroke="#e8bd51" stroke-width="2" stroke-linecap="round"/>',
+      ['diag1', 'diag2']
     ),
     'mob-team': wrapSpace(
       '<ellipse cx="260" cy="150" rx="184" ry="78" stroke="#e8bd51" stroke-opacity=".55" stroke-width="1.6" class="spr-bp-flow"/>' +
@@ -114,7 +124,8 @@
       '<path d="M248 150l8 8 16-18" stroke="#ffe8a2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
       '<circle cx="76" cy="150" r="16" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="76" cy="150" r="3" fill="#fff9db"/>' +
       '<circle cx="444" cy="150" r="16" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="444" cy="150" r="3" fill="#fff9db"/>' +
-      '<circle cx="260" cy="72" r="7" fill="#151410" stroke="#e8bd51"/><circle cx="260" cy="228" r="7" fill="#151410" stroke="#e8bd51"/>'
+      '<circle cx="260" cy="72" r="7" fill="#151410" stroke="#e8bd51"/><circle cx="260" cy="228" r="7" fill="#151410" stroke="#e8bd51"/>',
+      ['hx', 'hx2']
     ),
     'dig-01': wrapSpace(
       '<polygon points="260,36 406,84 260,132 114,84" fill="#14130f" fill-opacity=".4" stroke="#fff" stroke-opacity=".16" stroke-dasharray="4 5"/>' +
@@ -124,7 +135,8 @@
       '<circle cx="260" cy="208" r="24" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="260" cy="208" r="4" fill="#fff9db"/>' +
       '<text x="436" y="212" fill="#e8bd51" font-family="IBM Plex Sans,sans-serif" font-size="13" font-weight="700">01</text>' +
       '<text x="424" y="148" fill="#6f6a5e" font-family="IBM Plex Sans,sans-serif" font-size="11" font-weight="700">02</text>' +
-      '<text x="424" y="88" fill="#6f6a5e" font-family="IBM Plex Sans,sans-serif" font-size="11" font-weight="700">03</text>'
+      '<text x="424" y="88" fill="#6f6a5e" font-family="IBM Plex Sans,sans-serif" font-size="11" font-weight="700">03</text>',
+      ['vy']
     ),
     'dig-02': wrapSpace(
       '<polygon points="260,156 406,204 260,252 114,204" fill="#16140f" stroke="#e8bd51" stroke-opacity=".42"/>' +
@@ -136,7 +148,8 @@
       '<polygon points="260,36 406,84 260,132 114,84" fill="#14130f" fill-opacity=".4" stroke="#fff" stroke-opacity=".18" stroke-dasharray="4 5"/>' +
       '<text x="424" y="208" fill="#8f887b" font-family="IBM Plex Sans,sans-serif" font-size="11" font-weight="700">01</text>' +
       '<text x="436" y="148" fill="#e8bd51" font-family="IBM Plex Sans,sans-serif" font-size="13" font-weight="700">02</text>' +
-      '<text x="424" y="88" fill="#6f6a5e" font-family="IBM Plex Sans,sans-serif" font-size="11" font-weight="700">03</text>'
+      '<text x="424" y="88" fill="#6f6a5e" font-family="IBM Plex Sans,sans-serif" font-size="11" font-weight="700">03</text>',
+      ['vy', 'hx']
     ),
     'dig-03': wrapSpace(
       '<polygon points="260,156 406,204 260,252 114,204" fill="#16140f" stroke="#e8bd51" stroke-opacity=".35"/>' +
@@ -146,7 +159,8 @@
       '<circle cx="260" cy="84" r="26" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="260" cy="84" r="4" fill="#fff9db"/>' +
       '<text x="424" y="208" fill="#8f887b" font-family="IBM Plex Sans,sans-serif" font-size="11" font-weight="700">01</text>' +
       '<text x="424" y="148" fill="#b6afa1" font-family="IBM Plex Sans,sans-serif" font-size="11" font-weight="700">02</text>' +
-      '<text x="436" y="88" fill="#e8bd51" font-family="IBM Plex Sans,sans-serif" font-size="13" font-weight="700">03</text>'
+      '<text x="436" y="88" fill="#e8bd51" font-family="IBM Plex Sans,sans-serif" font-size="13" font-weight="700">03</text>',
+      ['vy']
     ),
     'ai-sales': wrapSpace(
       '<g stroke="#e8bd51" stroke-opacity=".7" stroke-width="1.6" class="spr-bp-flow">' +
@@ -159,7 +173,8 @@
       '<polygon points="260,104 304,128 304,172 260,196 216,172 216,128" fill="#1d180e" stroke="#fff3c4" stroke-width="1.9" class="spr-bp-core"/>' +
       '<circle cx="260" cy="150" r="24" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="260" cy="150" r="4" fill="#fff9db"/>' +
       '<rect x="408" y="86" width="52" height="40" rx="6" fill="#16140f" stroke="#e8bd51" stroke-opacity=".6"/>' +
-      '<rect x="408" y="174" width="52" height="40" rx="6" fill="#16140f" stroke="#e8bd51" stroke-opacity=".6"/>'
+      '<rect x="408" y="174" width="52" height="40" rx="6" fill="#16140f" stroke="#e8bd51" stroke-opacity=".6"/>',
+      ['hx', 'hx2']
     ),
     'ai-rag': wrapSpace(
       '<rect x="58" y="74" width="84" height="114" rx="6" fill="#151410" stroke="#fff" stroke-opacity=".2"/>' +
@@ -175,7 +190,8 @@
       '<circle cx="230" cy="100" r="4" fill="#ffe8a2"/><circle cx="230" cy="144" r="4" fill="#ffe8a2"/><circle cx="230" cy="188" r="4" fill="#ffe8a2"/>' +
       '<circle cx="290" cy="144" r="20" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="290" cy="144" r="3.5" fill="#fff9db"/>' +
       '<rect x="346" y="92" width="112" height="104" rx="8" fill="#1b170e" stroke="#fff3c4" stroke-width="1.8" class="spr-bp-core"/>' +
-      '<text x="402" y="149" text-anchor="middle" fill="#ffe8a2" font-family="IBM Plex Sans,sans-serif" font-size="14" font-weight="700" letter-spacing="1.5">LLM · RAG</text>'
+      '<text x="402" y="149" text-anchor="middle" fill="#ffe8a2" font-family="IBM Plex Sans,sans-serif" font-size="14" font-weight="700" letter-spacing="1.5">LLM · RAG</text>',
+      ['hx']
     ),
     'ai-ocr': wrapSpace(
       '<rect x="82" y="42" width="144" height="216" rx="8" fill="#14130f" stroke="#fff" stroke-opacity=".26"/>' +
@@ -189,7 +205,8 @@
       '<rect x="306" y="180" width="140" height="44" rx="6" fill="#18160f" stroke="#fff" stroke-opacity=".2"/>' +
       '<text x="324" y="95" fill="#e8bd51" font-family="IBM Plex Sans,sans-serif" font-size="11" font-weight="700">OCR · FIELD 01</text>' +
       '<text x="324" y="151" fill="#e5dfd3" font-family="IBM Plex Sans,sans-serif" font-size="11" font-weight="600">OCR · FIELD 02</text>' +
-      '<text x="324" y="207" fill="#8f887b" font-family="IBM Plex Sans,sans-serif" font-size="11">JSON / ERP SYNC</text>'
+      '<text x="324" y="207" fill="#8f887b" font-family="IBM Plex Sans,sans-serif" font-size="11">JSON / ERP SYNC</text>',
+      ['hx']
     ),
     'ai-forecast': wrapSpace(
       '<line x1="60" y1="244" x2="464" y2="244" stroke="#fff" stroke-opacity=".24"/>' +
@@ -199,7 +216,8 @@
       '<path d="M68 214 L128 190 L182 198 L230 162 L274 148" stroke="#fff" stroke-opacity=".85" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' +
       '<path d="M274 148 L338 124 L396 108 L452 96" stroke="#e8bd51" stroke-width="2.4" class="spr-bp-flow" stroke-linecap="round"/>' +
       '<circle cx="274" cy="148" r="20" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="274" cy="148" r="3.5" fill="#fff9db"/>' +
-      '<circle cx="452" cy="96" r="14" fill="url(#sprBpNode)"/><circle cx="452" cy="96" r="3" fill="#fff9db"/>'
+      '<circle cx="452" cy="96" r="14" fill="url(#sprBpNode)"/><circle cx="452" cy="96" r="3" fill="#fff9db"/>',
+      ['slope']
     ),
     'ai-vision': wrapSpace(
       '<path d="M168 96V76H188 M352 96V76H332 M168 204V224H188 M352 204V224H332" stroke="#e8bd51" stroke-width="2.2" stroke-linecap="round"/>' +
@@ -207,7 +225,8 @@
       '<circle cx="260" cy="150" r="38" stroke="#fff3c4" stroke-opacity=".9" stroke-width="1.8" class="spr-bp-core"/>' +
       '<line x1="260" y1="74" x2="260" y2="112" stroke="#e8bd51"/><line x1="260" y1="188" x2="260" y2="226" stroke="#e8bd51"/>' +
       '<line x1="184" y1="150" x2="222" y2="150" stroke="#e8bd51"/><line x1="298" y1="150" x2="336" y2="150" stroke="#e8bd51"/>' +
-      '<circle cx="260" cy="150" r="22" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="260" cy="150" r="3.5" fill="#fff9db"/>'
+      '<circle cx="260" cy="150" r="22" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="260" cy="150" r="3.5" fill="#fff9db"/>',
+      ['diag1', 'diag2']
     ),
     'ai-iot': wrapSpace(
       '<circle cx="260" cy="150" r="108" stroke="#e8bd51" stroke-opacity=".14" stroke-dasharray="3 6"/>' +
@@ -218,13 +237,21 @@
       '<circle cx="260" cy="46" r="8" fill="#17150f" stroke="#e8bd51"/>' +
       '<circle cx="260" cy="150" r="24" fill="#1d180e" stroke="#fff3c4" stroke-width="1.9" class="spr-bp-core"/>' +
       '<circle cx="260" cy="150" r="22" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="260" cy="150" r="4" fill="#fff9db"/>' +
-      '<text x="260" y="268" text-anchor="middle" fill="#e8bd51" font-family="IBM Plex Sans,sans-serif" font-size="11" font-weight="700" letter-spacing="1.6">IOT TELEMETRY STREAM</text>'
+      '<text x="260" y="268" text-anchor="middle" fill="#e8bd51" font-family="IBM Plex Sans,sans-serif" font-size="11" font-weight="700" letter-spacing="1.6">IOT TELEMETRY STREAM</text>',
+      ['diag1', 'diag2']
     )
   };
 
   var controllers = [];
   var desktopMq = window.matchMedia('(min-width: 54.01rem)');
   var scrollRaf = 0;
+
+  // Auto-pause GPU photon animations whenever a .spr-cap section is offscreen
+  var pauseObserver = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      entry.target.dataset.paused = entry.isIntersecting ? 'false' : 'true';
+    });
+  }, { rootMargin: '120px 0px' }) : null;
 
   document.querySelectorAll('.spr-cap[data-cap]').forEach(function (cap) {
     var items = Array.prototype.slice.call(cap.querySelectorAll('.spr-arch-item'));
@@ -234,12 +261,33 @@
     var captionEl = cap.querySelector('.spr-bp-caption');
     var pillsEl = cap.querySelector('.spr-bp-pills');
     var runway = cap.querySelector('.spr-pin-runway');
+    var stage = cap.querySelector('.spr-pin-stage');
+    var listEl = cap.querySelector('.spr-arch-list');
     var pinFill = cap.querySelector('.spr-pin-prog__fill');
     var pinLabel = cap.querySelector('.spr-pin-prog__label');
     var blueprint = cap.querySelector('.spr-blueprint');
+    var section = cap.closest('section.spr-capabilities');
     if (!items.length || !canvas) return;
 
-    var state = { cap: cap, items: items, current: -1, clickLockUntil: 0 };
+    if (pauseObserver) pauseObserver.observe(cap);
+
+    var state = {
+      cap: cap,
+      items: items,
+      current: -1,
+      clickLockUntil: 0,
+      stickyTop: 76,
+      maxScroll: 1
+    };
+
+    state.measure = function () {
+      if (!desktopMq.matches || (section && section.hidden)) return;
+      if (cap.dataset.mode === 'pinned' && runway && stage) {
+        state.stickyTop = parseFloat(getComputedStyle(stage).top) || 76;
+        var stageH = stage.offsetHeight || window.innerHeight;
+        state.maxScroll = Math.max(1, runway.offsetHeight - stageH);
+      }
+    };
 
     function select(idx, animate) {
       if (idx < 0 || idx >= items.length || idx === state.current) return;
@@ -288,24 +336,20 @@
       state.current = -1;
       select(0, false);
       if (pinFill) pinFill.style.transform = 'scaleX(0.12)';
+      requestAnimationFrame(state.measure);
     };
 
     state.onScroll = function () {
       if (!desktopMq.matches) return;
-      var section = cap.closest('section.spr-capabilities');
       if (section && section.hidden) return;
       if (Date.now() < state.clickLockUntil) return;
 
       var mode = cap.dataset.mode;
       if (mode === 'pinned' && runway) {
-        var stage = cap.querySelector('.spr-pin-stage');
-        var stickyTop = stage ? (parseFloat(getComputedStyle(stage).top) || 76) : 76;
-        var rect = runway.getBoundingClientRect();
-        var stageH = stage ? stage.offsetHeight : window.innerHeight;
-        var maxScroll = Math.max(1, runway.offsetHeight - stageH);
-        var scrolled = stickyTop - rect.top;
-        // Stay locked on 01 until the stage has cleanly settled into sticky position
-        var progress = Math.max(0, Math.min(1, scrolled / maxScroll));
+        // Zero getComputedStyle / offsetHeight inside scroll loop (uses cached stickyTop & maxScroll)
+        var rectTop = runway.getBoundingClientRect().top;
+        var scrolled = state.stickyTop - rectTop;
+        var progress = Math.max(0, Math.min(1, scrolled / state.maxScroll));
         if (pinFill) pinFill.style.transform = 'scaleX(' + Math.max(0.08, progress) + ')';
         var idx = 0;
         if (progress >= 0.66) idx = Math.min(items.length - 1, 2);
@@ -315,7 +359,6 @@
       }
 
       if (mode === 'scrollspy') {
-        var listEl = cap.querySelector('.spr-arch-list');
         if (listEl && listEl.getBoundingClientRect().top > 160) {
           select(0, false);
           return;
@@ -324,16 +367,17 @@
         var anchorY = bpRect ? (bpRect.top + bpRect.height * 0.42) : (window.innerHeight * 0.4);
         var bestIdx = state.current < 0 ? 0 : state.current;
         var bestDist = Infinity;
-        items.forEach(function (el, i) {
-          var r = el.getBoundingClientRect();
+        for (var i = 0; i < items.length; i++) {
+          var r = items[i].getBoundingClientRect();
           var d = Math.abs((r.top + r.height * 0.5) - anchorY);
           if (d < bestDist) { bestDist = d; bestIdx = i; }
-        });
+        }
         select(bestIdx, true);
       }
     };
 
     select(0, false);
+    state.measure();
     controllers.push(state);
   });
 
@@ -344,8 +388,12 @@
       controllers.forEach(function (c) { c.onScroll(); });
     });
   }
+  function handleResize() {
+    controllers.forEach(function (c) { c.measure(); });
+    handleScroll();
+  }
   window.addEventListener('scroll', handleScroll, { passive: true });
-  window.addEventListener('resize', handleScroll);
+  window.addEventListener('resize', handleResize, { passive: true });
 
   // Reset active slide to 01 + animate active tab panel + ensure scroll top on every service tab switch
   var picker = document.querySelector('.spr-switch');

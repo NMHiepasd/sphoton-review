@@ -136,6 +136,7 @@
   overflow: hidden;
   color: #fff;
   box-shadow: none;
+  contain: layout style paint;
 }
 /* Architectural L-corner calibration brackets (synced with J09-r07 S10) */
 .spr-root .spr-blueprint::after {
@@ -224,32 +225,81 @@
 }
 
 @keyframes sprBpPulse {
-  0%, 100% { opacity: .5; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.25); }
+  0%, 100% { opacity: .55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.22); }
 }
-@keyframes sprBpFlow {
-  from { stroke-dashoffset: 48; }
-  to { stroke-dashoffset: 0; }
+/* GPU-only traveling photon sparks (transform: translate3d + opacity ONLY, zero SVG filter / zero stroke-dashoffset repaint) */
+@keyframes sprBpSparkHx {
+  0% { opacity: 0; transform: translate3d(88px, 150px, 0); }
+  14% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(432px, 150px, 0); }
+}
+@keyframes sprBpSparkHxRev {
+  0% { opacity: 0; transform: translate3d(420px, 150px, 0); }
+  16% { opacity: .88; }
+  84% { opacity: .88; }
+  100% { opacity: 0; transform: translate3d(100px, 150px, 0); }
+}
+@keyframes sprBpSparkVy {
+  0% { opacity: 0; transform: translate3d(260px, 214px, 0); }
+  16% { opacity: 1; }
+  84% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(260px, 82px, 0); }
+}
+@keyframes sprBpSparkDiag1 {
+  0% { opacity: 0; transform: translate3d(114px, 88px, 0); }
+  16% { opacity: 1; }
+  84% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(260px, 150px, 0); }
+}
+@keyframes sprBpSparkDiag2 {
+  0% { opacity: 0; transform: translate3d(406px, 212px, 0); }
+  16% { opacity: .92; }
+  84% { opacity: .92; }
+  100% { opacity: 0; transform: translate3d(260px, 150px, 0); }
+}
+@keyframes sprBpSparkSlope {
+  0% { opacity: 0; transform: translate3d(274px, 148px, 0); }
+  16% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(452px, 96px, 0); }
 }
 .spr-bp-pulse {
   transform-box: fill-box;
   transform-origin: center;
-  animation: sprBpPulse 2.8s ease-in-out infinite;
+  will-change: transform, opacity;
+  animation: sprBpPulse 3.4s ease-in-out infinite;
 }
 .spr-bp-flow {
-  stroke: #fff3c4;
-  stroke-dasharray: 6 10;
-  filter: drop-shadow(0 0 3px rgba(232, 189, 81, .8));
-  animation: sprBpFlow 2.4s linear infinite;
+  stroke: rgba(232, 189, 81, .56);
+  stroke-dasharray: 3 6;
 }
 .spr-bp-core {
-  filter: drop-shadow(0 0 5px rgba(232, 189, 81, .58));
+  stroke: #fff3c4;
 }
+.spr-bp-spark {
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+.spr-bp-spark--hx { animation: sprBpSparkHx 4.2s ease-in-out infinite; }
+.spr-bp-spark--hx2 { animation: sprBpSparkHxRev 4.8s ease-in-out 2.1s infinite; }
+.spr-bp-spark--vy { animation: sprBpSparkVy 4.4s ease-in-out infinite; }
+.spr-bp-spark--diag1 { animation: sprBpSparkDiag1 4.2s ease-in-out infinite; }
+.spr-bp-spark--diag2 { animation: sprBpSparkDiag2 4.6s ease-in-out 2s infinite; }
+.spr-bp-spark--slope { animation: sprBpSparkSlope 4.2s ease-in-out infinite; }
+
+.spr-cap[data-paused="true"] .spr-bp-pulse,
+.spr-cap[data-paused="true"] .spr-bp-spark {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .spr-bp-pulse, .spr-bp-flow { animation: none; opacity: .92; }
+  .spr-bp-pulse { animation: none; opacity: .92; }
+  .spr-bp-spark { animation: none; opacity: 0; }
 }
-.spr-root.spr-reduced .spr-bp-pulse,
-.spr-root.spr-reduced .spr-bp-flow { animation: none; opacity: .92; }
+.spr-root.spr-reduced .spr-bp-pulse { animation: none; opacity: .92; }
+.spr-root.spr-reduced .spr-bp-spark { animation: none; opacity: 0; }
 
 /* Progress bar for Soft-Pinned 3-step tabs */
 .spr-root .spr-pin-prog {

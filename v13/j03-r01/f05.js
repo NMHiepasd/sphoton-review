@@ -49,6 +49,7 @@
 
 
   function recruitment(el){
+ if(!el || !el.querySelector('.wf-pause')) return;
  const ctl=new AbortController(), signal=ctl.signal, btn=el.querySelector('.wf-pause');
  const images=[...el.querySelectorAll('.image')], visible=new Set();
  let timer=0, scrolling=false, hold=false;
@@ -219,6 +220,7 @@ window.addEventListener('hashchange',()=>{const current=doc.querySelector('.f04-
 
 
   function sampleFlow(el){
+ if(!el || !el.querySelector('.wf-pause')) return;
  const ctl=new AbortController(), signal=ctl.signal, btn=el.querySelector('.wf-pause');
  const images=[...el.querySelectorAll('.image')], visible=new Map();
  const labels=doc.querySelector('main').dataset;btn.setAttribute('aria-label',labels.pause);btn.textContent='Ⅱ';let timer=0, scrolling=false, hold=false;

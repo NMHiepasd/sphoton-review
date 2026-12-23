@@ -154,3 +154,171 @@
     .spr-root .spr-blog__grid--lead .spr-blog__card:first-child p { display:block }
     .spr-root .spr-blog__grid--lead .spr-blog__card:first-child img,.spr-root .spr-blog__hero img { aspect-ratio:3/2 }
 }
+
+/* F10 · Blog list & search architectural upgrade (scoped to .spr-blog--list; F11 reading pages untouched) */
+.spr-root .spr-blog.spr-blog--list { padding-top:0 }
+.spr-root .spr-blog__masthead {
+    position:relative;
+    overflow:hidden;
+    padding-block:clamp(2.1rem,4.2vw,3.35rem);
+    border-bottom:1px solid var(--spr-rule);
+}
+.spr-root .spr-blog__masthead-motif {
+    position:absolute;
+    inset:0 0 0 auto;
+    width:min(440px,55vw);
+    height:100%;
+    pointer-events:none;
+    user-select:none;
+    opacity:.22;
+    z-index:0;
+}
+.spr-root .spr-blog__masthead .spr-container { position:relative; z-index:1 }
+.spr-root .spr-blog__masthead .spr-eyebrow {
+    display:inline-flex;
+    align-items:center;
+    gap:.55rem;
+    margin-bottom:.65rem;
+}
+.spr-root[data-spr-design="plex"] .spr-blog__masthead .spr-eyebrow::before,
+.spr-root .spr-blog__masthead .spr-eyebrow::before {
+    content:"";
+    display:inline-block;
+    width:6px;
+    height:6px;
+    margin:0;
+    border-radius:50%;
+    background:var(--spr-gold);
+    box-shadow:0 0 0 3px rgb(232 189 81 / .2);
+    flex:0 0 auto;
+}
+.spr-root .spr-blog__masthead h1 {
+    font-size:clamp(1.75rem,3.1vw,2.65rem);
+    max-width:34ch;
+    color:var(--spr-text);
+}
+.spr-root .spr-blog--list .spr-blog__layout {
+    padding-top:clamp(1.75rem,3.5vw,2.75rem);
+    column-gap:clamp(1.5rem,3.5vw,2.75rem);
+}
+.spr-root .spr-blog--list .spr-blog__filters,
+.spr-root .spr-blog--list .spr-blog__aside {
+    background:#fff;
+    border:1px solid var(--spr-rule);
+    border-radius:1rem;
+    padding:1.25rem;
+}
+.spr-root .spr-blog--list .spr-blog__aside { margin-top:1.25rem }
+.spr-root .spr-blog--list .spr-blog__filters .spr-blog__heading { margin-top:1.25rem }
+.spr-root .spr-blog--list .spr-blog__aside .spr-blog__heading:first-child { margin-top:0 }
+.spr-root .spr-blog--list .spr-blog__filters input {
+    background:var(--spr-ivory);
+    border:1px solid var(--spr-rule);
+    border-radius:.55rem;
+}
+.spr-root .spr-blog--list .spr-blog__filters div:first-of-type button {
+    border-radius:.55rem;
+    border-color:var(--spr-dark);
+}
+.spr-root .spr-blog--list .spr-blog__filters [aria-pressed] {
+    border-radius:0;
+    padding:.6rem .25rem;
+}
+.spr-root .spr-blog--list .spr-blog__tags a {
+    background:var(--spr-ivory);
+    transition:border-color 180ms ease-out, background-color 180ms ease-out, color 180ms ease-out;
+}
+.spr-root #spr-main.spr-blog.spr-blog--list .spr-blog__tags a:is(:hover,:focus-visible) {
+    border-color:var(--spr-bronze);
+    background:#fff;
+    color:var(--spr-bronze);
+}
+.spr-root .spr-blog--list .spr-blog__count {
+    padding:.7rem 1rem;
+    margin-bottom:1.25rem;
+    background:#fff;
+    border:1px solid var(--spr-rule);
+    border-radius:.75rem;
+}
+.spr-root #spr-main.spr-blog.spr-blog--list .spr-blog__count a {
+    padding:.35rem .95rem;
+    border:1px solid var(--spr-rule);
+    border-radius:2rem;
+    background:var(--spr-ivory);
+    font-size:.9rem;
+}
+.spr-root #spr-main.spr-blog.spr-blog--list .spr-blog__count a:is(:hover,:focus-visible) {
+    border-color:var(--spr-bronze);
+    background:#fff;
+    color:var(--spr-bronze);
+}
+.spr-root .spr-blog--list .spr-blog__feed > h2 {
+    padding:clamp(2rem,4vw,3rem) 1.5rem;
+    background:#fff;
+    border:1px solid var(--spr-rule);
+    border-radius:1rem;
+    text-align:center;
+    font-size:1.3rem;
+    color:var(--spr-text);
+}
+.spr-root .spr-blog--list .spr-blog__feed .spr-blog__card {
+    position:relative;
+    background:#fff;
+    border:1px solid var(--spr-rule);
+    border-radius:1rem;
+    padding:1.15rem 1.2rem 1.3rem;
+    transition:border-color 180ms ease-out, box-shadow 180ms ease-out;
+}
+.spr-root .spr-blog--list .spr-blog__feed .spr-blog__card::before,
+.spr-root .spr-blog--list .spr-blog__feed .spr-blog__card::after {
+    content:"";
+    position:absolute;
+    width:10px;
+    height:10px;
+    border-color:rgb(133 88 6 / .28);
+    border-style:solid;
+    pointer-events:none;
+    transition:border-color 180ms ease-out;
+}
+.spr-root .spr-blog--list .spr-blog__feed .spr-blog__card::before { top:-1px; left:-1px; border-width:2px 0 0 2px; border-top-left-radius:.45rem }
+.spr-root .spr-blog--list .spr-blog__feed .spr-blog__card::after { bottom:-1px; right:-1px; border-width:0 2px 2px 0; border-bottom-right-radius:.45rem }
+@media (hover: hover) and (pointer: fine) {
+    .spr-root .spr-blog--list .spr-blog__feed .spr-blog__card:hover {
+        border-color:rgb(133 88 6 / .55);
+        box-shadow:0 8px 24px rgb(8 8 8 / .06);
+    }
+    .spr-root .spr-blog--list .spr-blog__feed .spr-blog__card:hover::before,
+    .spr-root .spr-blog--list .spr-blog__feed .spr-blog__card:hover::after { border-color:var(--spr-bronze) }
+}
+.spr-root .spr-blog--list .spr-blog__grid--lead .spr-blog__card:first-child {
+    padding:clamp(1.2rem,2.2vw,1.65rem);
+}
+.spr-root .spr-blog--list .spr-blog__pages a {
+    background:#fff;
+    border-radius:.55rem;
+}
+.spr-root .spr-blog--list .spr-blog__feed .spr-blog__grid { gap:1.25rem }
+@media(max-width:60rem) {
+    .spr-root .spr-blog--list .spr-blog__filters [aria-pressed] {
+        border:1px solid var(--spr-rule);
+        border-radius:2rem;
+        background:var(--spr-ivory);
+        padding:.45rem .85rem;
+    }
+    .spr-root .spr-blog--list .spr-blog__filters [aria-pressed=true] {
+        background:var(--spr-dark);
+        color:var(--spr-ivory);
+        border-color:var(--spr-dark);
+    }
+    .spr-root .spr-blog--list .spr-blog__filters [aria-pressed=true] span { color:var(--spr-gold) }
+}
+@media(max-width:40rem) {
+    .spr-root .spr-blog--list .spr-blog__feed .spr-blog__grid { display:grid; grid-template-columns:minmax(0,1fr); gap:1rem }
+    .spr-root .spr-blog--list .spr-blog__feed .spr-blog__card { padding:1rem }
+}
+@media(prefers-reduced-motion:reduce) {
+    .spr-root .spr-blog--list .spr-blog__feed .spr-blog__card,
+    .spr-root .spr-blog--list .spr-blog__feed .spr-blog__card::before,
+    .spr-root .spr-blog--list .spr-blog__feed .spr-blog__card::after,
+    .spr-root .spr-blog--list .spr-blog__tags a { transition:none }
+}

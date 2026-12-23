@@ -1,17 +1,21 @@
-/* sPhoton v1.4 · U07-r05 About Mission Crisp 1-Column Editorial Statement */
+/* sPhoton v1.4 · U07-r06 About Mission Centered Manifesto Band (Anthropic / Linear style) */
 
 .spr-root section#su-menh.spr-purpose--u07 {
-  display: block;
-  padding-block: clamp(2.4rem, 4.2vw, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-block: clamp(3rem, 5.5vw, 4.75rem);
   border-bottom: 1px solid rgba(21, 20, 18, .12);
 }
 
 .spr-root section#su-menh.spr-purpose--u07 .spr-purpose__meta {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: .5rem 1rem;
-  margin-bottom: 1.15rem;
+  justify-content: center;
+  gap: .4rem .85rem;
+  margin-bottom: 1.35rem;
 }
 
 .spr-root section#su-menh.spr-purpose--u07 h2 {
@@ -47,14 +51,26 @@
 
 .spr-root section#su-menh.spr-purpose--u07 .spr-purpose__quote {
   position: relative;
-  margin: 0;
-  padding-left: clamp(1.15rem, 2.2vw, 1.75rem);
-  border-left: 2.5px solid var(--spr-bronze, #99650b);
-  font: 600 clamp(1.4rem, 2.35vw, 2.05rem)/1.38 "IBM Plex Sans", "Be Vietnam Pro", sans-serif;
-  letter-spacing: -.022em;
+  margin: 0 auto;
+  padding: 0 0 1.65rem;
+  border-left: 0;
+  font: 600 clamp(1.5rem, 2.55vw, 2.2rem)/1.36 "IBM Plex Sans", "Be Vietnam Pro", sans-serif;
+  letter-spacing: -.024em;
   color: var(--spr-text, #151412);
-  max-width: 44ch;
+  max-width: 34ch;
   text-wrap: balance;
+}
+
+.spr-root section#su-menh.spr-purpose--u07 .spr-purpose__quote::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--spr-bronze, #99650b), var(--spr-gold, #e8bd51));
+  border-radius: 2px;
 }
 
 .spr-root section#su-menh.spr-purpose--u07 .spr-purpose__quote em {

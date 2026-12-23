@@ -1,0 +1,119 @@
+/* sPhoton v1.4 · U01 Level 2–3 Motion & Interactive Rhythm Foundation
+ * GPU-only (transform, opacity) + native position:sticky. Zero external libs.
+ * Strict CSP safe (no inline style attributes needed). Elementor-ready.
+ */
+
+.spr-m14-ready [data-spr-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 420ms cubic-bezier(.22, 1, .36, 1),
+    transform 420ms cubic-bezier(.22, 1, .36, 1);
+  transition-delay: var(--spr-d, 0ms);
+}
+.spr-m14-ready [data-spr-reveal].is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.spr-d1 { --spr-d: 70ms; }
+.spr-d2 { --spr-d: 140ms; }
+.spr-d3 { --spr-d: 210ms; }
+.spr-d4 { --spr-d: 280ms; }
+.spr-d5 { --spr-d: 350ms; }
+
+.spr-rule-row {
+  position: relative;
+}
+.spr-rule-row::before,
+.spr-rule-row::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transform-origin: left center;
+  pointer-events: none;
+}
+.spr-rule-row::before {
+  height: 1px;
+  background: var(--spr-rule, #dfd7c6);
+}
+.spr-m14-ready .spr-rule-row::before {
+  transform: scaleX(0);
+  transition: transform 540ms cubic-bezier(.22, 1, .36, 1);
+  transition-delay: var(--spr-d, 0ms);
+}
+.spr-m14-ready .spr-rule-row.is-in::before {
+  transform: scaleX(1);
+}
+.spr-rule-row::after {
+  height: 2px;
+  background: linear-gradient(90deg, var(--spr-bronze, #855806), var(--spr-gold, #e8bd51));
+  transform: scaleX(0);
+  transition: transform 260ms cubic-bezier(.22, 1, .36, 1);
+}
+.spr-rule-row[aria-selected="true"]::after,
+.spr-rule-row[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+.spr-panel-enter {
+  animation: sprPanelEnter 240ms cubic-bezier(.22, 1, .36, 1) both;
+}
+@keyframes sprPanelEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spr-rule-row:hover::after,
+  .spr-rule-row:focus-visible::after {
+    transform: scaleX(1);
+  }
+  .spr-rule-row .spr-row-shift {
+    transition: transform 200ms cubic-bezier(.22, 1, .36, 1), color 200ms ease;
+  }
+  .spr-rule-row:is(:hover, :focus-visible, [aria-selected="true"], [data-active="true"]) .spr-row-shift {
+    transform: translateX(4px);
+  }
+  .spr-hover-focus:has(.spr-rule-row:hover) .spr-rule-row:not(:hover) {
+    opacity: .68;
+  }
+  .spr-hover-focus .spr-rule-row {
+    transition:
+      opacity 220ms ease,
+      transform 420ms cubic-bezier(.22, 1, .36, 1);
+  }
+}
+
+.spr-sticky-col {
+  position: sticky;
+  top: 6rem;
+}
+@media (max-width: 54rem) {
+  .spr-sticky-col {
+    position: relative;
+    top: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spr-m14-ready [data-spr-reveal],
+  .spr-m14-ready .spr-rule-row::before {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .spr-panel-enter { animation: none !important; }
+  .spr-rule-row::after,
+  .spr-rule-row .spr-row-shift,
+  .spr-hover-focus .spr-rule-row { transition: none !important; }
+}
+.spr-root.spr-reduced [data-spr-reveal],
+.spr-root.spr-reduced .spr-rule-row::before {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+.spr-root.spr-reduced .spr-panel-enter { animation: none !important; }

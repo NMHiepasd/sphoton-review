@@ -1,0 +1,318 @@
+/* sPhoton v1.4 · U03 Services Interactive Architecture Split & Pure-Typography Rest */
+
+.spr-root .spr-cap {
+  grid-column: 1 / -1;
+  min-width: 0;
+  color: var(--spr-text);
+  margin: 0;
+  padding-block: clamp(2.75rem, 5vw, 4.25rem);
+}
+.spr-root .spr-cap-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 56%) minmax(0, 40%);
+  gap: 1rem 4%;
+  align-items: end;
+  padding-bottom: 1.75rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--spr-rule);
+}
+.spr-root .spr-cap-intro b {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font: 700 13px/1.5 "Be Vietnam Pro", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: var(--spr-bronze);
+}
+.spr-root .spr-cap-intro b::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--spr-bronze);
+}
+.spr-root .spr-cap-intro h2 {
+  color: var(--spr-text);
+  font: 700 clamp(28px, 3.1vw, 44px)/1.16 "IBM Plex Sans", "Be Vietnam Pro", sans-serif;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  margin: 10px 0 0;
+}
+.spr-root .spr-cap-intro p {
+  margin: 0;
+  color: var(--spr-muted);
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: 46ch;
+}
+
+/* Interactive 2-col Architecture Split */
+.spr-root .spr-arch-split {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  align-items: start;
+}
+.spr-root .spr-arch-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.spr-root .spr-arch-item {
+  width: 100%;
+  text-align: start;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 22px;
+  gap: .95rem;
+  align-items: start;
+  padding: 1.35rem .5rem 1.35rem 0;
+  font-family: inherit;
+  color: inherit;
+  min-height: 44px;
+}
+.spr-root .spr-arch-item:focus-visible {
+  outline: 2px solid var(--spr-focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.spr-root .spr-arch-item__num {
+  font-family: "IBM Plex Sans", "Be Vietnam Pro", sans-serif;
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--spr-muted);
+  letter-spacing: .06em;
+  padding-top: .22rem;
+  transition: color .2s;
+}
+.spr-root .spr-arch-item[aria-selected="true"] .spr-arch-item__num,
+.spr-root .spr-arch-item:hover .spr-arch-item__num {
+  color: var(--spr-bronze);
+}
+.spr-root .spr-arch-item__tag {
+  display: inline-block;
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--spr-bronze);
+  margin-bottom: .25rem;
+}
+.spr-root .spr-arch-item h3 {
+  font: 700 clamp(18px, 1.45vw, 22px)/1.3 "IBM Plex Sans", "Be Vietnam Pro", sans-serif;
+  margin: 0 0 .35rem;
+  color: var(--spr-text);
+  letter-spacing: -.015em;
+}
+.spr-root .spr-arch-item[aria-selected="true"] h3 {
+  color: var(--spr-bronze);
+}
+.spr-root .spr-arch-item p {
+  margin: 0;
+  color: var(--spr-muted);
+  font-size: .95rem;
+  line-height: 1.6;
+}
+.spr-root .spr-arch-item__arr {
+  color: var(--spr-muted);
+  font-size: 1.05rem;
+  padding-top: .15rem;
+  transition: transform .2s, color .2s;
+}
+.spr-root .spr-arch-item[aria-selected="true"] .spr-arch-item__arr,
+.spr-root .spr-arch-item:hover .spr-arch-item__arr {
+  color: var(--spr-bronze);
+  transform: translateX(3px);
+}
+
+/* Right Blueprint Schematic Panel */
+.spr-root .spr-blueprint {
+  background: var(--spr-dark);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 1rem;
+  overflow: hidden;
+  color: #fff;
+  box-shadow: 0 20px 50px rgba(8, 8, 8, .12);
+}
+.spr-root .spr-blueprint::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .28;
+  background-image:
+    linear-gradient(to right, rgba(232, 189, 81, .12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(232, 189, 81, .12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.spr-root .spr-blueprint__bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .9rem 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+  background: rgba(255, 255, 255, .025);
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: #b6afa1;
+}
+.spr-root .spr-blueprint__bar strong { color: var(--spr-gold); }
+.spr-root .spr-blueprint__canvas {
+  position: relative;
+  z-index: 1;
+  padding: 1.5rem 1.25rem 1.25rem;
+  min-height: 310px;
+  display: grid;
+  place-items: center;
+}
+.spr-root .spr-blueprint__canvas svg {
+  width: 100%;
+  height: auto;
+  max-width: 520px;
+  display: block;
+}
+.spr-root .spr-blueprint__foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .9rem 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  font-size: .84rem;
+  color: #b6afa1;
+  background: rgba(255, 255, 255, .02);
+}
+.spr-root .spr-blueprint__pills { display: flex; flex-wrap: wrap; gap: .4rem; }
+.spr-root .spr-blueprint__pill {
+  font-size: .74rem;
+  font-weight: 600;
+  color: var(--spr-gold);
+  padding: .22rem .55rem;
+  border: 1px solid rgba(232, 189, 81, .32);
+  border-radius: .4rem;
+  background: rgba(232, 189, 81, .06);
+}
+
+@keyframes sprBpPulse {
+  0%, 100% { opacity: .45; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.22); }
+}
+.spr-bp-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sprBpPulse 2.8s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spr-bp-pulse { animation: none; opacity: .9; }
+}
+.spr-root.spr-reduced .spr-bp-pulse { animation: none; opacity: .9; }
+
+/* Progress bar for Soft-Pinned 3-step tabs */
+.spr-root .spr-pin-prog {
+  display: none;
+  align-items: center;
+  gap: .75rem;
+  margin-top: 1.25rem;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--spr-bronze);
+}
+.spr-root .spr-pin-prog__track {
+  flex: 1 1 auto;
+  height: 3px;
+  background: var(--spr-rule);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.spr-root .spr-pin-prog__fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--spr-bronze), var(--spr-gold));
+  transform-origin: left center;
+  transform: scaleX(.12);
+  transition: transform 140ms ease-out;
+}
+
+/* Desktop Soft-Pinned (~28vh/step) for 3-item tabs + Cushioned Scroll-Spy for 6-item AI tab */
+@media (min-width: 54.01rem) {
+  .spr-root .spr-cap[data-mode="pinned"] {
+    padding-block: 0;
+  }
+  .spr-root .spr-cap[data-mode="pinned"] .spr-pin-runway {
+    position: relative;
+    height: 184vh;
+  }
+  .spr-root .spr-cap[data-mode="pinned"] .spr-pin-stage {
+    position: sticky;
+    top: calc(var(--spr-bar, 72px) + 4px);
+    min-height: calc(100vh - var(--spr-bar, 72px) - 4px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 2rem;
+  }
+  .spr-root .spr-cap[data-mode="pinned"] .spr-blueprint {
+    position: relative;
+    top: auto;
+  }
+  .spr-root .spr-cap[data-mode="pinned"] .spr-pin-prog {
+    display: flex;
+  }
+  .spr-root .spr-cap[data-mode="scrollspy"] .spr-arch-list {
+    padding-bottom: 16rem;
+  }
+  .spr-root .spr-cap[data-mode="scrollspy"] .spr-arch-item {
+    min-height: 150px;
+    padding-block: 1.5rem;
+    align-content: center;
+  }
+  .spr-root .spr-cap[data-mode="scrollspy"] .spr-blueprint {
+    top: calc(var(--spr-bar, 72px) + 1.5rem);
+  }
+}
+
+/* Pure-typography rest upgrade for .spr-close (Triển khai & đồng hành) */
+.spr-root .spr-close.spr-close--u03 .intro {
+  position: sticky;
+  top: calc(var(--spr-bar, 72px) + 1.5rem);
+  align-self: start;
+}
+.spr-root .spr-close.spr-close--u03 .spr-close-list {
+  border-top: 1px solid var(--spr-rule);
+}
+.spr-root .spr-close.spr-close--u03 article {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1.55rem 0;
+  border-top: 0;
+  align-items: baseline;
+}
+.spr-root .spr-close.spr-close--u03 article:first-child { padding-top: 1.55rem; }
+.spr-root .spr-close.spr-close--u03 article:last-child { padding-bottom: 1.55rem; }
+.spr-root .spr-close.spr-close--u03 .spr-close-num {
+  font: 700 1.3rem/1.2 "IBM Plex Sans", "Be Vietnam Pro", sans-serif;
+  color: var(--spr-bronze);
+}
+
+@media (max-width: 54rem) {
+  .spr-root .spr-cap-intro,
+  .spr-root .spr-arch-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .spr-root .spr-blueprint__canvas { min-height: 230px; }
+  .spr-root .spr-close.spr-close--u03 .intro { position: relative; top: auto; }
+}

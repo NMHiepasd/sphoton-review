@@ -147,9 +147,6 @@
     .spr-root .spr-blog__reading nav strong { margin-top:0 }
     .spr-root .spr-blog__filters { margin-bottom:1.5rem }
     .spr-root .spr-blog__filters .spr-blog__heading { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; border:0; margin:0; padding:0 }
-    .spr-root .spr-blog__filters [role=group] { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.85rem }
-    .spr-root .spr-blog__filters [aria-pressed] { width:auto; font-size:.89rem; padding:.45rem .75rem; border:1px solid var(--spr-rule); border-radius:2rem }
-    .spr-root .spr-blog__filters [aria-pressed=true] { border-color:var(--spr-accent) }
     .spr-root .spr-blog__pick { grid-template-columns:min(28%,8rem) 1fr }
 }
 @media(max-width:40rem) {
@@ -280,18 +277,39 @@
 }
 .spr-root .spr-blog--list .spr-blog__feed .spr-blog__grid { gap:1.25rem }
 @media(max-width:60rem) {
+    .spr-root .spr-blog--list .spr-blog__filters [role=group] {
+        display:flex;
+        flex-wrap:wrap;
+        gap:.25rem 1.25rem;
+        margin-top:.85rem;
+    }
     .spr-root .spr-blog--list .spr-blog__filters [aria-pressed] {
-        border:1px solid var(--spr-rule);
-        border-radius:2rem;
-        background:var(--spr-ivory);
-        padding:.45rem .85rem;
+        width:auto;
+        min-width:44px;
+        min-height:44px;
+        padding:.45rem 0;
+        border:0;
+        border-bottom:2px solid transparent;
+        border-radius:0;
+        background:transparent;
+        font-size:.9375rem;
+        line-height:1.4;
+        gap:.32rem;
+        color:var(--spr-text);
+        font-weight:500;
     }
     .spr-root .spr-blog--list .spr-blog__filters [aria-pressed=true] {
-        background:var(--spr-dark);
-        color:var(--spr-ivory);
-        border-color:var(--spr-dark);
+        border-bottom-color:var(--spr-bronze);
+        font-weight:700;
     }
-    .spr-root .spr-blog--list .spr-blog__filters [aria-pressed=true] span { color:var(--spr-gold) }
+    .spr-root .spr-blog--list .spr-blog__filters [aria-pressed] span {
+        color:var(--spr-muted);
+        font-weight:400;
+    }
+    .spr-root .spr-blog--list .spr-blog__filters [aria-pressed]:focus-visible {
+        outline:2px solid var(--spr-accent);
+        outline-offset:2px;
+    }
 }
 @media(max-width:40rem) {
     .spr-root .spr-blog--list .spr-blog__feed .spr-blog__grid { display:grid; grid-template-columns:minmax(0,1fr); gap:1rem }

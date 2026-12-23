@@ -29,6 +29,11 @@
 .spr-root .spr-info .spr-info__date { margin:0 0 1rem; font-size:.95rem; color:var(--spr-muted) }
 .spr-root .spr-info__date em { font-style:normal }
 .spr-root .spr-info__grid section { padding-block:clamp(1.45rem,2.4vw,2.2rem) }
+.spr-root .spr-info__grid section[tabindex="-1"]:focus-visible {
+    outline:2px solid var(--spr-focus);
+    outline-offset:12px;
+    border-radius:.5rem;
+}
 .spr-root .spr-info__grid section h2 { font-size:clamp(1.25rem,1.7vw,1.5rem); text-wrap:pretty }
 .spr-root .spr-info__grid section p { line-height:1.8; max-width:70ch }
 .spr-root .spr-info__grid section strong { color:inherit; font-size:inherit }
@@ -37,6 +42,7 @@
     .spr-root .spr-info__side { padding:0; scrollbar-gutter:auto }
     .spr-root .spr-info__grid { row-gap:1.65rem }
     .spr-root .spr-info__side h1 { font-size:clamp(1.85rem,6.5vw,2.5rem) }
+    .spr-root .spr-info__grid section[tabindex="-1"]:focus-visible { outline-offset:8px }
 }
 @media(max-width:30rem) {
     .spr-root .spr-info__actions { align-items:flex-start; flex-direction:column; gap:.25rem }

@@ -416,8 +416,14 @@
         panel.classList.remove('spr-panel-enter');
         void panel.offsetWidth;
         panel.classList.add('spr-panel-enter');
+        if (window.sprMotionV14) {
+          requestAnimationFrame(function () {
+            window.sprMotionV14.replay();
+          });
+        }
+      } else if (window.sprMotionV14) {
+        window.sprMotionV14.refresh(panel);
       }
-      if (window.sprMotionV14) window.sprMotionV14.refresh(panel);
     });
     obs.observe(picker, { subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
   }

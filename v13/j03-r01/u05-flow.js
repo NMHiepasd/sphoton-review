@@ -15,7 +15,16 @@
     panel.classList.remove('spr-panel-enter');
     void panel.offsetWidth;
     panel.classList.add('spr-panel-enter');
-    if (window.sprMotionV14) window.sprMotionV14.refresh(panel);
+    if (window.sprMotionV14) {
+      requestAnimationFrame(function () {
+        panel.querySelectorAll('[data-spr-reveal].is-in').forEach(function (el) {
+          el.classList.remove('is-in');
+        });
+        var guidance = document.querySelector('#spr-product-guidance [data-spr-reveal].is-in');
+        if (guidance) guidance.classList.remove('is-in');
+        window.sprMotionV14.refresh(document);
+      });
+    }
   });
   obs.observe(tabsWrap, { subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
 })();

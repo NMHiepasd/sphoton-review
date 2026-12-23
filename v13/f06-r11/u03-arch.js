@@ -4,8 +4,8 @@
   var SPACE_BACKDROP =
     '<defs>' +
       '<radialGradient id="sprBpGlow" cx="50%" cy="50%" r="50%">' +
-        '<stop offset="0%" stop-color="#fff4c4" stop-opacity=".22"/>' +
-        '<stop offset="42%" stop-color="#e8bd51" stop-opacity=".09"/>' +
+        '<stop offset="0%" stop-color="#fff6cf" stop-opacity=".26"/>' +
+        '<stop offset="44%" stop-color="#e8bd51" stop-opacity=".11"/>' +
         '<stop offset="100%" stop-color="#080808" stop-opacity="0"/>' +
       '</radialGradient>' +
       '<radialGradient id="sprBpNode" cx="50%" cy="50%" r="50%">' +
@@ -49,7 +49,7 @@
         '<rect x="228" y="132" width="46" height="36" rx="4"/><rect x="402" y="132" width="46" height="36" rx="4"/>' +
         '<rect x="228" y="178" width="46" height="36" rx="4"/><rect x="286" y="178" width="46" height="36" rx="4"/><rect x="344" y="178" width="46" height="36" rx="4"/><rect x="402" y="178" width="46" height="36" rx="4"/>' +
       '</g>' +
-      '<rect x="286" y="132" width="104" height="36" rx="5" fill="#e8bd51" fill-opacity=".16" stroke="#e8bd51" stroke-width="1.7"/>' +
+      '<rect x="286" y="132" width="104" height="36" rx="5" fill="#e8bd51" fill-opacity=".2" stroke="#fff3c4" stroke-width="1.8" class="spr-bp-core"/>' +
       '<circle cx="308" cy="150" r="18" fill="url(#sprBpNode)" class="spr-bp-pulse"/>' +
       '<circle cx="308" cy="150" r="3" fill="#fff9db"/>' +
       '<line x1="320" y1="150" x2="374" y2="150" stroke="#ffe8a2" stroke-width="1.8" stroke-linecap="round"/>'
@@ -61,7 +61,7 @@
         '<circle cx="0" cy="-46" r="14" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="0" cy="-46" r="2.5" fill="#fff9db"/>' +
       '</g>' +
       '<path d="M160 150H220" stroke="#e8bd51" stroke-width="1.8" class="spr-bp-flow"/>' +
-      '<circle cx="260" cy="150" r="40" fill="#16140e" stroke="#e8bd51" stroke-width="1.6"/>' +
+      '<circle cx="260" cy="150" r="40" fill="#16140e" stroke="#fff3c4" stroke-width="1.8" class="spr-bp-core"/>' +
       '<circle cx="260" cy="150" r="25" stroke="#e8bd51" stroke-opacity=".35" stroke-dasharray="3 5"/>' +
       '<circle cx="260" cy="150" r="22" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="260" cy="150" r="3.5" fill="#fff9db"/>' +
       '<path d="M300 150H336L362 104H396 M336 150L362 196H396" stroke="#e8bd51" stroke-width="1.7" class="spr-bp-flow"/>' +
@@ -80,14 +80,14 @@
       '</g>' +
       '<circle cx="96" cy="87" r="3" fill="#ffe8a2"/><circle cx="424" cy="87" r="3" fill="#ffe8a2"/>' +
       '<circle cx="96" cy="201" r="3" fill="#ffe8a2"/><circle cx="424" cy="201" r="3" fill="#ffe8a2"/>' +
-      '<polygon points="260,108 292,126 292,162 260,180 228,162 228,126" fill="#1b170e" stroke="#e8bd51" stroke-width="1.8"/>' +
+      '<polygon points="260,108 292,126 292,162 260,180 228,162 228,126" fill="#1b170e" stroke="#fff3c4" stroke-width="1.9" class="spr-bp-core"/>' +
       '<circle cx="260" cy="144" r="24" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="260" cy="144" r="4" fill="#fff9db"/>' +
       '<path d="M72 252H180L196 238L212 262L228 246L244 252H448" stroke="#e8bd51" stroke-opacity=".75" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
     ),
     'mob-app': wrapSpace(
       '<circle cx="260" cy="150" r="122" stroke="#e8bd51" stroke-opacity=".14" stroke-dasharray="4 7"/>' +
       '<circle cx="260" cy="150" r="88" stroke="#e8bd51" stroke-opacity=".28"/>' +
-      '<rect x="206" y="34" width="108" height="232" rx="18" fill="#14130f" stroke="#e8bd51" stroke-width="1.7"/>' +
+      '<rect x="206" y="34" width="108" height="232" rx="18" fill="#14130f" stroke="#fff3c4" stroke-width="1.8" class="spr-bp-core"/>' +
       '<line x1="244" y1="48" x2="276" y2="48" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/>' +
       '<rect x="220" y="68" width="80" height="58" rx="7" fill="#1c180f" stroke="#e8bd51" stroke-opacity=".55"/>' +
       '<circle cx="260" cy="97" r="20" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="260" cy="97" r="3.5" fill="#fff9db"/>' +
@@ -99,7 +99,7 @@
       '<circle cx="394" cy="150" r="14" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="394" cy="150" r="3" fill="#fff9db"/>'
     ),
     'mob-omni': wrapSpace(
-      '<rect x="222" y="68" width="76" height="164" rx="14" fill="#17150f" stroke="#e8bd51" stroke-width="1.8"/>' +
+      '<rect x="222" y="68" width="76" height="164" rx="14" fill="#17150f" stroke="#fff3c4" stroke-width="1.9" class="spr-bp-core"/>' +
       '<circle cx="260" cy="150" r="22" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="260" cy="150" r="3.5" fill="#fff9db"/>' +
       '<path d="M222 118L116 86 M222 182L116 214 M298 118L404 86 M298 182L404 214" stroke="#e8bd51" stroke-opacity=".75" stroke-width="1.6" class="spr-bp-flow"/>' +
       '<rect x="54" y="58" width="66" height="48" rx="6" fill="#14130f" stroke="#e8bd51" stroke-opacity=".35"/><line x1="54" y1="72" x2="120" y2="72" stroke="#fff" stroke-opacity=".15"/>' +
@@ -110,7 +110,7 @@
     'mob-team': wrapSpace(
       '<ellipse cx="260" cy="150" rx="184" ry="78" stroke="#e8bd51" stroke-opacity=".55" stroke-width="1.6" class="spr-bp-flow"/>' +
       '<ellipse cx="260" cy="150" rx="126" ry="48" stroke="#fff" stroke-opacity=".14"/>' +
-      '<rect x="230" y="88" width="60" height="124" rx="11" fill="#18160f" stroke="#e8bd51" stroke-width="1.8"/>' +
+      '<rect x="230" y="88" width="60" height="124" rx="11" fill="#18160f" stroke="#fff3c4" stroke-width="1.9" class="spr-bp-core"/>' +
       '<path d="M248 150l8 8 16-18" stroke="#ffe8a2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
       '<circle cx="76" cy="150" r="16" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="76" cy="150" r="3" fill="#fff9db"/>' +
       '<circle cx="444" cy="150" r="16" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="444" cy="150" r="3" fill="#fff9db"/>' +
@@ -119,7 +119,7 @@
     'dig-01': wrapSpace(
       '<polygon points="260,36 406,84 260,132 114,84" fill="#14130f" fill-opacity=".4" stroke="#fff" stroke-opacity=".16" stroke-dasharray="4 5"/>' +
       '<polygon points="260,96 406,144 260,192 114,144" fill="#14130f" fill-opacity=".52" stroke="#fff" stroke-opacity=".22"/>' +
-      '<polygon points="260,156 420,208 260,260 100,208" fill="#211b0f" stroke="#e8bd51" stroke-width="2"/>' +
+      '<polygon points="260,156 420,208 260,260 100,208" fill="#211b0f" stroke="#fff3c4" stroke-width="2" class="spr-bp-core"/>' +
       '<path d="M180,182 L340,234 M180,234 L340,182" stroke="#e8bd51" stroke-opacity=".4"/>' +
       '<circle cx="260" cy="208" r="24" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="260" cy="208" r="4" fill="#fff9db"/>' +
       '<text x="436" y="212" fill="#e8bd51" font-family="IBM Plex Sans,sans-serif" font-size="13" font-weight="700">01</text>' +
@@ -129,7 +129,7 @@
     'dig-02': wrapSpace(
       '<polygon points="260,156 406,204 260,252 114,204" fill="#16140f" stroke="#e8bd51" stroke-opacity=".42"/>' +
       '<path d="M260 204V144" stroke="#e8bd51" stroke-width="2" class="spr-bp-flow"/>' +
-      '<polygon points="260,92 420,144 260,196 100,144" fill="#211b0f" stroke="#e8bd51" stroke-width="2"/>' +
+      '<polygon points="260,92 420,144 260,196 100,144" fill="#211b0f" stroke="#fff3c4" stroke-width="2" class="spr-bp-core"/>' +
       '<line x1="176" y1="144" x2="344" y2="144" stroke="#e8bd51" stroke-opacity=".75" class="spr-bp-flow"/>' +
       '<circle cx="176" cy="144" r="3.5" fill="#ffe8a2"/><circle cx="344" cy="144" r="3.5" fill="#ffe8a2"/>' +
       '<circle cx="260" cy="144" r="24" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="260" cy="144" r="4" fill="#fff9db"/>' +
@@ -142,7 +142,7 @@
       '<polygon points="260,156 406,204 260,252 114,204" fill="#16140f" stroke="#e8bd51" stroke-opacity=".35"/>' +
       '<polygon points="260,96 406,144 260,192 114,144" fill="#18160f" stroke="#e8bd51" stroke-opacity=".55"/>' +
       '<path d="M260 204V84" stroke="#e8bd51" stroke-width="2" class="spr-bp-flow"/>' +
-      '<polygon points="260,32 420,84 260,136 100,84" fill="#231c0e" stroke="#e8bd51" stroke-width="2"/>' +
+      '<polygon points="260,32 420,84 260,136 100,84" fill="#231c0e" stroke="#fff3c4" stroke-width="2" class="spr-bp-core"/>' +
       '<circle cx="260" cy="84" r="26" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="260" cy="84" r="4" fill="#fff9db"/>' +
       '<text x="424" y="208" fill="#8f887b" font-family="IBM Plex Sans,sans-serif" font-size="11" font-weight="700">01</text>' +
       '<text x="424" y="148" fill="#b6afa1" font-family="IBM Plex Sans,sans-serif" font-size="11" font-weight="700">02</text>' +
@@ -156,7 +156,7 @@
       '<circle cx="80" cy="86" r="11" fill="#151410" stroke="#e8bd51" stroke-opacity=".4"/>' +
       '<circle cx="80" cy="150" r="11" fill="#151410" stroke="#e8bd51" stroke-opacity=".4"/>' +
       '<circle cx="80" cy="214" r="11" fill="#151410" stroke="#e8bd51" stroke-opacity=".4"/>' +
-      '<polygon points="260,104 304,128 304,172 260,196 216,172 216,128" fill="#1d180e" stroke="#e8bd51" stroke-width="1.8"/>' +
+      '<polygon points="260,104 304,128 304,172 260,196 216,172 216,128" fill="#1d180e" stroke="#fff3c4" stroke-width="1.9" class="spr-bp-core"/>' +
       '<circle cx="260" cy="150" r="24" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="260" cy="150" r="4" fill="#fff9db"/>' +
       '<rect x="408" y="86" width="52" height="40" rx="6" fill="#16140f" stroke="#e8bd51" stroke-opacity=".6"/>' +
       '<rect x="408" y="174" width="52" height="40" rx="6" fill="#16140f" stroke="#e8bd51" stroke-opacity=".6"/>'
@@ -174,13 +174,13 @@
       '</g>' +
       '<circle cx="230" cy="100" r="4" fill="#ffe8a2"/><circle cx="230" cy="144" r="4" fill="#ffe8a2"/><circle cx="230" cy="188" r="4" fill="#ffe8a2"/>' +
       '<circle cx="290" cy="144" r="20" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="290" cy="144" r="3.5" fill="#fff9db"/>' +
-      '<rect x="346" y="92" width="112" height="104" rx="8" fill="#1b170e" stroke="#e8bd51" stroke-width="1.6"/>' +
+      '<rect x="346" y="92" width="112" height="104" rx="8" fill="#1b170e" stroke="#fff3c4" stroke-width="1.8" class="spr-bp-core"/>' +
       '<text x="402" y="149" text-anchor="middle" fill="#ffe8a2" font-family="IBM Plex Sans,sans-serif" font-size="14" font-weight="700" letter-spacing="1.5">LLM · RAG</text>'
     ),
     'ai-ocr': wrapSpace(
       '<rect x="82" y="42" width="144" height="216" rx="8" fill="#14130f" stroke="#fff" stroke-opacity=".26"/>' +
       '<g stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"><line x1="106" y1="80" x2="196" y2="80"/><line x1="106" y1="104" x2="178" y2="104"/><line x1="106" y1="186" x2="192" y2="186"/><line x1="106" y1="210" x2="162" y2="210"/></g>' +
-      '<rect x="70" y="132" width="168" height="28" rx="4" fill="#e8bd51" fill-opacity=".18" stroke="#e8bd51" stroke-width="1.6"/>' +
+      '<rect x="70" y="132" width="168" height="28" rx="4" fill="#e8bd51" fill-opacity=".22" stroke="#fff3c4" stroke-width="1.8" class="spr-bp-core"/>' +
       '<line x1="70" y1="146" x2="238" y2="146" stroke="#fff4c4" stroke-width="1.8"/>' +
       '<path d="M238 146H306" stroke="#e8bd51" stroke-width="1.8" class="spr-bp-flow"/>' +
       '<circle cx="272" cy="146" r="16" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="272" cy="146" r="3" fill="#fff9db"/>' +
@@ -204,7 +204,7 @@
     'ai-vision': wrapSpace(
       '<path d="M168 96V76H188 M352 96V76H332 M168 204V224H188 M352 204V224H332" stroke="#e8bd51" stroke-width="2.2" stroke-linecap="round"/>' +
       '<circle cx="260" cy="150" r="62" stroke="#e8bd51" stroke-opacity=".3" stroke-dasharray="4 6"/>' +
-      '<circle cx="260" cy="150" r="38" stroke="#e8bd51" stroke-opacity=".75" stroke-width="1.5"/>' +
+      '<circle cx="260" cy="150" r="38" stroke="#fff3c4" stroke-opacity=".9" stroke-width="1.8" class="spr-bp-core"/>' +
       '<line x1="260" y1="74" x2="260" y2="112" stroke="#e8bd51"/><line x1="260" y1="188" x2="260" y2="226" stroke="#e8bd51"/>' +
       '<line x1="184" y1="150" x2="222" y2="150" stroke="#e8bd51"/><line x1="298" y1="150" x2="336" y2="150" stroke="#e8bd51"/>' +
       '<circle cx="260" cy="150" r="22" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="260" cy="150" r="3.5" fill="#fff9db"/>'
@@ -216,7 +216,7 @@
       '<circle cx="112" cy="88" r="8" fill="#17150f" stroke="#e8bd51"/><circle cx="408" cy="88" r="8" fill="#17150f" stroke="#e8bd51"/>' +
       '<circle cx="112" cy="212" r="8" fill="#17150f" stroke="#e8bd51"/><circle cx="408" cy="212" r="8" fill="#17150f" stroke="#e8bd51"/>' +
       '<circle cx="260" cy="46" r="8" fill="#17150f" stroke="#e8bd51"/>' +
-      '<circle cx="260" cy="150" r="24" fill="#1d180e" stroke="#e8bd51" stroke-width="1.8"/>' +
+      '<circle cx="260" cy="150" r="24" fill="#1d180e" stroke="#fff3c4" stroke-width="1.9" class="spr-bp-core"/>' +
       '<circle cx="260" cy="150" r="22" fill="url(#sprBpNode)" class="spr-bp-pulse"/><circle cx="260" cy="150" r="4" fill="#fff9db"/>' +
       '<text x="260" y="268" text-anchor="middle" fill="#e8bd51" font-family="IBM Plex Sans,sans-serif" font-size="11" font-weight="700" letter-spacing="1.6">IOT TELEMETRY STREAM</text>'
     )

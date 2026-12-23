@@ -237,14 +237,19 @@
   animation: sprBpPulse 2.8s ease-in-out infinite;
 }
 .spr-bp-flow {
-  stroke-dasharray: 5 11;
-  animation: sprBpFlow 2.6s linear infinite;
+  stroke: #fff3c4;
+  stroke-dasharray: 6 10;
+  filter: drop-shadow(0 0 3px rgba(232, 189, 81, .8));
+  animation: sprBpFlow 2.4s linear infinite;
+}
+.spr-bp-core {
+  filter: drop-shadow(0 0 5px rgba(232, 189, 81, .58));
 }
 @media (prefers-reduced-motion: reduce) {
-  .spr-bp-pulse, .spr-bp-flow { animation: none; opacity: .9; }
+  .spr-bp-pulse, .spr-bp-flow { animation: none; opacity: .92; }
 }
 .spr-root.spr-reduced .spr-bp-pulse,
-.spr-root.spr-reduced .spr-bp-flow { animation: none; opacity: .9; }
+.spr-root.spr-reduced .spr-bp-flow { animation: none; opacity: .92; }
 
 /* Progress bar for Soft-Pinned 3-step tabs */
 .spr-root .spr-pin-prog {

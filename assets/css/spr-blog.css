@@ -267,28 +267,7 @@
     border:1px solid var(--spr-rule);
     border-radius:1rem;
     padding:1.15rem 1.2rem 1.3rem;
-    transition:border-color 180ms ease-out, box-shadow 180ms ease-out;
-}
-.spr-root .spr-blog--list .spr-blog__feed .spr-blog__card::before,
-.spr-root .spr-blog--list .spr-blog__feed .spr-blog__card::after {
-    content:"";
-    position:absolute;
-    width:10px;
-    height:10px;
-    border-color:rgb(133 88 6 / .28);
-    border-style:solid;
-    pointer-events:none;
-    transition:border-color 180ms ease-out;
-}
-.spr-root .spr-blog--list .spr-blog__feed .spr-blog__card::before { top:-1px; left:-1px; border-width:2px 0 0 2px; border-top-left-radius:.45rem }
-.spr-root .spr-blog--list .spr-blog__feed .spr-blog__card::after { bottom:-1px; right:-1px; border-width:0 2px 2px 0; border-bottom-right-radius:.45rem }
-@media (hover: hover) and (pointer: fine) {
-    .spr-root .spr-blog--list .spr-blog__feed .spr-blog__card:hover {
-        border-color:rgb(133 88 6 / .55);
-        box-shadow:0 8px 24px rgb(8 8 8 / .06);
-    }
-    .spr-root .spr-blog--list .spr-blog__feed .spr-blog__card:hover::before,
-    .spr-root .spr-blog--list .spr-blog__feed .spr-blog__card:hover::after { border-color:var(--spr-bronze) }
+    transition:border-color 180ms ease-out, box-shadow 180ms ease-out, transform 180ms ease-out;
 }
 .spr-root .spr-blog--list .spr-blog__grid--lead .spr-blog__card:first-child {
     padding:clamp(1.2rem,2.2vw,1.65rem);
@@ -318,8 +297,6 @@
 }
 @media(prefers-reduced-motion:reduce) {
     .spr-root .spr-blog--list .spr-blog__feed .spr-blog__card,
-    .spr-root .spr-blog--list .spr-blog__feed .spr-blog__card::before,
-    .spr-root .spr-blog--list .spr-blog__feed .spr-blog__card::after,
     .spr-root .spr-blog--list .spr-blog__tags a { transition:none }
 }
 
@@ -497,28 +474,7 @@
     background:#fff;
     border:1px solid var(--spr-rule);
     border-radius:1rem;
-    transition:border-color 180ms ease-out, box-shadow 180ms ease-out;
-}
-.spr-root .spr-blog--post .spr-blog__related .spr-blog__card::before,
-.spr-root .spr-blog--post .spr-blog__related .spr-blog__card::after {
-    content:"";
-    position:absolute;
-    width:10px;
-    height:10px;
-    border-color:rgb(133 88 6 / .28);
-    border-style:solid;
-    pointer-events:none;
-    transition:border-color 180ms ease-out;
-}
-.spr-root .spr-blog--post .spr-blog__related .spr-blog__card::before { top:-1px; left:-1px; border-width:2px 0 0 2px; border-top-left-radius:.45rem }
-.spr-root .spr-blog--post .spr-blog__related .spr-blog__card::after { bottom:-1px; right:-1px; border-width:0 2px 2px 0; border-bottom-right-radius:.45rem }
-@media (hover: hover) and (pointer: fine) {
-    .spr-root .spr-blog--post .spr-blog__related .spr-blog__card:hover {
-        border-color:rgb(133 88 6 / .55);
-        box-shadow:0 8px 24px rgb(8 8 8 / .06);
-    }
-    .spr-root .spr-blog--post .spr-blog__related .spr-blog__card:hover::before,
-    .spr-root .spr-blog--post .spr-blog__related .spr-blog__card:hover::after { border-color:var(--spr-bronze) }
+    transition:border-color 180ms ease-out, box-shadow 180ms ease-out, transform 180ms ease-out;
 }
 @media(max-width:60rem) {
     .spr-root .spr-blog--post .spr-blog__reading nav { position:static; margin-bottom:1.25rem }
@@ -532,8 +488,24 @@
 }
 @media(prefers-reduced-motion:reduce) {
     .spr-root .spr-blog--post .spr-blog__related .spr-blog__card,
-    .spr-root .spr-blog--post .spr-blog__related .spr-blog__card::before,
-    .spr-root .spr-blog--post .spr-blog__related .spr-blog__card::after,
     .spr-root .spr-blog--post .spr-blog__neighbors a,
     .spr-root .spr-blog--post .spr-blog__hero button[data-spr-copy] { transition:none }
+}
+
+/* Keep one continuous edge for both article card layouts. */
+@media (hover:hover) and (pointer:fine) {
+    .spr-root .spr-blog :is(.spr-blog__feed,.spr-blog__related) .spr-blog__card:hover {
+        border-color:rgb(133 88 6 / .55);
+        box-shadow:0 6px 18px rgb(8 8 8 / .055);
+    }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    .spr-root:not(.spr-reduced) .spr-blog :is(.spr-blog__feed,.spr-blog__related) .spr-blog__card:hover {
+        transform:translateY(-2px);
+    }
+}
+.spr-root.spr-reduced .spr-blog .spr-blog__card,
+.spr-root.spr-reduced .spr-blog .spr-blog__card:hover .spr-blog__image img {
+    transition:none;
+    transform:none;
 }

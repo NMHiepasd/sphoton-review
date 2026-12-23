@@ -130,7 +130,6 @@
 
 /* Right Technical Photon Space Canvas (architectural blueprint, NOT a UI screen/card) */
 .spr-root .spr-blueprint {
-  position: relative;
   background: radial-gradient(circle at 50% 48%, #18140b 0%, #0b0a08 58%, #070706 100%);
   border: 1px solid rgba(232, 189, 81, .22);
   border-radius: .35rem;

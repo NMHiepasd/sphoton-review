@@ -212,13 +212,16 @@
     outline-offset: 4px;
 }
 .spr-root :is(main, section, article, div)[tabindex="-1"]:focus,
-.spr-root :is(main, section, article, div)[tabindex="-1"]:focus-visible {
+.spr-root :is(main, section, article, div)[tabindex="-1"]:focus-visible,
+.spr-root [role="tabpanel"]:focus,
+.spr-root [role="tabpanel"]:focus-visible {
     outline: none;
 }
 @media (hover: none) and (pointer: coarse) {
     .spr-root :is(a, button, summary, [role="tab"]):focus,
-    .spr-root :is(a, button, summary, [role="tab"]):focus-visible {
-        outline: none;
+    .spr-root :is(a, button, summary, [role="tab"]):focus-visible,
+    .spr-root .spr-products--home .spr-offer:has(.spr-offer__link:focus-visible) .spr-offer__surface {
+        outline: none !important;
     }
 }
 

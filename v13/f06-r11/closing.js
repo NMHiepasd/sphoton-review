@@ -81,7 +81,7 @@ let active;
       a.id='spr-tab-'+i;
       a.setAttribute('role','tab');a.setAttribute('aria-controls',panels[i].id);
       panels[i].setAttribute('role','tabpanel');panels[i].setAttribute('aria-labelledby',a.id);
-      panels[i].tabIndex=0;
+      panels[i].tabIndex=-1;
     });
     const more=document.querySelector('.spr-f8-other');
     const cards=[...more.querySelectorAll('a')];

@@ -31,7 +31,25 @@ html:is(:lang(ja),:lang(ko),:lang(zh)) .spr-root[data-spr-design] {
 .spr-root:is(:lang(ja),:lang(ko),:lang(zh)) .spr-jobs__detail:has([data-spr-apply="nhan-vien-marketing"]) h1 {
   letter-spacing: normal !important;
   line-height: 1.35 !important;
+  font-family: var(--spr-heading);
+}
+.spr-root:is(:lang(ja),:lang(zh)) :is(main,footer,dialog) :is(h1,h2,h3,h4):not(.spr-jobs__detail h1) {
+  letter-spacing: .02em !important;
+}
+.spr-root:is(:lang(ja),:lang(zh)) :is(main,dialog) blockquote {
+  letter-spacing: .02em !important;
+  line-height: 1.5 !important;
+  font-family: var(--spr-heading);
+}
+.spr-root:lang(ko) :is(main,dialog) blockquote {
+  letter-spacing: normal !important;
+  line-height: 1.45 !important;
+  word-break: keep-all;
+  font-family: var(--spr-heading);
 }
 .spr-root:is(:lang(ja),:lang(ko),:lang(zh)) :is(main,dialog) p:not(.spr-eyebrow) {
   line-height: var(--spr-reading);
+}
+.spr-root:is(:lang(ja),:lang(zh)) :is(main,dialog) p:not(.spr-eyebrow) {
+  letter-spacing: .025em;
 }

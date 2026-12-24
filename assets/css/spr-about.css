@@ -160,3 +160,37 @@
     .spr-root .spr-about__years dt::after { display:none }
     .spr-root .spr-about__years dt::before { content:""; display:inline-block; width:.75rem; height:.75rem; margin:0 .85rem 0 calc(-1.575rem - .5px); border-radius:50%; background:var(--spr-gold) }
 }
+
+/* Real showcase photos (CEO portrait + team photo) styled to match original layout */
+.spr-root .spr-orig-founder {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+}
+.spr-root .spr-orig-founder img {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 50%;
+  border: 2px solid var(--spr-gold, #e8bd51);
+  flex: none;
+}
+.spr-root .spr-orig-founder__meta strong { display: block; margin: 0; }
+.spr-root .spr-orig-founder__meta p { margin: .15rem 0 0; opacity: .82; }
+.spr-root .spr-about .spr-orig-team {
+  margin: 1.5rem 0 0;
+}
+.spr-root .spr-orig-team img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .75rem;
+  border: 1px solid rgba(21, 20, 18, .12);
+}
+.spr-root .spr-orig-team figcaption {
+  margin-top: .55rem;
+  font-size: .85rem;
+  color: var(--spr-muted, #5d584e);
+}

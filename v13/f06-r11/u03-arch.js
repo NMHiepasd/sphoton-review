@@ -319,7 +319,8 @@
       }
       if (pinLabel) pinLabel.textContent = (cap.dataset.progPrefix || 'TIẾN ĐỘ') + ' · ' + num + ' / ' + total;
       var svgKey = btn.dataset.bpSvg;
-      canvas.innerHTML = DIAGRAMS[svgKey] || '';
+      var capKey = cap.dataset.cap || 'c';
+      canvas.innerHTML = (DIAGRAMS[svgKey] || '').replace(/sprBpGlow/g, 'sprBpGlow-' + capKey).replace(/sprBpNode/g, 'sprBpNode-' + capKey);
       placeBlueprint(idx);
       if (animate) {
         canvas.classList.remove('spr-panel-enter');

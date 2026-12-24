@@ -201,12 +201,26 @@
     transform: translateY(calc(-100% - 1rem));
     z-index: 1;
 }
+.spr-root,
+.spr-root :is(a, button, summary, input, select, textarea, label, [role="tab"], [role="button"]) {
+    -webkit-tap-highlight-color: transparent;
+}
 .spr-root .spr-skip:focus { transform: none; }
+.spr-root :focus:not(:focus-visible) { outline: none; }
 .spr-root :focus-visible {
     outline: 3px solid var(--spr-focus);
     outline-offset: 4px;
 }
-.spr-root :is(main, section)[tabindex="-1"]:focus-visible { outline-offset: -4px; }
+.spr-root :is(main, section, article, div)[tabindex="-1"]:focus,
+.spr-root :is(main, section, article, div)[tabindex="-1"]:focus-visible {
+    outline: none;
+}
+@media (hover: none) and (pointer: coarse) {
+    .spr-root :is(a, button, summary, [role="tab"]):focus,
+    .spr-root :is(a, button, summary, [role="tab"]):focus-visible {
+        outline: none;
+    }
+}
 
 /* v1.3 D01 · Space layer order & reading-zone contract (strictly scoped inside .spr-root). */
 .spr-root {

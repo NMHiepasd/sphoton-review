@@ -317,7 +317,7 @@
         var pills = (btn.dataset.bpPills || '').split('|').filter(Boolean);
         pillsEl.innerHTML = pills.map(function (p) { return '<span class="spr-blueprint__pill">' + p + '</span>'; }).join('');
       }
-      if (pinLabel) pinLabel.textContent = 'TIẾN ĐỘ · ' + num + ' / ' + total;
+      if (pinLabel) pinLabel.textContent = (cap.dataset.progPrefix || 'TIẾN ĐỘ') + ' · ' + num + ' / ' + total;
       var svgKey = btn.dataset.bpSvg;
       canvas.innerHTML = DIAGRAMS[svgKey] || '';
       placeBlueprint(idx);

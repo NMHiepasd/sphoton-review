@@ -77,7 +77,8 @@
     transform:skewX(-26deg);
     background:linear-gradient(90deg,currentColor 18%,transparent 18% 41%,currentColor 41% 59%,transparent 59% 82%,currentColor 82%);
 }
-.spr-root #tu-van.spr-invite { padding-bottom:clamp(3rem,5vw,5rem) }
+.spr-root #tu-van.spr-invite { padding-block-end:clamp(32px,4vw,56px) }
+.spr-root #spr-product-guidance.spr-invite { padding-block:clamp(32px,4vw,56px) }
 .spr-root .spr-invite .spr-container {
     position:relative;
     isolation:isolate;
@@ -86,7 +87,8 @@
     align-items:center;
     justify-content:space-between;
     gap:1.6rem 2rem;
-    padding:clamp(1.75rem,4.5vw,4.5rem) clamp(1.25rem,4.5vw,4.5rem) clamp(3.125rem,5vw,4.375rem);
+    padding-block:clamp(26px,3.15vw,44px);
+    padding-inline:clamp(1.25rem,4.5vw,4.5rem);
 }
 .spr-root .spr-invite .spr-container > div { max-width:40rem }
 .spr-root .spr-invite .spr-container h2 {

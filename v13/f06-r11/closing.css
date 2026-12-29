@@ -8,9 +8,9 @@
 .spr-close article:first-child{border:0;padding-top:0}
 .spr-close article:last-child{padding-bottom:0}
 .spr-root .spr-close h3{font:700 clamp(22px,1.8vw,27px)/1.24 "IBM Plex Sans",sans-serif;letter-spacing:-.018em;margin:0 0 8px;color:var(--spr-text)}
-.spr-root .spr-end{padding-block:clamp(44px,5vw,80px);margin:0}
+.spr-root .spr-end{padding-block:clamp(32px,4vw,56px);margin:0}
 
-.spr-end>.spr-container{display:flex;align-items:center;justify-content:space-between;gap:36px;padding:clamp(36px,4vw,64px);border-radius:var(--spr-panel-radius,16px)}
+.spr-end>.spr-container{display:flex;align-items:center;justify-content:space-between;gap:36px;padding:clamp(26px,3.15vw,44px) clamp(36px,4vw,64px);border-radius:var(--spr-panel-radius,16px)}
 .spr-root .spr-end h2{font-size:clamp(30px,2.9vw,44px);margin:0 0 14px}
 .spr-end .spr-button{flex:none;white-space:normal;text-align:center}
 .spr-root .spr-end p{max-width:65ch}
@@ -22,7 +22,7 @@
 .spr-close article{grid-template-columns:46px 1fr;gap:14px;padding:22px 0}
 .spr-close article svg{width:46px;height:46px}
 .spr-root .spr-close h3{text-wrap:pretty}
-.spr-end>.spr-container{flex-direction:column;align-items:flex-start;gap:24px;padding:32px 22px}
+.spr-end>.spr-container{flex-direction:column;align-items:flex-start;gap:24px;padding:26px 22px}
 .spr-end .spr-button{width:100%}
 }
 

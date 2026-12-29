@@ -244,6 +244,7 @@
 
   var controllers = [];
   var desktopMq = window.matchMedia('(min-width: 54.01rem)');
+  var tallMq = window.matchMedia('(min-height: 741px)');
   var scrollRaf = 0;
 
   // Auto-pause GPU photon animations whenever a .spr-cap section is offscreen
@@ -356,7 +357,7 @@
     };
 
     state.onScroll = function () {
-      if (!desktopMq.matches) return;
+      if (!desktopMq.matches || !tallMq.matches) return;
       if (section && section.hidden) return;
       if (Date.now() < state.clickLockUntil) return;
 

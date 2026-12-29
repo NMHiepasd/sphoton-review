@@ -23,3 +23,8 @@
 @media(max-width:640px){
  .spr-root .spr-f6-pick .spr-switch a{padding-block:2px;min-height:44px}
 }
+
+/* Use the column width on compact product Heroes, keeping all four labels in flow. */
+@media (max-width:700px), (max-height:560px) and (max-width:980px) {
+ .spr-root .f04-hero.wd-hero .wd-map { width:100%; margin-inline:0; }
+}

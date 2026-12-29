@@ -76,3 +76,94 @@
 /* Keep the numbered terminal above the animated card rim. */
 .spr-root #dong-hanh.spr-circuit article { isolation:isolate }
 .spr-root #dong-hanh.spr-circuit article::after { z-index:-1 }
+
+/* V12-r01: synchronize number, branch, and title per item without continuous looping or fake button/link chrome. */
+.spr-root #hop-tac [data-circuit=partners] dt {
+  padding-bottom: 0;
+}
+.spr-root #hop-tac [data-circuit=partners] .spr-partner-pick {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  width: calc(100% + 62px);
+  min-height: 44px;
+  margin: -6px 0 -6px -62px;
+  padding: 6px 6px 6px 62px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.spr-root #hop-tac [data-circuit=partners] dt b {
+  top: 6px;
+}
+@media (max-width:850px) {
+  .spr-root #hop-tac [data-circuit=partners] .spr-partner-pick {
+    width: calc(100% + 44px);
+    margin-left: -44px;
+    padding-left: 44px;
+  }
+  .spr-root #hop-tac [data-circuit=partners] dt b {
+    top: 8px;
+  }
+}
+.spr-root #hop-tac [data-circuit=partners] .spr-partner-pick:focus {
+  outline: none;
+}
+.spr-root #hop-tac [data-circuit=partners] .spr-partner-pick:focus-visible {
+  outline: 2px solid #845600;
+  outline-offset: 3px;
+}
+.spr-root #hop-tac [data-circuit=partners][data-active] dt {
+  color: #5c4314;
+}
+.spr-root #hop-tac [data-circuit=partners][data-active] .entry.is-active dt {
+  color: #151412;
+}
+.spr-root #hop-tac [data-circuit=partners][data-active] .entry.is-active dt b,
+.spr-root #hop-tac [data-circuit=partners][data-active] .ports b.is-active {
+  background: #f7d67f;
+  border-color: #b87b11;
+  color: #382605;
+}
+.spr-root #hop-tac [data-circuit=partners][data-active] svg .partner-branch {
+  opacity: .26;
+}
+.spr-root #hop-tac [data-circuit=partners][data-active="0"] svg .partner-branch[data-branch="0"],
+.spr-root #hop-tac [data-circuit=partners][data-active="1"] svg .partner-branch[data-branch="1"],
+.spr-root #hop-tac [data-circuit=partners][data-active="2"] svg .partner-branch[data-branch="2"] {
+  opacity: 1;
+}
+@media (hover:hover) and (pointer:fine) {
+  .spr-root #hop-tac [data-circuit=partners] .entry:not(.is-active) .spr-partner-pick:hover {
+    color: #151412;
+  }
+  .spr-root #hop-tac [data-circuit=partners] .entry:not(.is-active):hover dt b {
+    border-color: #b87b11;
+    background: #fff3cf;
+  }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .spr-root #hop-tac [data-circuit=partners][data-active] svg .partner-branch {
+    transition: opacity 220ms ease;
+  }
+  .spr-root #hop-tac [data-circuit=partners][data-active] dt {
+    transition: color 180ms ease;
+  }
+  .spr-root #hop-tac [data-circuit=partners][data-active] :is(dt b, .ports b) {
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .spr-root #hop-tac [data-circuit=partners] *,
+  .spr-root #hop-tac [data-circuit=partners] :is(dt, dt b, .ports b) {
+    transition: none !important;
+    animation: none !important;
+  }
+}

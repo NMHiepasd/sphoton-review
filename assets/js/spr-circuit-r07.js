@@ -1,5 +1,13 @@
 (()=>{
 const geometry=new WeakMap()
+const boxes=[...document.querySelectorAll('#hop-tac [data-circuit]')]
+if(!boxes.length)return
+const modelBoxes=boxes.filter(s=>s.dataset.circuit==='models')
+const partnerBoxes=boxes.filter(s=>s.dataset.circuit==='partners')
+const reduce=matchMedia('(prefers-reduced-motion:reduce)')
+const isReduced=()=>reduce.matches||!!document.querySelector('.spr-reduced,[data-spr-static]')
+const isBlocked=()=>hidden||document.hidden||isReduced()||!Element.prototype.animate||!!document.querySelector('.spr-locked,.spr-drawer-open,dialog[open],.spr-head [aria-expanded=true]')
+
 function draw(){
  const small=matchMedia("(max-width:850px)").matches
  for(const s of boxes){
@@ -12,7 +20,7 @@ function draw(){
  const key=JSON.stringify([small,w,h.b,points,g])
  if(geometry.get(s)===key&&s.querySelector('svg'))continue
  geometry.set(s,key)
- stop(s)
+ if(id==='models')stop(s); else clearPartnerPulse(s)
  s.querySelector('svg')?.remove()
  let out='<defs><radialGradient id="'+id+'glow"><stop stop-color="#fffce7"/><stop offset=".32" stop-color="#ffca39" stop-opacity=".88"/><stop offset="1" stop-color="#ffb000" stop-opacity="0"/></radialGradient></defs>'
  const halo='url(#'+id+'glow)'
@@ -43,26 +51,30 @@ function draw(){
  hub(x,y,small?14:23)
  }else{
  let x=g.l+g.w*.46,y=g.t+g.w*.51
-
  points.forEach((p,i)=>{
  let u=small?p.x:p.l,v=small?p.t:p.y,k=i-1
  let d=small?'M'+x+' '+y+'C'+(x+k*g.w*.36)+' '+(y+36)+' '+u+' '+(v-49)+' '+u+' '+v:'M'+x+' '+y+'C'+(x+g.w*(i===0?.68:.34))+' '+(y+k*g.w*(i===0?.13:.24))+' '+(u-(i===0?42:100))+' '+v+' '+u+' '+v
- line(d,'#fff8e5',5);line(d,'#b87b11',2.3,'wire');line(d,'#ffce52',1)
+ out+='<g class="partner-branch" data-branch="'+i+'">'
+ line(d,'#fff8e5',5);line(d,'#b87b11',2.4,'wire');line(d,'#ffce52',1.05)
+ out+='</g>'
  })
  hub(x,y,small?17:22)
  }
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
  svg.setAttribute('aria-hidden','true');svg.innerHTML=out;s.append(svg)
  if(id==='partners'){
- let prev=out.length
- for(const wire of svg.querySelectorAll('.wire')){const length=wire.getTotalLength();for(const t of [.36,.64,.93]){const p=wire.getPointAtLength(length*t);spark(p.x,p.y,small?.7:1)}}
- svg.insertAdjacentHTML('beforeend',out.slice(prev))
+ svg.querySelectorAll('.partner-branch').forEach(branch=>{
+  const wire=branch.querySelector('.wire')
+  if(!wire)return
+  let prev=out.length
+  const length=wire.getTotalLength()
+  for(const t of [.36,.64,.93]){const p=wire.getPointAtLength(length*t);spark(p.x,p.y,small?.7:1)}
+  branch.insertAdjacentHTML('beforeend',out.slice(prev))
+ })
  }
  }
 }
-const boxes=[...document.querySelectorAll('#hop-tac [data-circuit]')]
-if(!boxes.length)return
-const reduce=matchMedia('(prefers-reduced-motion:reduce)')
+
 let active,rest,settle,frame,hidden=false,scrolling=false
 function clearSignal(s){
  const layer=s.querySelector('.spr-signal')
@@ -110,37 +122,171 @@ function run(s){
  },3300)
 }
 function choose(){
- if(hidden||document.hidden||reduce.matches||!Element.prototype.animate||document.querySelector('.spr-reduced,.spr-locked,.spr-drawer-open,[data-spr-static],dialog[open],.spr-head [aria-expanded=true]'))return stop(active)
- // Keep a visible transmission intact. Never start one in transit.
+ if(isBlocked())return stop(active)
+ // Keep a visible transmission intact. Never start one in transit. Only models runs auto-transmission.
  if(scrolling&&!active)return
  let winner,score=0
- for(const box of boxes){
+ for(const box of modelBoxes){
  const r=box.querySelector('svg')?.getBoundingClientRect()
  if(!r)continue
- const t=box.querySelector('.world')?.getBoundingClientRect()||r
- const h=Math.min(innerHeight,t.bottom)-Math.max(85,t.top)
+ const h=Math.min(innerHeight,r.bottom)-Math.max(85,r.top)
  if(active===box&&h>0&&box.classList.contains('transmitting'))return
- if(h>=.45*Math.min(t.height,innerHeight)&&h>score){winner=box;score=h}
+ if(h>=.45*Math.min(r.height,innerHeight)&&h>score){winner=box;score=h}
  }
  if(active!==winner){stop(active);if(winner&&!scrolling)run(winner)}
 }
-function rebuild(){cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{draw();choose()})}
+
+// V12-r01: per-item response for [data-circuit="partners"] (no continuous idle loop).
+function clearPartnerPulse(s){
+ const layer=s.querySelector('.spr-partner-signal')
+ if(layer){
+  layer.getAnimations({subtree:true}).forEach(a=>a.cancel())
+  layer.remove()
+ }
+}
+function pulsePartnerBranch(s,idx){
+ clearPartnerPulse(s)
+ if(isBlocked())return
+ const svg=s.querySelector('svg')
+ const wire=svg?.querySelector('.partner-branch[data-branch="'+idx+'"] .wire')
+ if(!svg||!wire)return
+ const layer=svg.cloneNode(false)
+ layer.classList.add('spr-partner-signal')
+ layer.style.transform='translateZ(0)'
+ const pulse=document.createElementNS(svg.namespaceURI,'path')
+ pulse.setAttribute('d',wire.getAttribute('d'))
+ pulse.setAttribute('pathLength','100')
+ pulse.setAttribute('fill','none')
+ pulse.setAttribute('stroke','#ffc125')
+ pulse.setAttribute('stroke-width','4')
+ pulse.setAttribute('stroke-linecap','round')
+ pulse.setAttribute('stroke-dasharray','14 114')
+ layer.append(pulse)
+ s.append(layer)
+ const anim=pulse.animate(
+  [{strokeDashoffset:'14',opacity:0},{opacity:1,offset:.16},{opacity:1,offset:.86},{strokeDashoffset:'-100',opacity:0}],
+  {duration:680,easing:'ease-out'}
+ )
+ const done=()=>{if(layer.isConnected)layer.remove()}
+ anim.onfinish=done
+ anim.oncancel=done
+}
+
+for(const s of partnerBoxes){
+ const entries=[...s.querySelectorAll('.entry')]
+ const triggers=entries.map(e=>e.querySelector('.spr-partner-pick'))
+ const ports=[...s.querySelectorAll('.ports b')]
+ if(!entries.length||triggers.some(t=>!t))continue
+ let currentIdx=-1
+ let manualLockUntil=0
+
+ function setActive(idx,opts={}){
+  if(idx<0||idx>=entries.length)return
+  const changed=idx!==currentIdx
+  currentIdx=idx
+  s.dataset.active=String(idx)
+  entries.forEach((e,i)=>e.classList.toggle('is-active',i===idx))
+  triggers.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===idx?'true':'false'))
+  ports.forEach((p,i)=>p.classList.toggle('is-active',i===idx))
+  if(opts.pulse&&(changed||opts.force))pulsePartnerBranch(s,idx)
+ }
+
+ setActive(0,{pulse:false})
+
+ entries.forEach((entry,i)=>{
+  const btn=triggers[i]
+  entry.addEventListener('pointerenter',ev=>{
+   if(ev.pointerType==='mouse'){
+    manualLockUntil=performance.now()+1200
+    setActive(i,{pulse:true})
+   }
+  })
+  btn.addEventListener('focus',()=>{
+   if(btn.matches(':focus-visible')){
+    manualLockUntil=performance.now()+2000
+    setActive(i,{pulse:true})
+   }
+  })
+  btn.addEventListener('click',()=>{
+   manualLockUntil=performance.now()+2500
+   setActive(i,{pulse:true,force:true})
+  })
+  btn.addEventListener('keydown',ev=>{
+   let next=-1
+   if(ev.key==='ArrowDown'||ev.key==='ArrowRight')next=(i+1)%triggers.length
+   else if(ev.key==='ArrowUp'||ev.key==='ArrowLeft')next=(i-1+triggers.length)%triggers.length
+   else if(ev.key==='Home')next=0
+   else if(ev.key==='End')next=triggers.length-1
+   if(next>=0){
+    ev.preventDefault()
+    manualLockUntil=performance.now()+2500
+    triggers[next].focus()
+    setActive(next,{pulse:true})
+   }
+  })
+ })
+
+ // On narrow/touch stacked layout, gently follow the central reading band once scroll settles without requiring a tap and without looping at rest.
+ if('IntersectionObserver' in window){
+  const visible=new Set()
+  let readTimer=0
+  function syncReadingPoint(){
+   readTimer=0
+   if(!visible.size||!matchMedia('(max-width:850px)').matches)return
+   if(scrolling||performance.now()<manualLockUntil)return
+   if(s.contains(document.activeElement)&&document.activeElement?.matches('.spr-partner-pick:focus-visible'))return
+   let bestIdx=-1,bestDist=Infinity
+   const mid=innerHeight*.44
+   for(const el of visible){
+    const i=entries.indexOf(el)
+    if(i<0)continue
+    const r=el.getBoundingClientRect()
+    const dist=Math.abs((r.top+r.bottom)/2-mid)
+    if(dist<bestDist){bestDist=dist;bestIdx=i}
+   }
+   if(bestIdx>=0&&bestIdx!==currentIdx)setActive(bestIdx,{pulse:false})
+  }
+  const readingIo=new IntersectionObserver(es=>{
+   for(const e of es){
+    if(e.isIntersecting)visible.add(e.target)
+    else visible.delete(e.target)
+   }
+   if(!matchMedia('(max-width:850px)').matches)return
+   clearTimeout(readTimer)
+   if(scrolling)readTimer=setTimeout(syncReadingPoint,150)
+   else syncReadingPoint()
+  },{rootMargin:'-24% 0px -32% 0px',threshold:[0,.5]})
+  entries.forEach(e=>readingIo.observe(e))
+  window.addEventListener('scroll',()=>{
+   if(!visible.size||!matchMedia('(max-width:850px)').matches)return
+   clearTimeout(readTimer)
+   readTimer=setTimeout(syncReadingPoint,150)
+  },{passive:true})
+ }
+}
+
+function syncPartnerMotion(){
+ if(isBlocked())partnerBoxes.forEach(clearPartnerPulse)
+}
+
+function rebuild(){cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{draw();choose();syncPartnerMotion()})}
 const ro=new ResizeObserver(rebuild)
 boxes.forEach(s=>{ro.observe(s);s.querySelectorAll('dt,.world,article,h2').forEach(e=>ro.observe(e))})
 const observer=new IntersectionObserver(choose,{threshold:[0,.45,.7,1]})
-boxes.forEach(s=>observer.observe(s.querySelector('.world')||s))
-const state=new MutationObserver(choose)
+modelBoxes.forEach(s=>observer.observe(s))
+const state=new MutationObserver(()=>{choose();syncPartnerMotion()})
 state.observe(document.body,{attributes:true,attributeFilter:['class','data-spr-static']})
 document.querySelectorAll('dialog,.spr-head [aria-expanded]').forEach(el=>state.observe(el,{attributes:true,attributeFilter:['open','aria-expanded']}))
 window.addEventListener('scroll',()=>{
+ if(!modelBoxes.length)return
  scrolling=true
  clearTimeout(settle)
  settle=setTimeout(()=>{scrolling=false;choose()},140)
 },{passive:true})
-window.addEventListener('pagehide',()=>{hidden=true;clearTimeout(settle);scrolling=false;stop(active)})
+window.addEventListener('pagehide',()=>{hidden=true;clearTimeout(settle);scrolling=false;stop(active);partnerBoxes.forEach(clearPartnerPulse)})
 window.addEventListener('pageshow',()=>{hidden=false;rebuild()})
-document.addEventListener('visibilitychange',choose)
-reduce.addEventListener('change',choose)
+document.addEventListener('visibilitychange',()=>{choose();syncPartnerMotion()})
+reduce.addEventListener('change',()=>{choose();syncPartnerMotion()})
 matchMedia('(max-width:850px)').addEventListener('change',rebuild)
 document.fonts.ready.then(rebuild)
 

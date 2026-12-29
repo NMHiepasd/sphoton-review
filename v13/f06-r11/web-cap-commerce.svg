@@ -1,7 +1,7 @@
 <svg viewBox="0 0 640 346" xmlns="http://www.w3.org/2000/svg" fill="none">
 <defs>
- <radialGradient id="glow"><stop stop-color="#fff9bb"/><stop offset=".27" stop-color="#ffbf24" stop-opacity=".78"/><stop offset="1" stop-color="#edac19" stop-opacity="0"/></radialGradient>
- <g id="light"><circle r="17" fill="url(#glow)"/><circle r="4.1" stroke="#ac7003" fill="#ffcb43"/><circle r="2.4" fill="#ffffef"/></g>
+ <radialGradient id="glow"><stop stop-color="#fff9bb"/><stop offset=".27" stop-color="#ffbf24" stop-opacity=".52"/><stop offset="1" stop-color="#edac19" stop-opacity="0"/></radialGradient>
+ <g id="light"><circle r="14" fill="url(#glow)"/><circle r="4.1" stroke="#ac7003" fill="#ffcb43"/><circle r="2.4" fill="#ffffef"/></g>
  <path id="rails" d="M77 128H119L148 157H180 M77 231H119L149 201H180"/>
  <g id="channels">
   <path d="M22 140H115L145 170H161 M42 219H114L143 190H161" stroke="#b8954b" opacity=".52"/>

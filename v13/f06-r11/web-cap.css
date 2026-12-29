@@ -15,11 +15,10 @@
 .spr-webcap-layout {
   display: grid;
   grid-template-columns: minmax(0, 46fr) minmax(0, 50fr);
-  grid-template-rows: repeat(3, auto);
+  grid-template-rows: repeat(var(--spr-webcap-count, 3), auto);
   column-gap: 4%;
 }
 .spr-webcap-row {
-  grid-row: var(--spr-webcap-row);
   grid-column: 1;
   display: grid;
   grid-template-columns: 32px minmax(0, 1fr);
@@ -70,7 +69,7 @@
 .spr-root .spr-webcap-figure {
   margin: 0;
   grid-column: 2;
-  grid-row: 1 / 4;
+  grid-row: 1 / -1;
   align-self: center;
   text-align: center;
 }
@@ -119,10 +118,44 @@
   .spr-webcap-map span { font-size: 11px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .spr-webcap-figure.spr-webcap-picked img { animation: spr-webcap-reveal 460ms ease-out; }
+  .spr-webcap-figure.spr-webcap-picked :is(img, svg) { animation: spr-webcap-reveal 460ms ease-out; }
 }
 @keyframes spr-webcap-reveal {
   from { opacity: .75; }
   to { opacity: 1; }
 }
 .spr-root .spr-webcap h2 { scroll-margin-top: 100px; }
+
+.spr-webcap-row { position: relative; }
+.spr-webcap-row button:not(:disabled)::after { content: ""; position: absolute; inset: 0; }
+.spr-webcap-row button:focus-visible { outline: none; }
+.spr-webcap-row:has(button:focus-visible) { outline: 2px solid var(--spr-webcap-active); outline-offset: 3px; }
+@media (hover:hover) and (pointer:fine) {
+  .spr-root .spr-webcap-row:has(button:not(:disabled)):hover {
+    background-color: #8456000a;
+    border-color: #aa7b34;
+  }
+  .spr-webcap-row:has(button:not(:disabled)):hover button { color: var(--spr-webcap-active); }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .spr-webcap-row { transition: background-color 160ms ease, border-color 160ms ease; }
+}
+.spr-webcap-map--wire svg { display: block; width: 100%; height: auto; }
+.spr-webcap-map--wire span { top: 39%; width: 25%; font-size: clamp(12px,1vw,15px); }
+@media (max-width:864px) {
+  .spr-webcap-map--wire span { top: 10%; width: 40%; font-size: 12px; }
+}
+.spr-webcap-row:nth-of-type(1) { grid-row: 1; }
+.spr-webcap-row:nth-of-type(2) { grid-row: 2; }
+.spr-webcap-row:nth-of-type(3) { grid-row: 3; }
+.spr-webcap-row:nth-of-type(4) { grid-row: 4; }
+.spr-webcap-row:nth-of-type(5) { grid-row: 5; }
+.spr-webcap-row:nth-of-type(6) { grid-row: 6; }
+.spr-webcap-layout--six { --spr-webcap-count: 6; }
+@media (min-width:865px) and (min-height:741px) {
+  .spr-root .spr-webcap-layout--six .spr-webcap-figure {
+    position: sticky;
+    top: 106px;
+    align-self: start;
+  }
+}

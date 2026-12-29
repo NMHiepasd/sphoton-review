@@ -1,0 +1,128 @@
+.spr-root .spr-webcap {
+  --spr-webcap-ink: #191916;
+  --spr-webcap-copy: #393832;
+  --spr-webcap-line: #d5cfc0;
+  --spr-webcap-active: #845600;
+  color: var(--spr-webcap-ink);
+  padding-block: 56px;
+}
+.spr-root .spr-webcap .spr-cap-intro {
+  border-color: var(--spr-webcap-line);
+}
+.spr-root .spr-webcap :is(h2, h3) { color: var(--spr-webcap-ink); }
+.spr-root .spr-webcap .spr-cap-intro p,
+.spr-root .spr-webcap-row p { color: var(--spr-webcap-copy); }
+.spr-webcap-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 50fr);
+  grid-template-rows: repeat(3, auto);
+  column-gap: 4%;
+}
+.spr-webcap-row {
+  grid-row: var(--spr-webcap-row);
+  grid-column: 1;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  padding: 18px 0 24px;
+  border-bottom: 1px solid var(--spr-webcap-line);
+}
+.spr-webcap-number {
+  font: 600 17px "IBM Plex Sans", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #655f54;
+}
+.spr-root .spr-webcap-row h3 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.25;
+}
+.spr-webcap-row button {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+.spr-webcap-row button:not(:disabled) { cursor: pointer; }
+.spr-webcap-row button:focus-visible { outline: 2px solid var(--spr-webcap-active); outline-offset: 3px; }
+.spr-webcap-row button:disabled { opacity: 1; }
+.spr-webcap-arrow::before { content: "→"; }
+.spr-webcap-row button:disabled .spr-webcap-arrow { visibility: hidden; }
+.spr-root .spr-webcap-row p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.62;
+}
+.spr-root .spr-webcap-row:has([aria-expanded="true"]) {
+  color: var(--spr-webcap-active);
+  border-color: #ba841c;
+}
+.spr-root .spr-webcap-row [aria-expanded="true"] { color: var(--spr-webcap-active); }
+.spr-root .spr-webcap-figure {
+  margin: 0;
+  grid-column: 2;
+  grid-row: 1 / 4;
+  align-self: center;
+  text-align: center;
+}
+.spr-webcap-map {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.85;
+}
+.spr-webcap-map img { width: 100%; height: auto; }
+.spr-webcap-map span {
+  position: absolute;
+  width: 24%;
+  top: 26%;
+  color: #3f392d;
+  font-size: clamp(12px, 1.1vw, 16px);
+  font-weight: 600;
+}
+.spr-webcap-map span:nth-of-type(odd) { left: 0; }
+.spr-webcap-map span:nth-of-type(even) { right: 0; }
+.spr-webcap-map span:nth-of-type(n+3) { top: auto; bottom: 22%; }
+.spr-root .spr-webcap-figure figcaption { margin-top: 18px; font-size: 14px; color: #625e56; }
+@media (min-width:865px) and (max-height:740px) {
+  .spr-root .spr-webcap { padding-block: 36px; }
+  .spr-webcap-row { padding-block: 14px 20px; }
+}
+@media (max-width:864px) {
+  .spr-root .spr-webcap { padding-block: 32px; }
+  .spr-root .spr-webcap .spr-cap-intro { display: block; margin-bottom: 0; padding-bottom: 18px; }
+  .spr-root .spr-webcap .spr-cap-intro p { margin-top: 10px; }
+  .spr-webcap-layout { display: block; overflow-anchor: none; }
+  .spr-webcap-row { grid-template-columns: 22px minmax(0, 1fr); gap: 7px; padding-block: 12px 18px; }
+  .spr-webcap-number { font-size: 14px; }
+  .spr-root .spr-webcap-row h3 { font-size: 20px; }
+  .spr-root .spr-webcap-row p { font-size: 15px; line-height: 1.55; }
+  .spr-root .spr-webcap-row:has([aria-expanded="true"]) { border-color: transparent; padding-bottom: 6px; }
+  .spr-webcap-row [aria-expanded="true"] .spr-webcap-arrow::before { content: "↓"; }
+  .spr-root .spr-webcap-figure { padding-block: 10px 18px; border-bottom: 1px solid var(--spr-webcap-line); }
+  .spr-webcap-map { aspect-ratio: 1.65; max-width: 430px; margin: auto; }
+  .spr-webcap-map img { transform: scale(1.07); }
+  .spr-webcap-map span { width: 28%; top: 6%; font-size: 12px; line-height: 1.25; }
+  .spr-webcap-map span:nth-of-type(n+3) { bottom: 6%; }
+  .spr-root .spr-webcap-figure figcaption { margin-top: 6px; font-size: 12px; }
+}
+@media (max-width:360px) {
+  .spr-webcap-map span { font-size: 11px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spr-webcap-figure.spr-webcap-picked img { animation: spr-webcap-reveal 460ms ease-out; }
+}
+@keyframes spr-webcap-reveal {
+  from { opacity: .75; }
+  to { opacity: 1; }
+}
+.spr-root .spr-webcap h2 { scroll-margin-top: 100px; }

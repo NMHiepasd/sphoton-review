@@ -1,0 +1,46 @@
+<svg viewBox="0 0 640 346" xmlns="http://www.w3.org/2000/svg" fill="none">
+<defs>
+ <radialGradient id="glow"><stop stop-color="#fff9bb"/><stop offset=".27" stop-color="#ffbf24" stop-opacity=".78"/><stop offset="1" stop-color="#edac19" stop-opacity="0"/></radialGradient>
+ <g id="light"><circle r="17" fill="url(#glow)"/><circle r="4.1" stroke="#ac7003" fill="#ffcb43"/><circle r="2.4" fill="#ffffef"/></g>
+ <path id="rails" d="M77 128H119L148 157H180 M77 231H119L149 201H180"/>
+ <g id="channels">
+  <path d="M22 140H115L145 170H161 M42 219H114L143 190H161" stroke="#b8954b" opacity=".52"/>
+  <use href="#rails" stroke="#99600b" stroke-width="1.65"/>
+  <use href="#rails" stroke="#ffcf50" stroke-width="3.5" stroke-linecap="round" stroke-dasharray=".1 12 1 25"/>
+  <path d="M150 60h14m-7 -7v14 M150 281h14m-7 -7v14 M157 82v54m0 88v38" stroke="#b99a5e" stroke-width="1"/>
+ </g>
+</defs>
+<use href="#channels"/><use href="#channels" transform="translate(640 0) scale(-1 1)"/>
+<style>
+ .guide{stroke:#aa8745;stroke-opacity:.45;stroke-width:1;stroke-dasharray:6 5}
+ .fine{stroke:#9a8759;stroke-width:1.35}
+ .gold{stroke:#af7614}
+ .points{stroke:#efb63c;stroke-width:3.4;stroke-dasharray:.1 9}
+ </style><g stroke="#303337" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+ <path class="guide" d="M194 77H446Q466 77 466 97V249Q466 269 446 269H194Q174 269 174 249V97Q174 77 194 77Z"/>
+ <path d="M180 143V102Q180 85 197 85H443Q460 85 460 102V143M180 215V245Q180 261 197 261H443Q460 261 460 245V215M180 143V215M460 143V215M181 120H459"/>
+ <path class="gold" d="M180 125V102Q180 85 197 85H223M414 261H443Q460 261 460 245V221"/>
+ <path class="points" d="M182 120H253M387 120H458"/>
+ <path class="fine" d="M198 104h9m8 0h9m8 0h9M401 104h40"/>
+
+ <path class="fine" d="M180 157H213L238 180H266M180 201H266M460 157H427L402 180H375M460 201H375"/>
+ <rect x="207" y="141" width="45" height="33" rx="4"/>
+ <path class="fine" d="M207 151h45m-34 7h5m7 0h5m7 0h4m-28 8h5m7 0h5m7 0h4"/>
+ <path d="M265 153h15l11 54h61m-65-36h69l-9 25h-54"/>
+ <path class="gold" d="M291 207h45m-31-35h24"/>
+ <circle cx="302" cy="220" r="5"/><circle cx="340" cy="220" r="5"/>
+ <path d="M374 189l20-11 20 11v23l-20 11-20-11zm0 0l20 11 20-11m-20 11v23"/>
+ <path class="fine" d="M414 211l18-10v-23l-18-10-19 10m19 10 18-10m-18 10-10-5"/>
+ <path class="gold" d="M406 185l-20 11v9"/>
+</g><use href="#light" x="77" y="128"/>
+<use href="#light" x="563" y="128"/>
+<use href="#light" x="77" y="231"/>
+<use href="#light" x="563" y="231"/>
+<use href="#light" x="180" y="157"/>
+<use href="#light" x="460" y="157"/>
+<use href="#light" x="180" y="201"/>
+<use href="#light" x="460" y="201"/>
+<use href="#light" x="180" y="103"/>
+<use href="#light" x="460" y="245"/>
+<use href="#light" x="290" y="207"/>
+<use href="#light" x="356" y="171"/></svg>

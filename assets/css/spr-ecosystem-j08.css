@@ -137,3 +137,62 @@
  .spr-root #tri-thuc .spr-network-grid>div+div ul{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
  .spr-root #tri-thuc .spr-network-grid>div+div li{min-height:6.5rem;padding:1rem}
 }
+
+/* V11-r01: unify socio-political cards to white surface and place investment ecosystem on ivory with high-contrast links. */
+.spr-root #tri-thuc li{
+  background:#ffffff;
+  border-color:var(--spr-rule);
+  color:var(--spr-text);
+}
+.spr-root #tri-thuc .spr-network-grid>div+div li{
+  background:#ffffff;
+  border-color:var(--spr-rule);
+  color:var(--spr-text);
+}
+.spr-root #tri-thuc li small{
+  color:var(--spr-muted);
+}
+
+.spr-root #he-sinh-thai{
+  --spr-text:#151412;
+  --spr-muted:#524d45;
+  --spr-rule:#ded8ca;
+  --spr-accent:#855806;
+  background:var(--spr-ivory);
+  color:var(--spr-text);
+  border-top:1px solid var(--spr-rule);
+  border-bottom:1px solid var(--spr-rule);
+}
+.spr-root #he-sinh-thai .spr-about__block>p{
+  color:var(--spr-muted);
+}
+.spr-root #he-sinh-thai .spr-about__ventures article{
+  background:#ffffff;
+  border-color:var(--spr-rule);
+  color:var(--spr-text);
+}
+.spr-root #he-sinh-thai .spr-venture-mark{
+  background:#ffffff;
+  border-radius:.45rem;
+}
+.spr-root #he-sinh-thai .spr-about__ventures article h3{
+  color:var(--spr-text);
+}
+.spr-root #he-sinh-thai article p{
+  color:var(--spr-muted);
+}
+.spr-root #he-sinh-thai .spr-venture-mark-links{
+  border-top-color:var(--spr-rule);
+}
+.spr-root #he-sinh-thai .spr-venture-mark-links a{
+  color:var(--spr-bronze);
+}
+@media(hover:hover) and (pointer:fine){
+  .spr-root #he-sinh-thai .spr-venture-mark-links a:hover{
+    color:var(--spr-text);
+  }
+}
+.spr-root #he-sinh-thai .spr-venture-mark-links a:focus-visible{
+  outline:2px solid var(--spr-bronze);
+  outline-offset:2px;
+}

@@ -1312,12 +1312,6 @@
 .wd-map{contain:layout paint}
 .wd-system:not([data-live]) .wd-stream,.wd-system:not([data-live]) .wd-breathe{display:none}
 
-/* V06: give the four ERP capabilities priority over the decorative photon map. */
-.spr-root [data-product="workdone"] .wd-map img { opacity:.72; }
-.spr-root [data-product="workdone"] .wd-stream { opacity:.7; }
-.spr-root [data-product="workdone"] .wd-note b { font-size:1rem; }
-.spr-root [data-product="workdone"] .wd-note strong { font-size:1.25rem; }
-.spr-root [data-product="workdone"] .wd-note span { color:#e7e4de; font-size:1rem; }
 
 
 .wd-s0{--path:wd-stream0}
@@ -1760,3 +1754,19 @@ html:has(#spr-project-view[open]){overflow:hidden}
 #f04-flow-smartclinic[data-play] .packet.end{--dx:265px;--dy:39px}
 @media(max-width:850px){#f04-flow-smartclinic .packet{display:none}}
 @media(prefers-reduced-motion:reduce){.spr-root [data-product=smartclinic] *{animation:none!important;transition:none!important}}
+
+/* Shared product hero hierarchy */
+.spr-root .f04-panel .wd-hero .wd-map img { opacity:.58; }
+.spr-root .f04-panel .wd-hero .spr-core-flux::before,
+.spr-root .f04-panel .wd-hero .wd-stream { opacity:.55; }
+.spr-root .f04-panel .wd-hero.spr-f5-hero [data-live] .spr-core-star { background:radial-gradient(closest-side,#fff5c538,#e8bd5112,transparent); }
+.spr-root .f04-panel .wd-hero .wd-caption { color:#9e9a91; }
+.spr-root .f04-panel .wd-hero :is(.spr-f5-lead,.f04-hero__lead) { color:#ebe8e2; }
+.spr-root .f04-panel .wd-hero .wd-note { align-items:start; gap:7px 12px; }
+.spr-root .f04-panel .wd-hero .wd-note b { color:#f6cf6a; font-size:1rem; }
+.spr-root .f04-panel .wd-hero .wd-note strong { color:#ffffff; font-size:clamp(1.25rem,1.45vw,1.375rem); line-height:1.24; }
+.spr-root .f04-panel .wd-hero .wd-note span { color:#f3f0ea; font-size:1.03125rem; line-height:1.56; }
+
+@media (max-width:850px) {
+  .spr-root .f04-panel .wd-hero .wd-map img { opacity:.60; }
+}

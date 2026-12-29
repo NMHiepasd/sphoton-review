@@ -121,7 +121,7 @@
   .spr-webcap-figure.spr-webcap-picked :is(img, svg) { animation: spr-webcap-reveal 460ms ease-out; }
 }
 @keyframes spr-webcap-reveal {
-  from { opacity: .75; }
+  from { opacity: .75; translate: 0 var(--spr-entry, 0px); }
   to { opacity: 1; }
 }
 .spr-root .spr-webcap h2 { scroll-margin-top: 100px; }
@@ -152,10 +152,11 @@
 .spr-webcap-row:nth-of-type(5) { grid-row: 5; }
 .spr-webcap-row:nth-of-type(6) { grid-row: 6; }
 .spr-webcap-layout--six { --spr-webcap-count: 6; }
-@media (min-width:865px) and (min-height:741px) {
+@media (min-width:865px) {
   .spr-root .spr-webcap-layout--six .spr-webcap-figure {
     position: sticky;
-    top: 106px;
+    top: clamp(106px, var(--spr-pin, 106px), 32svh);
+    margin-top: var(--spr-follow, 0px);
     align-self: start;
   }
 }

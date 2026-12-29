@@ -413,3 +413,10 @@
     text-align: left;
   }
 }
+
+/* Keep the dark edges of the existing art from forming a rectangle on the charcoal surface. */
+.spr-root .spr-products--home .spr-core-art img {
+  mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent),
+              linear-gradient(to bottom, transparent, #000 3%, #000 97%, transparent);
+  mask-composite: intersect;
+}

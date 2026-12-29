@@ -120,19 +120,19 @@
   outline: 2px solid #845600;
   outline-offset: 3px;
 }
-.spr-root #hop-tac [data-circuit=partners][data-active] dt {
-  color: #5c4314;
-}
-.spr-root #hop-tac [data-circuit=partners][data-active] .entry.is-active dt {
+.spr-root #hop-tac [data-circuit=partners] dt {
   color: #151412;
 }
-.spr-root #hop-tac [data-circuit=partners][data-active] .entry.is-active dt b,
-.spr-root #hop-tac [data-circuit=partners][data-active] .ports b.is-active {
+.spr-root #hop-tac [data-circuit=partners] .entry.is-active dt {
+  color: #845600;
+}
+.spr-root #hop-tac [data-circuit=partners] .entry.is-active dt b,
+.spr-root #hop-tac [data-circuit=partners] .ports b.is-active {
   background: #f7d67f;
   border-color: #b87b11;
   color: #382605;
 }
-.spr-root #hop-tac [data-circuit=partners][data-active] svg .partner-branch {
+.spr-root #hop-tac [data-circuit=partners]:is([data-active="0"],[data-active="1"],[data-active="2"]) svg .partner-branch {
   opacity: .26;
 }
 .spr-root #hop-tac [data-circuit=partners][data-active="0"] svg .partner-branch[data-branch="0"],
@@ -142,21 +142,22 @@
 }
 @media (hover:hover) and (pointer:fine) {
   .spr-root #hop-tac [data-circuit=partners] .entry:not(.is-active) .spr-partner-pick:hover {
-    color: #151412;
+    color: #845600;
   }
   .spr-root #hop-tac [data-circuit=partners] .entry:not(.is-active):hover dt b {
     border-color: #b87b11;
-    background: #fff3cf;
+    background: #f7d67f;
+    color: #382605;
   }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .spr-root #hop-tac [data-circuit=partners][data-active] svg .partner-branch {
+  .spr-root #hop-tac [data-circuit=partners] svg .partner-branch {
     transition: opacity 220ms ease;
   }
-  .spr-root #hop-tac [data-circuit=partners][data-active] dt {
+  .spr-root #hop-tac [data-circuit=partners] dt {
     transition: color 180ms ease;
   }
-  .spr-root #hop-tac [data-circuit=partners][data-active] :is(dt b, .ports b) {
+  .spr-root #hop-tac [data-circuit=partners] :is(dt b, .ports b) {
     transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
   }
 }

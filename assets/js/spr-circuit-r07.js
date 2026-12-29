@@ -178,27 +178,43 @@ for(const s of partnerBoxes){
  const ports=[...s.querySelectorAll('.ports b')]
  if(!entries.length||triggers.some(t=>!t))continue
  let currentIdx=-1
+ let hoverIdx=-1
+ let pinnedIdx=-1
  let manualLockUntil=0
 
+ function hasFocusVisible(){
+  const ae=document.activeElement
+  return Boolean(ae&&s.contains(ae)&&ae.matches('.spr-partner-pick:focus-visible'))
+ }
+
  function setActive(idx,opts={}){
-  if(idx<0||idx>=entries.length)return
+  if(idx<-1||idx>=entries.length)return
   const changed=idx!==currentIdx
   currentIdx=idx
-  s.dataset.active=String(idx)
+  if(idx<0)s.removeAttribute('data-active')
+  else s.dataset.active=String(idx)
   entries.forEach((e,i)=>e.classList.toggle('is-active',i===idx))
   triggers.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===idx?'true':'false'))
   ports.forEach((p,i)=>p.classList.toggle('is-active',i===idx))
-  if(opts.pulse&&(changed||opts.force))pulsePartnerBranch(s,idx)
+  if(idx>=0&&opts.pulse&&(changed||opts.force))pulsePartnerBranch(s,idx)
  }
 
- setActive(0,{pulse:false})
+ setActive(-1,{pulse:false})
 
  entries.forEach((entry,i)=>{
   const btn=triggers[i]
   entry.addEventListener('pointerenter',ev=>{
    if(ev.pointerType==='mouse'){
+    hoverIdx=i
     manualLockUntil=performance.now()+1200
     setActive(i,{pulse:true})
+   }
+  })
+  entry.addEventListener('pointerleave',ev=>{
+   if(ev.pointerType==='mouse'&&hoverIdx===i){
+    hoverIdx=-1
+    if(pinnedIdx>=0)setActive(pinnedIdx,{pulse:false})
+    else if(!hasFocusVisible())setActive(-1,{pulse:false})
    }
   })
   btn.addEventListener('focus',()=>{
@@ -207,11 +223,31 @@ for(const s of partnerBoxes){
     setActive(i,{pulse:true})
    }
   })
+  btn.addEventListener('blur',()=>{
+   requestAnimationFrame(()=>{
+    if(!hasFocusVisible()){
+     if(hoverIdx>=0)setActive(hoverIdx,{pulse:false})
+     else if(pinnedIdx>=0)setActive(pinnedIdx,{pulse:false})
+     else setActive(-1,{pulse:false})
+    }
+   })
+  })
   btn.addEventListener('click',()=>{
    manualLockUntil=performance.now()+2500
-   setActive(i,{pulse:true,force:true})
+   if(pinnedIdx===i){
+    pinnedIdx=-1
+    setActive(hoverIdx>=0?hoverIdx:-1,{pulse:false})
+   }else{
+    pinnedIdx=i
+    setActive(i,{pulse:true,force:true})
+   }
   })
   btn.addEventListener('keydown',ev=>{
+   if(ev.key==='Escape'){
+    pinnedIdx=-1
+    setActive(hoverIdx>=0?hoverIdx:-1,{pulse:false})
+    return
+   }
    let next=-1
    if(ev.key==='ArrowDown'||ev.key==='ArrowRight')next=(i+1)%triggers.length
    else if(ev.key==='ArrowUp'||ev.key==='ArrowLeft')next=(i-1+triggers.length)%triggers.length
@@ -220,10 +256,18 @@ for(const s of partnerBoxes){
    if(next>=0){
     ev.preventDefault()
     manualLockUntil=performance.now()+2500
+    pinnedIdx=next
     triggers[next].focus()
     setActive(next,{pulse:true})
    }
   })
+ })
+
+ document.addEventListener('pointerdown',ev=>{
+  if(pinnedIdx>=0&&!s.contains(ev.target)){
+   pinnedIdx=-1
+   if(hoverIdx<0&&!hasFocusVisible())setActive(-1,{pulse:false})
+  }
  })
 
  // On narrow/touch stacked layout, gently follow the central reading band once scroll settles without requiring a tap and without looping at rest.

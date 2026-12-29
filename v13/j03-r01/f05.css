@@ -1312,6 +1312,13 @@
 .wd-map{contain:layout paint}
 .wd-system:not([data-live]) .wd-stream,.wd-system:not([data-live]) .wd-breathe{display:none}
 
+/* V06: give the four ERP capabilities priority over the decorative photon map. */
+.spr-root [data-product="workdone"] .wd-map img { opacity:.72; }
+.spr-root [data-product="workdone"] .wd-stream { opacity:.7; }
+.spr-root [data-product="workdone"] .wd-note b { font-size:1rem; }
+.spr-root [data-product="workdone"] .wd-note strong { font-size:1.25rem; }
+.spr-root [data-product="workdone"] .wd-note span { color:#e7e4de; font-size:1rem; }
+
 
 .wd-s0{--path:wd-stream0}
 @keyframes wd-stream0{

@@ -1,0 +1,556 @@
+/* sPhoton v1.5 · W06-r07 Home Cluster 1 (Hero -> Metrics -> Product Constellation B / B2)
+ * Integrates approved W06-r06 WebGL prototype (B/B2 layout, r03b photon material, r04b continuous
+ * dimmed sky & -20% brightness, r05/r06 CSS sticky scrollytelling) with W04 widget contract,
+ * strict CSP compliance (zero inline styles), zero-CLS markup, and B2B product detail links.
+ */
+
+body.spr-root[data-w06-c1] {
+  scroll-behavior: auto !important;
+}
+
+/* 1. Scoped Cluster 1 stage: continuous r04b cosmic sky across Hero + Metrics + Solutions (no section seam) */
+.spr-root[data-w06-c1] .spr-w06-stage {
+  --w06-sky: url(/assets/images/home-sky/e08-r08-d1.webp);
+  position: relative;
+  isolation: isolate;
+  background: var(--spr-dark) !important;
+  overflow: clip;
+}
+@media (max-width: 900px) {
+  .spr-root[data-w06-c1] .spr-w06-stage {
+    --w06-sky: url(/assets/images/home-sky/e08-r08-m1.webp);
+  }
+}
+.spr-root[data-w06-c1] .spr-w06-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--w06-sky) 53% center / cover no-repeat;
+  opacity: 0.46;
+  filter: saturate(0.58);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.88) 20%, rgba(0, 0, 0, 0.37) 48%, rgba(0, 0, 0, 0.32) 65%, rgba(0, 0, 0, 0.52) 80%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.88) 20%, rgba(0, 0, 0, 0.37) 48%, rgba(0, 0, 0, 0.32) 65%, rgba(0, 0, 0, 0.52) 80%, transparent 100%);
+}
+
+/* 2. Hero & Metrics cleanup: seamless dark surface, silence legacy idle loops, keep Hero WebP as instant LCP */
+.spr-root[data-w06-c1] .spr-w06-stage [data-spr-hero-copy] {
+  transform: none !important;
+}
+.spr-root[data-w06-c1] .spr-w06-stage #home,
+.spr-root[data-w06-c1] .spr-w06-stage #san-pham.draw {
+  position: relative;
+  z-index: 2;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+.spr-root[data-w06-c1] .spr-w06-stage #home .spr-hero__lead,
+.spr-root[data-w06-c1] .spr-w06-stage #home .spr-metrics {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  clip-path: none !important;
+  overflow: visible !important;
+}
+.spr-root[data-w06-c1] .spr-w06-stage #home::before,
+.spr-root[data-w06-c1] .spr-w06-stage #home::after,
+.spr-root[data-w06-c1] .spr-w06-stage #home .spr-hero__lead::before,
+.spr-root[data-w06-c1] .spr-w06-stage #home .spr-hero__lead::after,
+.spr-root[data-w06-c1] .spr-w06-stage #home .spr-metrics::before,
+.spr-root[data-w06-c1] .spr-w06-stage #home .spr-metrics::after,
+.spr-root[data-w06-c1] .spr-w06-stage #home .spr-metrics div::before,
+.spr-root[data-w06-c1] .spr-w06-stage #home .sky8,
+.spr-root[data-w06-c1] .spr-w06-stage .spr-photon,
+.spr-root[data-w06-c1] .spr-w06-stage .spr-tail,
+.spr-root[data-w06-c1] .spr-w06-stage .spark8,
+.spr-root[data-w06-c1] .spr-w06-stage #san-pham.draw::before,
+.spr-root[data-w06-c1] .spr-w06-stage #san-pham.draw::after {
+  display: none !important;
+  animation: none !important;
+}
+.spr-root[data-w06-c1] .spr-w06-stage #home .spr-orbit {
+  visibility: visible !important;
+  animation: none !important;
+}
+.spr-root[data-w06-c1] .spr-w06-stage #home .spr-orbit img,
+.spr-root[data-w06-c1] .spr-w06-stage .w06-still {
+  opacity: 1 !important;
+  filter: brightness(0.85) !important;
+}
+.spr-root[data-w06-c1] .spr-w06-stage #home .spr-orbit img {
+  aspect-ratio: 1 / 1;
+}
+.spr-root[data-w06-c1] .spr-w06-stage.is-live #home .spr-orbit,
+.spr-root[data-w06-c1] .spr-w06-stage.is-live .w06-still {
+  visibility: hidden !important;
+}
+.spr-root[data-w06-c1] .spr-w06-stage.is-live .w06-still img {
+  display: none !important;
+}
+
+.spr-root[data-w06-c1] .spr-w06-stage #home .spr-metrics {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)) !important;
+  gap: 18px 24px !important;
+}
+@media (max-width: 800px) {
+  .spr-root[data-w06-c1] .spr-w06-stage #home .spr-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+}
+.spr-root[data-w06-c1] .spr-w06-stage #home .spr-metrics div {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  min-width: 0;
+  opacity: 1 !important;
+  transform: none !important;
+}
+.spr-root[data-w06-c1] .spr-w06-stage #home .spr-metrics dd {
+  color: var(--spr-ivory) !important;
+  opacity: 1 !important;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.spr-root[data-w06-c1] .spr-w06-stage #home .spr-metrics dt {
+  color: var(--spr-ivory) !important;
+  opacity: 0.84 !important;
+  overflow-wrap: anywhere;
+}
+
+/* Soft radial text readability halos (r04b/r06 calibrated opacity .38) */
+.spr-root[data-w06-c1] .spr-w06-stage .spr-metrics div,
+.spr-root[data-w06-c1] .spr-w06-stage .draw h2,
+.spr-root[data-w06-c1] .spr-w06-stage .draw .intro,
+.spr-root[data-w06-c1] .spr-w06-stage .star,
+.spr-root[data-w06-c1] .spr-w06-stage [data-spr-hero-copy] {
+  position: relative;
+  isolation: isolate;
+  text-shadow: 0 1px 5px var(--spr-dark);
+}
+.spr-root[data-w06-c1] .spr-w06-stage .spr-metrics div::after,
+.spr-root[data-w06-c1] .spr-w06-stage .draw h2::before,
+.spr-root[data-w06-c1] .spr-w06-stage .draw .intro::before,
+.spr-root[data-w06-c1] .spr-w06-stage .star::before,
+.spr-root[data-w06-c1] .spr-w06-stage [data-spr-hero-copy]::before {
+  display: block !important;
+  content: "";
+  position: absolute;
+  inset: -40% -18%;
+  background: radial-gradient(ellipse, rgba(12, 12, 12, 0.94) 5%, transparent 72%);
+  opacity: 0.38;
+  z-index: -1;
+  pointer-events: none;
+  border: 0 !important;
+}
+.spr-root[data-w06-c1] .spr-w06-stage .spr-metrics div::after {
+  width: auto !important;
+  height: auto !important;
+  inset: -50% -12% !important;
+  transform: none !important;
+}
+
+/* 3. Sticky Constellation Track & WebGL Canvas Track (r06 CSS sticky architecture) */
+.spr-root[data-w06-c1] .w06-track {
+  position: relative;
+  z-index: 2;
+}
+.spr-root[data-w06-c1] .w06-track::after {
+  content: "";
+  display: block;
+  height: var(--run, 0px);
+}
+.spr-root[data-w06-c1] .w06-flow-track {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.spr-root[data-w06-c1] .w06-flow-track #w06-gl {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-height: none;
+  display: block;
+  pointer-events: none;
+  will-change: transform;
+}
+.spr-root[data-w06-c1] .w06-flow-track #w06-gl[hidden] {
+  display: none !important;
+}
+
+/* 4. Product Constellation B (Desktop > 900px) & B2 (Mobile <= 900px) */
+.spr-root[data-w06-c1] .w06-track #san-pham.draw {
+  position: sticky;
+  top: var(--pin, auto);
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 20px 40px 16px;
+  scroll-margin-top: 80px;
+  text-align: center;
+  color: var(--spr-ivory);
+}
+.spr-root[data-w06-c1] .w06-track .draw h2 {
+  font-size: clamp(32px, 5.4svh, 55px) !important;
+  line-height: 1.13 !important;
+  letter-spacing: -0.04em;
+  margin: 0 !important;
+  color: var(--spr-ivory) !important;
+}
+.spr-root[data-w06-c1] .w06-track .draw p {
+  margin: 0;
+  color: var(--spr-ivory);
+  line-height: 1.55;
+}
+.spr-root[data-w06-c1] .w06-track .draw .intro {
+  margin: 10px 0 0;
+  opacity: 0.82;
+  font-size: 18px;
+}
+
+.spr-root[data-w06-c1] .w06-track .plane {
+  position: relative;
+  height: clamp(296px, 45svh, 470px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: space-between;
+  row-gap: 28px;
+  padding: min(5vh, 4.5%) 0;
+}
+.spr-root[data-w06-c1] .w06-track .plane[data-empty="true"] {
+  height: auto;
+  display: block;
+  padding: 24px 0;
+}
+
+.spr-root[data-w06-c1] .w06-track .star {
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+  min-height: 50px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+.spr-root[data-w06-c1] .w06-track .star:nth-of-type(even) {
+  justify-self: end;
+  text-align: right;
+}
+.spr-root[data-w06-c1] .w06-track .star .spr-product-name {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(19px, 1.92vw, 29px) !important;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  color: var(--spr-ivory);
+  overflow-wrap: anywhere;
+}
+.spr-root[data-w06-c1] .w06-track .star:nth-of-type(even) .spr-product-name {
+  flex-direction: row-reverse;
+}
+
+/* Product mark icons matched by data-key as well as ID (W04 reorder / dynamic ID resilience) */
+.spr-root[data-w06-c1] #san-pham [data-key="workdone"] .spr-product-name::before {
+  background-image: url(/assets/images/h24-r01/workdone-logo.png);
+  background-size: auto 135.294118%;
+  background-position: -2.655882em -0.432353em;
+}
+.spr-root[data-w06-c1] #san-pham [data-key="ecom"] .spr-product-name::before {
+  background-image: url(/assets/images/h24-r01/ecom-logo.png);
+  background-position: left -0.06em;
+}
+.spr-root[data-w06-c1] #san-pham [data-key="chat"] .spr-product-name::before {
+  background-image: url(/assets/images/h24-r01/chat-logo.png);
+}
+.spr-root[data-w06-c1] #san-pham [data-key="clinic"] .spr-product-name::before {
+  background-image: url(/assets/images/h24-r01/clinic-logo.png);
+}
+.spr-root[data-w06-c1] #san-pham .star:not([data-key="workdone"], [data-key="ecom"], [data-key="chat"], [data-key="clinic"]) .spr-product-name::before {
+  flex: 0 0 0.72em;
+  width: 0.72em;
+  height: 0.72em;
+  border: 2px solid var(--spr-gold);
+  transform: rotate(45deg);
+}
+
+.spr-root[data-w06-c1] .w06-track .star:hover .spr-product-name,
+.spr-root[data-w06-c1] .w06-track .star:focus-visible .spr-product-name,
+.spr-root[data-w06-c1] .w06-track #san-pham.draw button.star.active b.spr-product-name {
+  color: var(--spr-gold) !important;
+}
+.spr-root[data-w06-c1] .w06-track button:focus-visible,
+.spr-root[data-w06-c1] .w06-track a:focus-visible {
+  outline: 2px solid var(--spr-gold);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.spr-root[data-w06-c1] .w06-track .star small {
+  display: block;
+  opacity: 0.78;
+  margin-top: 6px;
+  font-size: 16px;
+  color: var(--spr-ivory);
+}
+.spr-root[data-w06-c1] .w06-track .star.active small {
+  opacity: 1;
+}
+.spr-root[data-w06-c1] .w06-track .star i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  top: 30%;
+  left: calc(100% + 28px);
+  border-radius: 50%;
+  background: var(--spr-gold);
+  opacity: 0.4;
+}
+.spr-root[data-w06-c1] .w06-track .star:nth-of-type(even) i {
+  left: -34px;
+}
+.spr-root[data-w06-c1] .w06-track .star.active i {
+  opacity: 1;
+  box-shadow: 0 0 10px var(--spr-gold);
+}
+
+@media (min-width: 901px) {
+  .spr-root[data-w06-c1] .w06-track .star.active::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    height: 2px;
+    width: 42px;
+    background: var(--spr-gold);
+  }
+  .spr-root[data-w06-c1] .w06-track .star.active:nth-of-type(even)::after {
+    right: 0;
+    left: auto;
+  }
+}
+
+/* Center static / fallback constellation target box (#stillERP / .w06-still) */
+.spr-root[data-w06-c1] .w06-track .w06-still {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  aspect-ratio: 1 / 1;
+  width: min(33vw, 41svh, 408px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.spr-root[data-w06-c1] .w06-track .w06-still img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.spr-root[data-w06-c1] .w06-track .w06-still img[hidden] {
+  display: none !important;
+}
+
+/* W04 missing-media & zero-item fallback frames */
+.w06-wire-fallback,
+.w06-empty-box {
+  display: none;
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  border: 1px solid var(--spr-rule);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.02);
+  place-items: center;
+  padding: 16px;
+  text-align: center;
+}
+.w06-still[data-media-fallback="1"] .w06-wire-fallback,
+.plane[data-empty="true"] .w06-empty-box {
+  display: grid;
+}
+.w06-wire-fallback__badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid var(--spr-rule);
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--spr-gold);
+}
+
+.spr-root[data-w06-c1] .w06-track .draw .w06-illust-note {
+  position: absolute;
+  font-size: 12px;
+  font-style: normal;
+  opacity: 0.72;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  color: var(--spr-ivory);
+  pointer-events: none;
+}
+
+/* Active product description + B2B detail link directly underneath (zero-CLS grid stack) */
+.spr-root[data-w06-c1] .w06-track .detail {
+  display: grid;
+  margin: 0 auto;
+  max-width: 760px;
+  min-height: 0;
+}
+.spr-root[data-w06-c1] .w06-track .detail article {
+  grid-area: 1 / 1;
+}
+.spr-root[data-w06-c1] .w06-track .detail article[hidden] {
+  display: block !important;
+  visibility: hidden;
+  pointer-events: none;
+}
+.spr-root[data-w06-c1] .w06-track .detail strong {
+  display: block;
+  color: var(--spr-gold);
+  margin: 0 0 6px;
+  font-size: 21px;
+  line-height: 1.28;
+}
+.spr-root[data-w06-c1] .w06-track .detail p {
+  font-size: 17px;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.spr-root[data-w06-c1] .w06-track .detail .w06-detail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 2px;
+  padding: 4px 2px;
+  color: var(--spr-gold) !important;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.spr-root[data-w06-c1] .w06-track .detail .w06-detail-link:hover {
+  color: var(--spr-ivory) !important;
+}
+
+/* Mobile B2 — Semi-orbital Constellation (<= 900px) */
+@media (max-width: 900px) {
+  .spr-root[data-w06-c1] .w06-track #san-pham.draw {
+    padding: 16px 6% 18px;
+    text-align: left;
+  }
+  .spr-root[data-w06-c1] .w06-track .draw h2 {
+    font-size: clamp(26px, 7vw, 36px) !important;
+  }
+  .spr-root[data-w06-c1] .w06-track .draw .intro {
+    font-size: 15px;
+    margin-top: 6px;
+  }
+  .spr-root[data-w06-c1] .w06-track .plane {
+    height: auto;
+    padding: clamp(192px, min(58vw, 29svh), 290px) 0 0;
+    column-gap: 4%;
+    row-gap: 4px;
+    grid-template-columns: 48% 48%;
+    align-items: center;
+  }
+  .spr-root[data-w06-c1] .w06-track .star,
+  .spr-root[data-w06-c1] .w06-track .star:nth-of-type(even) {
+    width: 100%;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    justify-self: start;
+    text-align: left;
+  }
+  .spr-root[data-w06-c1] .w06-track .star:nth-of-type(even) .spr-product-name {
+    flex-direction: row;
+  }
+  .spr-root[data-w06-c1] .w06-track .star .spr-product-name {
+    font-size: clamp(12.5px, 3.7vw, 18px) !important;
+    gap: 6px;
+    line-height: 1.22;
+  }
+  .spr-root[data-w06-c1] .w06-track .star small,
+  .spr-root[data-w06-c1] .w06-track .star i {
+    display: none;
+  }
+  .spr-root[data-w06-c1] .w06-track .star.active::after {
+    content: "";
+    position: absolute;
+    bottom: 1px;
+    left: 0;
+    width: 48px;
+    height: 2px;
+    background: var(--spr-gold);
+  }
+  .spr-root[data-w06-c1] .w06-track .w06-still {
+    top: calc((100% - 96px) * 0.44);
+    width: clamp(174px, min(56vw, 26svh), 265px);
+  }
+  .spr-root[data-w06-c1] .w06-track .draw .w06-illust-note {
+    bottom: 100px;
+    text-align: center;
+  }
+  .spr-root[data-w06-c1] .w06-track .detail {
+    border-top: 1px solid var(--spr-rule);
+    margin-top: 8px;
+    padding-top: 10px;
+    min-height: 0;
+  }
+  .spr-root[data-w06-c1] .w06-track .detail strong {
+    font-size: 19px;
+    margin-bottom: 4px;
+  }
+  .spr-root[data-w06-c1] .w06-track .detail p {
+    font-size: 15.5px;
+    text-wrap: initial;
+  }
+}
+
+/* Reduced motion & static mode safety */
+@media (prefers-reduced-motion: reduce) {
+  .spr-root[data-w06-c1] .w06-flow-track #w06-gl {
+    display: none !important;
+  }
+}
+html[data-spr-mode="static"] .w06-flow-track #w06-gl,
+body.spr-reduced .w06-flow-track #w06-gl,
+body[data-spr-static] .w06-flow-track #w06-gl {
+  display: none !important;
+}
+
+/* CSP-safe No-JS fallback (zero inline <noscript><style>): stack all 4 product descriptions cleanly */
+@media (scripting: none) {
+  .spr-root[data-w06-c1] .w06-track #san-pham.draw {
+    position: relative;
+    top: auto;
+  }
+  .spr-root[data-w06-c1] .w06-track .detail {
+    display: grid;
+    gap: 20px;
+    margin-top: 16px;
+    text-align: left;
+  }
+  .spr-root[data-w06-c1] .w06-track .detail article,
+  .spr-root[data-w06-c1] .w06-track .detail article[hidden] {
+    grid-area: auto;
+    display: block !important;
+    visibility: visible !important;
+    pointer-events: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--spr-rule);
+  }
+}

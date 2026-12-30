@@ -29,9 +29,11 @@
     <link rel="stylesheet" href="/assets/css/spr-screen-f06.css">
     <link rel="stylesheet" href="/assets/css/spr-motion-v14.css">
     <link rel="stylesheet" href="/assets/css/spr-home-u07.css">
+    <link rel="stylesheet" href="/assets/css/spr-home-w06.css">
     <script defer src="/assets/js/spr-motion-v14.js"></script>
+    <script defer src="/assets/js/spr-home-w06.js"></script>
 </head>
-<body data-sky="b" data-field="b1" class="spr-root spr-surface--dark" data-spr-design="plex" data-spr-template="home" data-spr-space-motif="full-dragon" data-spr-space-density="full" data-spr-space-scroll="sync">
+<body data-w06-c1 data-sky="b" data-field="b1" class="spr-root spr-surface--dark" data-spr-design="plex" data-spr-template="home" data-spr-space-motif="full-dragon" data-spr-space-density="full" data-spr-space-scroll="sync">
     <a class="spr-skip" href="#spr-main">Đến nội dung chính</a>
     <header class="spr-head" data-spr-header>
     <div class="spr-container">
@@ -62,8 +64,8 @@
     </div>
 </header>
         <main id="spr-main" tabindex="-1">
-
-        <section id="home" class="spr-hero" data-spr-capacity aria-labelledby="spr-headline">
+        <div id="w06-stage" class="spr-w06-stage" data-spr-flow-root>
+        <section id="home" class="spr-hero" data-spr-scene="hero" data-spr-shape="orbit" data-spr-capacity aria-labelledby="spr-headline">
     <div class="spr-container">
         <div class="spr-hero__lead">
             <div data-spr-hero-copy>
@@ -76,7 +78,7 @@
                 </div>
             </div>
                         <span class="sky8" aria-hidden="true"><i class="z0"></i><i class="z1"></i><i class="z2"></i><i class="z3"></i><span class="light9"><b></b><b></b></span></span>
-                        <div class="spr-hero__art" data-spr-motion>
+                        <div class="spr-hero__art">
                     <svg class="spr-photon" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true" focusable="false" fill="none">
         <defs>
             <linearGradient id="spr-light-hero-trace" x1="0" y1="0" x2="1" y2="0">
@@ -111,20 +113,20 @@
                 </div>
             </div>
         </div>
-            <dl class="spr-metrics spr-metrics--capacity" data-spr-metrics>
-                    <div>
+            <dl class="spr-metrics spr-metrics--capacity" data-spr-metrics data-spr-scene="metrics">
+                    <div data-spr-counted="1">
                 <dt>Đồng hành từ 2014</dt>
                 <dd>12 năm</dd>
             </div>
-                    <div>
+                    <div data-spr-counted="1">
                 <dt>Dự án hoàn thành</dt>
                 <dd>300+</dd>
             </div>
-                    <div>
+                    <div data-spr-counted="1">
                 <dt>Khách hàng và đối tác</dt>
                 <dd>100+</dd>
             </div>
-                    <div>
+                    <div data-spr-counted="1">
                 <dt>Chuyên gia công nghệ</dt>
                 <dd>20+</dd>
             </div>
@@ -132,51 +134,66 @@
         </div>
 </section>
 <span class="spr-anchor" id="giai-phap" aria-hidden="true"></span>
-            <section id="san-pham" class="spr-products spr-products--home spr-solutions spr-night" tabindex="-1" aria-labelledby="spr-products-title">
-        <div class="spr-container">
-            <div class="spr-solutions__intro" data-spr-reveal>
-                <h2 id="spr-products-title">Giải pháp công nghệ</h2>
-                
+            <div id="w06-track" class="w06-track">
+            <section id="san-pham" class="draw spr-products spr-products--home spr-solutions spr-night" data-spr-scene="solutions" tabindex="-1" aria-labelledby="spr-products-title">
+                <span id="du-an" aria-hidden="true"></span>
+                <h2 id="spr-products-title" data-spr-avoid>Giải pháp công nghệ</h2>
+                <p class="intro" data-spr-avoid>Sản phẩm sẵn sàng triển khai, tích hợp AI</p>
+                <div class="plane" data-w06-plane>
+                    <button type="button" class="star active" id="product-workdone" data-key="workdone" aria-pressed="true" aria-controls="w06-panel-workdone">
+                        <b class="spr-product-name">WorkdoneERP</b>
+                        <small>Quản trị doanh nghiệp</small>
+                        <i aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="star" id="product-ecom" data-key="ecom" aria-pressed="false" aria-controls="w06-panel-ecom">
+                        <b class="spr-product-name">sPhoton eCom</b>
+                        <small>Thương mại điện tử</small>
+                        <i aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="star" id="product-chat" data-key="chat" aria-pressed="false" aria-controls="w06-panel-chat">
+                        <b class="spr-product-name">sPhotonChat AI</b>
+                        <small>Trợ lý AI</small>
+                        <i aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="star" id="product-smartclinic" data-key="clinic" aria-pressed="false" aria-controls="w06-panel-clinic">
+                        <b class="spr-product-name">SmartClinic</b>
+                        <small>Quản lý phòng khám</small>
+                        <i aria-hidden="true"></i>
+                    </button>
+                    <div id="stillERP" class="w06-still" data-w06-still>
+                        <img data-key="workdone" alt="WorkdoneERP · Minh họa năm phân hệ" width="640" height="640" decoding="async" loading="lazy" src="/assets/images/home-w06/w06-erp.webp">
+                        <img data-key="ecom" hidden alt="sPhoton eCom · Hình minh họa" width="640" height="640" decoding="async" loading="lazy" src="/assets/images/home-w06/w06-ecom.webp">
+                        <img data-key="chat" hidden alt="sPhotonChat AI · Hình minh họa" width="640" height="640" decoding="async" loading="lazy" src="/assets/images/home-w06/w06-chat.webp">
+                        <img data-key="clinic" hidden alt="SmartClinic · Hình minh họa" width="640" height="640" decoding="async" loading="lazy" src="/assets/images/home-w06/w06-clinic.webp">
+                    </div>
+                    <em class="w06-illust-note">Minh họa</em>
+                </div>
+                <div class="detail" data-w06-detail>
+                    <article id="w06-panel-workdone" data-key="workdone">
+                        <strong>WorkdoneERP</strong>
+                        <p>ERP cho doanh nghiệp vừa và lớn: tài chính, bán hàng, nhân sự, sản xuất, kho trên một nền tảng; AI dự báo xu hướng và tự động hoá quy trình.</p>
+                        <a class="w06-detail-link" href="/v13/j03-r01/#workdone" aria-label="Xem chi tiết · WorkdoneERP">Xem chi tiết <span aria-hidden="true">→</span></a>
+                    </article>
+                    <article id="w06-panel-ecom" data-key="ecom" hidden>
+                        <strong>sPhoton eCom</strong>
+                        <p>App và web bán hàng mang thương hiệu riêng: sản phẩm, đơn hàng, kho, đại lý, khách hàng thân thiết, thông báo đẩy.</p>
+                        <a class="w06-detail-link" href="/v13/j03-r01/#ecom" aria-label="Xem chi tiết · sPhoton eCom">Xem chi tiết <span aria-hidden="true">→</span></a>
+                    </article>
+                    <article id="w06-panel-chat" data-key="chat" hidden>
+                        <strong>sPhotonChat AI</strong>
+                        <p>Nhắn tin nội bộ cho doanh nghiệp, dữ liệu do doanh nghiệp làm chủ; trợ lý AI báo cáo, lên lịch, tra cứu tri thức tổ chức.</p>
+                        <a class="w06-detail-link" href="/v13/j03-r01/#chat" aria-label="Xem chi tiết · sPhotonChat AI">Xem chi tiết <span aria-hidden="true">→</span></a>
+                    </article>
+                    <article id="w06-panel-clinic" data-key="clinic" hidden>
+                        <strong>SmartClinic</strong>
+                        <p>Quản lý khám sức khoẻ định kỳ cho doanh nghiệp, hồ sơ sức khoẻ điện tử cho toàn bộ nhân viên.</p>
+                        <a class="w06-detail-link" href="/v13/j03-r01/#smartclinic" aria-label="Xem chi tiết · SmartClinic">Xem chi tiết <span aria-hidden="true">→</span></a>
+                    </article>
+                </div>
+            </section>
             </div>
-            <span id="du-an"></span><div class="spr-core" data-core>
-<div class="spr-core-heading spr-d1" data-spr-reveal><div><p>SẢN PHẨM SPHOTON</p><strong>Sản phẩm sẵn sàng triển khai, tích hợp AI</strong></div>
-<div class="spr-core-tools" data-h18 hidden>
-
-<button type="button" data-pause="Tạm dừng" data-start="Tiếp tục">Tạm dừng</button>
-</div></div>
-<div class="spr-core-body">
-<article class="spr-core-row" data-spr-reveal id="product-workdone" data-key="workdone" data-active>
-<h3><button type="button" disabled aria-label="Hình minh họa · WorkdoneERP"><b class="spr-product-name">WorkdoneERP</b><span aria-hidden="true">01</span></button></h3>
-<p>ERP cho doanh nghiệp vừa và lớn: tài chính, bán hàng, nhân sự, sản xuất, kho trên một nền tảng; AI dự báo xu hướng và tự động hoá quy trình.</p>
-<a href="/v13/j03-r01/#workdone" aria-label="Xem chi tiết · WorkdoneERP">Xem chi tiết →</a>
-<figure ><div class="spr-core-art"><img src="/assets/images/h24-r01/photon.webp" loading="lazy" width="840" height="640" alt=""><svg viewBox="0 0 840 640" aria-hidden="true"><text x="808" y="87" text-anchor="end">Tài chính</text><g class="spr-charge" opacity="0" transform="translate(420 126)"><path d="M-204 0l87 -30 M204 0l-87 30" stroke="#ffda78" stroke-width="2.4" fill="none"/><circle cx="-204" r="12" fill="#ffbd38" opacity=".13"/><circle cx="-204" r="5" fill="#ffe49d"/><circle cx="-204" r="3" fill="white"/><circle cx="204" r="12" fill="#ffbd38" opacity=".13"/><circle cx="204" r="5" fill="#ffe49d"/><circle cx="204" r="3" fill="white"/></g><text x="32" y="184" text-anchor="start">Bán hàng</text><g class="spr-charge" opacity="0" transform="translate(420 223)"><path d="M-204 0l87 -30 M204 0l-87 30" stroke="#ffda78" stroke-width="2.4" fill="none"/><circle cx="-204" r="12" fill="#ffbd38" opacity=".13"/><circle cx="-204" r="5" fill="#ffe49d"/><circle cx="-204" r="3" fill="white"/><circle cx="204" r="12" fill="#ffbd38" opacity=".13"/><circle cx="204" r="5" fill="#ffe49d"/><circle cx="204" r="3" fill="white"/></g><text x="808" y="281" text-anchor="end">Nhân sự</text><g class="spr-charge" opacity="0" transform="translate(420 320)"><path d="M-204 0l87 -30 M204 0l-87 30" stroke="#ffda78" stroke-width="2.4" fill="none"/><circle cx="-204" r="12" fill="#ffbd38" opacity=".13"/><circle cx="-204" r="5" fill="#ffe49d"/><circle cx="-204" r="3" fill="white"/><circle cx="204" r="12" fill="#ffbd38" opacity=".13"/><circle cx="204" r="5" fill="#ffe49d"/><circle cx="204" r="3" fill="white"/></g><text x="32" y="378" text-anchor="start">Sản xuất</text><g class="spr-charge" opacity="0" transform="translate(420 417)"><path d="M-204 0l87 -30 M204 0l-87 30" stroke="#ffda78" stroke-width="2.4" fill="none"/><circle cx="-204" r="12" fill="#ffbd38" opacity=".13"/><circle cx="-204" r="5" fill="#ffe49d"/><circle cx="-204" r="3" fill="white"/><circle cx="204" r="12" fill="#ffbd38" opacity=".13"/><circle cx="204" r="5" fill="#ffe49d"/><circle cx="204" r="3" fill="white"/></g><text x="808" y="475" text-anchor="end">Kho</text><g class="spr-charge" opacity="0" transform="translate(420 514)"><path d="M-204 0l87 -30 M204 0l-87 30" stroke="#ffda78" stroke-width="2.4" fill="none"/><circle cx="-204" r="12" fill="#ffbd38" opacity=".13"/><circle cx="-204" r="5" fill="#ffe49d"/><circle cx="-204" r="3" fill="white"/><circle cx="204" r="12" fill="#ffbd38" opacity=".13"/><circle cx="204" r="5" fill="#ffe49d"/><circle cx="204" r="3" fill="white"/></g></svg><small hidden>Không tải được hình minh họa</small></div>
-<figcaption>WorkdoneERP · Minh họa năm phân hệ</figcaption></figure>
-</article>
-<article class="spr-core-row spr-d1" data-spr-reveal id="product-ecom" data-key="ecom" >
-<h3><button type="button" disabled aria-label="Hình minh họa · sPhoton eCom"><b class="spr-product-name">sPhoton eCom</b><span aria-hidden="true">02</span></button></h3>
-<p>App và web bán hàng mang thương hiệu riêng: sản phẩm, đơn hàng, kho, đại lý, khách hàng thân thiết, thông báo đẩy.</p>
-<a href="/v13/j03-r01/#ecom" aria-label="Xem chi tiết · sPhoton eCom">Xem chi tiết →</a>
-<figure hidden><div class="spr-core-art"><img data-src="/assets/images/h25-r01/ecom.webp" width="840" height="640" alt=""><svg viewBox="0 0 840 640" aria-hidden="true"><text x="808" y="106" text-anchor="end">Cửa hàng</text><g class="spr-charge" opacity="0" transform="translate(420 146)"><path d="M-211 0l87 -33 M211 0l-87 33" stroke="#ffda78" stroke-width="2.4" fill="none"/><circle cx="-211" r="12" fill="#ffbd38" opacity=".13"/><circle cx="-211" r="5" fill="#ffe49d"/><circle cx="-211" r="3" fill="white"/><circle cx="211" r="12" fill="#ffbd38" opacity=".13"/><circle cx="211" r="5" fill="#ffe49d"/><circle cx="211" r="3" fill="white"/></g><text x="32" y="280" text-anchor="start">Kho</text><g class="spr-charge" opacity="0" transform="translate(420 320)"><path d="M-211 0l87 -33 M211 0l-87 33" stroke="#ffda78" stroke-width="2.4" fill="none"/><circle cx="-211" r="12" fill="#ffbd38" opacity=".13"/><circle cx="-211" r="5" fill="#ffe49d"/><circle cx="-211" r="3" fill="white"/><circle cx="211" r="12" fill="#ffbd38" opacity=".13"/><circle cx="211" r="5" fill="#ffe49d"/><circle cx="211" r="3" fill="white"/></g><text x="808" y="454" text-anchor="end">Đơn hàng</text><g class="spr-charge" opacity="0" transform="translate(420 494)"><path d="M-211 0l87 -33 M211 0l-87 33" stroke="#ffda78" stroke-width="2.4" fill="none"/><circle cx="-211" r="12" fill="#ffbd38" opacity=".13"/><circle cx="-211" r="5" fill="#ffe49d"/><circle cx="-211" r="3" fill="white"/><circle cx="211" r="12" fill="#ffbd38" opacity=".13"/><circle cx="211" r="5" fill="#ffe49d"/><circle cx="211" r="3" fill="white"/></g></svg><small hidden>Không tải được hình minh họa</small></div>
-<figcaption>sPhoton eCom · Hình minh họa</figcaption></figure>
-</article>
-<article class="spr-core-row spr-d2" data-spr-reveal id="product-chat" data-key="chat" >
-<h3><button type="button" disabled aria-label="Hình minh họa · sPhotonChat AI"><b class="spr-product-name">sPhotonChat AI</b><span aria-hidden="true">03</span></button></h3>
-<p>Nhắn tin nội bộ cho doanh nghiệp, dữ liệu do doanh nghiệp làm chủ; trợ lý AI báo cáo, lên lịch, tra cứu tri thức tổ chức.</p>
-<a href="/v13/j03-r01/#chat" aria-label="Xem chi tiết · sPhotonChat AI">Xem chi tiết →</a>
-<figure hidden><div class="spr-core-art"><img data-src="/assets/images/h25-r01/chat.webp" width="840" height="640" alt=""><svg viewBox="0 0 840 640" aria-hidden="true"><text x="808" y="106" text-anchor="end">Hội thoại</text><g class="spr-charge" opacity="0" transform="translate(420 146)"><path d="M-211 0l87 -33 M211 0l-87 33" stroke="#ffda78" stroke-width="2.4" fill="none"/><circle cx="-211" r="12" fill="#ffbd38" opacity=".13"/><circle cx="-211" r="5" fill="#ffe49d"/><circle cx="-211" r="3" fill="white"/><circle cx="211" r="12" fill="#ffbd38" opacity=".13"/><circle cx="211" r="5" fill="#ffe49d"/><circle cx="211" r="3" fill="white"/></g><text x="32" y="280" text-anchor="start">Báo cáo</text><g class="spr-charge" opacity="0" transform="translate(420 320)"><path d="M-211 0l87 -33 M211 0l-87 33" stroke="#ffda78" stroke-width="2.4" fill="none"/><circle cx="-211" r="12" fill="#ffbd38" opacity=".13"/><circle cx="-211" r="5" fill="#ffe49d"/><circle cx="-211" r="3" fill="white"/><circle cx="211" r="12" fill="#ffbd38" opacity=".13"/><circle cx="211" r="5" fill="#ffe49d"/><circle cx="211" r="3" fill="white"/></g><text x="808" y="454" text-anchor="end">Tri thức</text><g class="spr-charge" opacity="0" transform="translate(420 494)"><path d="M-211 0l87 -33 M211 0l-87 33" stroke="#ffda78" stroke-width="2.4" fill="none"/><circle cx="-211" r="12" fill="#ffbd38" opacity=".13"/><circle cx="-211" r="5" fill="#ffe49d"/><circle cx="-211" r="3" fill="white"/><circle cx="211" r="12" fill="#ffbd38" opacity=".13"/><circle cx="211" r="5" fill="#ffe49d"/><circle cx="211" r="3" fill="white"/></g></svg><small hidden>Không tải được hình minh họa</small></div>
-<figcaption>sPhotonChat AI · Hình minh họa</figcaption></figure>
-</article>
-<article class="spr-core-row spr-d3" data-spr-reveal id="product-smartclinic" data-key="clinic" >
-<h3><button type="button" disabled aria-label="Hình minh họa · SmartClinic"><b class="spr-product-name">SmartClinic</b><span aria-hidden="true">04</span></button></h3>
-<p>Quản lý khám sức khoẻ định kỳ cho doanh nghiệp, hồ sơ sức khoẻ điện tử cho toàn bộ nhân viên.</p>
-<a href="/v13/j03-r01/#smartclinic" aria-label="Xem chi tiết · SmartClinic">Xem chi tiết →</a>
-<figure hidden><div class="spr-core-art"><img data-src="/assets/images/h25-r01/clinic.webp" width="840" height="640" alt=""><svg viewBox="0 0 840 640" aria-hidden="true"><text x="808" y="106" text-anchor="end">Hồ sơ</text><g class="spr-charge" opacity="0" transform="translate(420 146)"><path d="M-211 0l87 -33 M211 0l-87 33" stroke="#ffda78" stroke-width="2.4" fill="none"/><circle cx="-211" r="12" fill="#ffbd38" opacity=".13"/><circle cx="-211" r="5" fill="#ffe49d"/><circle cx="-211" r="3" fill="white"/><circle cx="211" r="12" fill="#ffbd38" opacity=".13"/><circle cx="211" r="5" fill="#ffe49d"/><circle cx="211" r="3" fill="white"/></g><text x="32" y="280" text-anchor="start">Nhân viên</text><g class="spr-charge" opacity="0" transform="translate(420 320)"><path d="M-211 0l87 -33 M211 0l-87 33" stroke="#ffda78" stroke-width="2.4" fill="none"/><circle cx="-211" r="12" fill="#ffbd38" opacity=".13"/><circle cx="-211" r="5" fill="#ffe49d"/><circle cx="-211" r="3" fill="white"/><circle cx="211" r="12" fill="#ffbd38" opacity=".13"/><circle cx="211" r="5" fill="#ffe49d"/><circle cx="211" r="3" fill="white"/></g><text x="808" y="454" text-anchor="end">Định kỳ</text><g class="spr-charge" opacity="0" transform="translate(420 494)"><path d="M-211 0l87 -33 M211 0l-87 33" stroke="#ffda78" stroke-width="2.4" fill="none"/><circle cx="-211" r="12" fill="#ffbd38" opacity=".13"/><circle cx="-211" r="5" fill="#ffe49d"/><circle cx="-211" r="3" fill="white"/><circle cx="211" r="12" fill="#ffbd38" opacity=".13"/><circle cx="211" r="5" fill="#ffe49d"/><circle cx="211" r="3" fill="white"/></g></svg><small hidden>Không tải được hình minh họa</small></div>
-<figcaption>SmartClinic · Hình minh họa</figcaption></figure>
-</article>
-</div></div>
-<a class="spr-products__all" href="/v13/j03-r01/">Tất cả sản phẩm<span aria-hidden="true">→</span></a>
+            <div class="w06-flow-track" aria-hidden="true"><canvas id="w06-gl" aria-hidden="true" hidden></canvas></div>
         </div>
-    </section>
 <section class="spr-u07-svc spr-surface--ivory" id="dich-vu-cong-nghe" tabindex="-1" aria-labelledby="spr-summary-title">
     <div class="spr-container">
         <div class="spr-u07-svc-head" data-spr-reveal>

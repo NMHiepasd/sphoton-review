@@ -1,0 +1,390 @@
+/* sPhoton v1.5 · W06 Home Cluster 1 (Hero -> Metrics -> Solutions)
+ * Implements approved W02-r05 dark visual plates, zero-CLS static figure layout,
+ * W04 declarative widget contract, and W05 Option-2 scoped canvas + static circuit breaker.
+ */
+
+/* 1. Stabilize Hero copy & silence legacy idle orbital loops on Cluster 1 (idle CPU -> ~0%) */
+.spr-root[data-w06-c1] [data-spr-hero-copy] {
+  transform: none !important;
+}
+.spr-root[data-w06-c1] #home .spark8,
+.spr-root[data-w06-c1] #home .light9 b,
+.spr-root[data-w06-c1] #home .spr-tail {
+  animation: none !important;
+}
+.spr-root[data-w06-c1] #home .spr-orbit img {
+  aspect-ratio: 1 / 1;
+}
+
+/* 2. Metrics band: dark seamless surface + sparse W02-r05 starfield reusing Hero sky (0 KB extra) */
+.spr-root[data-w06-c1] #home .spr-metrics {
+  position: relative;
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)) !important;
+  gap: 18px 24px !important;
+  background: var(--spr-dark) !important;
+  box-shadow: 0 0 0 100vmax var(--spr-dark) !important;
+  clip-path: inset(0 -100vmax);
+  border: 0 !important;
+  isolation: isolate;
+}
+.spr-root[data-w06-c1] #home .spr-metrics::before,
+.spr-root[data-w06-c1] #home .spr-metrics::after,
+.spr-root[data-w06-c1] #home .spr-metrics div::before,
+.spr-root[data-w06-c1] #home .spr-metrics div::after {
+  display: none !important;
+}
+.spr-root[data-w06-c1] #home .w06-metrics-sky {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  z-index: 0;
+  background: url(/assets/images/home-sky/e08-r08-d1.webp) center 66% / 100% auto no-repeat;
+  opacity: 0.32;
+  filter: saturate(0.54);
+  -webkit-mask-image: radial-gradient(ellipse 76% 103% at 70% 14%, #000 9%, transparent 93%);
+  mask-image: radial-gradient(ellipse 76% 103% at 70% 14%, #000 9%, transparent 93%);
+}
+.spr-root[data-w06-c1] #home .spr-metrics div {
+  background: none !important;
+  border-color: transparent !important;
+  z-index: 2;
+  position: relative;
+  min-width: 0;
+  opacity: 1 !important;
+  transform: none !important;
+}
+.spr-root[data-w06-c1] #home .spr-metrics dd {
+  color: var(--spr-ivory) !important;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.spr-root[data-w06-c1] #home .spr-metrics dt {
+  color: #dad7cf !important;
+  overflow-wrap: anywhere;
+}
+
+/* 3. Solutions section (#san-pham): W02-r04b/r05 diagonal champagne galaxy nebula + zero-CLS layout */
+.spr-root[data-w06-c1] #san-pham {
+  border: 0 !important;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, var(--spr-dark) 0%, transparent 16%, transparent 84%, var(--spr-dark) 100%),
+    url(/assets/images/home-sky/w06-sol-d.webp) center / cover no-repeat,
+    var(--spr-dark) !important;
+}
+.spr-root[data-w06-c1] #san-pham .spr-container {
+  position: relative;
+  z-index: 1;
+  border-top: 0 !important;
+}
+.spr-root[data-w06-c1] #san-pham .spr-solutions__intro,
+.spr-root[data-w06-c1] #san-pham .spr-core-heading {
+  position: relative;
+  z-index: 3;
+}
+.spr-root[data-w06-c1] #san-pham [data-spr-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+.spr-root[data-w06-c1] #san-pham .spr-core-tools,
+.spr-root[data-w06-c1] #san-pham .spr-core-stage,
+.spr-root[data-w06-c1] #san-pham .spr-core-row h3 span {
+  display: none !important;
+}
+
+.spr-root[data-w06-c1] #san-pham .spr-core-body {
+  display: flex !important;
+  flex-direction: column;
+  position: relative;
+  gap: 14px !important;
+  isolation: isolate;
+  min-height: 520px;
+}
+.spr-root[data-w06-c1] #san-pham .spr-core-body[data-empty="true"] {
+  min-height: 0;
+}
+
+/* Desktop >= 801px: .spr-core-row is static so figure.focus anchors directly to .spr-core-body without JS DOM reparenting */
+.spr-root[data-w06-c1] #san-pham .spr-core-row {
+  position: static !important;
+  width: 42%;
+  background: none !important;
+  border: 0 !important;
+  padding-inline: 0 !important;
+  padding-bottom: 14px !important;
+  box-shadow: none !important;
+  min-width: 0;
+}
+.spr-root[data-w06-c1] #san-pham .w06-row-copy {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+}
+.spr-root[data-w06-c1] #san-pham .w06-row-copy::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: -18% -20%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse, var(--spr-dark) 10%, color-mix(in srgb, var(--spr-dark) 86%, transparent) 46%, transparent 74%);
+}
+.spr-root[data-w06-c1] #san-pham .spr-core-row + .spr-core-row .w06-row-copy::after {
+  content: "";
+  position: absolute;
+  top: -15px;
+  width: 85%;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--spr-rule), transparent);
+}
+
+.spr-root[data-w06-c1] #san-pham .spr-core-row h3 {
+  text-align: left !important;
+}
+.spr-root[data-w06-c1] #san-pham .spr-core-row h3 button {
+  cursor: pointer;
+  width: auto !important;
+  justify-content: flex-start !important;
+  padding-inline: 0 !important;
+  text-align: left !important;
+  min-height: 44px;
+  display: inline-flex !important;
+  align-items: center;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.spr-root[data-w06-c1] #san-pham .spr-core-row h3 button:focus-visible {
+  outline: 2px solid var(--spr-gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.spr-root[data-w06-c1] #san-pham .spr-core-row[data-active] .spr-product-name {
+  color: var(--spr-gold) !important;
+}
+.spr-root[data-w06-c1] #san-pham .spr-core-row :is(h3, p, a) {
+  padding-inline: 0 !important;
+}
+.spr-root[data-w06-c1] #san-pham .spr-core-row p {
+  width: 100% !important;
+  margin: 8px 0 2px;
+  color: #dad7cf !important;
+  overflow-wrap: anywhere;
+}
+.spr-root[data-w06-c1] #san-pham .w06-row-copy > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--spr-gold) !important;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.spr-root[data-w06-c1] #san-pham .w06-row-copy > a:hover {
+  color: var(--spr-ivory) !important;
+}
+.spr-root[data-w06-c1] #san-pham .w06-row-copy > a:focus-visible {
+  outline: 2px solid var(--spr-gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Stage figure (stays inside its owning article in DOM -> 0 CLS!) */
+.spr-root[data-w06-c1] #san-pham figure.focus {
+  position: absolute !important;
+  right: -2%;
+  width: 59%;
+  top: 6%;
+  margin: 0 !important;
+  display: block;
+  z-index: 0;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  transform: none !important;
+  bottom: auto !important;
+  left: auto !important;
+  background: none !important;
+}
+.spr-root[data-w06-c1] #san-pham .spr-core-row:nth-of-type(2) figure.focus { top: 14%; }
+.spr-root[data-w06-c1] #san-pham .spr-core-row:nth-of-type(3) figure.focus { top: 22%; }
+.spr-root[data-w06-c1] #san-pham .spr-core-row:nth-of-type(4) figure.focus { top: 30%; }
+
+@media (min-width: 801px) {
+  .spr-root[data-w06-c1] #san-pham figure.focus[hidden] {
+    display: none !important;
+  }
+  .spr-root[data-w06-c1] #san-pham figure.focus figcaption .w06-mobile-tags {
+    display: none;
+  }
+}
+
+.spr-root[data-w06-c1] #san-pham figure.focus .spr-core-art {
+  width: 100% !important;
+  left: auto !important;
+  transform: none !important;
+  margin: 0 !important;
+  background: none !important;
+}
+.spr-root[data-w06-c1] #san-pham figure.focus .spr-core-art::before,
+.spr-root[data-w06-c1] #san-pham figure.focus .spr-core-art::after {
+  display: none !important;
+}
+.spr-root[data-w06-c1] #san-pham figure.focus img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 840 / 640;
+  -webkit-mask-image: radial-gradient(ellipse, #000 40%, transparent 72%);
+  mask-image: radial-gradient(ellipse, #000 40%, transparent 72%);
+  filter: saturate(0.82) contrast(1.05);
+}
+.spr-root[data-w06-c1] #san-pham figure.focus text {
+  font-size: 23px !important;
+  paint-order: stroke;
+  stroke: var(--spr-dark);
+  stroke-width: 6px;
+}
+.spr-root[data-w06-c1] #san-pham figure.focus figcaption {
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #e9e6dd !important;
+  overflow-wrap: anywhere;
+}
+
+/* Missing-media fallback card (W04 contract) */
+.spr-root[data-w06-c1] #san-pham figure.focus[data-media-fallback="1"] {
+  mix-blend-mode: normal;
+}
+.spr-root[data-w06-c1] #san-pham figure.focus[data-media-fallback="1"] img,
+.spr-root[data-w06-c1] #san-pham figure.focus[data-media-fallback="1"] svg {
+  display: none !important;
+}
+.w06-wire-fallback {
+  display: none;
+  aspect-ratio: 840 / 520;
+  width: 100%;
+  border: 1px solid var(--spr-rule);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(232, 189, 81, 0.10), transparent 64%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0.01));
+  place-items: center;
+  padding: 20px;
+  text-align: center;
+}
+.spr-root[data-w06-c1] #san-pham figure.focus[data-media-fallback="1"] .w06-wire-fallback {
+  display: grid;
+}
+.w06-wire-fallback__badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid rgba(232, 189, 81, 0.45);
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--spr-gold);
+}
+
+/* Scoped viewport flow canvas (isolated GPU layer) */
+canvas.spr-flow-canvas {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  width: 100%;
+  height: 100%;
+  contain: strict;
+  will-change: transform;
+}
+
+/* Mobile <= 800px: pure CSS static positioning of all 4 figures inside their own rows -> 0.000 CLS! */
+@media (max-width: 800px) {
+  .spr-root[data-w06-c1] #home .spr-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+  .spr-root[data-w06-c1] #home .w06-metrics-sky {
+    background-image: url(/assets/images/home-sky/e08-r08-m1.webp);
+    background-position: center 61%;
+    opacity: 0.27;
+    -webkit-mask-image: radial-gradient(ellipse 72% 88% at 72% 19%, #000 5%, transparent 95%);
+    mask-image: radial-gradient(ellipse 72% 88% at 72% 19%, #000 5%, transparent 95%);
+  }
+  .spr-root[data-w06-c1] #san-pham {
+    background:
+      linear-gradient(180deg, var(--spr-dark) 0%, transparent 12%, transparent 88%, var(--spr-dark) 100%),
+      url(/assets/images/home-sky/w06-sol-m.webp) center / cover no-repeat,
+      var(--spr-dark) !important;
+  }
+  .spr-root[data-w06-c1] #san-pham .spr-core-body {
+    min-height: 0;
+  }
+  .spr-root[data-w06-c1] #san-pham .spr-core-row {
+    position: relative !important;
+    width: 100%;
+    padding-bottom: 114px !important;
+    contain: layout style;
+  }
+  .spr-root[data-w06-c1] #san-pham .w06-row-copy::before {
+    inset: -7% 12% 12% -33%;
+    background: radial-gradient(ellipse, var(--spr-dark) 17%, color-mix(in srgb, var(--spr-dark) 88%, transparent) 46%, transparent 74%);
+  }
+  .spr-root[data-w06-c1] #san-pham .spr-core-row p {
+    width: 68% !important;
+    font-size: 16px;
+  }
+  .spr-root[data-w06-c1] #san-pham figure.focus,
+  .spr-root[data-w06-c1] #san-pham figure.focus[hidden] {
+    display: block !important;
+    top: auto !important;
+    bottom: 42px !important;
+    right: -18%;
+    width: 84%;
+    opacity: 1 !important;
+  }
+  .spr-root[data-w06-c1] #san-pham .spr-core-row:not([data-active]) figure.focus .spr-core-art {
+    opacity: var(--ink, 0.45);
+  }
+  .spr-root[data-w06-c1] #san-pham .spr-core-row[data-active] figure.focus .spr-core-art {
+    opacity: var(--ink, 1);
+  }
+  .spr-root[data-w06-c1] #san-pham figure.focus svg {
+    display: none !important;
+  }
+  .spr-root[data-w06-c1] #san-pham figure.focus figcaption {
+    font-size: 12px;
+    text-align: left;
+    position: absolute;
+    right: 21%;
+    width: 119%;
+    top: 96%;
+  }
+  .spr-root[data-w06-c1] #san-pham figure.focus figcaption .w06-mobile-tags {
+    display: block;
+    color: var(--spr-ivory);
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 360px) {
+  .spr-root[data-w06-c1] #san-pham .spr-core-row p {
+    width: 74% !important;
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  canvas.spr-flow-canvas { display: none !important; }
+}
+html[data-spr-mode="static"] canvas.spr-flow-canvas,
+.spr-root.spr-reduced ~ canvas.spr-flow-canvas,
+body.spr-reduced canvas.spr-flow-canvas,
+body[data-spr-static] canvas.spr-flow-canvas {
+  display: none !important;
+}
